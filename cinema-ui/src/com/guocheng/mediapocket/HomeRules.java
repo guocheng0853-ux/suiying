@@ -287,6 +287,22 @@ final class HomeRules {
     return out;
   }
 
+  /**
+   * 0.1.257：本机 history 里的 Emby 条目 ID 在共享服上常被回收成别的片。
+   * 有 Emby 服务器时，继续观看改走线上 Resume，丢掉这些过期 ID。
+   */
+  static JSONArray withoutEmby(JSONArray items) {
+    JSONArray out = new JSONArray();
+    if (items == null) return out;
+    for (int i = 0; i < items.length(); i++) {
+      JSONObject m = items.optJSONObject(i);
+      if (m == null) continue;
+      if (m.has("emby.server") || EmbyApi.isEmbyId(m.optString("id"))) continue;
+      out.put(m);
+    }
+    return out;
+  }
+
   static String[][] libraryTiles() {
     return com.guocheng.mediapocket.home.HomeRules.libraryTiles();
   }

@@ -346,10 +346,10 @@ public final class ScrapedMainActivity extends MainActivity {
  }
 
  /** 0.1.133：点首页大图封面一律进详情；只有「播放 / 继续播放」按钮直接开播。 */
- void openDetail(JSONObject m){if(m!=null&&m.has("emby.server")){EmbyLibraryActivity.open(this,m);return;}openItem(m);}
+ void openDetail(JSONObject m){if(m!=null&&m.has("emby.server")){EmbyLibraryActivity.openChecked(this,m);return;}openItem(m);}
  /** 首页大图主按钮：Emby 直接开播（剧集找下一集），其他来源进详情（文案写「查看详情」）。 */
  void heroAction(JSONObject m){if(m!=null&&m.has("emby.server"))EmbyPlayback.playSmart(this,m);else openItem(m);}
- void openItem(JSONObject m){if(m!=null&&m.has("emby.server")){if(m.optBoolean("emby.directPlay"))EmbyPlayback.play(this,m);else EmbyLibraryActivity.open(this,m);return;}if(m.has("fusion.site")){JSONObject item=m;try{item=new JSONObject(m.toString());if(m.has("fusion.video"))item.put("id",m.optString("fusion.video"));}catch(Exception ignored){}FusionCatalog.open(this,item);}else{openingMeta=m;detail(m.optString("id"),m.optString("type",heroType));}}
+ void openItem(JSONObject m){if(m!=null&&m.has("emby.server")){if(m.optBoolean("emby.directPlay"))EmbyPlayback.play(this,m);else EmbyLibraryActivity.openChecked(this,m);return;}if(m.has("fusion.site")){JSONObject item=m;try{item=new JSONObject(m.toString());if(m.has("fusion.video"))item.put("id",m.optString("fusion.video"));}catch(Exception ignored){}FusionCatalog.open(this,item);}else{openingMeta=m;detail(m.optString("id"),m.optString("type",heroType));}}
  void providerSwitch(){LinearLayout row=new LinearLayout(this);row.setPadding(0,dp(12),0,dp(8));String[] labels={"聚合","影视仓","Stremio"},keys={"fusion","tvbox","stremio"};for(int i=0;i<3;i++){final String key=keys[i];Button b=button(labels[i],()->{prefs.edit().putString("fusion.homeProvider",key).apply();home();});boolean yes=homeProvider.equals(key);b.setBackgroundTintList(ColorStateList.valueOf(yes?(light?(clay?CinemaTheme.CLAY_CHIP:0xffcee4ef):gold?CinemaTheme.CHIP:0xff315c7a):card()));LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,dp(42),1);lp.rightMargin=i<2?dp(7):0;row.addView(b,lp);}body.addView(row);}
  void openFusion(String category){Intent in=new Intent(this,FusionLibraryActivity.class);if(fusionSession!=null){in.putExtra("config",fusionSession.url);in.putExtra("site",fusionSession.site.optString("key"));}if(!category.isEmpty())in.putExtra("category",category);startActivity(in);}
  void sourceStrip(){

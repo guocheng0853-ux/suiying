@@ -20,6 +20,6 @@ public final class NetworkTrace {
     }
     public static List<Map<String,Object>> snapshot(){return new ArrayList<>(EVENTS.get());}
     public static String kind(byte[] bytes){
-        for(byte b:bytes){int c=b&255;if(c==32||c==9||c==10||c==13)continue;return c=='{'||c=='['?"json_like":c=='<'?"html_like":"other";}return "empty";
+        return com.guocheng.mediapocket.contentkind.ContentKindRules.kind(bytes);
     }
 }

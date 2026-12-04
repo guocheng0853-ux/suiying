@@ -2,7 +2,7 @@ package com.guocheng.mediapocket;
 import android.graphics.*;import android.graphics.drawable.Drawable;
 /** 详情页图标，24 格、圆头线。返回、播放、更多、线路、下载、收藏、勾、片源。 */
 final class PosterGlyphs extends Drawable {
- static final int GLOBE=1,DOWN=2,HEART=3,HEART_ON=4,CHECK=5,CHEV=6,FILM=7,BACK=8,PLAY=9,MORE=10;
+ static final int GLOBE=1,DOWN=2,HEART=3,HEART_ON=4,CHECK=5,CHEV=6,FILM=7,BACK=8,PLAY=9,MORE=10,SEARCH=11;
  final int kind,size;final Paint stroke=new Paint(Paint.ANTI_ALIAS_FLAG),fill=new Paint(Paint.ANTI_ALIAS_FLAG);
  PosterGlyphs(int kind,int size){this.kind=kind;this.size=Math.max(1,size);stroke.setStyle(Paint.Style.STROKE);stroke.setStrokeCap(Paint.Cap.ROUND);stroke.setStrokeJoin(Paint.Join.ROUND);fill.setStyle(Paint.Style.FILL);tint(0xfff4f1ea);}
  PosterGlyphs tint(int color){stroke.setColor(color);fill.setColor(color);invalidateSelf();return this;}
@@ -17,7 +17,8 @@ final class PosterGlyphs extends Drawable {
   else if(kind==FILM){c.drawRoundRect(new RectF(3,6,21,18),2,2,stroke);c.drawLine(3,10,21,10,stroke);c.drawLine(3,14,21,14,stroke);c.drawLine(8,6,8,18,stroke);c.drawLine(16,6,16,18,stroke);}
   else if(kind==BACK){Path p=new Path();p.moveTo(15,6);p.lineTo(8,12);p.lineTo(15,18);c.drawPath(p,stroke);}
   else if(kind==PLAY){Path p=new Path();p.moveTo(8,5);p.lineTo(8,19);p.lineTo(19,12);p.close();c.drawPath(p,fill);}
-  else if(kind==MORE){c.drawCircle(12,6,1.35f,fill);c.drawCircle(12,12,1.35f,fill);c.drawCircle(12,18,1.35f,fill);}}
+  else if(kind==MORE){c.drawCircle(12,6,1.35f,fill);c.drawCircle(12,12,1.35f,fill);c.drawCircle(12,18,1.35f,fill);}
+  else if(kind==SEARCH){c.drawCircle(10.5f,10.5f,5.6f,stroke);c.drawLine(14.6f,14.6f,19.2f,19.2f,stroke);}}
  static Path heart(){Path h=new Path();h.moveTo(12,19);h.cubicTo(12,19,4.5f,14.2f,4.5f,9.4f);h.cubicTo(4.5f,6.6f,6.7f,5,8.8f,5);h.cubicTo(10.4f,5,11.4f,5.8f,12,7.1f);h.cubicTo(12.6f,5.8f,13.6f,5,15.2f,5);h.cubicTo(17.3f,5,19.5f,6.6f,19.5f,9.4f);h.cubicTo(19.5f,14.2f,12,19,12,19);h.close();return h;}
  @Override public void setAlpha(int a){stroke.setAlpha(a);fill.setAlpha(a);}
  @Override public void setColorFilter(ColorFilter f){stroke.setColorFilter(f);fill.setColorFilter(f);}
