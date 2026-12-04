@@ -1,0 +1,96 @@
+name: rust-anything gate
+
+on:
+  push:
+    branches: ["cursor/rust-anything-whole-app-26d5"]
+    paths:
+      - "rust/contentkind-rs/**"
+      - "rust/embyid-rs/**"
+      - "portables/content-kind/**"
+      - "portables/emby-id/**"
+      - ".github/workflows/rust-anything-gate.yml"
+  workflow_dispatch:
+    inputs:
+      crates:
+        description: "Space-separated crate folders under rust/"
+        required: false
+        default: "contentkind-rs embyid-rs"
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_ANYTHING_VERSION: "5.1.1"
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        crate: [contentkind-rs, embyid-rs]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Skip crates not requested
+        id: want
+        env:
+          CRATES: ${{ github.event.inputs.crates || 'contentkind-rs embyid-rs' }}
+        run: |
+          if [[ " $CRATES " == *" ${{ matrix.crate }} "* ]]; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: dtolnay/rust-toolchain@stable
+        if: steps.want.outputs.run == 'true'
+        with:
+          components: rustfmt, clippy
+
+      - uses: actions/setup-java@v4
+        if: steps.want.outputs.run == 'true'
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Cache rust-anything CLI
+        if: steps.want.outputs.run == 'true'
+        id: cli-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cargo/bin/rust-anything
+          key: rust-anything-${{ runner.os }}-${{ env.RUST_ANYTHING_VERSION }}
+
+      - name: Install rust-anything
+        if: steps.want.outputs.run == 'true' && steps.cli-cache.outputs.cache-hit != 'true'
+        run: cargo install rust-anything --version "$RUST_ANYTHING_VERSION" --locked
+
+      - uses: Swatinem/rust-cache@v2
+        if: steps.want.outputs.run == 'true'
+        with:
+          workspaces: rust/${{ matrix.crate }}
+
+      - name: Point rust-anything.json at the checkout
+        if: steps.want.outputs.run == 'true'
+        working-directory: rust/${{ matrix.crate }}
+        run: |
+          jq --arg root "$GITHUB_WORKSPACE" '.root = $root' rust-anything.json > rust-anything.json.tmp
+          mv rust-anything.json.tmp rust-anything.json
+
+      - name: Build
+        if: steps.want.outputs.run == 'true'
+        run: rust-anything build "rust/${{ matrix.crate }}"
+
+      - name: Diff
+        if: steps.want.outputs.run == 'true'
+        continue-on-error: true
+        run: rust-anything diff "rust/${{ matrix.crate }}"
+
+      - name: Gate
+        if: steps.want.outputs.run == 'true'
+        run: |
+          set -o pipefail
+          rust-anything gate "rust/${{ matrix.crate }}" | tee "gate-${{ matrix.crate }}.txt"
+
+      - name: Upload gate report
+        if: always() && steps.want.outputs.run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate-${{ matrix.crate }}
+          path: gate-${{ matrix.crate }}.txt
+          if-no-files-found: ignore
