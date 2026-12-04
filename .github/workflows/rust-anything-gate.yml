@@ -79,18 +79,34 @@ jobs:
       - name: Diff
         if: steps.want.outputs.run == 'true'
         continue-on-error: true
-        run: rust-anything diff "rust/${{ matrix.crate }}"
+        run: |
+          set -o pipefail
+          rust-anything diff "rust/${{ matrix.crate }}" 2>&1 | tee "diff-${{ matrix.crate }}.txt"
 
       - name: Gate
         if: steps.want.outputs.run == 'true'
         run: |
           set -o pipefail
-          rust-anything gate "rust/${{ matrix.crate }}" | tee "gate-${{ matrix.crate }}.txt"
+          rust-anything gate "rust/${{ matrix.crate }}" 2>&1 | tee "gate-${{ matrix.crate }}.txt"
 
-      - name: Upload gate report
+      # Annotations are readable through the public API without a token, unlike job logs.
+      - name: Publish reports
+        if: always() && steps.want.outputs.run == 'true'
+        run: |
+          for kind in diff gate; do
+            f="$kind-${{ matrix.crate }}.txt"
+            [ -f "$f" ] || continue
+            cat "$f" >> "$GITHUB_STEP_SUMMARY"
+            body=$(tail -c 60000 "$f" | sed -e 's/%/%25/g' | sed -e ':a;N;$!ba;s/\n/%0A/g' -e 's/\r/%0D/g')
+            echo "::notice title=$kind ${{ matrix.crate }}::$body"
+          done
+
+      - name: Upload reports
         if: always() && steps.want.outputs.run == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: gate-${{ matrix.crate }}
-          path: gate-${{ matrix.crate }}.txt
+          name: reports-${{ matrix.crate }}
+          path: |
+            diff-${{ matrix.crate }}.txt
+            gate-${{ matrix.crate }}.txt
           if-no-files-found: ignore
