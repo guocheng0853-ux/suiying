@@ -6,15 +6,17 @@ on:
     paths:
       - "rust/contentkind-rs/**"
       - "rust/embyid-rs/**"
+      - "rust/linkprobe-rs/**"
       - "portables/content-kind/**"
       - "portables/emby-id/**"
+      - "portables/link-probe/**"
       - ".github/workflows/rust-anything-gate.yml"
   workflow_dispatch:
     inputs:
       crates:
         description: "Space-separated crate folders under rust/"
         required: false
-        default: "contentkind-rs embyid-rs"
+        default: "contentkind-rs embyid-rs linkprobe-rs"
       rerecord:
         description: "Re-record cases.jsonl from the Java original before gating"
         type: boolean
@@ -30,14 +32,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        crate: [contentkind-rs, embyid-rs]
+        crate: [contentkind-rs, embyid-rs, linkprobe-rs]
     steps:
       - uses: actions/checkout@v5
 
       - name: Skip crates not requested
         id: want
         env:
-          CRATES: ${{ github.event.inputs.crates || 'contentkind-rs embyid-rs' }}
+          CRATES: ${{ github.event.inputs.crates || 'contentkind-rs embyid-rs linkprobe-rs' }}
         run: |
           if [[ " $CRATES " == *" ${{ matrix.crate }} "* ]]; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
 
@@ -70,12 +72,15 @@ jobs:
         if: steps.want.outputs.run == 'true'
         run: |
           crate="${{ matrix.crate }}"
-          unit=$(jq -r .unit "rust/$crate/rust-anything.json")
-          portable=$(echo "$unit" | cut -d/ -f1-2)
+          rel=$(jq -r .root "rust/$crate/rust-anything.json")
+          portable=$(cd "rust/$crate" && cd "$rel" && pwd)
           stage="$RUNNER_TEMP/ra/$crate"
-          mkdir -p "$stage/portables" "$stage/rust"
-          cp -r "$portable" "$stage/portables/"
-          cp -r "rust/$crate" "$stage/rust/"
+          rm -rf "$stage"
+          mkdir -p "$stage"
+          cp -a "$portable/." "$stage/"
+          rm -rf "$stage/rust"
+          mkdir -p "$stage/rust"
+          cp -a "rust/$crate" "$stage/rust/"
           dir="$stage/rust/$crate"
           jq --arg root "$stage" '.root = $root' "$dir/rust-anything.json" > "$dir/rust-anything.json.tmp"
           mv "$dir/rust-anything.json.tmp" "$dir/rust-anything.json"

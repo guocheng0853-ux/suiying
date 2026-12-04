@@ -1,0 +1,47 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../../portables/link-probe",
+  "unit": "com/guocheng/mediapocket/linkprobe/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "linkprobe-rs",
+  "exports": [
+    {
+      "name": "kind",
+      "file": "com/guocheng/mediapocket/linkprobe/LinkProbeRules.java",
+      "line": 16,
+      "params": [
+        {
+          "name": "b",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "byte[]"
+        },
+        {
+          "name": "type",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "playlist",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.linkprobe.LinkProbeRules.kind(byte[] b, String type, boolean playlist)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}
