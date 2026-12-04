@@ -1,5 +1,7 @@
 # 随影（MediaPocket）项目说明 —— 给接手的 AI / 开发者
 
+> 0.1.254（code 255）：海报影院精修（方向 A）。首页海报加大、角标统一低调胶囊、去掉「影视仓/Emby」脚注；详情第一屏突出播放胶囊，次要动作缩到次行，技术轨卡与分区标题变轻。陶土/暗金主题不变。没有本环境真机截图。
+
 > 0.1.205（code 206）：`libdetail_split_rs.so` + `libemby_recovery_rs.so` + `libmedia_match_rs.so` 打进 APK（三 ABI）；`DetailSplitRules` / `EmbyRecoveryRules` / `MediaMatchRules` 经对应 `*RsNative` 调 Rust。diff 270/270 + 912/912 + 897/897。player-switch / keyboard / media3-error 等既有 JNI 仍在。
 
 > 0.1.204（code 205）：`libplayer_switch_rs.so` + `libkeyboard_rs.so` + `libmedia3_error_rs.so` 打进 APK（三 ABI）；`PlayerSwitchRules` / `KeyboardRules` / `Media3ErrorRules` 经对应 `*RsNative` 调 Rust。diff 209/209 + 229/229 + 131/131。emby-resume / claw-unpin / market-install 等既有 JNI 仍在。

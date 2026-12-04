@@ -16,7 +16,7 @@ final class PosterDetail {
   void setMeta(String text){String s=text==null?"":text;meta.setText(s);meta.setVisibility(s.isEmpty()?View.GONE:View.VISIBLE);}
   void setPlay(String label,boolean enabled,Runnable action){play.setText(label==null||label.isEmpty()?"播放":label);play.setContentDescription(play.getText());play.setEnabled(enabled);play.setOnClickListener(enabled&&action!=null?v->action.run():null);}
   void setTracks(PosterDetailRules.Card c,Runnable video,Runnable audio){PosterDetailRules.Card cardInfo=c==null?PosterDetailRules.empty():c;boolean showV=!cardInfo.videoTitle.isEmpty(),showA=!cardInfo.audioTitle.isEmpty();card.setVisibility(showV||showA?View.VISIBLE:View.GONE);bindRow(videoRow,videoTitle,videoSub,videoChev,showV,cardInfo.videoTitle,cardInfo.videoSub,video);bindRow(audioRow,audioTitle,audioSub,audioChev,showA,cardInfo.audioTitle,cardInfo.audioSub,audio);}
-  void setFavorite(boolean on){GradientDrawable bg=fav.getBackground() instanceof GradientDrawable?(GradientDrawable)fav.getBackground():null;if(bg!=null)bg.setStroke(Math.max(1,dp((Activity)fav.getContext(),1)),on?CinemaTheme.GOLD:0x6bf4f1ea);favIcon.setImageDrawable(new PosterGlyphs(on?PosterGlyphs.HEART_ON:PosterGlyphs.HEART,dp((Activity)fav.getContext(),20)).tint(on?CinemaTheme.GOLD:CinemaTheme.INK));fav.setContentDescription(on?"取消收藏":"收藏");}
+  void setFavorite(boolean on){GradientDrawable bg=fav.getBackground() instanceof GradientDrawable?(GradientDrawable)fav.getBackground():null;if(bg!=null)bg.setStroke(Math.max(1,dp((Activity)fav.getContext(),1)),on?CinemaTheme.GOLD:0x55f4f1ea);int glyph=Math.max(14,fav.getLayoutParams()!=null&&fav.getLayoutParams().width>0?Math.round(fav.getLayoutParams().width/((Activity)fav.getContext()).getResources().getDisplayMetrics().density)-22:18);favIcon.setImageDrawable(new PosterGlyphs(on?PosterGlyphs.HEART_ON:PosterGlyphs.HEART,dp((Activity)fav.getContext(),glyph)).tint(on?CinemaTheme.GOLD:CinemaTheme.INK));fav.setContentDescription(on?"取消收藏":"收藏");}
   static void bindRow(View row,TextView title,TextView sub,View chev,boolean show,String titleText,String subText,Runnable click){row.setVisibility(show?View.VISIBLE:View.GONE);if(!show)return;title.setText(titleText);sub.setText(subText==null?"":subText);sub.setVisibility(sub.getText().length()==0?View.GONE:View.VISIBLE);chev.setVisibility(click==null?View.GONE:View.VISIBLE);row.setOnClickListener(click==null?null:v->click.run());row.setClickable(click!=null);}
  }
  /** 固定海报铺在滚动内容后面，并让顶栏浮在画面上。 */
@@ -47,7 +47,9 @@ final class PosterDetail {
   return hero(a,body,title,accent,onAccent,clicks,false);
  }
  static Page hero(Activity a,LinearLayout body,String title,int accent,int onAccent,Clicks clicks,boolean compact){boolean wide=wide(a);android.util.DisplayMetrics dm=a.getResources().getDisplayMetrics();int screen=dm.heightPixels,widthPx=dm.widthPixels;View spacer=new View(a);
-  int spacerHeight=compact?PosterDetailRules.fusionSpacer(screen,dp(a,56),widthPx,dm.density):PosterDetailRules.spacer(screen,dp(a,56),widthPx,dm.density);
+  // 影院精修：略收 spacer，让标题+播放更稳坐在第一屏
+  int rawSpacer=compact?PosterDetailRules.fusionSpacer(screen,dp(a,56),widthPx,dm.density):PosterDetailRules.spacer(screen,dp(a,56),widthPx,dm.density);
+  int spacerHeight=Math.max(dp(a,120),(int)(rawSpacer*0.92f));
   body.addView(spacer,new LinearLayout.LayoutParams(-1,spacerHeight));
   if(compact){
    View frame=body.getParent() instanceof View ? (View)((View)body.getParent()).getParent() : null;
@@ -55,7 +57,7 @@ final class PosterDetail {
     View header=((LinearLayout)frame.getParent()).getChildAt(0);
     spacer.post(()->{
      if(header.getHeight()<=0||frame.getHeight()<=0||spacer.getParent()!=body)return;
-     int height=PosterDetailRules.fusionSpacer(frame.getHeight(),header.getHeight(),frame.getWidth(),dm.density);
+     int height=Math.max(dp(a,120),(int)(PosterDetailRules.fusionSpacer(frame.getHeight(),header.getHeight(),frame.getWidth(),dm.density)*0.92f));
      if(height!=spacerHeight)spacer.setLayoutParams(new LinearLayout.LayoutParams(-1,height));
     });
    }
@@ -64,37 +66,41 @@ final class PosterDetail {
   LinearLayout left=new LinearLayout(a);left.setOrientation(LinearLayout.VERTICAL);int column=PosterDetailRules.infoColumn(widthPx,dm.density);
   TextView name=text(a,title==null||title.isEmpty()?"影片":title,28,CinemaTheme.INK);name.setTypeface(compact?android.graphics.Typeface.create("sans-serif-medium",android.graphics.Typeface.NORMAL):CinemaTheme.paperTitle(a));name.setMaxLines(2);name.setEllipsize(android.text.TextUtils.TruncateAt.END);shadow(a,name);left.addView(name);
   TextView meta=text(a,"",14,CinemaTheme.SOFT);meta.setPadding(0,dp(a,6),0,0);meta.setVisibility(View.GONE);meta.setMaxLines(3);meta.setEllipsize(android.text.TextUtils.TruncateAt.END);shadow(a,meta);left.addView(meta);
-  LinearLayout actions=new LinearLayout(a);actions.setGravity(Gravity.CENTER_VERTICAL);actions.setPadding(0,dp(a,14),0,0);
-  Button play=new CinemaButton(a,false);play.setText("播放");play.setTextSize(Ui.BODY);play.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);play.setTextColor(onAccent);play.setAllCaps(false);play.setBackground(round(a,accent,compact?14:100));play.setBackgroundTintList(null);play.setPadding(dp(a,18),0,dp(a,22),0);play.setCompoundDrawablePadding(dp(a,8));play.setCompoundDrawablesWithIntrinsicBounds(new PosterGlyphs(PosterGlyphs.PLAY,dp(a,16)).tint(onAccent),null,null,null);play.setElevation(dp(a,4));play.setEnabled(false);CinemaControls.action(play,"播放");actions.addView(play,new LinearLayout.LayoutParams(compact?0:-2,dp(a,48),compact?1f:0f));
-  View line=icon(a,PosterGlyphs.GLOBE,"线路",clicks==null?null:clicks::line);View down=icon(a,PosterGlyphs.DOWN,"下载",clicks==null?null:clicks::download);FrameLayout fav=(FrameLayout)icon(a,PosterGlyphs.HEART,"收藏",clicks==null?null:clicks::favorite);View more=icon(a,PosterGlyphs.MORE,"更多",clicks==null?null:clicks::more);if(!compact)actions.addView(line);
-  if(compact)for(View v:new View[]{down,fav,more})v.setBackground(round(a,0xff242226,14));
-  actions.addView(down);actions.addView(fav);actions.addView(more);left.addView(actions);
-  View[] rows=trackCard(a);LinearLayout card=(LinearLayout)rows[0];LinearLayout.LayoutParams cp=new LinearLayout.LayoutParams(-1,-2);cp.topMargin=dp(a,12);left.addView(card,cp);
+  // 第一屏：播放胶囊独占主行；次要动作缩到下一行，降低抢戏
+  LinearLayout playRow=new LinearLayout(a);playRow.setGravity(Gravity.CENTER_VERTICAL);playRow.setPadding(0,dp(a,14),0,0);
+  Button play=new CinemaButton(a,false);play.setText("播放");play.setTextSize(Ui.BODY);play.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);play.setTextColor(onAccent);play.setAllCaps(false);play.setBackground(round(a,accent,compact?14:100));play.setBackgroundTintList(null);play.setPadding(dp(a,20),0,dp(a,24),0);play.setCompoundDrawablePadding(dp(a,8));play.setCompoundDrawablesWithIntrinsicBounds(new PosterGlyphs(PosterGlyphs.PLAY,dp(a,16)).tint(onAccent),null,null,null);play.setElevation(dp(a,4));play.setEnabled(false);CinemaControls.action(play,"播放");playRow.addView(play,new LinearLayout.LayoutParams(compact?0:-2,dp(a,48),compact?1f:0f));
+  left.addView(playRow);
+  LinearLayout secondary=new LinearLayout(a);secondary.setGravity(Gravity.CENTER_VERTICAL);secondary.setPadding(0,dp(a,10),0,0);
+  View line=icon(a,PosterGlyphs.GLOBE,"线路",clicks==null?null:clicks::line,40);View down=icon(a,PosterGlyphs.DOWN,"下载",clicks==null?null:clicks::download,40);FrameLayout fav=(FrameLayout)icon(a,PosterGlyphs.HEART,"收藏",clicks==null?null:clicks::favorite,40);View more=icon(a,PosterGlyphs.MORE,"更多",clicks==null?null:clicks::more,40);if(!compact)secondary.addView(line);
+  if(compact)for(View v:new View[]{down,fav,more})v.setBackground(round(a,0xff242226,12));
+  secondary.addView(down);secondary.addView(fav);secondary.addView(more);left.addView(secondary);
+  View[] rows=trackCard(a);LinearLayout card=(LinearLayout)rows[0];LinearLayout.LayoutParams cp=new LinearLayout.LayoutParams(-1,-2);cp.topMargin=dp(a,16);left.addView(card,cp);
   top.addView(left,new LinearLayout.LayoutParams(wide&&column>0&&column<widthPx?column:-1,-2));
   body.addView(top,new LinearLayout.LayoutParams(-1,-2));card.setVisibility(View.GONE);
   Page page=new Page(play,meta,card,(View)rows[1],(TextView)rows[2],(TextView)rows[3],(View)rows[4],(View)rows[5],(TextView)rows[6],(TextView)rows[7],(View)rows[8],fav,(ImageView)fav.getChildAt(0));
-  page.setFavorite(false);if(compact)page.fav.setBackground(round(a,0xff242226,14));return page;
+  page.setFavorite(false);if(compact)page.fav.setBackground(round(a,0xff242226,12));return page;
  }
- static View[] trackCard(Activity a){LinearLayout card=new LinearLayout(a);card.setOrientation(LinearLayout.VERTICAL);card.setPadding(dp(a,12),dp(a,8),dp(a,12),dp(a,8));card.setBackground(glass(a));
+ static View[] trackCard(Activity a){LinearLayout card=new LinearLayout(a);card.setOrientation(LinearLayout.VERTICAL);card.setPadding(dp(a,10),dp(a,6),dp(a,10),dp(a,6));card.setBackground(glassLight(a));
   View[] video=trackRow(a,PosterGlyphs.FILM);View[] audio=trackRow(a,0);card.addView((View)video[0]);card.addView((View)audio[0]);
   return new View[]{card,(View)video[0],(TextView)video[1],(TextView)video[2],(View)video[3],(View)audio[0],(TextView)audio[1],(TextView)audio[2],(View)audio[3]};}
- static View[] trackRow(Activity a,int glyph){LinearLayout row=new LinearLayout(a);row.setGravity(Gravity.CENTER_VERTICAL);row.setMinimumHeight(dp(a,48));row.setPadding(dp(a,4),dp(a,4),dp(a,4),dp(a,4));
-  FrameLayout mark=new FrameLayout(a);GradientDrawable plate=new GradientDrawable();plate.setCornerRadius(dp(a,8));plate.setColor(0xff2e2920);mark.setBackground(plate);
-  ImageView icon=new ImageView(a);if(glyph==0)icon.setImageDrawable(new PlayerIcons(PlayerIcons.NOTE,dp(a,16)).tint(CinemaTheme.INK));else icon.setImageDrawable(new PosterGlyphs(glyph,dp(a,16)).tint(CinemaTheme.INK));mark.addView(icon,new FrameLayout.LayoutParams(dp(a,16),dp(a,16),Gravity.CENTER));row.addView(mark,new LinearLayout.LayoutParams(dp(a,28),dp(a,28)));
-  LinearLayout words=new LinearLayout(a);words.setOrientation(LinearLayout.VERTICAL);words.setPadding(dp(a,10),0,dp(a,8),0);
-  TextView title=text(a,"",13,CinemaTheme.INK);title.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);title.setMaxLines(1);title.setEllipsize(android.text.TextUtils.TruncateAt.END);words.addView(title);
-  TextView sub=text(a,"",14,CinemaTheme.MUTED);sub.setMaxLines(1);sub.setEllipsize(android.text.TextUtils.TruncateAt.END);words.addView(sub);row.addView(words,new LinearLayout.LayoutParams(0,-2,1f));
-  ImageView chev=new ImageView(a);chev.setImageDrawable(new PosterGlyphs(PosterGlyphs.CHEV,dp(a,14)).tint(CinemaTheme.MUTED));row.addView(chev,new LinearLayout.LayoutParams(dp(a,14),dp(a,14)));
+ static View[] trackRow(Activity a,int glyph){LinearLayout row=new LinearLayout(a);row.setGravity(Gravity.CENTER_VERTICAL);row.setMinimumHeight(dp(a,40));row.setPadding(dp(a,2),dp(a,2),dp(a,2),dp(a,2));
+  FrameLayout mark=new FrameLayout(a);GradientDrawable plate=new GradientDrawable();plate.setCornerRadius(dp(a,7));plate.setColor(0x662e2920);mark.setBackground(plate);
+  ImageView icon=new ImageView(a);if(glyph==0)icon.setImageDrawable(new PlayerIcons(PlayerIcons.NOTE,dp(a,14)).tint(CinemaTheme.SOFT));else icon.setImageDrawable(new PosterGlyphs(glyph,dp(a,14)).tint(CinemaTheme.SOFT));mark.addView(icon,new FrameLayout.LayoutParams(dp(a,14),dp(a,14),Gravity.CENTER));row.addView(mark,new LinearLayout.LayoutParams(dp(a,24),dp(a,24)));
+  LinearLayout words=new LinearLayout(a);words.setOrientation(LinearLayout.VERTICAL);words.setPadding(dp(a,8),0,dp(a,6),0);
+  TextView title=text(a,"",12,CinemaTheme.SOFT);title.setTypeface(android.graphics.Typeface.create("sans-serif-medium",android.graphics.Typeface.NORMAL));title.setMaxLines(1);title.setEllipsize(android.text.TextUtils.TruncateAt.END);words.addView(title);
+  TextView sub=text(a,"",12,CinemaTheme.MUTED);sub.setMaxLines(1);sub.setEllipsize(android.text.TextUtils.TruncateAt.END);words.addView(sub);row.addView(words,new LinearLayout.LayoutParams(0,-2,1f));
+  ImageView chev=new ImageView(a);chev.setImageDrawable(new PosterGlyphs(PosterGlyphs.CHEV,dp(a,12)).tint(CinemaTheme.MUTED));row.addView(chev,new LinearLayout.LayoutParams(dp(a,12),dp(a,12)));
   return new View[]{row,title,sub,chev};}
- static View icon(Activity a,int glyph,String label,Runnable click){FrameLayout box=new FrameLayout(a);box.setBackground(circle(a,0x48000000,0x6bf4f1ea));ImageView icon=new ImageView(a);icon.setImageDrawable(new PosterGlyphs(glyph,dp(a,20)).tint(CinemaTheme.INK));icon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);box.addView(icon,new FrameLayout.LayoutParams(dp(a,20),dp(a,20),Gravity.CENTER));CinemaControls.action(box,label);if(click!=null)box.setOnClickListener(v->click.run());LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(dp(a,48),dp(a,48));lp.leftMargin=dp(a,10);box.setLayoutParams(lp);return box;}
+ static View icon(Activity a,int glyph,String label,Runnable click){return icon(a,glyph,label,click,48);}
+ static View icon(Activity a,int glyph,String label,Runnable click,int sizeDp){FrameLayout box=new FrameLayout(a);box.setBackground(circle(a,0x33000000,0x55f4f1ea));int glyphSize=Math.max(14,sizeDp-22);ImageView icon=new ImageView(a);icon.setImageDrawable(new PosterGlyphs(glyph,dp(a,glyphSize)).tint(CinemaTheme.INK));icon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);box.addView(icon,new FrameLayout.LayoutParams(dp(a,glyphSize),dp(a,glyphSize),Gravity.CENTER));CinemaControls.action(box,label);if(click!=null)box.setOnClickListener(v->click.run());LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(dp(a,sizeDp),dp(a,sizeDp));lp.leftMargin=dp(a,sizeDp>=48?10:8);box.setLayoutParams(lp);return box;}
  static TextView section(Activity a,LinearLayout body,String label,boolean chevron,Runnable click){return section(a,body,label,chevron,click,null);}
  /** jump 非空时，右侧箭头打开「跳至」。季 / 线路切换仍走 click，避免和跳集抢同一个入口。 */
  static TextView section(Activity a,LinearLayout body,String label,boolean chevron,Runnable click,Runnable jump){LinearLayout row=new LinearLayout(a);row.setOrientation(LinearLayout.HORIZONTAL);row.setGravity(Gravity.CENTER_VERTICAL);if(click!=null||jump!=null)row.setMinimumHeight(dp(a,48));
-  TextView t=text(a,label,14,CinemaTheme.INK);t.setTypeface(android.graphics.Typeface.create("sans-serif-medium",android.graphics.Typeface.NORMAL));shadow(a,t);if(Build.VERSION.SDK_INT>=28)t.setAccessibilityHeading(true);row.addView(t,new LinearLayout.LayoutParams(-2,-2));
+  TextView t=text(a,label,13,CinemaTheme.SOFT);t.setTypeface(android.graphics.Typeface.create("sans-serif-medium",android.graphics.Typeface.NORMAL));shadow(a,t);if(Build.VERSION.SDK_INT>=28)t.setAccessibilityHeading(true);row.addView(t,new LinearLayout.LayoutParams(-2,-2));
   if(chevron){ImageView c=new ImageView(a);c.setImageDrawable(new PosterGlyphs(PosterGlyphs.CHEV,dp(a,16)).tint(CinemaTheme.MUTED));c.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);LinearLayout.LayoutParams ip=new LinearLayout.LayoutParams(dp(a,16),dp(a,16));ip.leftMargin=dp(a,6);row.addView(c,ip);}
   if(jump!=null){row.addView(new View(a),new LinearLayout.LayoutParams(0,dp(a,1),1f));FrameLayout hit=new FrameLayout(a);ImageView c=new ImageView(a);c.setImageDrawable(new PosterGlyphs(PosterGlyphs.CHEV,dp(a,16)).tint(CinemaTheme.MUTED));c.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);hit.addView(c,new FrameLayout.LayoutParams(dp(a,16),dp(a,16),Gravity.CENTER));hit.setOnClickListener(v->jump.run());CinemaControls.action(hit,"跳至");row.addView(hit,new LinearLayout.LayoutParams(dp(a,48),dp(a,48)));}
   Runnable rowClick=click!=null?click:jump;if(rowClick!=null){row.setOnClickListener(v->rowClick.run());CinemaControls.action(row,click!=null?label:"跳至");}
-  LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,-2);p.topMargin=dp(a,20);p.bottomMargin=dp(a,8);body.addView(row,p);return t;}
+  LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,-2);p.topMargin=dp(a,18);p.bottomMargin=dp(a,6);body.addView(row,p);return t;}
  /** 返回 true 时关掉对话框。集数无效或找不到时返回 false，对话框留着。 */
  interface EpisodePick {boolean pick(int episode);}
  static void askEpisode(Activity a,EpisodePick pick){if(a==null||a.isFinishing())return;
@@ -133,7 +139,7 @@ final class PosterDetail {
  static View moreTile(Activity a,String label,Runnable click){boolean wide=wide(a);TextView t=text(a,label,12,CinemaTheme.SOFT);t.setGravity(Gravity.CENTER);t.setBackground(round(a,0x6619191c,9));t.setOnClickListener(v->click.run());CinemaControls.action(t,label);LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(dp(a,96),dp(a,wide?84:74));lp.rightMargin=dp(a,10);t.setLayoutParams(lp);return t;}
  static void placeholders(Activity a,LinearLayout strip,int n){boolean wide=wide(a);int w=dp(a,wide?148:132),h=dp(a,wide?84:74);for(int i=0;i<n;i++){View v=new View(a);GradientDrawable g=new GradientDrawable();g.setCornerRadius(dp(a,9));g.setColor(0xff19191c);v.setBackground(g);LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(w,h);lp.rightMargin=dp(a,10);strip.addView(v,lp);}}
  static void overview(Activity a,LinearLayout body,String text){if(text==null||text.trim().isEmpty())return;TextView t=text(a,text.trim(),14,CinemaTheme.SOFT);t.setLineSpacing(dp(a,3),1f);t.setMaxLines(3);t.setEllipsize(android.text.TextUtils.TruncateAt.END);t.setOnClickListener(v->t.setMaxLines(t.getMaxLines()==Integer.MAX_VALUE?3:Integer.MAX_VALUE));LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,-2);p.topMargin=dp(a,8);body.addView(t,p);}
- static View infoCard(Activity a,LinearLayout body){LinearLayout card=new LinearLayout(a);card.setOrientation(LinearLayout.VERTICAL);card.setPadding(dp(a,14),dp(a,12),dp(a,14),dp(a,12));card.setBackground(glass(a));TextView head=text(a,"媒体信息",14,CinemaTheme.SOFT);head.setTypeface(android.graphics.Typeface.create("sans-serif-medium",android.graphics.Typeface.NORMAL));card.addView(head);TextView bodyText=text(a,"",14,CinemaTheme.MUTED);bodyText.setLineSpacing(dp(a,3),1f);bodyText.setPadding(0,dp(a,4),0,0);card.addView(bodyText);card.setTag(bodyText);card.setVisibility(View.GONE);LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,-2);p.topMargin=dp(a,16);body.addView(card,p);return card;}
+ static View infoCard(Activity a,LinearLayout body){LinearLayout card=new LinearLayout(a);card.setOrientation(LinearLayout.VERTICAL);card.setPadding(dp(a,12),dp(a,10),dp(a,12),dp(a,10));card.setBackground(glassLight(a));TextView head=text(a,"媒体信息",13,CinemaTheme.SOFT);head.setTypeface(android.graphics.Typeface.create("sans-serif-medium",android.graphics.Typeface.NORMAL));card.addView(head);TextView bodyText=text(a,"",13,CinemaTheme.MUTED);bodyText.setLineSpacing(dp(a,3),1f);bodyText.setPadding(0,dp(a,4),0,0);card.addView(bodyText);card.setTag(bodyText);card.setVisibility(View.GONE);LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,-2);p.topMargin=dp(a,14);body.addView(card,p);return card;}
  static void infoText(View card,String text){if(card==null)return;String s=text==null?"":text.trim();card.setVisibility(s.isEmpty()?View.GONE:View.VISIBLE);if(card.getTag() instanceof TextView)((TextView)card.getTag()).setText(s);}
  static void people(Activity a,LinearLayout body,String[] names,String[] roles){if(names==null||names.length==0)return;section(a,body,"演职人员",false,null);HorizontalScrollView hs=new HorizontalScrollView(a);hs.setHorizontalScrollBarEnabled(false);LinearLayout row=new LinearLayout(a);hs.addView(row);
   for(int i=0;i<names.length;i++){String name=names[i];String role=roles!=null&&i<roles.length&&roles[i]!=null?roles[i]:"";LinearLayout cell=new LinearLayout(a);cell.setOrientation(LinearLayout.VERTICAL);cell.setGravity(Gravity.CENTER_HORIZONTAL);
@@ -146,4 +152,6 @@ final class PosterDetail {
  static GradientDrawable round(Activity a,int color,int radius){GradientDrawable d=new GradientDrawable();d.setColor(color);d.setCornerRadius(dp(a,radius>=100?100:Ui.radius(radius)));return d;}
  static GradientDrawable circle(Activity a,int color,int stroke){GradientDrawable d=new GradientDrawable();d.setShape(GradientDrawable.OVAL);d.setColor(color);d.setStroke(Math.max(1,dp(a,1)),stroke);return d;}
  static GradientDrawable glass(Activity a){GradientDrawable d=new GradientDrawable();d.setColor(0xc816161a);d.setCornerRadius(dp(a,14));d.setStroke(Math.max(1,dp(a,1)),0x14ffffff);return d;}
+ /** 影院精修：轨卡更轻，接近无边框信息行，不抢第一屏。 */
+ static GradientDrawable glassLight(Activity a){GradientDrawable d=new GradientDrawable();d.setColor(0x6616161a);d.setCornerRadius(dp(a,12));d.setStroke(Math.max(1,dp(a,1)),0x0affffff);return d;}
 }
