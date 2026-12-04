@@ -15,6 +15,10 @@ on:
         description: "Space-separated crate folders under rust/"
         required: false
         default: "contentkind-rs embyid-rs"
+      rerecord:
+        description: "Re-record cases.jsonl from the Java original before gating"
+        type: boolean
+        default: false
 
 env:
   CARGO_TERM_COLOR: always
@@ -28,7 +32,7 @@ jobs:
       matrix:
         crate: [contentkind-rs, embyid-rs]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Skip crates not requested
         id: want
@@ -42,7 +46,7 @@ jobs:
         with:
           components: rustfmt, clippy
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         if: steps.want.outputs.run == 'true'
         with:
           distribution: temurin
@@ -60,40 +64,63 @@ jobs:
         if: steps.want.outputs.run == 'true' && steps.cli-cache.outputs.cache-hit != 'true'
         run: cargo install rust-anything --version "$RUST_ANYTHING_VERSION" --locked
 
-      - uses: Swatinem/rust-cache@v2
+      # The Java oracle compiles every source under `root`; the repo root holds duplicate
+      # classes (portables/* vs cinema-ui/src), so each unit runs from its own small root.
+      - name: Stage unit in a minimal root
         if: steps.want.outputs.run == 'true'
-        with:
-          workspaces: rust/${{ matrix.crate }}
-
-      - name: Point rust-anything.json at the checkout
-        if: steps.want.outputs.run == 'true'
-        working-directory: rust/${{ matrix.crate }}
         run: |
-          jq --arg root "$GITHUB_WORKSPACE" '.root = $root' rust-anything.json > rust-anything.json.tmp
-          mv rust-anything.json.tmp rust-anything.json
+          crate="${{ matrix.crate }}"
+          unit=$(jq -r .unit "rust/$crate/rust-anything.json")
+          portable=$(echo "$unit" | cut -d/ -f1-2)
+          stage="$RUNNER_TEMP/ra/$crate"
+          mkdir -p "$stage/portables" "$stage/rust"
+          cp -r "$portable" "$stage/portables/"
+          cp -r "rust/$crate" "$stage/rust/"
+          dir="$stage/rust/$crate"
+          jq --arg root "$stage" '.root = $root' "$dir/rust-anything.json" > "$dir/rust-anything.json.tmp"
+          mv "$dir/rust-anything.json.tmp" "$dir/rust-anything.json"
+          echo "CRATE_DIR=$dir" >> "$GITHUB_ENV"
+
+      - name: Record
+        if: steps.want.outputs.run == 'true'
+        env:
+          RERECORD: ${{ github.event.inputs.rerecord || 'false' }}
+        run: |
+          set -o pipefail
+          if [ "$RERECORD" = "true" ] || ! jq -e '.cases_hash' "$CRATE_DIR/recorded-from.json" > /dev/null; then
+            before=$(wc -l < "$CRATE_DIR/cases.jsonl")
+            args=()
+            [ -f "$CRATE_DIR/extra-inputs.jsonl" ] && args+=(--inputs "$CRATE_DIR/extra-inputs.jsonl")
+            rust-anything record "$CRATE_DIR" "${args[@]}" 2>&1 | tee "record-${{ matrix.crate }}.txt"
+            after=$(wc -l < "$CRATE_DIR/cases.jsonl")
+            {
+              echo "cases.jsonl: $before committed lines, $after re-recorded lines"
+              diff <(sort "rust/${{ matrix.crate }}/cases.jsonl") <(sort "$CRATE_DIR/cases.jsonl") | head -c 20000 || true
+            } | tee -a "record-${{ matrix.crate }}.txt"
+          fi
 
       - name: Build
         if: steps.want.outputs.run == 'true'
-        run: rust-anything build "rust/${{ matrix.crate }}"
+        run: rust-anything build "$CRATE_DIR"
 
       - name: Diff
         if: steps.want.outputs.run == 'true'
         continue-on-error: true
         run: |
           set -o pipefail
-          rust-anything diff "rust/${{ matrix.crate }}" 2>&1 | tee "diff-${{ matrix.crate }}.txt"
+          rust-anything diff "$CRATE_DIR" 2>&1 | tee "diff-${{ matrix.crate }}.txt"
 
       - name: Gate
         if: steps.want.outputs.run == 'true'
         run: |
           set -o pipefail
-          rust-anything gate "rust/${{ matrix.crate }}" 2>&1 | tee "gate-${{ matrix.crate }}.txt"
+          rust-anything gate "$CRATE_DIR" 2>&1 | tee "gate-${{ matrix.crate }}.txt"
 
       # Annotations are readable through the public API without a token, unlike job logs.
       - name: Publish reports
         if: always() && steps.want.outputs.run == 'true'
         run: |
-          for kind in diff gate; do
+          for kind in record diff gate; do
             f="$kind-${{ matrix.crate }}.txt"
             [ -f "$f" ] || continue
             cat "$f" >> "$GITHUB_STEP_SUMMARY"
@@ -101,12 +128,20 @@ jobs:
             echo "::notice title=$kind ${{ matrix.crate }}::$body"
           done
 
+      - name: Collect recording
+        if: always() && steps.want.outputs.run == 'true'
+        run: |
+          mkdir -p "recording/${{ matrix.crate }}"
+          cp "$CRATE_DIR/cases.jsonl" "$CRATE_DIR/recorded-from.json" "recording/${{ matrix.crate }}/" 2>/dev/null || true
+
       - name: Upload reports
         if: always() && steps.want.outputs.run == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: reports-${{ matrix.crate }}
           path: |
+            record-${{ matrix.crate }}.txt
             diff-${{ matrix.crate }}.txt
             gate-${{ matrix.crate }}.txt
+            recording/
           if-no-files-found: ignore
