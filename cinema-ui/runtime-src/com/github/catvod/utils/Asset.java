@@ -8,7 +8,14 @@ public class Asset {
 
     public static InputStream open(String fileName) {
         try {
-            return Init.context().getAssets().open(fileName.replace("assets://", ""));
+            String path;
+            try {
+                Class<?> c = Class.forName("com.guocheng.mediapocket.assetip.AssetIpRules");
+                path = (String) c.getMethod("stripAssets", String.class).invoke(null, fileName);
+            } catch (Throwable e) {
+                path = fileName.replace("assets://", "");
+            }
+            return Init.context().getAssets().open(path);
         } catch (Exception e) {
             return null;
         }

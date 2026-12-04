@@ -1,0 +1,117 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\tp",
+  "unit": "portables/trickplay/com/guocheng/mediapocket/trickplay/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "trickplay-rs",
+  "exports": [
+    {
+      "name": "locate",
+      "file": "portables/trickplay/com/guocheng/mediapocket/trickplay/TrickplayRules.java",
+      "line": 13,
+      "params": [
+        {
+          "name": "width",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "height",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "tileW",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "tileH",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "count",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "interval",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "ms",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int[]",
+      "prototype": "com.guocheng.mediapocket.trickplay.TrickplayRules.locate(int width, int height, int tileW, int tileH, int count, int interval, long ms)"
+    },
+    {
+      "name": "path",
+      "file": "portables/trickplay/com/guocheng/mediapocket/trickplay/TrickplayRules.java",
+      "line": 20,
+      "params": [
+        {
+          "name": "itemId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "mediaSourceId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "width",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "tile",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.trickplay.TrickplayRules.path(String itemId, String mediaSourceId, int width, int tile)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

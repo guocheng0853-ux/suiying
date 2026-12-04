@@ -1,0 +1,61 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\sn",
+  "unit": "portables/sniff/com/guocheng/mediapocket/sniff/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "sniff-rs",
+  "exports": [
+    {
+      "name": "isMedia",
+      "file": "portables/sniff/com/guocheng/mediapocket/sniff/SniffRules.java",
+      "line": 17,
+      "params": [
+        {
+          "name": "url",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.sniff.SniffRules.isMedia(String url)"
+    },
+    {
+      "name": "parserTarget",
+      "file": "portables/sniff/com/guocheng/mediapocket/sniff/SniffRules.java",
+      "line": 21,
+      "params": [
+        {
+          "name": "parser",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "page",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.sniff.SniffRules.parserTarget(String parser, String page)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

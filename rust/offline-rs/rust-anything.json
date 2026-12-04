@@ -1,0 +1,488 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\of",
+  "unit": "portables/offline/com/guocheng/mediapocket/offline/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "offline-rs",
+  "exports": [
+    {
+      "name": "refuse",
+      "file": "portables/offline/com/guocheng/mediapocket/offline/OfflineRules.java",
+      "line": 18,
+      "params": [
+        {
+          "name": "url",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.offline.OfflineRules.refuse(String url)"
+    },
+    {
+      "name": "path",
+      "file": "portables/offline/com/guocheng/mediapocket/offline/OfflineRules.java",
+      "line": 34,
+      "params": [
+        {
+          "name": "url",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.offline.OfflineRules.path(String url)"
+    },
+    {
+      "name": "extension",
+      "file": "portables/offline/com/guocheng/mediapocket/offline/OfflineRules.java",
+      "line": 44,
+      "params": [
+        {
+          "name": "container",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "url",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.offline.OfflineRules.extension(String container, String url)"
+    },
+    {
+      "name": "fileName",
+      "file": "portables/offline/com/guocheng/mediapocket/offline/OfflineRules.java",
+      "line": 58,
+      "params": [
+        {
+          "name": "now",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "ext",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.offline.OfflineRules.fileName(long now, String ext)"
+    },
+    {
+      "name": "size",
+      "file": "portables/offline/com/guocheng/mediapocket/offline/OfflineRules.java",
+      "line": 62,
+      "params": [
+        {
+          "name": "bytes",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.offline.OfflineRules.size(long bytes)"
+    },
+    {
+      "name": "line",
+      "file": "portables/offline/com/guocheng/mediapocket/offline/OfflineRules.java",
+      "line": 77,
+      "params": [
+        {
+          "name": "status",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "done",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "total",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "reason",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.offline.OfflineRules.line(int status, long done, long total, int reason)"
+    },
+    {
+      "name": "state",
+      "file": "portables/offline/com/guocheng/mediapocket/offline/OfflineRules.java",
+      "line": 99,
+      "params": [
+        {
+          "name": "status",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "done",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "total",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "speed",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "error",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.offline.OfflineRules.state(String status, long done, long total, long speed, String error)"
+    },
+    {
+      "name": "sameResource",
+      "file": "portables/offline/com/guocheng/mediapocket/offline/OfflineRules.java",
+      "line": 123,
+      "params": [
+        {
+          "name": "a",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "b",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.offline.OfflineRules.sameResource(String a, String b)"
+    },
+    {
+      "name": "resourceKey",
+      "file": "portables/offline/com/guocheng/mediapocket/offline/OfflineRules.java",
+      "line": 128,
+      "params": [
+        {
+          "name": "url",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.offline.OfflineRules.resourceKey(String url)"
+    },
+    {
+      "name": "resumeOffset",
+      "file": "portables/offline/com/guocheng/mediapocket/offline/OfflineRules.java",
+      "line": 142,
+      "params": [
+        {
+          "name": "sameSource",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "refreshed",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "code",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "have",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "knownTotal",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "responseTotal",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "long",
+      "prototype": "com.guocheng.mediapocket.offline.OfflineRules.resumeOffset(boolean sameSource, boolean refreshed, int code, long have, long knownTotal, long responseTotal)"
+    },
+    {
+      "name": "classify",
+      "file": "portables/offline/com/guocheng/mediapocket/offline/OfflineRules.java",
+      "line": 157,
+      "params": [
+        {
+          "name": "code",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.offline.OfflineRules.classify(int code)"
+    },
+    {
+      "name": "totalFromContentRange",
+      "file": "portables/offline/com/guocheng/mediapocket/offline/OfflineRules.java",
+      "line": 165,
+      "params": [
+        {
+          "name": "header",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "long",
+      "prototype": "com.guocheng.mediapocket.offline.OfflineRules.totalFromContentRange(String header)"
+    },
+    {
+      "name": "backoff",
+      "file": "portables/offline/com/guocheng/mediapocket/offline/OfflineRules.java",
+      "line": 177,
+      "params": [
+        {
+          "name": "attempt",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "long",
+      "prototype": "com.guocheng.mediapocket.offline.OfflineRules.backoff(int attempt)"
+    },
+    {
+      "name": "looksLikePage",
+      "file": "portables/offline/com/guocheng/mediapocket/offline/OfflineRules.java",
+      "line": 182,
+      "params": [
+        {
+          "name": "contentType",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "done",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.offline.OfflineRules.looksLikePage(String contentType, long done)"
+    },
+    {
+      "name": "percent",
+      "file": "portables/offline/com/guocheng/mediapocket/offline/OfflineRules.java",
+      "line": 190,
+      "params": [
+        {
+          "name": "done",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "total",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.offline.OfflineRules.percent(long done, long total)"
+    },
+    {
+      "name": "failReason",
+      "file": "portables/offline/com/guocheng/mediapocket/offline/OfflineRules.java",
+      "line": 195,
+      "params": [
+        {
+          "name": "r",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.offline.OfflineRules.failReason(int r)"
+    },
+    {
+      "name": "pauseReason",
+      "file": "portables/offline/com/guocheng/mediapocket/offline/OfflineRules.java",
+      "line": 215,
+      "params": [
+        {
+          "name": "r",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.offline.OfflineRules.pauseReason(int r)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

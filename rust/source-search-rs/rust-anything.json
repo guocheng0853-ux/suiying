@@ -1,0 +1,96 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\ss",
+  "unit": "portables/source-search/com/guocheng/mediapocket/sourcesearch/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "source-search-rs",
+  "exports": [
+    {
+      "name": "keywordsFromClean",
+      "file": "portables/source-search/com/guocheng/mediapocket/sourcesearch/SourceSearchRules.java",
+      "line": 17,
+      "params": [
+        {
+          "name": "cleanIn",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String[]",
+      "prototype": "com.guocheng.mediapocket.sourcesearch.SourceSearchRules.keywordsFromClean(String cleanIn)"
+    },
+    {
+      "name": "year",
+      "file": "portables/source-search/com/guocheng/mediapocket/sourcesearch/SourceSearchRules.java",
+      "line": 33,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.sourcesearch.SourceSearchRules.year(String value)"
+    },
+    {
+      "name": "sameFilm",
+      "file": "portables/source-search/com/guocheng/mediapocket/sourcesearch/SourceSearchRules.java",
+      "line": 38,
+      "params": [
+        {
+          "name": "nameKey",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "wantedKey",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "release",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "wantedYear",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.sourcesearch.SourceSearchRules.sameFilm(String nameKey, String wantedKey, String release, String wantedYear)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

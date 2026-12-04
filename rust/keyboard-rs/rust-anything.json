@@ -1,0 +1,110 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\kb",
+  "unit": "portables/keyboard/com/guocheng/mediapocket/keyboard/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "keyboard-rs",
+  "exports": [
+    {
+      "name": "keyboard",
+      "file": "portables/keyboard/com/guocheng/mediapocket/keyboard/KeyboardRules.java",
+      "line": 11,
+      "params": [
+        {
+          "name": "alphabetic",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "touchscreen",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.keyboard.KeyboardRules.keyboard(boolean alphabetic, boolean touchscreen)"
+    },
+    {
+      "name": "action",
+      "file": "portables/keyboard/com/guocheng/mediapocket/keyboard/KeyboardRules.java",
+      "line": 15,
+      "params": [
+        {
+          "name": "keyCode",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "keyboard",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "panelOpen",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "locked",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.keyboard.KeyboardRules.action(int keyCode, boolean keyboard, boolean panelOpen, boolean locked)"
+    },
+    {
+      "name": "seekStepMs",
+      "file": "portables/keyboard/com/guocheng/mediapocket/keyboard/KeyboardRules.java",
+      "line": 31,
+      "params": [
+        {
+          "name": "baseMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "repeat",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.keyboard.KeyboardRules.seekStepMs(int baseMs, int repeat)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

@@ -1,0 +1,103 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\Users\\李俊飞\\Documents\\ChatGPT\\suiying\\.worktrees\\rust-anything-whole-app-26d5\\portables\\path-local",
+  "unit": "com/guocheng/mediapocket/pathlocal/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "pathlocal-rs",
+  "exports": [
+    {
+      "name": "existsNonEmpty",
+      "file": "com/guocheng/mediapocket/pathlocal/PathLocalRules.java",
+      "line": 7,
+      "params": [
+        {
+          "name": "exists",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "length",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.pathlocal.PathLocalRules.existsNonEmpty(boolean exists, long length)"
+    },
+    {
+      "name": "stripFileSlash",
+      "file": "com/guocheng/mediapocket/pathlocal/PathLocalRules.java",
+      "line": 11,
+      "params": [
+        {
+          "name": "path",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.pathlocal.PathLocalRules.stripFileSlash(String path)"
+    },
+    {
+      "name": "sortCompare",
+      "file": "com/guocheng/mediapocket/pathlocal/PathLocalRules.java",
+      "line": 17,
+      "params": [
+        {
+          "name": "directoryBeforeFile",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "fileAfterDirectory",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "first",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "second",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.pathlocal.PathLocalRules.sortCompare(boolean directoryBeforeFile, boolean fileAfterDirectory, String first, String second)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

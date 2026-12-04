@@ -56,7 +56,15 @@ final class PlayerOverlay {
  }
  /** 必须是 Button：底座只把 Button / SeekBar 的点击交出来，TextView 会被手势层吃掉。宽高都大于 0，并且可点、可聚焦。 */
  static Button decoderChip(Activity a,LinearLayout top){View found=findTag(top,"mp-decoder");Button chip=found instanceof Button?(Button)found:null;if(chip==null){if(found!=null&&found.getParent() instanceof ViewGroup)((ViewGroup)found.getParent()).removeView(found);chip=new Button(a);chip.setTag("mp-decoder");chip.setText("HW+");chip.setTextColor(0xffffffff);}chip.setAllCaps(false);chip.setTextSize(PlayerLayoutMetrics.DECODER_SP);chip.setTypeface(android.graphics.Typeface.SANS_SERIF);chip.setTextColor(PlayerGlassRules.REMAIN_TEXT);chip.setGravity(Gravity.CENTER);chip.setIncludeFontPadding(false);chip.setPadding(dp(a,PlayerLayoutMetrics.DECODER_PAD_DP),0,dp(a,PlayerLayoutMetrics.DECODER_PAD_DP),0);chip.setMinWidth(dp(a,48));chip.setMinimumWidth(dp(a,48));chip.setMinHeight(dp(a,PlayerLayoutMetrics.TOP_H_DP));chip.setMinimumHeight(dp(a,PlayerLayoutMetrics.TOP_H_DP));chip.setClickable(true);chip.setFocusable(true);chip.setFocusableInTouchMode(true);chip.setStateListAnimator(null);chip.setBackground(ripple(a));chip.setContentDescription("视频解码");chip.setOnClickListener(v->toggleDecoder(a));chip.setOnLongClickListener(v->{decodePicker(a);return true;});return chip;}
- static void hideChromeNoise(Activity a){LinearLayout top=bar(a,"top");if(top==null)return;for(int i=0;i<top.getChildCount();i++){View v=top.getChildAt(i);String blob=desc(v)+text(v);if(blob.contains("旋转")||desc(v).equals("视频")||text(v).equals("视频"))v.setVisibility(View.GONE);}}
+ static void hideChromeNoise(Activity a){LinearLayout top=bar(a,"top");if(top!=null)for(int i=0;i<top.getChildCount();i++){View v=top.getChildAt(i);String blob=desc(v)+text(v);if(blob.contains("旋转")||desc(v).equals("视频")||text(v).equals("视频"))v.setVisibility(View.GONE);}
+  // 底座 state 行（「播放源 / 准备连接 / VLC 缓冲…」）每拍会被底座重新设成 VISIBLE；只 GONE 不够，必须拆掉。
+  buryState(a);
+  LinearLayout bottom=bar(a,"bottom");if(bottom==null)return;for(int i=bottom.getChildCount()-1;i>=0;i--){View v=bottom.getChildAt(i);if(v instanceof ViewGroup){hideNoiseDeep((ViewGroup)v);continue;}if(!(v instanceof TextView)||v instanceof Button)continue;if(isOurs(v))continue;if(!noiseText(text(v)))continue;bury(v);}}
+ static boolean isOurs(View v){Object tag=v.getTag();return tag instanceof String&&((String)tag).startsWith("mp-");}
+ static boolean noiseText(String blob){return blob.contains("播放源")||blob.contains("准备连接")||blob.contains("缓冲")||blob.contains("视频轨")||blob.contains("窗口")||blob.contains("正在播放")||blob.contains("HTTP")||blob.contains("硬件")||blob.contains("本源还等")||blob.contains("总尝试");}
+ static void hideNoiseDeep(ViewGroup g){for(int i=g.getChildCount()-1;i>=0;i--){View v=g.getChildAt(i);if(v instanceof ViewGroup){hideNoiseDeep((ViewGroup)v);continue;}if(!(v instanceof TextView)||v instanceof Button||isOurs(v)||!noiseText(text(v)))continue;bury(v);}}
+ static void buryState(Activity a){Object raw=OnlineSubtitleSearch.field(a,"state");if(raw instanceof View)bury((View)raw);}
+ static void bury(View v){if(v==null)return;v.setVisibility(View.GONE);v.setAlpha(0f);ViewGroup.LayoutParams lp=v.getLayoutParams();if(lp!=null){lp.width=0;lp.height=0;v.setLayoutParams(lp);}if(v.getParent() instanceof ViewGroup)((ViewGroup)v.getParent()).removeView(v);}
  static void fit(Activity a,Button b,int kind,String description){b.setText("");b.setAllCaps(false);b.setContentDescription(description);if(description!=null&&!description.isEmpty())b.setTooltipText(description);b.setMinWidth(0);b.setMinimumWidth(0);b.setMinHeight(0);b.setMinimumHeight(0);b.setBackground(ripple(a));paint(a,b,kind);slot(a,b,PlayerLayoutMetrics.TOUCH_DP);}
  static void slot(Activity a,View v,int widthDp){if(v==null)return;int h=dp(a,PlayerLayoutMetrics.TOP_H_DP);LinearLayout.LayoutParams l=v.getLayoutParams() instanceof LinearLayout.LayoutParams?(LinearLayout.LayoutParams)v.getLayoutParams():new LinearLayout.LayoutParams(-2,h);l.height=h;l.width=widthDp<=0?LinearLayout.LayoutParams.WRAP_CONTENT:dp(a,widthDp);l.gravity=Gravity.CENTER_VERTICAL;l.leftMargin=dp(a,PlayerLayoutMetrics.TOP_GAP_DP);l.rightMargin=0;l.topMargin=0;l.bottomMargin=0;v.setLayoutParams(l);}
  static void bottom(Activity a){LinearLayout bottom=bar(a,"bottom");if(bottom==null)return;bottom.setOrientation(LinearLayout.VERTICAL);
@@ -225,7 +233,7 @@ final class PlayerOverlay {
  static void status(Activity a){
   boolean premature=PlaybackRepair.premature(a);
   Object raw=OnlineSubtitleSearch.field(a,"state");String message=raw instanceof TextView?text((TextView)raw):"";
-  if(raw instanceof View)((View)raw).setVisibility(View.GONE);
+  if(raw instanceof View)bury((View)raw);
   boolean rendered=Boolean.TRUE.equals(OnlineSubtitleSearch.field(a,"rendered")),terminal=Boolean.TRUE.equals(OnlineSubtitleSearch.field(a,"terminal"));
   boolean failure=PlaybackReviewRules.failure(rendered,terminal,message,premature);
   boolean covered=PlayerSidePanel.open(a)||CinemaMenu.isOpen(a)||PlayerGestures.locked(a)||(Build.VERSION.SDK_INT>=24&&a.isInPictureInPictureMode());
@@ -273,6 +281,8 @@ final class PlayerOverlay {
   TextView pct=label(a,PlayerLayoutMetrics.STATUS_SP);pct.setTag("mp-status-pct");pct.setShadowLayer(dp(a,4),0,0,0xcc000000);box.addView(pct);
   root.addView(box,new FrameLayout.LayoutParams(-2,-2,Gravity.TOP|Gravity.END));}return box;}
  static void pad(Activity a){LinearLayout top=bar(a,"top"),bottom=bar(a,"bottom");int[] cut=chromeInsets(a,root(a));float density=a.getResources().getDisplayMetrics().density;int side=PlayerLayoutMetrics.sideMargin(density,cut[0],cut[2]),topPad=PlayerLayoutMetrics.topY(density,cut[1]),bottomPad=PlayerLayoutMetrics.bottomPad(density,cut[3]);
+  // 平板沉浸后系统仍可能报 taskbar inset，再垫一层会在进度条下空出一条黑灰带。
+  int sw=a.getResources().getConfiguration().smallestScreenWidthDp;if(VideoFullscreenRules.tablet(sw))bottomPad=dp(a,PlayerLayoutMetrics.BOTTOM_PAD_DP);
   if(top!=null)top.setPadding(side,topPad,side,dp(a,PlayerLayoutMetrics.TOP_BOTTOM_PAD_DP));if(bottom!=null){bottom.setPadding(side,dp(a,PlayerLayoutMetrics.BOTTOM_TOP_PAD_DP),side,bottomPad);PlayerGlass.panel(a,bottom,side,bottomPad);}
   placeSides(a,side,side);
  }

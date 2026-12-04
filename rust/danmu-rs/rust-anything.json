@@ -1,0 +1,173 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\dm",
+  "unit": "portables/danmu/com/guocheng/mediapocket/danmu/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "danmu-rs",
+  "exports": [
+    {
+      "name": "clamp",
+      "file": "portables/danmu/com/guocheng/mediapocket/danmu/DanmuRules.java",
+      "line": 11,
+      "params": [
+        {
+          "name": "v",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "min",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "max",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.danmu.DanmuRules.clamp(int v, int min, int max)"
+    },
+    {
+      "name": "alpha",
+      "file": "portables/danmu/com/guocheng/mediapocket/danmu/DanmuRules.java",
+      "line": 15,
+      "params": [
+        {
+          "name": "opacity",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.danmu.DanmuRules.alpha(int opacity)"
+    },
+    {
+      "name": "blocked",
+      "file": "portables/danmu/com/guocheng/mediapocket/danmu/DanmuRules.java",
+      "line": 19,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "words",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.danmu.DanmuRules.blocked(String text, String words)"
+    },
+    {
+      "name": "clearTime",
+      "file": "portables/danmu/com/guocheng/mediapocket/danmu/DanmuRules.java",
+      "line": 30,
+      "params": [
+        {
+          "name": "textWidth",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "viewWidth",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "travel",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "long",
+      "prototype": "com.guocheng.mediapocket.danmu.DanmuRules.clearTime(float textWidth, int viewWidth, long travel)"
+    },
+    {
+      "name": "clampSpeed",
+      "file": "portables/danmu/com/guocheng/mediapocket/danmu/DanmuRules.java",
+      "line": 36,
+      "params": [
+        {
+          "name": "speedSec",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "float",
+      "prototype": "com.guocheng.mediapocket.danmu.DanmuRules.clampSpeed(float speedSec)"
+    },
+    {
+      "name": "normalizeMatch",
+      "file": "portables/danmu/com/guocheng/mediapocket/danmu/DanmuRules.java",
+      "line": 40,
+      "params": [
+        {
+          "name": "match",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.danmu.DanmuRules.normalizeMatch(String match)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

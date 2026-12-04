@@ -85,7 +85,14 @@ public class Prefers {
         } else if (obj instanceof Long val) {
             getPrefers().edit().putLong(key, val).apply();
         } else if (obj instanceof Number val) {
-            if (val.toString().contains(".")) put(key, val.floatValue());
+            int storageKind;
+            try {
+                Class<?> c = Class.forName("com.guocheng.mediapocket.pathpref.PathPrefRules");
+                storageKind = (Integer) c.getMethod("numberKind", String.class).invoke(null, val.toString());
+            } catch (Throwable e) {
+                storageKind = val.toString().contains(".") ? 1 : 0;
+            }
+            if (storageKind == 1) put(key, val.floatValue());
             else put(key, val.intValue());
         }
     }

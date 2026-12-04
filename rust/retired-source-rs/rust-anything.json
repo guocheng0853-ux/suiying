@@ -1,0 +1,75 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\rs",
+  "unit": "portables/retired-source/com/guocheng/mediapocket/retiredsource/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "retired-source-rs",
+  "exports": [
+    {
+      "name": "site",
+      "file": "portables/retired-source/com/guocheng/mediapocket/retiredsource/RetiredSourceRules.java",
+      "line": 9,
+      "params": [
+        {
+          "name": "key",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.retiredsource.RetiredSourceRules.site(String key)"
+    },
+    {
+      "name": "profile",
+      "file": "portables/retired-source/com/guocheng/mediapocket/retiredsource/RetiredSourceRules.java",
+      "line": 14,
+      "params": [
+        {
+          "name": "url",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.retiredsource.RetiredSourceRules.profile(String url)"
+    },
+    {
+      "name": "cacheKey",
+      "file": "portables/retired-source/com/guocheng/mediapocket/retiredsource/RetiredSourceRules.java",
+      "line": 22,
+      "params": [
+        {
+          "name": "key",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.retiredsource.RetiredSourceRules.cacheKey(String key)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

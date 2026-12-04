@@ -1,0 +1,124 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\do",
+  "unit": "portables/dolby/com/guocheng/mediapocket/dolby/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "dolby-rs",
+  "exports": [
+    {
+      "name": "profileIn",
+      "file": "portables/dolby/com/guocheng/mediapocket/dolby/DolbyRules.java",
+      "line": 56,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.dolby.DolbyRules.profileIn(String text)"
+    },
+    {
+      "name": "mentionsDv",
+      "file": "portables/dolby/com/guocheng/mediapocket/dolby/DolbyRules.java",
+      "line": 63,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.dolby.DolbyRules.mentionsDv(String text)"
+    },
+    {
+      "name": "risky",
+      "file": "portables/dolby/com/guocheng/mediapocket/dolby/DolbyRules.java",
+      "line": 75,
+      "params": [
+        {
+          "name": "kind",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.dolby.DolbyRules.risky(String kind)"
+    },
+    {
+      "name": "tag",
+      "file": "portables/dolby/com/guocheng/mediapocket/dolby/DolbyRules.java",
+      "line": 80,
+      "params": [
+        {
+          "name": "kind",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.dolby.DolbyRules.tag(String kind)"
+    },
+    {
+      "name": "mode",
+      "file": "portables/dolby/com/guocheng/mediapocket/dolby/DolbyRules.java",
+      "line": 89,
+      "params": [
+        {
+          "name": "saved",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.dolby.DolbyRules.mode(String saved)"
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "kind",
+      "file": "portables/dolby/com/guocheng/mediapocket/dolby/DolbyRules.java",
+      "line": 16,
+      "reason": "uses the class `JSONObject`"
+    }
+  ]
+}

@@ -1,5 +1,27 @@
 # 随影（MediaPocket）项目说明 —— 给接手的 AI / 开发者
 
+> 0.1.205（code 206）：`libdetail_split_rs.so` + `libemby_recovery_rs.so` + `libmedia_match_rs.so` 打进 APK（三 ABI）；`DetailSplitRules` / `EmbyRecoveryRules` / `MediaMatchRules` 经对应 `*RsNative` 调 Rust。diff 270/270 + 912/912 + 897/897。player-switch / keyboard / media3-error 等既有 JNI 仍在。
+
+> 0.1.204（code 205）：`libplayer_switch_rs.so` + `libkeyboard_rs.so` + `libmedia3_error_rs.so` 打进 APK（三 ABI）；`PlayerSwitchRules` / `KeyboardRules` / `Media3ErrorRules` 经对应 `*RsNative` 调 Rust。diff 209/209 + 229/229 + 131/131。emby-resume / claw-unpin / market-install 等既有 JNI 仍在。
+
+> 0.1.203（code 204）：`libemby_resume_rs.so` + `libclaw_unpin_rs.so` + `libmarket_install_rs.so` 打进 APK（三 ABI）；`EmbyResumeRules` / `ClawUnpinRules` / `MarketInstallRules` 经对应 `*RsNative` 调 Rust。diff 224/224 + 263/263 + 219/219。decode-policy / player-chrome / playback-failure 等既有 JNI 仍在。
+
+> 0.1.202（code 203）：`libdecode_policy_rs.so` + `libplayer_chrome_rs.so` 打进 APK（三 ABI）；`DecodePolicyRules` / `PlayerChromeRules` 经对应 `*RsNative` 调 Rust。diff 238/238 + 240/240。playback-failure / home-motion / carousel / scene / glass / playback-end / buffer / fullscreen / config-text / rules JNI 仍在。
+
+> 0.1.201（code 202）：`libplayback_failure_rs.so` 打进 APK（三 ABI）；`PlaybackFailureRules` 经 `PlaybackFailureRsNative` 调 Rust。`playback-failure-rs` diff 293/293。home-motion / carousel / scene / glass / playback-end / buffer / fullscreen / config-text / rules JNI 仍在。
+
+> 0.1.200（code 201）：`libhome_motion_rs.so` 打进 APK（三 ABI）；`HomeMotionRules` 经 `HomeMotionRsNative` 调 Rust。`home-motion-rs` diff 1468/1468。carousel / scene / glass / playback-end / buffer / fullscreen / config-text / rules JNI 仍在。
+
+> 0.1.199（code 200）：`libcarousel_rs.so` 打进 APK（三 ABI）；`CarouselRules` 经 `CarouselRsNative` 调 Rust。`carousel-rs` diff 741/741。scene / glass / playback-end / buffer / fullscreen / config-text / rules JNI 仍在。
+
+> 0.1.198（code 199）：`libscene_rs.so` 打进 APK（三 ABI）；`SceneRules` 经 `SceneRsNative` 调 Rust。`scene-rs` diff 420/420。glass / playback-end / buffer / fullscreen / config-text / rules JNI 仍在。
+
+> 0.1.197（code 198）：`libglass_rs.so` 打进 APK（三 ABI）；`GlassRules` 经 `GlassRsNative` 调 Rust。`glass-rs` diff 311/311。playback-end / buffer / fullscreen / config-text / rules JNI 仍在。
+
+> 0.1.196（code 197）：`libplayback_end_rs.so` 打进 APK（三 ABI）；`PlaybackEndRules` 经 `PlaybackEndRsNative` 调 Rust；`unwindDecodeSession` 仍 Java。`playback-end-rs` diff 1765/1765。buffer / fullscreen / config-text / rules JNI 仍在。
+
+> 0.1.195（code 196）：`libbuffer_rs.so` 打进 APK（三 ABI）；`BufferRules.byteAt`/`secondary` 经 `BufferRsNative` 调 Rust（只加 Native，共用 Wire/Error）；`contiguousEnd`+`Have` 仍 Java。`buffer-rs` diff 612/612。fullscreen / config-text / rules JNI 仍在。
+
 > 0.1.194（code 195）：`libfullscreen_rs.so` 打进 APK（三 ABI）；`FullscreenRules` / `VideoFullscreenRules` / `Media3ControlRules` 经 `FullscreenRsNative` 调 Rust（只加 Native，共用 Wire/Error）。`fullscreen-rs` diff 1644/1644。config-text / rules JNI 仍在。真机安装启动通过。
 
 > 0.1.193（code 194）：`libconfig_text_rs.so` 打进 APK（三 ABI），`ConfigTextRules` 经 `ConfigTextRsNative` 调 Rust；共用已有 `rustanything` Wire/Error，不复制第二套（ADR-010）。`rust/config-text-rs` gate 1515/1515。rules-rs JNI 仍在。真机安装启动通过。

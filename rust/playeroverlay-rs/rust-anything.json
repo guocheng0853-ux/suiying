@@ -1,0 +1,816 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\po",
+  "unit": "portables/player-overlay/com/guocheng/mediapocket/playeroverlay/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "playeroverlay-rs",
+  "exports": [
+    {
+      "name": "bottomAction",
+      "file": "portables/player-overlay/com/guocheng/mediapocket/playeroverlay/PlayerOverlayRules.java",
+      "line": 19,
+      "params": [
+        {
+          "name": "index",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.playeroverlay.PlayerOverlayRules.bottomAction(int index)"
+    },
+    {
+      "name": "decoderLabel",
+      "file": "portables/player-overlay/com/guocheng/mediapocket/playeroverlay/PlayerOverlayRules.java",
+      "line": 23,
+      "params": [
+        {
+          "name": "mode",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "softwareKnown",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "software",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.playeroverlay.PlayerOverlayRules.decoderLabel(String mode, boolean softwareKnown, boolean software)"
+    },
+    {
+      "name": "toggleDecode",
+      "file": "portables/player-overlay/com/guocheng/mediapocket/playeroverlay/PlayerOverlayRules.java",
+      "line": 31,
+      "params": [
+        {
+          "name": "mode",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "softwareKnown",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "software",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.playeroverlay.PlayerOverlayRules.toggleDecode(String mode, boolean softwareKnown, boolean software)"
+    },
+    {
+      "name": "decodeChoices",
+      "file": "portables/player-overlay/com/guocheng/mediapocket/playeroverlay/PlayerOverlayRules.java",
+      "line": 44,
+      "params": [],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String[]",
+      "prototype": "com.guocheng.mediapocket.playeroverlay.PlayerOverlayRules.decodeChoices()"
+    },
+    {
+      "name": "decoderDisplay",
+      "file": "portables/player-overlay/com/guocheng/mediapocket/playeroverlay/PlayerOverlayRules.java",
+      "line": 48,
+      "params": [
+        {
+          "name": "label",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.playeroverlay.PlayerOverlayRules.decoderDisplay(String label)"
+    },
+    {
+      "name": "gestureGuide",
+      "file": "portables/player-overlay/com/guocheng/mediapocket/playeroverlay/PlayerOverlayRules.java",
+      "line": 56,
+      "params": [
+        {
+          "name": "seek",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "hold",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "doubleTapCenterPauses",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.playeroverlay.PlayerOverlayRules.gestureGuide(int seek, float hold, boolean doubleTapCenterPauses)"
+    },
+    {
+      "name": "decodeChoiceLabel",
+      "file": "portables/player-overlay/com/guocheng/mediapocket/playeroverlay/PlayerOverlayRules.java",
+      "line": 66,
+      "params": [
+        {
+          "name": "mode",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.playeroverlay.PlayerOverlayRules.decodeChoiceLabel(String mode)"
+    },
+    {
+      "name": "canToggleDecode",
+      "file": "portables/player-overlay/com/guocheng/mediapocket/playeroverlay/PlayerOverlayRules.java",
+      "line": 70,
+      "params": [
+        {
+          "name": "hasVideo",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "hasUrl",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.playeroverlay.PlayerOverlayRules.canToggleDecode(boolean hasVideo, boolean hasUrl)"
+    },
+    {
+      "name": "chipReceivesTap",
+      "file": "portables/player-overlay/com/guocheng/mediapocket/playeroverlay/PlayerOverlayRules.java",
+      "line": 74,
+      "params": [
+        {
+          "name": "button",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "width",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "height",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "clickable",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "focusable",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.playeroverlay.PlayerOverlayRules.chipReceivesTap(boolean button, int width, int height, boolean clickable, boolean focusable)"
+    },
+    {
+      "name": "decodeHud",
+      "file": "portables/player-overlay/com/guocheng/mediapocket/playeroverlay/PlayerOverlayRules.java",
+      "line": 79,
+      "params": [
+        {
+          "name": "tier",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.playeroverlay.PlayerOverlayRules.decodeHud(String tier)"
+    },
+    {
+      "name": "hwEnabled",
+      "file": "portables/player-overlay/com/guocheng/mediapocket/playeroverlay/PlayerOverlayRules.java",
+      "line": 85,
+      "params": [
+        {
+          "name": "tier",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.playeroverlay.PlayerOverlayRules.hwEnabled(String tier)"
+    },
+    {
+      "name": "directRendering",
+      "file": "portables/player-overlay/com/guocheng/mediapocket/playeroverlay/PlayerOverlayRules.java",
+      "line": 89,
+      "params": [
+        {
+          "name": "tier",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.playeroverlay.PlayerOverlayRules.directRendering(String tier)"
+    },
+    {
+      "name": "header",
+      "file": "portables/player-overlay/com/guocheng/mediapocket/playeroverlay/PlayerOverlayRules.java",
+      "line": 93,
+      "params": [
+        {
+          "name": "headerPairs",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.playeroverlay.PlayerOverlayRules.header(String[] headerPairs, String name)"
+    },
+    {
+      "name": "decodeOptions",
+      "file": "portables/player-overlay/com/guocheng/mediapocket/playeroverlay/PlayerOverlayRules.java",
+      "line": 102,
+      "params": [
+        {
+          "name": "tier",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "file",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "headerPairs",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String[]",
+      "prototype": "com.guocheng.mediapocket.playeroverlay.PlayerOverlayRules.decodeOptions(String tier, boolean file, String[] headerPairs)"
+    },
+    {
+      "name": "clampRate",
+      "file": "portables/player-overlay/com/guocheng/mediapocket/playeroverlay/PlayerOverlayRules.java",
+      "line": 126,
+      "params": [
+        {
+          "name": "v",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "float",
+      "prototype": "com.guocheng.mediapocket.playeroverlay.PlayerOverlayRules.clampRate(float v)"
+    },
+    {
+      "name": "stepSpeed",
+      "file": "portables/player-overlay/com/guocheng/mediapocket/playeroverlay/PlayerOverlayRules.java",
+      "line": 132,
+      "params": [
+        {
+          "name": "current",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "direction",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "float",
+      "prototype": "com.guocheng.mediapocket.playeroverlay.PlayerOverlayRules.stepSpeed(float current, int direction)"
+    },
+    {
+      "name": "speedPill",
+      "file": "portables/player-overlay/com/guocheng/mediapocket/playeroverlay/PlayerOverlayRules.java",
+      "line": 145,
+      "params": [
+        {
+          "name": "v",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.playeroverlay.PlayerOverlayRules.speedPill(float v)"
+    },
+    {
+      "name": "panelWidthPx",
+      "file": "portables/player-overlay/com/guocheng/mediapocket/playeroverlay/PlayerOverlayRules.java",
+      "line": 153,
+      "params": [
+        {
+          "name": "screenPx",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "density",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.playeroverlay.PlayerOverlayRules.panelWidthPx(int screenPx, float density)"
+    },
+    {
+      "name": "mmss",
+      "file": "portables/player-overlay/com/guocheng/mediapocket/playeroverlay/PlayerOverlayRules.java",
+      "line": 161,
+      "params": [
+        {
+          "name": "ms",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.playeroverlay.PlayerOverlayRules.mmss(long ms)"
+    },
+    {
+      "name": "clock",
+      "file": "portables/player-overlay/com/guocheng/mediapocket/playeroverlay/PlayerOverlayRules.java",
+      "line": 168,
+      "params": [
+        {
+          "name": "posMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "durMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.playeroverlay.PlayerOverlayRules.clock(int posMs, int durMs)"
+    },
+    {
+      "name": "showStatus",
+      "file": "portables/player-overlay/com/guocheng/mediapocket/playeroverlay/PlayerOverlayRules.java",
+      "line": 172,
+      "params": [
+        {
+          "name": "rendered",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "terminal",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.playeroverlay.PlayerOverlayRules.showStatus(boolean rendered, boolean terminal, String text)"
+    },
+    {
+      "name": "presentEpisode",
+      "file": "portables/player-overlay/com/guocheng/mediapocket/playeroverlay/PlayerOverlayRules.java",
+      "line": 176,
+      "params": [
+        {
+          "name": "raw",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.playeroverlay.PlayerOverlayRules.presentEpisode(String raw)"
+    },
+    {
+      "name": "showNeighbor",
+      "file": "portables/player-overlay/com/guocheng/mediapocket/playeroverlay/PlayerOverlayRules.java",
+      "line": 186,
+      "params": [
+        {
+          "name": "id",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.playeroverlay.PlayerOverlayRules.showNeighbor(String id)"
+    },
+    {
+      "name": "showEpisodes",
+      "file": "portables/player-overlay/com/guocheng/mediapocket/playeroverlay/PlayerOverlayRules.java",
+      "line": 190,
+      "params": [
+        {
+          "name": "videos",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "series",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "tvbox",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.playeroverlay.PlayerOverlayRules.showEpisodes(int videos, boolean series, boolean tvbox)"
+    },
+    {
+      "name": "embyLine",
+      "file": "portables/player-overlay/com/guocheng/mediapocket/playeroverlay/PlayerOverlayRules.java",
+      "line": 194,
+      "params": [
+        {
+          "name": "line",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.playeroverlay.PlayerOverlayRules.embyLine(String line)"
+    },
+    {
+      "name": "tidyEpisode",
+      "file": "portables/player-overlay/com/guocheng/mediapocket/playeroverlay/PlayerOverlayRules.java",
+      "line": 203,
+      "params": [
+        {
+          "name": "raw",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.playeroverlay.PlayerOverlayRules.tidyEpisode(String raw)"
+    },
+    {
+      "name": "fromId",
+      "file": "portables/player-overlay/com/guocheng/mediapocket/playeroverlay/PlayerOverlayRules.java",
+      "line": 228,
+      "params": [
+        {
+          "name": "id",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.playeroverlay.PlayerOverlayRules.fromId(String id)"
+    },
+    {
+      "name": "one",
+      "file": "portables/player-overlay/com/guocheng/mediapocket/playeroverlay/PlayerOverlayRules.java",
+      "line": 240,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "description",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "key",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.playeroverlay.PlayerOverlayRules.one(String text, String description, String key)"
+    },
+    {
+      "name": "starts",
+      "file": "portables/player-overlay/com/guocheng/mediapocket/playeroverlay/PlayerOverlayRules.java",
+      "line": 244,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "prefix",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.playeroverlay.PlayerOverlayRules.starts(String value, String prefix)"
+    },
+    {
+      "name": "retiredBottom",
+      "file": "portables/player-overlay/com/guocheng/mediapocket/playeroverlay/PlayerOverlayRules.java",
+      "line": 249,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "description",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "legacySpeed",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.playeroverlay.PlayerOverlayRules.retiredBottom(String text, String description, boolean legacySpeed)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

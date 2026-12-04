@@ -1,0 +1,96 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\up",
+  "unit": "portables/update/com/guocheng/mediapocket/update/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "update-rs",
+  "exports": [
+    {
+      "name": "parse",
+      "file": "portables/update/com/guocheng/mediapocket/update/UpdateRules.java",
+      "line": 20,
+      "params": [
+        {
+          "name": "v",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int[]",
+      "prototype": "com.guocheng.mediapocket.update.UpdateRules.parse(String v)"
+    },
+    {
+      "name": "compare",
+      "file": "portables/update/com/guocheng/mediapocket/update/UpdateRules.java",
+      "line": 31,
+      "params": [
+        {
+          "name": "a",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "b",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.update.UpdateRules.compare(String a, String b)"
+    },
+    {
+      "name": "newer",
+      "file": "portables/update/com/guocheng/mediapocket/update/UpdateRules.java",
+      "line": 40,
+      "params": [
+        {
+          "name": "remote",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "local",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.update.UpdateRules.newer(String remote, String local)"
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "release",
+      "file": "portables/update/com/guocheng/mediapocket/update/UpdateRules.java",
+      "line": 45,
+      "reason": "uses the class `JSONObject`"
+    }
+  ]
+}

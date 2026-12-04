@@ -1,0 +1,54 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\er",
+  "unit": "portables/emby-resume/com/guocheng/mediapocket/embyresume/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "emby-resume-rs",
+  "exports": [
+    {
+      "name": "keep",
+      "file": "portables/emby-resume/com/guocheng/mediapocket/embyresume/EmbyResumeRules.java",
+      "line": 7,
+      "params": [
+        {
+          "name": "replace",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "current",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "requested",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "position",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.embyresume.EmbyResumeRules.keep(boolean replace, String current, String requested, int position)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

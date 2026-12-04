@@ -1,0 +1,187 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\mb",
+  "unit": "portables/media-badge/com/guocheng/mediapocket/mediabadge/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "media-badge-rs",
+  "exports": [
+    {
+      "name": "resolution",
+      "file": "portables/media-badge/com/guocheng/mediapocket/mediabadge/MediaBadgeRules.java",
+      "line": 11,
+      "params": [
+        {
+          "name": "w",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "h",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.mediabadge.MediaBadgeRules.resolution(int w, int h)"
+    },
+    {
+      "name": "videoCodec",
+      "file": "portables/media-badge/com/guocheng/mediapocket/mediabadge/MediaBadgeRules.java",
+      "line": 21,
+      "params": [
+        {
+          "name": "c",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.mediabadge.MediaBadgeRules.videoCodec(String c)"
+    },
+    {
+      "name": "channels",
+      "file": "portables/media-badge/com/guocheng/mediapocket/mediabadge/MediaBadgeRules.java",
+      "line": 31,
+      "params": [
+        {
+          "name": "n",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "layout",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.mediabadge.MediaBadgeRules.channels(int n, String layout)"
+    },
+    {
+      "name": "audioCodec",
+      "file": "portables/media-badge/com/guocheng/mediapocket/mediabadge/MediaBadgeRules.java",
+      "line": 40,
+      "params": [
+        {
+          "name": "c",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "profile",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.mediabadge.MediaBadgeRules.audioCodec(String c, String profile)"
+    },
+    {
+      "name": "episodeLine",
+      "file": "portables/media-badge/com/guocheng/mediapocket/mediabadge/MediaBadgeRules.java",
+      "line": 54,
+      "params": [
+        {
+          "name": "runtimeTicks",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "positionTicks",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "played",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.mediabadge.MediaBadgeRules.episodeLine(long runtimeTicks, long positionTicks, boolean played)"
+    },
+    {
+      "name": "progress",
+      "file": "portables/media-badge/com/guocheng/mediapocket/mediabadge/MediaBadgeRules.java",
+      "line": 65,
+      "params": [
+        {
+          "name": "runtimeTicks",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "positionTicks",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "played",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "float",
+      "prototype": "com.guocheng.mediapocket.mediabadge.MediaBadgeRules.progress(long runtimeTicks, long positionTicks, boolean played)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

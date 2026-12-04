@@ -1,0 +1,208 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\Users\\李俊飞\\Documents\\ChatGPT\\suiying\\.worktrees\\rust-anything-whole-app-26d5\\portables\\track-flags",
+  "unit": "com/guocheng/mediapocket/trackflags/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "trackflags-rs",
+  "exports": [
+    {
+      "name": "isOff",
+      "file": "com/guocheng/mediapocket/trackflags/TrackFlagsRules.java",
+      "line": 11,
+      "params": [
+        {
+          "name": "n",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.trackflags.TrackFlagsRules.isOff(String n)"
+    },
+    {
+      "name": "script",
+      "file": "com/guocheng/mediapocket/trackflags/TrackFlagsRules.java",
+      "line": 23,
+      "params": [
+        {
+          "name": "n",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.trackflags.TrackFlagsRules.script(String n)"
+    },
+    {
+      "name": "score",
+      "file": "com/guocheng/mediapocket/trackflags/TrackFlagsRules.java",
+      "line": 43,
+      "params": [
+        {
+          "name": "label",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "pref",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.trackflags.TrackFlagsRules.score(String label, String pref)"
+    },
+    {
+      "name": "rank",
+      "file": "com/guocheng/mediapocket/trackflags/TrackFlagsRules.java",
+      "line": 57,
+      "params": [
+        {
+          "name": "language",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "preferred",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.trackflags.TrackFlagsRules.rank(String language, String preferred)"
+    },
+    {
+      "name": "mapIndexes",
+      "file": "com/guocheng/mediapocket/trackflags/TrackFlagsRules.java",
+      "line": 67,
+      "params": [
+        {
+          "name": "labels",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "titleCount",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int[]",
+      "prototype": "com.guocheng.mediapocket.trackflags.TrackFlagsRules.mapIndexes(String[] labels, int titleCount)"
+    },
+    {
+      "name": "commentary",
+      "file": "com/guocheng/mediapocket/trackflags/TrackFlagsRules.java",
+      "line": 81,
+      "params": [
+        {
+          "name": "n",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.trackflags.TrackFlagsRules.commentary(String n)"
+    },
+    {
+      "name": "sparse",
+      "file": "com/guocheng/mediapocket/trackflags/TrackFlagsRules.java",
+      "line": 87,
+      "params": [
+        {
+          "name": "n",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.trackflags.TrackFlagsRules.sparse(String n)"
+    },
+    {
+      "name": "needed",
+      "file": "com/guocheng/mediapocket/trackflags/TrackFlagsRules.java",
+      "line": 101,
+      "params": [
+        {
+          "name": "pref",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "audioLang",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.trackflags.TrackFlagsRules.needed(String pref, String audioLang)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

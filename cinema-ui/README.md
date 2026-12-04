@@ -1,6 +1,66 @@
+# 随影 0.1.222 piece-deadlines + http-range + magnet-links JNI（code 223）
+
+基于本分支 0.1.221。`PieceDeadlinesRules` / `HttpRangeRules` / `MagnetLinksRules` 分别走 `libpiecedeadlines_rs.so` / `libhttprange_rs.so` / `libmagnetlinks_rs.so`（arm64），只加对应 `*RsNative`。diff **693/693** + **1693/1693** + **1357/1357**。stream-info / bif / header-route 等既有 JNI 仍在。
+
+# 随影 0.1.221 stream-info + bif + header-route JNI（code 222）
+
+基于本分支 0.1.220。`StreamInfoRules` / `BifIndexRules` / `HeaderRouteRules` 分别走 `libstreaminfo_rs.so` / `libbif_rs.so` / `libheaderroute_rs.so`（arm64），只加对应 `*RsNative`。diff **2173/2173** + **646/646** + **1144/1144**。synopsis / request-headers / speed-hold 等既有 JNI 仍在。
+
+# 随影 0.1.220 synopsis + request-headers + speed-hold JNI（code 221）
+
+基于本分支 0.1.219。`SynopsisText` / `RequestHeaders` / `SpeedHold` 分别走 `libsynopsis_rs.so` / `librequestheaders_rs.so` / `libspeedhold_rs.so`（arm64），只加对应 `*RsNative`。diff **1127/1127** + **1161/1161** + **285/285**。backup / source-card / stremio-streams 等既有 JNI 仍在。
+
+# 随影 0.1.219 backup + source-card + stremio-streams JNI（code 220）
+
+基于本分支 0.1.218。`BackupRules` / `SourceCardRules` / `StremioStreams`（playable/kind）分别走 `libbackup_rs.so` / `libsourcecard_rs.so` / `libstremiostreams_rs.so`（arm64），只加对应 `*RsNative`。diff **2527/2527** + **2258/2258** + **573/573**。offline-queue / home / aggregate 等既有 JNI 仍在。
+
+# 随影 0.1.205 detail-split + emby-recovery + media-match JNI（code 206）
+
+基于本分支 0.1.204。`DetailSplitRules` / `EmbyRecoveryRules` / `MediaMatchRules` 分别走对应 `lib*_rs.so`（三 ABI），只加 `*RsNative`。diff **270/270** + **912/912** + **897/897**。player-switch / keyboard / media3-error 等既有 JNI 仍在。
+
+# 随影 0.1.204 player-switch + keyboard + media3-error JNI（code 205）
+
+基于本分支 0.1.203。`PlayerSwitchRules` / `KeyboardRules` / `Media3ErrorRules` 分别走对应 `lib*_rs.so`（三 ABI），只加 `*RsNative`。diff **209/209** + **229/229** + **131/131**。emby-resume / claw-unpin / market-install 等既有 JNI 仍在。
+
+# 随影 0.1.203 emby-resume + claw-unpin + market-install JNI（code 204）
+
+基于本分支 0.1.202。`EmbyResumeRules` / `ClawUnpinRules` / `MarketInstallRules` 分别走对应 `lib*_rs.so`（三 ABI），只加 `*RsNative`。diff **224/224** + **263/263** + **219/219**。decode-policy / player-chrome / playback-failure 等既有 JNI 仍在。
+
+# 随影 0.1.202 decode-policy + player-chrome JNI（code 203）
+
+基于本分支 0.1.201。`DecodePolicyRules` / `PlayerChromeRules` 分别走 `libdecode_policy_rs.so` / `libplayer_chrome_rs.so`（三 ABI），只加对应 `*RsNative`。diff **238/238** + **240/240**。playback-failure / home-motion / carousel / scene / glass / playback-end / buffer / fullscreen / config-text / rules JNI 仍在。
+
+# 随影 0.1.201 playback-failure JNI（code 202）
+
+基于本分支 0.1.200。`PlaybackFailureRules` 走 `libplayback_failure_rs.so`（三 ABI），只加 `PlaybackFailureRsNative`。`playback-failure-rs` diff **293/293**。home-motion / carousel / scene / glass / playback-end / buffer / fullscreen / config-text / rules JNI 仍在。
+
+# 随影 0.1.200 home-motion JNI（code 201）
+
+基于本分支 0.1.199。`HomeMotionRules` 走 `libhome_motion_rs.so`（三 ABI），只加 `HomeMotionRsNative`。`home-motion-rs` diff **1468/1468**。carousel / scene / glass / playback-end / buffer / fullscreen / config-text / rules JNI 仍在。
+
+# 随影 0.1.199 carousel JNI（code 200）
+
+基于本分支 0.1.198。`CarouselRules` 走 `libcarousel_rs.so`（三 ABI），只加 `CarouselRsNative`。`carousel-rs` diff **741/741**。scene / glass / playback-end / buffer / fullscreen / config-text / rules JNI 仍在。
+
+# 随影 0.1.198 scene JNI（code 199）
+
+基于本分支 0.1.197。`SceneRules` 走 `libscene_rs.so`（三 ABI），只加 `SceneRsNative`。`scene-rs` diff **420/420**。glass / playback-end / buffer / fullscreen / config-text / rules JNI 仍在。
+
+# 随影 0.1.197 glass JNI（code 198）
+
+基于本分支 0.1.196。`GlassRules` 走 `libglass_rs.so`（三 ABI），只加 `GlassRsNative`。`glass-rs` diff **311/311**。playback-end / buffer / fullscreen / config-text / rules JNI 仍在。
+
+# 随影 0.1.196 playback-end JNI（code 197）
+
+基于本分支 0.1.195。`PlaybackEndRules` 走 `libplayback_end_rs.so`（三 ABI），只加 `PlaybackEndRsNative`；`unwindDecodeSession` 仍 Java（可空 `String[]`）。`playback-end-rs` diff **1765/1765**。buffer / fullscreen / config-text / rules JNI 仍在。
+
+# 随影 0.1.195 buffer JNI（code 196）
+
+基于本分支 0.1.194。`BufferRules.byteAt` / `secondary`（及 `contiguousEndPieces`）走 `libbuffer_rs.so`（三 ABI），只加 `BufferRsNative`；`Have`/`contiguousEnd` 仍 Java。`buffer-rs` diff **612/612**。fullscreen / config-text / rules JNI 仍在。
+
 # 随影 0.1.194 fullscreen JNI（code 195）
 
-基于本分支 0.1.193。FullscreenRules / VideoFullscreenRules / Media3ControlRules 走 libfullscreen_rs.so（三 ABI），只加 FullscreenRsNative。ullscreen-rs diff **1644/1644**。config-text / rules JNI 仍在。真机安装启动通过。
+基于本分支 0.1.193。FullscreenRules / VideoFullscreenRules / Media3ControlRules 走 libfullscreen_rs.so（三 ABI），只加 FullscreenRsNative。fullscreen-rs diff **1644/1644**。config-text / rules JNI 仍在。真机安装启动通过。
 # 随影 0.1.193 config-text JNI（code 194）
 
 基于本分支 0.1.192。`ConfigTextRules` 在 APK 里走 `libconfig_text_rs.so`（arm64-v8a / armeabi-v7a / x86_64），只加 `ConfigTextRsNative`，共用 rules-rs 的 `rustanything` Wire/Error（ADR-010）。纯 Java 仍在 `portables/config-text`。`scripts/run_tests.sh` 同时加载 rules + config-text host 库。`rust/config-text-rs` gate 1515/1515。没有真机点选。

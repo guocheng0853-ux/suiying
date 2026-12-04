@@ -347,14 +347,15 @@ public final class RustAnythingJson {
             return array(v, ((GenericArrayType) type).getGenericComponentType());
         }
         Class<?> c = (Class<?>) type;
-        if (c.isArray()) {
-            return array(v, c.getComponentType());
-        }
+        // Null before isArray so null String[] answers (and similar) convert cleanly.
         if (v == null) {
             if (c.isPrimitive()) {
                 throw new Mismatch("null for " + c);
             }
             return null;
+        }
+        if (c.isArray()) {
+            return array(v, c.getComponentType());
         }
         if (c == String.class || c == CharSequence.class) {
             if (!(v instanceof String)) {
@@ -415,6 +416,9 @@ public final class RustAnythingJson {
     }
 
     private static Object array(Object v, Type component) {
+        if (v == null) {
+            return null;
+        }
         if (!(v instanceof List)) {
             throw new Mismatch("not an array");
         }

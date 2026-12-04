@@ -1,0 +1,103 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\ss",
+  "unit": "portables/stremio-streams/com/guocheng/mediapocket/stremiostreams/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "stremiostreams-rs",
+  "exports": [
+    {
+      "name": "playable",
+      "file": "portables/stremio-streams/com/guocheng/mediapocket/stremiostreams/StremioStreamsRules.java",
+      "line": 9,
+      "params": [
+        {
+          "name": "externalUrl",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "hasInfoHash",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "url",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.stremiostreams.StremioStreamsRules.playable(String externalUrl, boolean hasInfoHash, String url)"
+    },
+    {
+      "name": "kind",
+      "file": "portables/stremio-streams/com/guocheng/mediapocket/stremiostreams/StremioStreamsRules.java",
+      "line": 16,
+      "params": [
+        {
+          "name": "externalUrl",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "hasInfoHash",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "url",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "ytId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "nzbUrl",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "proxyHeaders",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.stremiostreams.StremioStreamsRules.kind(String externalUrl, boolean hasInfoHash, String url, String ytId, String nzbUrl, boolean proxyHeaders)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

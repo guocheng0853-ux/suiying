@@ -18,8 +18,13 @@ public class Auth {
     private static final Pattern DIGEST = Pattern.compile("(\\w+)=(?:\"([^\"]*)\"|([^,\\s\"]+))");
 
     public static String basic(String userInfo) {
-        if (!userInfo.contains(":")) userInfo += ":";
-        return "Basic " + Base64.encodeToString(userInfo.getBytes(StandardCharsets.UTF_8), Base64.NO_WRAP);
+        try {
+            Class<?> c = Class.forName("com.guocheng.mediapocket.auth.AuthRules");
+            return (String) c.getMethod("basic", String.class).invoke(null, userInfo);
+        } catch (Throwable e) {
+            if (!userInfo.contains(":")) userInfo += ":";
+            return "Basic " + Base64.encodeToString(userInfo.getBytes(StandardCharsets.UTF_8), Base64.NO_WRAP);
+        }
     }
 
     public static String digest(String userInfo, String header, Request request) {
@@ -43,46 +48,82 @@ public class Auth {
     private static String digestUri(Request request) {
         String query = request.url().encodedQuery();
         String path = request.url().encodedPath();
-        return query != null ? path + "?" + query : path;
+        try {
+            Class<?> c = Class.forName("com.guocheng.mediapocket.auth.AuthRules");
+            return (String) c.getMethod("digestUri", String.class, String.class)
+                    .invoke(null, path, query == null ? "" : query);
+        } catch (Throwable e) {
+            return query != null ? path + "?" + query : path;
+        }
     }
 
     private static String digestResponse(String ha1, String ha2, String nonce, String nc, String cnonce, String qop) {
-        return qop.isEmpty() ? Crypto.md5(ha1 + ":" + nonce + ":" + ha2) : Crypto.md5(ha1 + ":" + nonce + ":" + nc + ":" + cnonce + ":" + qop + ":" + ha2);
+        try {
+            Class<?> c = Class.forName("com.guocheng.mediapocket.auth.AuthRules");
+            return (String) c.getMethod("digestResponse", String.class, String.class, String.class, String.class, String.class, String.class)
+                    .invoke(null, ha1, ha2, nonce, nc, cnonce, qop);
+        } catch (Throwable e) {
+            return qop.isEmpty() ? Crypto.md5(ha1 + ":" + nonce + ":" + ha2) : Crypto.md5(ha1 + ":" + nonce + ":" + nc + ":" + cnonce + ":" + qop + ":" + ha2);
+        }
     }
 
     private static String buildHeader(String username, String realm, String nonce, String uri, String nc, String cnonce, String qop, String response, String opaque) {
-        List<String> fields = new ArrayList<>();
-        fields.add("username=\"" + username + "\"");
-        fields.add("realm=\"" + realm + "\"");
-        fields.add("nonce=\"" + nonce + "\"");
-        fields.add("uri=\"" + uri + "\"");
-        boolean hasQop = !qop.isEmpty();
-        if (hasQop) fields.add("cnonce=\"" + cnonce + "\"");
-        if (hasQop) fields.add("nc=" + nc);
-        if (hasQop) fields.add("qop=" + qop);
-        fields.add("response=\"" + response + "\"");
-        if (opaque != null) fields.add("opaque=\"" + opaque + "\"");
-        return "Digest " + String.join(", ", fields);
+        try {
+            Class<?> c = Class.forName("com.guocheng.mediapocket.auth.AuthRules");
+            return (String) c.getMethod("buildHeader", String.class, String.class, String.class, String.class, String.class, String.class, String.class, String.class, String.class)
+                    .invoke(null, username, realm, nonce, uri, nc, cnonce, qop, response, opaque);
+        } catch (Throwable e) {
+            List<String> fields = new ArrayList<>();
+            fields.add("username=\"" + username + "\"");
+            fields.add("realm=\"" + realm + "\"");
+            fields.add("nonce=\"" + nonce + "\"");
+            fields.add("uri=\"" + uri + "\"");
+            boolean hasQop = !qop.isEmpty();
+            if (hasQop) fields.add("cnonce=\"" + cnonce + "\"");
+            if (hasQop) fields.add("nc=" + nc);
+            if (hasQop) fields.add("qop=" + qop);
+            fields.add("response=\"" + response + "\"");
+            if (opaque != null) fields.add("opaque=\"" + opaque + "\"");
+            return "Digest " + String.join(", ", fields);
+        }
     }
 
     private static String newCnonce() {
-        return UUID.randomUUID().toString().replace("-", "");
+        String uuid = UUID.randomUUID().toString();
+        try {
+            Class<?> c = Class.forName("com.guocheng.mediapocket.auth.AuthRules");
+            return (String) c.getMethod("formatCnonce", String.class).invoke(null, uuid);
+        } catch (Throwable e) {
+            return uuid.replace("-", "");
+        }
     }
 
     private static String selectQop(String qop) {
-        if (qop == null || qop.isEmpty()) return "";
-        for (String option : qop.split(",")) if ("auth".equalsIgnoreCase(option.trim())) return "auth";
-        return "";
+        try {
+            Class<?> c = Class.forName("com.guocheng.mediapocket.auth.AuthRules");
+            return (String) c.getMethod("selectQop", String.class).invoke(null, qop);
+        } catch (Throwable e) {
+            if (qop == null || qop.isEmpty()) return "";
+            for (String option : qop.split(",")) if ("auth".equalsIgnoreCase(option.trim())) return "auth";
+            return "";
+        }
     }
 
     private static Map<String, String> parseDigest(String header) {
-        Map<String, String> params = new HashMap<>();
-        Matcher matcher = DIGEST.matcher(header.trim());
-        while (matcher.find()) {
-            String key = matcher.group(1);
-            String value = matcher.group(2) != null ? matcher.group(2) : matcher.group(3);
-            if (value != null) params.put(key, value.trim());
+        try {
+            Class<?> c = Class.forName("com.guocheng.mediapocket.authparse.AuthParseRules");
+            @SuppressWarnings("unchecked")
+            Map<String, String> params = (Map<String, String>) c.getMethod("parseDigest", String.class).invoke(null, header);
+            return params != null ? params : new HashMap<>();
+        } catch (Throwable e) {
+            Map<String, String> params = new HashMap<>();
+            Matcher matcher = DIGEST.matcher(header.trim());
+            while (matcher.find()) {
+                String key = matcher.group(1);
+                String value = matcher.group(2) != null ? matcher.group(2) : matcher.group(3);
+                if (value != null) params.put(key, value.trim());
+            }
+            return params;
         }
-        return params;
     }
 }

@@ -93,6 +93,9 @@ public final class RustAnythingError extends RuntimeException {
     }
 
     private static RuntimeException make(String type, String message) {
+        if ("PatternSyntaxException".equals(type)) {
+            return patternSyntax(message);
+        }
         Optional<Constructor<? extends RuntimeException>> ctor = CONSTRUCTORS.computeIfAbsent(type, RustAnythingError::constructor);
         if (ctor.isPresent()) {
             try {
@@ -102,5 +105,24 @@ public final class RustAnythingError extends RuntimeException {
             }
         }
         return new RuntimeException(type + ": " + message);
+    }
+
+    /** Rebuild {@link java.util.regex.PatternSyntaxException} from its getMessage() body. */
+    private static RuntimeException patternSyntax(String message) {
+        try {
+            String marker = " near index ";
+            int near = message.indexOf(marker);
+            int nl = message.indexOf("\r\n");
+            if (near > 0 && nl > near) {
+                String desc = message.substring(0, near);
+                int index = Integer.parseInt(message.substring(near + marker.length(), nl).trim());
+                int nl2 = message.indexOf("\r\n", nl + 2);
+                String pattern = nl2 >= 0 ? message.substring(nl + 2, nl2) : message.substring(nl + 2);
+                return new java.util.regex.PatternSyntaxException(desc, pattern, index);
+            }
+        } catch (RuntimeException ignored) {
+            // fall through
+        }
+        return new java.util.regex.PatternSyntaxException(message, "", -1);
     }
 }

@@ -1,0 +1,110 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\pt",
+  "unit": "portables/player-touch/com/guocheng/mediapocket/playertouch/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "player-touch-rs",
+  "exports": [
+    {
+      "name": "axis",
+      "file": "portables/player-touch/com/guocheng/mediapocket/playertouch/PlayerTouchRules.java",
+      "line": 10,
+      "params": [
+        {
+          "name": "dx",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "dy",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "slop",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.playertouch.PlayerTouchRules.axis(float dx, float dy, float slop)"
+    },
+    {
+      "name": "reset",
+      "file": "portables/player-touch/com/guocheng/mediapocket/playertouch/PlayerTouchRules.java",
+      "line": 17,
+      "params": [
+        {
+          "name": "action",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.playertouch.PlayerTouchRules.reset(int action)"
+    },
+    {
+      "name": "exclusionFlat",
+      "file": "portables/player-touch/com/guocheng/mediapocket/playertouch/PlayerTouchRules.java",
+      "line": 25,
+      "params": [
+        {
+          "name": "width",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "height",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "edgePx",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "maxBandPx",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int[]",
+      "prototype": "com.guocheng.mediapocket.playertouch.PlayerTouchRules.exclusionFlat(int width, int height, int edgePx, int maxBandPx)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}
