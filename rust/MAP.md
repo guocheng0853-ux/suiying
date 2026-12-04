@@ -152,6 +152,8 @@ See `DECISIONS.md` (ADR-001 … ADR-007).
 | CatVod `Path.exists(File)` / `local` / `sort` (via `portables/path-local`) | gate 489/489 + JNI in APK (0.1.240) | file probes and Unicode comparator use Java; three native decisions |
 | CatVod `Prefers.put(Number)` (via `portables/path-pref`) | gate 475/475 + JNI in APK (0.1.240) | `numberKind` selects float/int; Java calls Number and SharedPreferences |
 | Other pure-logic leftovers | open | remaining runtime-src / helpers |
+| `NetworkTrace.kind` (via `portables/content-kind`) | ported; gate pending (cloud) | QuickJS NetworkTrace byte classify |
+| Emby watchId / isEmbyId (via `portables/emby-id`) | ported; gate pending (cloud) | EmbyApi id helpers + history gate |
 | `cinema-ui/src/com/guocheng/mediapocket/` hosts | keep | UI / Android / network |
 | `cinema-ui/runtime-src/**` | open | TVBox runtime; after Rules |
 | stubs / tools / scripts | keep | Not product runtime |
