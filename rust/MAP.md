@@ -152,8 +152,8 @@ See `DECISIONS.md` (ADR-001 … ADR-007).
 | CatVod `Path.exists(File)` / `local` / `sort` (via `portables/path-local`) | gate 489/489 + JNI in APK (0.1.240) | file probes and Unicode comparator use Java; three native decisions |
 | CatVod `Prefers.put(Number)` (via `portables/path-pref`) | gate 475/475 + JNI in APK (0.1.240) | `numberKind` selects float/int; Java calls Number and SharedPreferences |
 | Other pure-logic leftovers | open | remaining runtime-src / helpers |
-| `NetworkTrace.kind` (via `portables/content-kind`) | gate 97/97 + JNI wiring (0.1.258) | `ContentkindRsNative`; NetworkTrace.kind → ContentKindRules |
-| Emby watchId / isEmbyId (via `portables/emby-id`) | gate 1177/1177 + JNI wiring (0.1.258) | `EmbyidRsNative`; EmbyApi helpers → EmbyIdRules |
+| `NetworkTrace.kind` (via `portables/content-kind`) | gate 97/97 + JNI in APK (0.1.258) | `ContentkindRsNative` + `libcontentkind_rs.so` in `runtime-native`; NetworkTrace.kind → ContentKindRules |
+| Emby watchId / isEmbyId (via `portables/emby-id`) | gate 1177/1177 + JNI in APK (0.1.258) | `EmbyidRsNative` + `libembyid_rs.so` in `runtime-native`; EmbyApi helpers → EmbyIdRules |
 | `cinema-ui/src/com/guocheng/mediapocket/` hosts | keep | UI / Android / network |
 | `cinema-ui/runtime-src/**` | open | TVBox runtime; after Rules |
 | stubs / tools / scripts | keep | Not product runtime |
