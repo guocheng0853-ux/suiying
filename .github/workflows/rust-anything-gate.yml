@@ -95,7 +95,11 @@ jobs:
             after=$(wc -l < "$CRATE_DIR/cases.jsonl")
             {
               echo "cases.jsonl: $before committed lines, $after re-recorded lines"
-              diff <(sort "rust/${{ matrix.crate }}/cases.jsonl") <(sort "$CRATE_DIR/cases.jsonl") | head -c 20000 || true
+              echo "--- committed head"; head -3 "rust/${{ matrix.crate }}/cases.jsonl" | cat -A | cut -c1-300
+              echo "--- re-recorded head"; head -3 "$CRATE_DIR/cases.jsonl" | cat -A | cut -c1-300
+              echo "--- re-recorded recorded-from.json"; cat "$CRATE_DIR/recorded-from.json"
+              echo "--- sorted diff"
+              diff <(sort "rust/${{ matrix.crate }}/cases.jsonl") <(sort "$CRATE_DIR/cases.jsonl") | grep '^>' | head -c 4000 || true
             } | tee -a "record-${{ matrix.crate }}.txt"
           fi
 
