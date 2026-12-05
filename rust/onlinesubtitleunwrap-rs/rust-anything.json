@@ -1,0 +1,54 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../../portables/online-subtitle-unwrap",
+  "unit": "com/guocheng/mediapocket/onlinesubtitleunwrap/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "onlinesubtitleunwrap-rs",
+  "exports": [
+    {
+      "name": "entryScore",
+      "file": "com/guocheng/mediapocket/onlinesubtitleunwrap/OnlineSubtitleUnwrapRules.java",
+      "line": 18,
+      "params": [
+        {
+          "name": "name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.onlinesubtitleunwrap.OnlineSubtitleUnwrapRules.entryScore(String name)"
+    },
+    {
+      "name": "unwrap",
+      "file": "com/guocheng/mediapocket/onlinesubtitleunwrap/OnlineSubtitleUnwrapRules.java",
+      "line": 31,
+      "params": [
+        {
+          "name": "raw",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "byte[]"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "byte[]",
+      "prototype": "com.guocheng.mediapocket.onlinesubtitleunwrap.OnlineSubtitleUnwrapRules.unwrap(byte[] raw)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}
