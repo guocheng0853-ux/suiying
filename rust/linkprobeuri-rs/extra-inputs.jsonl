@@ -1,0 +1,25 @@
+{"fn": "firstUri", "args": [null]}
+{"fn": "firstUri", "args": [""]}
+{"fn": "firstUri", "args": ["#EXTM3U"]}
+{"fn": "firstUri", "args": ["#EXTM3U\r\n"]}
+{"fn": "firstUri", "args": ["#EXTM3U\n"]}
+{"fn": "firstUri", "args": ["#EXTM3U\r\nhttp://example.com/a.m3u8"]}
+{"fn": "firstUri", "args": ["#EXTM3U\nhttp://example.com/a.m3u8"]}
+{"fn": "firstUri", "args": ["#EXTM3U\n#EXT-X-VERSION:3\n# comment\n\n  https://cdn.example/中文/index.m3u8  \nhttp://second"]}
+{"fn": "firstUri", "args": ["# comment only\n# another"]}
+{"fn": "firstUri", "args": ["   \n\n#x\n"]}
+{"fn": "firstUri", "args": ["http://first\r\nhttp://second"]}
+{"fn": "firstUri", "args": ["http://first\nhttp://second"]}
+{"fn": "firstUri", "args": ["  # not a uri\n  http://kept  "]}
+{"fn": "firstUri", "args": ["\n\nhttp://after-leading-blanks"]}
+{"fn": "firstUri", "args": ["http://trail\n\n"]}
+{"fn": "firstUri", "args": ["http://mid\n\nhttp://later"]}
+{"fn": "firstUri", "args": ["\u00A0http://nbsp"]}
+{"fn": "firstUri", "args": ["\u3000http://ideo"]}
+{"fn": "firstUri", "args": ["字幕.ts"]}
+{"fn": "firstUri", "args": ["#EXTM3U\r\n#EXTINF:1,\r\nseg.ts\r\n"]}
+{"fn": "firstUri", "args": ["\thttp://tab"]}
+{"fn": "firstUri", "args": ["http://a\rhttp://b"]}
+{"fn": "firstUri", "args": ["   #EXTM3U   "]}
+{"fn": "firstUri", "args": ["\r\n\r\n  uri  \r\n"]}
+{"fn": "firstUri", "args": [" \r\n#EXT-X-STREAM-INF:BANDWIDTH=1\r\n  playlist.m3u8\r\n"]}

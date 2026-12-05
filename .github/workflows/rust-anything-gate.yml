@@ -8,17 +8,19 @@ on:
       - "rust/embyid-rs/**"
       - "rust/linkprobe-rs/**"
       - "rust/onlinesubtitleunwrap-rs/**"
+      - "rust/linkprobeuri-rs/**"
       - "portables/content-kind/**"
       - "portables/emby-id/**"
       - "portables/link-probe/**"
       - "portables/online-subtitle-unwrap/**"
+      - "portables/link-probe-uri/**"
       - ".github/workflows/rust-anything-gate.yml"
   workflow_dispatch:
     inputs:
       crates:
         description: "Space-separated crate folders under rust/"
         required: false
-        default: "contentkind-rs embyid-rs linkprobe-rs onlinesubtitleunwrap-rs"
+        default: "contentkind-rs embyid-rs linkprobe-rs onlinesubtitleunwrap-rs linkprobeuri-rs"
       rerecord:
         description: "Re-record cases.jsonl from the Java original before gating"
         type: boolean
@@ -34,14 +36,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        crate: [contentkind-rs, embyid-rs, linkprobe-rs, onlinesubtitleunwrap-rs]
+        crate: [contentkind-rs, embyid-rs, linkprobe-rs, onlinesubtitleunwrap-rs, linkprobeuri-rs]
     steps:
       - uses: actions/checkout@v5
 
       - name: Skip crates not requested
         id: want
         env:
-          CRATES: ${{ github.event.inputs.crates || 'contentkind-rs embyid-rs linkprobe-rs onlinesubtitleunwrap-rs' }}
+          CRATES: ${{ github.event.inputs.crates || 'contentkind-rs embyid-rs linkprobe-rs onlinesubtitleunwrap-rs linkprobeuri-rs' }}
         run: |
           if [[ " $CRATES " == *" ${{ matrix.crate }} "* ]]; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
 
