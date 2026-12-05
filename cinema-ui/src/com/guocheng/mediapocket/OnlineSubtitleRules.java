@@ -1,13 +1,8 @@
 package com.guocheng.mediapocket;
 
-import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
-import java.util.zip.ZipEntry;
-import java.util.zip.ZipInputStream;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -201,35 +196,7 @@ final class OnlineSubtitleRules {
   }
 
   static byte[] unwrap(byte[] raw) throws IOException {
-    if (raw == null || raw.length < 4 || raw[0] != 'P' || raw[1] != 'K') return raw;
-    byte[] best = null;
-    int bestScore = -1;
-    try (ZipInputStream in = new ZipInputStream(new ByteArrayInputStream(raw))) {
-      ZipEntry entry;
-      byte[] buf = new byte[4096];
-      while ((entry = in.getNextEntry()) != null) {
-        if (entry.isDirectory()) continue;
-        String name = entry.getName().toLowerCase(Locale.ROOT);
-        int score =
-            name.endsWith(".ass") || name.endsWith(".ssa")
-                ? 3
-                : name.endsWith(".srt") ? 2 : name.endsWith(".vtt") ? 1 : 0;
-        if (score == 0) continue;
-        ByteArrayOutputStream out = new ByteArrayOutputStream();
-        int n, total = 0;
-        while ((n = in.read(buf)) != -1) {
-          total += n;
-          if (total > 2 * 1024 * 1024) throw new IOException("字幕文件过大");
-          out.write(buf, 0, n);
-        }
-        if (score > bestScore) {
-          bestScore = score;
-          best = out.toByteArray();
-        }
-      }
-    }
-    if (best == null) throw new IOException("压缩包里没有可用字幕");
-    return best;
+    return com.guocheng.mediapocket.onlinesubtitleunwrap.OnlineSubtitleUnwrapRules.unwrap(raw);
   }
 
   static String osMessage(String raw) {
