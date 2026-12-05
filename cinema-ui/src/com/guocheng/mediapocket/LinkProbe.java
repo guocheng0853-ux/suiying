@@ -63,7 +63,7 @@ public final class LinkProbe {
   return new Result(true,false,kind,"HTTP "+r.code);
  }
  static int left(long deadline)throws IOException{long l=deadline-System.currentTimeMillis();if(l<300)throw new SocketTimeoutException("检查超时");return (int)Math.min(l,15000);}
- static String firstUri(String text){for(String line:text.split("\r?\n")){String t=line.trim();if(!t.isEmpty()&&!t.startsWith("#"))return t;}return null;}
+ static String firstUri(String text){String u=com.guocheng.mediapocket.linkprobeuri.LinkProbeUriRules.firstUri(text);return u==null||u.isEmpty()?null:u;}
  static String kind(byte[] b,String type){
   if(b==null)b=new byte[0];
   boolean playlist=HeaderRoute.Sniff.isPlaylist(b,Math.min(b.length,16));

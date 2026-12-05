@@ -156,6 +156,7 @@ See `DECISIONS.md` (ADR-001 … ADR-007).
 | Emby watchId / isEmbyId (via `portables/emby-id`) | gate 1177/1177 + JNI in APK (0.1.258) | `EmbyidRsNative` + `libembyid_rs.so` in `runtime-native`; EmbyApi helpers → EmbyIdRules |
 | `LinkProbe.kind` (via `portables/link-probe`) | gate 193/193 + JNI in APK (0.1.259) | `LinkprobeRsNative` + `liblinkprobe_rs.so` in `runtime-native`; LinkProbe.kind → LinkProbeRules; playlist flag stays in HeaderRoute.Sniff |
 | `OnlineSubtitle.unwrap` (via `portables/online-subtitle-unwrap`) | gate 332/332 + JNI in APK (0.1.260) | `OnlinesubtitleunwrapRsNative` + `libonlinesubtitleunwrap_rs.so` in `runtime-native`; `OnlineSubtitleRules.unwrap` → `OnlineSubtitleUnwrapRules`; ZIP pick .ass/.ssa > .srt > .vtt, first wins ties, 2 MiB cap |
+| `LinkProbe.firstUri` (via `portables/link-probe-uri`) | claimed by session 2026-12-05 | first non-comment m3u line;
 | `cinema-ui/src/com/guocheng/mediapocket/` hosts | keep | UI / Android / network |
 | `cinema-ui/runtime-src/**` | open | TVBox runtime; after Rules |
 | stubs / tools / scripts | keep | Not product runtime |
