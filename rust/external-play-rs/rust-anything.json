@@ -1,0 +1,271 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\xp",
+  "unit": "portables/external-play/com/guocheng/mediapocket/externalplay/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "external-play-rs",
+  "exports": [
+    {
+      "name": "playable",
+      "file": "portables/external-play/com/guocheng/mediapocket/externalplay/ExternalPlayRules.java",
+      "line": 15,
+      "params": [
+        {
+          "name": "action",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "data",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "mime",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.externalplay.ExternalPlayRules.playable(String action, String data, String mime)"
+    },
+    {
+      "name": "allowedVideo",
+      "file": "portables/external-play/com/guocheng/mediapocket/externalplay/ExternalPlayRules.java",
+      "line": 22,
+      "params": [
+        {
+          "name": "data",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.externalplay.ExternalPlayRules.allowedVideo(String data)"
+    },
+    {
+      "name": "videoPath",
+      "file": "portables/external-play/com/guocheng/mediapocket/externalplay/ExternalPlayRules.java",
+      "line": 36,
+      "params": [
+        {
+          "name": "data",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.externalplay.ExternalPlayRules.videoPath(String data)"
+    },
+    {
+      "name": "schemeVideo",
+      "file": "portables/external-play/com/guocheng/mediapocket/externalplay/ExternalPlayRules.java",
+      "line": 48,
+      "params": [
+        {
+          "name": "data",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.externalplay.ExternalPlayRules.schemeVideo(String data)"
+    },
+    {
+      "name": "rawName",
+      "file": "portables/external-play/com/guocheng/mediapocket/externalplay/ExternalPlayRules.java",
+      "line": 57,
+      "params": [
+        {
+          "name": "data",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.externalplay.ExternalPlayRules.rawName(String data)"
+    },
+    {
+      "name": "videoName",
+      "file": "portables/external-play/com/guocheng/mediapocket/externalplay/ExternalPlayRules.java",
+      "line": 70,
+      "params": [
+        {
+          "name": "name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.externalplay.ExternalPlayRules.videoName(String name)"
+    },
+    {
+      "name": "title",
+      "file": "portables/external-play/com/guocheng/mediapocket/externalplay/ExternalPlayRules.java",
+      "line": 84,
+      "params": [
+        {
+          "name": "data",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "extra",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.externalplay.ExternalPlayRules.title(String data, String extra)"
+    },
+    {
+      "name": "watchId",
+      "file": "portables/external-play/com/guocheng/mediapocket/externalplay/ExternalPlayRules.java",
+      "line": 100,
+      "params": [
+        {
+          "name": "data",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.externalplay.ExternalPlayRules.watchId(String data)"
+    },
+    {
+      "name": "importUrl",
+      "file": "portables/external-play/com/guocheng/mediapocket/externalplay/ExternalPlayRules.java",
+      "line": 105,
+      "params": [
+        {
+          "name": "raw",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.externalplay.ExternalPlayRules.importUrl(String raw)"
+    },
+    {
+      "name": "queryValue",
+      "file": "portables/external-play/com/guocheng/mediapocket/externalplay/ExternalPlayRules.java",
+      "line": 122,
+      "params": [
+        {
+          "name": "query",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "key",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.externalplay.ExternalPlayRules.queryValue(String query, String key)"
+    },
+    {
+      "name": "httpConfig",
+      "file": "portables/external-play/com/guocheng/mediapocket/externalplay/ExternalPlayRules.java",
+      "line": 137,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.externalplay.ExternalPlayRules.httpConfig(String value)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

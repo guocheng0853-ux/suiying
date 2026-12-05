@@ -1,0 +1,96 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\mm",
+  "unit": "portables/media-match/com/guocheng/mediapocket/mediamatch/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "media-match-rs",
+  "exports": [
+    {
+      "name": "clean",
+      "file": "portables/media-match/com/guocheng/mediapocket/mediamatch/MediaMatchRules.java",
+      "line": 10,
+      "params": [
+        {
+          "name": "title",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.mediamatch.MediaMatchRules.clean(String title)"
+    },
+    {
+      "name": "key",
+      "file": "portables/media-match/com/guocheng/mediapocket/mediamatch/MediaMatchRules.java",
+      "line": 22,
+      "params": [
+        {
+          "name": "name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.mediamatch.MediaMatchRules.key(String name)"
+    },
+    {
+      "name": "imdb",
+      "file": "portables/media-match/com/guocheng/mediapocket/mediamatch/MediaMatchRules.java",
+      "line": 26,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.mediamatch.MediaMatchRules.imdb(String value)"
+    },
+    {
+      "name": "episode",
+      "file": "portables/media-match/com/guocheng/mediapocket/mediamatch/MediaMatchRules.java",
+      "line": 31,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int[]",
+      "prototype": "com.guocheng.mediapocket.mediamatch.MediaMatchRules.episode(String value)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

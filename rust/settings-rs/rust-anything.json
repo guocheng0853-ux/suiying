@@ -1,0 +1,138 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\se",
+  "unit": "portables/settings/com/guocheng/mediapocket/settings/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "settings-rs",
+  "exports": [
+    {
+      "name": "counts",
+      "file": "portables/settings/com/guocheng/mediapocket/settings/SettingsRules.java",
+      "line": 55,
+      "params": [
+        {
+          "name": "servers",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "favorites",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "offline",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.settings.SettingsRules.counts(int servers, int favorites, int offline)"
+    },
+    {
+      "name": "sameCounts",
+      "file": "portables/settings/com/guocheng/mediapocket/settings/SettingsRules.java",
+      "line": 60,
+      "params": [
+        {
+          "name": "built",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "now",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.settings.SettingsRules.sameCounts(String built, String now)"
+    },
+    {
+      "name": "place",
+      "file": "portables/settings/com/guocheng/mediapocket/settings/SettingsRules.java",
+      "line": 65,
+      "params": [
+        {
+          "name": "label",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int[]",
+      "prototype": "com.guocheng.mediapocket.settings.SettingsRules.place(String label)"
+    },
+    {
+      "name": "toggle",
+      "file": "portables/settings/com/guocheng/mediapocket/settings/SettingsRules.java",
+      "line": 76,
+      "params": [
+        {
+          "name": "label",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String[]",
+      "prototype": "com.guocheng.mediapocket.settings.SettingsRules.toggle(String label)"
+    },
+    {
+      "name": "split",
+      "file": "portables/settings/com/guocheng/mediapocket/settings/SettingsRules.java",
+      "line": 94,
+      "params": [
+        {
+          "name": "label",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String[]",
+      "prototype": "com.guocheng.mediapocket.settings.SettingsRules.split(String label)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

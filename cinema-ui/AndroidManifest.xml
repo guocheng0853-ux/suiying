@@ -1,4 +1,4 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.guocheng.mediapocket.next" android:versionCode="190" android:versionName="0.1.189">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.guocheng.mediapocket.next" android:versionCode="261" android:versionName="0.1.260">
  <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35" />
  <uses-permission android:name="android.permission.INTERNET"/>
  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
@@ -11,8 +11,10 @@
   <activity android:name="com.guocheng.mediapocket.EmbyLibraryActivity" android:exported="false"/>
   <activity android:name="com.guocheng.mediapocket.AddonMarketActivity" android:exported="false"/>
   <activity android:name="com.guocheng.mediapocket.TvBoxActivity" android:exported="false"/>
-  <activity android:name="com.guocheng.mediapocket.GesturePlayerActivity" android:exported="false" android:supportsPictureInPicture="true" android:resizeableActivity="true" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout"/>
+  <activity android:name="com.guocheng.mediapocket.GesturePlayerActivity" android:exported="false" android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" android:supportsPictureInPicture="true" android:resizeableActivity="true" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden"/>
   <activity android:name="com.guocheng.mediapocket.ExternalPlayActivity" android:exported="true" android:label="随影 (VLC)" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout"><intent-filter><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.DEFAULT"/><category android:name="android.intent.category.BROWSABLE"/><data android:scheme="http"/><data android:scheme="https"/><data android:mimeType="video/*"/></intent-filter><intent-filter><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.DEFAULT"/><data android:mimeType="video/*"/></intent-filter></activity>
   <activity-alias android:enabled="true" android:name="com.guocheng.mediapocket.PlayerActivity" android:targetActivity="com.guocheng.mediapocket.GesturePlayerActivity" android:exported="false"/>
  </application>
 </manifest>
+
+

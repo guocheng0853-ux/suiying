@@ -24,7 +24,14 @@ def d8(*args):
         result=subprocess.run(['java','-XX:-UsePerfData','-Xmx3g','-cp',str(D8),'com.android.tools.r8.D8',*[str(a) for a in args]],stdout=log,stderr=log)
     if result.returncode:raise RuntimeError('D8 failed; see build/d8-build.log')
 def javac(cp,out,*files):
-    subprocess.run(['javac','-nowarn','-encoding','UTF-8','-cp',str(cp),'-d',str(out),*[str(f) for f in files]],check=True)
+    # Win32 CreateProcess max ~32K; long worktree paths blow up with many .java files.
+    Path(out).mkdir(parents=True,exist_ok=True)
+    args_file=work/'javac-args.txt'
+    def q(s):
+        s=str(s)
+        return '"'+s+'"' if (' ' in s or '\t' in s) else s
+    args_file.write_text('\n'.join(['-nowarn','-encoding','UTF-8','-cp',q(cp),'-d',q(out),*[q(f) for f in files]]),encoding='utf-8')
+    subprocess.run(['javac','@'+str(args_file)],check=True)
 def dex_classes(d):
     so=struct.unpack_from('<I',d,60)[0];to=struct.unpack_from('<I',d,68)[0];ct,co=struct.unpack_from('<II',d,96);out=set()
     for i in range(ct):
@@ -182,7 +189,7 @@ with zipfile.ZipFile(root/'base.apk') as base,zipfile.ZipFile(work/'manifest.apk
 run(ZIPALIGN,'-P','16','-f','4',work/'unsigned.apk',work/'aligned.apk')
 
 # 8. 签名 + 校验 + 稳定资产核对
-dest=root.parent/'deliverables';dest.mkdir(exist_ok=True);apk=dest/'MediaPocket-0.1.189-tvbox-component-diagnostics-arm64.apk'
+dest=root.parent/'deliverables';dest.mkdir(exist_ok=True);apk=dest/'MediaPocket-0.1.260-subtitle-unwrap-jni-arm64.apk'
 ks=Path(os.environ.get('MEDIAPOCKET_KEYSTORE',str(root/'signing.jks')))
 unsigned='--unsigned' in sys.argv
 if ks.is_file() and not unsigned:
@@ -200,7 +207,7 @@ with zipfile.ZipFile(root/'base.apk') as base,zipfile.ZipFile(apk) as updated:
         if n.startswith('lib/') or (n.startswith('classes') and n.endswith('.dex')) or n.startswith('assets/') or n=='resources.arsc':
             if n in final_dex:continue
             assert base.read(n)==updated.read(n),n;preserved.append(n)
-    evidence={'base':'0.1.20','ui_version':'0.1.189','android_device_tested':False,'on_device_validation':False,'original_code_assets_native_preserved':preserved,'base_sha256':hashlib.sha256((root/'base.apk').read_bytes()).hexdigest(),'note':'Build script evidence only. android_device_tested is false because this script did not run on a device.'}
+    evidence={'base':'0.1.20','ui_version':'0.1.260','android_device_tested':False,'on_device_validation':False,'original_code_assets_native_preserved':preserved,'base_sha256':hashlib.sha256((root/'base.apk').read_bytes()).hexdigest(),'note':'Build script evidence only. android_device_tested is false because this script did not run on a device.'}
     if unsigned:
         evidence['note']='Unsigned build only. Not a device validation. This file must not replace VALIDATION.json.'
         (root/'VALIDATION-unsigned.json').write_text(json.dumps(evidence,indent=2),encoding='utf-8')

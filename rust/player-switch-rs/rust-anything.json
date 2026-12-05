@@ -1,0 +1,152 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\ps",
+  "unit": "portables/player-switch/com/guocheng/mediapocket/playerswitch/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "player-switch-rs",
+  "exports": [
+    {
+      "name": "seekSeconds",
+      "file": "portables/player-switch/com/guocheng/mediapocket/playerswitch/PlayerSwitchRules.java",
+      "line": 11,
+      "params": [
+        {
+          "name": "saved",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.playerswitch.PlayerSwitchRules.seekSeconds(int saved)"
+    },
+    {
+      "name": "seekMs",
+      "file": "portables/player-switch/com/guocheng/mediapocket/playerswitch/PlayerSwitchRules.java",
+      "line": 16,
+      "params": [
+        {
+          "name": "seconds",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.playerswitch.PlayerSwitchRules.seekMs(int seconds)"
+    },
+    {
+      "name": "fastestMode",
+      "file": "portables/player-switch/com/guocheng/mediapocket/playerswitch/PlayerSwitchRules.java",
+      "line": 21,
+      "params": [
+        {
+          "name": "widths",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "int[]"
+        },
+        {
+          "name": "heights",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "int[]"
+        },
+        {
+          "name": "rates",
+          "ts_type": "number[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "float[]"
+        },
+        {
+          "name": "currentW",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "currentH",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "currentRate",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.playerswitch.PlayerSwitchRules.fastestMode(int[] widths, int[] heights, float[] rates, int currentW, int currentH, float currentRate)"
+    },
+    {
+      "name": "buffer",
+      "file": "portables/player-switch/com/guocheng/mediapocket/playerswitch/PlayerSwitchRules.java",
+      "line": 37,
+      "params": [
+        {
+          "name": "bytesPerSec",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.playerswitch.PlayerSwitchRules.buffer(float bytesPerSec)"
+    },
+    {
+      "name": "seekLabel",
+      "file": "portables/player-switch/com/guocheng/mediapocket/playerswitch/PlayerSwitchRules.java",
+      "line": 45,
+      "params": [
+        {
+          "name": "seconds",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.playerswitch.PlayerSwitchRules.seekLabel(int seconds)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

@@ -1,0 +1,354 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\pl",
+  "unit": "portables/paper-layout/com/guocheng/mediapocket/paperlayout/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "paper-layout-rs",
+  "exports": [
+    {
+      "name": "tablet",
+      "file": "portables/paper-layout/com/guocheng/mediapocket/paperlayout/PaperLayoutRules.java",
+      "line": 16,
+      "params": [
+        {
+          "name": "smallestWidthDp",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.paperlayout.PaperLayoutRules.tablet(int smallestWidthDp)"
+    },
+    {
+      "name": "fadeSpanDp",
+      "file": "portables/paper-layout/com/guocheng/mediapocket/paperlayout/PaperLayoutRules.java",
+      "line": 21,
+      "params": [
+        {
+          "name": "tablet",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "textBelow",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.paperlayout.PaperLayoutRules.fadeSpanDp(boolean tablet, boolean textBelow)"
+    },
+    {
+      "name": "stackCaptionBelow",
+      "file": "portables/paper-layout/com/guocheng/mediapocket/paperlayout/PaperLayoutRules.java",
+      "line": 27,
+      "params": [
+        {
+          "name": "wide",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "tablet",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.paperlayout.PaperLayoutRules.stackCaptionBelow(boolean wide, boolean tablet)"
+    },
+    {
+      "name": "sectionSp",
+      "file": "portables/paper-layout/com/guocheng/mediapocket/paperlayout/PaperLayoutRules.java",
+      "line": 31,
+      "params": [
+        {
+          "name": "tablet",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.paperlayout.PaperLayoutRules.sectionSp(boolean tablet)"
+    },
+    {
+      "name": "posterSp",
+      "file": "portables/paper-layout/com/guocheng/mediapocket/paperlayout/PaperLayoutRules.java",
+      "line": 35,
+      "params": [
+        {
+          "name": "tablet",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.paperlayout.PaperLayoutRules.posterSp(boolean tablet)"
+    },
+    {
+      "name": "resumeSp",
+      "file": "portables/paper-layout/com/guocheng/mediapocket/paperlayout/PaperLayoutRules.java",
+      "line": 39,
+      "params": [
+        {
+          "name": "tablet",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.paperlayout.PaperLayoutRules.resumeSp(boolean tablet)"
+    },
+    {
+      "name": "factsSp",
+      "file": "portables/paper-layout/com/guocheng/mediapocket/paperlayout/PaperLayoutRules.java",
+      "line": 43,
+      "params": [
+        {
+          "name": "tablet",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.paperlayout.PaperLayoutRules.factsSp(boolean tablet)"
+    },
+    {
+      "name": "synopsisSp",
+      "file": "portables/paper-layout/com/guocheng/mediapocket/paperlayout/PaperLayoutRules.java",
+      "line": 47,
+      "params": [
+        {
+          "name": "tablet",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.paperlayout.PaperLayoutRules.synopsisSp(boolean tablet)"
+    },
+    {
+      "name": "kickerBottomDp",
+      "file": "portables/paper-layout/com/guocheng/mediapocket/paperlayout/PaperLayoutRules.java",
+      "line": 51,
+      "params": [
+        {
+          "name": "tablet",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.paperlayout.PaperLayoutRules.kickerBottomDp(boolean tablet)"
+    },
+    {
+      "name": "captionTopDp",
+      "file": "portables/paper-layout/com/guocheng/mediapocket/paperlayout/PaperLayoutRules.java",
+      "line": 55,
+      "params": [
+        {
+          "name": "tablet",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.paperlayout.PaperLayoutRules.captionTopDp(boolean tablet)"
+    },
+    {
+      "name": "metaTopDp",
+      "file": "portables/paper-layout/com/guocheng/mediapocket/paperlayout/PaperLayoutRules.java",
+      "line": 59,
+      "params": [
+        {
+          "name": "tablet",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.paperlayout.PaperLayoutRules.metaTopDp(boolean tablet)"
+    },
+    {
+      "name": "synopsisTopDp",
+      "file": "portables/paper-layout/com/guocheng/mediapocket/paperlayout/PaperLayoutRules.java",
+      "line": 63,
+      "params": [
+        {
+          "name": "tablet",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.paperlayout.PaperLayoutRules.synopsisTopDp(boolean tablet)"
+    },
+    {
+      "name": "actionsTopDp",
+      "file": "portables/paper-layout/com/guocheng/mediapocket/paperlayout/PaperLayoutRules.java",
+      "line": 67,
+      "params": [
+        {
+          "name": "tablet",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.paperlayout.PaperLayoutRules.actionsTopDp(boolean tablet)"
+    },
+    {
+      "name": "dotsTopDp",
+      "file": "portables/paper-layout/com/guocheng/mediapocket/paperlayout/PaperLayoutRules.java",
+      "line": 71,
+      "params": [
+        {
+          "name": "tablet",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.paperlayout.PaperLayoutRules.dotsTopDp(boolean tablet)"
+    },
+    {
+      "name": "buttonHeightDp",
+      "file": "portables/paper-layout/com/guocheng/mediapocket/paperlayout/PaperLayoutRules.java",
+      "line": 75,
+      "params": [
+        {
+          "name": "tablet",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.paperlayout.PaperLayoutRules.buttonHeightDp(boolean tablet)"
+    },
+    {
+      "name": "captionReserveDp",
+      "file": "portables/paper-layout/com/guocheng/mediapocket/paperlayout/PaperLayoutRules.java",
+      "line": 80,
+      "params": [],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.paperlayout.PaperLayoutRules.captionReserveDp()"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

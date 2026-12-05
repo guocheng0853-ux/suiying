@@ -24,6 +24,22 @@ public final class BackupActivity extends Activity {
    .setPositiveButton("用密码加密导出",(d,w)->{String p=pass.getText().toString();if(p.length()<4){Toast.makeText(a,"密码至少 4 位，已取消导出",Toast.LENGTH_LONG).show();return;}export(a,true,p);})
    .setNeutralButton("仍导出明文",(d,w)->export(a,true,null)).setNegativeButton("取消",null).show();}
 
+ /** adb 迁移：写到应用外部 files，shell 可 pull/push，无需文件选择器。 */
+ static final String MIGRATE_NAME="suiying-migrate.json";
+ static File migrateFile(Context c){File dir=c.getExternalFilesDir(null);if(dir==null)dir=c.getFilesDir();return new File(dir,MIGRATE_NAME);}
+ static String exportToMigrate(Context c,boolean withSecrets)throws Exception{
+  Map<String,JSONObject> sections=new TreeMap<>();
+  for(String name:prefsFiles(c))sections.put(name,BackupRules.encode(c.getSharedPreferences(name,0).getAll(),withSecrets));
+  String body=BackupRules.wrap(version(c),System.currentTimeMillis(),withSecrets,sections).toString(1);
+  File out=migrateFile(c);File parent=out.getParentFile();if(parent!=null)parent.mkdirs();
+  try(OutputStream os=new FileOutputStream(out)){os.write(body.getBytes("UTF-8"));}
+  return out.getAbsolutePath();
+ }
+ static String importFromMigrate(Context c)throws Exception{
+  File in=migrateFile(c);if(!in.isFile())throw new IOException("找不到迁移文件："+in.getAbsolutePath());
+  String text;try(InputStream is=new FileInputStream(in)){ByteArrayOutputStream b=new ByteArrayOutputStream();byte[] buf=new byte[16384];int n;while((n=is.read(buf))>0)b.write(buf,0,n);text=b.toString("UTF-8");}
+  JSONObject root=BackupRules.open(text);apply(c,root);return BackupRules.summary(root);
+ }
  @Override protected void onCreate(Bundle saved){super.onCreate(saved);
   secrets=getIntent().getBooleanExtra("secrets",false);password=getIntent().getStringExtra("password");if(password==null)password="";if(saved!=null)return;
   String mode=getIntent().getStringExtra("mode");
@@ -44,7 +60,7 @@ public final class BackupActivity extends Activity {
    .setPositiveButton("解密",(d,w)->{String p=pass.getText().toString();CinemaWait wait=CinemaWait.show(this,"正在解密","正在核对密码…",true,false);IO.execute(()->{try{JSONObject root=BackupRules.open(text,p);ui(wait,()->confirm(root));}catch(Exception e){ui(wait,()->{toast(reason(e));finish();});}});})
    .setNegativeButton("取消",(d,w)->finish()).setOnCancelListener(d->finish()).show();}
  void confirm(JSONObject root){new AlertDialog.Builder(this,android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("从备份恢复？").setMessage(BackupRules.summary(root)+"\n\n备份里的设置会覆盖手机上的同名设置，其余保留。恢复后随影会重新打开。")
-  .setPositiveButton("恢复",(d,w)->{CinemaWait wait=CinemaWait.show(this,"正在恢复","正在写回设置…",true,false);IO.execute(()->{try{apply(root);ui(wait,()->{toast("已恢复");restart();});}catch(Exception e){ui(wait,()->{toast("恢复失败："+reason(e));finish();});}});})
+  .setPositiveButton("恢复",(d,w)->{CinemaWait wait=CinemaWait.show(this,"正在恢复","正在写回设置…",true,false);IO.execute(()->{try{apply(this,root);ui(wait,()->{toast("已恢复");restart();});}catch(Exception e){ui(wait,()->{toast("恢复失败："+reason(e));finish();});}});})
   .setNegativeButton("取消",(d,w)->finish()).setOnCancelListener(d->finish()).show();}
 
  void writeBackup(Uri uri)throws Exception{
@@ -55,10 +71,10 @@ public final class BackupActivity extends Activity {
   try(OutputStream out=getContentResolver().openOutputStream(uri,"wt")){if(out==null)throw new IOException("无法写入所选位置");out.write(bytes);}
  }
  String read(Uri uri)throws Exception{try(InputStream in=getContentResolver().openInputStream(uri)){if(in==null)throw new IOException("无法读取文件");ByteArrayOutputStream b=new ByteArrayOutputStream();byte[] buf=new byte[16384];int n;long total=0;while((n=in.read(buf))>0){total+=n;if(total>32L*1024*1024)throw new IOException("文件太大，不像随影备份");b.write(buf,0,n);}return b.toString("UTF-8");}}
- void apply(JSONObject root)throws Exception{
+ static void apply(Context c,JSONObject root)throws Exception{
   try{boolean withSecrets=root.optBoolean("secrets",true);JSONObject prefs=root.getJSONObject("prefs");
   for(Iterator<String> files=prefs.keys();files.hasNext();){String name=files.next();if(!name.matches("[A-Za-z0-9._-]{1,80}"))continue;JSONObject section=prefs.optJSONObject(name);if(section==null)continue;
-   SharedPreferences sp=getSharedPreferences(name,0);SharedPreferences.Editor e=sp.edit();
+   SharedPreferences sp=c.getSharedPreferences(name,0);SharedPreferences.Editor e=sp.edit();
    for(Iterator<String> keys=section.keys();keys.hasNext();){String k=keys.next();JSONObject cell=section.optJSONObject(k);if(cell==null||BackupRules.skip(k))continue;String t=cell.optString("t");
     switch(t){
      case "s":{String v=cell.optString("v");if(!withSecrets)v=BackupRules.mergeSecrets(v,sp.getString(k,null));e.putString(k,v);break;}

@@ -1,0 +1,131 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../../portables/emby-id",
+  "unit": "com/guocheng/mediapocket/embyid/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "embyid-rs",
+  "exports": [
+    {
+      "name": "watchId",
+      "file": "com/guocheng/mediapocket/embyid/EmbyIdRules.java",
+      "line": 10,
+      "params": [
+        {
+          "name": "serverId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "itemId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embyid.EmbyIdRules.watchId(String serverId, String itemId)"
+    },
+    {
+      "name": "isEmbyId",
+      "file": "com/guocheng/mediapocket/embyid/EmbyIdRules.java",
+      "line": 15,
+      "params": [
+        {
+          "name": "id",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.embyid.EmbyIdRules.isEmbyId(String id)"
+    },
+    {
+      "name": "itemOf",
+      "file": "com/guocheng/mediapocket/embyid/EmbyIdRules.java",
+      "line": 19,
+      "params": [
+        {
+          "name": "watchId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embyid.EmbyIdRules.itemOf(String watchId)"
+    },
+    {
+      "name": "serverOf",
+      "file": "com/guocheng/mediapocket/embyid/EmbyIdRules.java",
+      "line": 25,
+      "params": [
+        {
+          "name": "watchId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embyid.EmbyIdRules.serverOf(String watchId)"
+    },
+    {
+      "name": "isEmbyHistory",
+      "file": "com/guocheng/mediapocket/embyid/EmbyIdRules.java",
+      "line": 35,
+      "params": [
+        {
+          "name": "hasEmbyServer",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "id",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.embyid.EmbyIdRules.isEmbyHistory(boolean hasEmbyServer, String id)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

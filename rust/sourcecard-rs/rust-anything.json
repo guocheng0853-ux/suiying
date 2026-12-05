@@ -1,0 +1,390 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\sc",
+  "unit": "portables/source-card/com/guocheng/mediapocket/sourcecard/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "sourcecard-rs",
+  "exports": [
+    {
+      "name": "speaks",
+      "file": "portables/source-card/com/guocheng/mediapocket/sourcecard/SourceCardRules.java",
+      "line": 24,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "pref",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.sourcecard.SourceCardRules.speaks(String text, String pref)"
+    },
+    {
+      "name": "vlcRisky",
+      "file": "portables/source-card/com/guocheng/mediapocket/sourcecard/SourceCardRules.java",
+      "line": 46,
+      "params": [
+        {
+          "name": "dvProfile",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "hdr",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.sourcecard.SourceCardRules.vlcRisky(int dvProfile, String hdr)"
+    },
+    {
+      "name": "score",
+      "file": "portables/source-card/com/guocheng/mediapocket/sourcecard/SourceCardRules.java",
+      "line": 53,
+      "params": [
+        {
+          "name": "streamScore",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "audioPref",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "streamText",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "vlcRisky",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.sourcecard.SourceCardRules.score(int streamScore, String audioPref, String streamText, boolean vlcRisky)"
+    },
+    {
+      "name": "poolSize",
+      "file": "portables/source-card/com/guocheng/mediapocket/sourcecard/SourceCardRules.java",
+      "line": 60,
+      "params": [
+        {
+          "name": "addons",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.sourcecard.SourceCardRules.poolSize(int addons)"
+    },
+    {
+      "name": "bestScores",
+      "file": "portables/source-card/com/guocheng/mediapocket/sourcecard/SourceCardRules.java",
+      "line": 68,
+      "params": [
+        {
+          "name": "scores",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "int[]"
+        },
+        {
+          "name": "playable",
+          "ts_type": "boolean[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean[]"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.sourcecard.SourceCardRules.bestScores(int[] scores, boolean[] playable)"
+    },
+    {
+      "name": "name",
+      "file": "portables/source-card/com/guocheng/mediapocket/sourcecard/SourceCardRules.java",
+      "line": 83,
+      "params": [
+        {
+          "name": "file",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "title",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "description",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "streamName",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.sourcecard.SourceCardRules.name(String file, String title, String description, String streamName)"
+    },
+    {
+      "name": "sourceLine",
+      "file": "portables/source-card/com/guocheng/mediapocket/sourcecard/SourceCardRules.java",
+      "line": 94,
+      "params": [
+        {
+          "name": "state",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "minutes",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "needEpisode",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "pickedNull",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "displayName",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "tagsJoined",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.sourcecard.SourceCardRules.sourceLine(String state, int minutes, boolean needEpisode, boolean pickedNull, String displayName, String tagsJoined)"
+    },
+    {
+      "name": "langName",
+      "file": "portables/source-card/com/guocheng/mediapocket/sourcecard/SourceCardRules.java",
+      "line": 109,
+      "params": [
+        {
+          "name": "code",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.sourcecard.SourceCardRules.langName(String code)"
+    },
+    {
+      "name": "audioLine",
+      "file": "portables/source-card/com/guocheng/mediapocket/sourcecard/SourceCardRules.java",
+      "line": 114,
+      "params": [
+        {
+          "name": "mpAudioLabel",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "pickedNull",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "pref",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "prefLabel",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "streamText",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "codec",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.sourcecard.SourceCardRules.audioLine(String mpAudioLabel, boolean pickedNull, String pref, String prefLabel, String streamText, String codec)"
+    },
+    {
+      "name": "subtitleLine",
+      "file": "portables/source-card/com/guocheng/mediapocket/sourcecard/SourceCardRules.java",
+      "line": 142,
+      "params": [
+        {
+          "name": "mpSubtitleLabel",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "pickedNull",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "streamText",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "subtitleCount",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "prefLabel",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.sourcecard.SourceCardRules.subtitleLine(String mpSubtitleLabel, boolean pickedNull, String streamText, int subtitleCount, String prefLabel)"
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "replaceAuto",
+      "file": "portables/source-card/com/guocheng/mediapocket/sourcecard/SourceCardRules.java",
+      "line": 64,
+      "reason": "takes or returns `Object`: values of any type"
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\ts",
+  "unit": "portables/torrent-startup/com/guocheng/mediapocket/torrentstartup/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "torrent-startup-rs",
+  "exports": [
+    {
+      "name": "requiredRate",
+      "file": "portables/torrent-startup/com/guocheng/mediapocket/torrentstartup/TorrentStartupRules.java",
+      "line": 11,
+      "params": [
+        {
+          "name": "fileBytes",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "minutes",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "long",
+      "prototype": "com.guocheng.mediapocket.torrentstartup.TorrentStartupRules.requiredRate(long fileBytes, int minutes)"
+    },
+    {
+      "name": "slow",
+      "file": "portables/torrent-startup/com/guocheng/mediapocket/torrentstartup/TorrentStartupRules.java",
+      "line": 15,
+      "params": [
+        {
+          "name": "rate",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "required",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.torrentstartup.TorrentStartupRules.slow(long rate, long required)"
+    },
+    {
+      "name": "switchSource",
+      "file": "portables/torrent-startup/com/guocheng/mediapocket/torrentstartup/TorrentStartupRules.java",
+      "line": 19,
+      "params": [
+        {
+          "name": "elapsed",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "timeoutSeconds",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "slowFor",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "rate",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "required",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "verified",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.torrentstartup.TorrentStartupRules.switchSource(long elapsed, int timeoutSeconds, long slowFor, long rate, long required, long verified)"
+    },
+    {
+      "name": "direct",
+      "file": "portables/torrent-startup/com/guocheng/mediapocket/torrentstartup/TorrentStartupRules.java",
+      "line": 30,
+      "params": [
+        {
+          "name": "hasInfoHash",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "url",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.torrentstartup.TorrentStartupRules.direct(boolean hasInfoHash, String url)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

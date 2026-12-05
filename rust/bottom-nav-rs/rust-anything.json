@@ -1,0 +1,1198 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\bn",
+  "unit": "portables/bottom-nav/com/guocheng/mediapocket/bottomnav/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "bottom-nav-rs",
+  "exports": [
+    {
+      "name": "iconStroke",
+      "file": "portables/bottom-nav/com/guocheng/mediapocket/bottomnav/BottomNavRules.java",
+      "line": 53,
+      "params": [
+        {
+          "name": "lit",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "float",
+      "prototype": "com.guocheng.mediapocket.bottomnav.BottomNavRules.iconStroke(float lit)"
+    },
+    {
+      "name": "indicator",
+      "file": "portables/bottom-nav/com/guocheng/mediapocket/bottomnav/BottomNavRules.java",
+      "line": 59,
+      "params": [
+        {
+          "name": "vertical",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "index",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "count",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "track",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "cross",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "pad",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "inset",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        }
+      ],
+      "returns": "number[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "float[]",
+      "prototype": "com.guocheng.mediapocket.bottomnav.BottomNavRules.indicator(boolean vertical, int index, int count, float track, float cross, float pad, float inset)"
+    },
+    {
+      "name": "lerp",
+      "file": "portables/bottom-nav/com/guocheng/mediapocket/bottomnav/BottomNavRules.java",
+      "line": 70,
+      "params": [
+        {
+          "name": "ax",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "ay",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "aw",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "ah",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "bx",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "by",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "bw",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "bh",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "t",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        }
+      ],
+      "returns": "number[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "float[]",
+      "prototype": "com.guocheng.mediapocket.bottomnav.BottomNavRules.lerp(float ax, float ay, float aw, float ah, float bx, float by, float bw, float bh, float t)"
+    },
+    {
+      "name": "markVisible",
+      "file": "portables/bottom-nav/com/guocheng/mediapocket/bottomnav/BottomNavRules.java",
+      "line": 78,
+      "params": [
+        {
+          "name": "w",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "h",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.bottomnav.BottomNavRules.markVisible(float w, float h)"
+    },
+    {
+      "name": "railRightDp",
+      "file": "portables/bottom-nav/com/guocheng/mediapocket/bottomnav/BottomNavRules.java",
+      "line": 82,
+      "params": [],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.bottomnav.BottomNavRules.railRightDp()"
+    },
+    {
+      "name": "contentScreenLeftDp",
+      "file": "portables/bottom-nav/com/guocheng/mediapocket/bottomnav/BottomNavRules.java",
+      "line": 86,
+      "params": [
+        {
+          "name": "rail",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "safeLeftDp",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.bottomnav.BottomNavRules.contentScreenLeftDp(boolean rail, int safeLeftDp)"
+    },
+    {
+      "name": "fullBleedLeftMargin",
+      "file": "portables/bottom-nav/com/guocheng/mediapocket/bottomnav/BottomNavRules.java",
+      "line": 90,
+      "params": [
+        {
+          "name": "paddingLeftPx",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "railRightPx",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "rail",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.bottomnav.BottomNavRules.fullBleedLeftMargin(int paddingLeftPx, int railRightPx, boolean rail)"
+    },
+    {
+      "name": "heroScreenLeft",
+      "file": "portables/bottom-nav/com/guocheng/mediapocket/bottomnav/BottomNavRules.java",
+      "line": 94,
+      "params": [
+        {
+          "name": "paddingLeftPx",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.bottomnav.BottomNavRules.heroScreenLeft(int paddingLeftPx)"
+    },
+    {
+      "name": "rowStartPadding",
+      "file": "portables/bottom-nav/com/guocheng/mediapocket/bottomnav/BottomNavRules.java",
+      "line": 98,
+      "params": [
+        {
+          "name": "scrollerScreenLeft",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "railRight",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "rail",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.bottomnav.BottomNavRules.rowStartPadding(int scrollerScreenLeft, int railRight, boolean rail)"
+    },
+    {
+      "name": "rowLeftMargin",
+      "file": "portables/bottom-nav/com/guocheng/mediapocket/bottomnav/BottomNavRules.java",
+      "line": 102,
+      "params": [
+        {
+          "name": "bodyPaddingLeft",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "scrollerScreenLeft",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.bottomnav.BottomNavRules.rowLeftMargin(int bodyPaddingLeft, int scrollerScreenLeft)"
+    },
+    {
+      "name": "rowLeftMarginFor",
+      "file": "portables/bottom-nav/com/guocheng/mediapocket/bottomnav/BottomNavRules.java",
+      "line": 106,
+      "params": [
+        {
+          "name": "rail",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "bodyPaddingLeft",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "scrollerScreenLeft",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.bottomnav.BottomNavRules.rowLeftMarginFor(boolean rail, int bodyPaddingLeft, int scrollerScreenLeft)"
+    },
+    {
+      "name": "rowStartPaddingFor",
+      "file": "portables/bottom-nav/com/guocheng/mediapocket/bottomnav/BottomNavRules.java",
+      "line": 110,
+      "params": [
+        {
+          "name": "rail",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "scrollerScreenLeft",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "railRight",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.bottomnav.BottomNavRules.rowStartPaddingFor(boolean rail, int scrollerScreenLeft, int railRight)"
+    },
+    {
+      "name": "rowRestScreenLeft",
+      "file": "portables/bottom-nav/com/guocheng/mediapocket/bottomnav/BottomNavRules.java",
+      "line": 114,
+      "params": [
+        {
+          "name": "scrollerScreenLeft",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "railRight",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "rail",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.bottomnav.BottomNavRules.rowRestScreenLeft(int scrollerScreenLeft, int railRight, boolean rail)"
+    },
+    {
+      "name": "railScrimAlpha",
+      "file": "portables/bottom-nav/com/guocheng/mediapocket/bottomnav/BottomNavRules.java",
+      "line": 118,
+      "params": [
+        {
+          "name": "day",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.bottomnav.BottomNavRules.railScrimAlpha(boolean day)"
+    },
+    {
+      "name": "railSurface",
+      "file": "portables/bottom-nav/com/guocheng/mediapocket/bottomnav/BottomNavRules.java",
+      "line": 122,
+      "params": [
+        {
+          "name": "day",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.bottomnav.BottomNavRules.railSurface(boolean day)"
+    },
+    {
+      "name": "composite",
+      "file": "portables/bottom-nav/com/guocheng/mediapocket/bottomnav/BottomNavRules.java",
+      "line": 126,
+      "params": [
+        {
+          "name": "fg",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "bg",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.bottomnav.BottomNavRules.composite(int fg, int bg)"
+    },
+    {
+      "name": "insideHit",
+      "file": "portables/bottom-nav/com/guocheng/mediapocket/bottomnav/BottomNavRules.java",
+      "line": 136,
+      "params": [
+        {
+          "name": "rail",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "x",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "y",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "viewW",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "viewH",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "minPx",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.bottomnav.BottomNavRules.insideHit(boolean rail, float x, float y, float viewW, float viewH, float minPx)"
+    },
+    {
+      "name": "useRail",
+      "file": "portables/bottom-nav/com/guocheng/mediapocket/bottomnav/BottomNavRules.java",
+      "line": 145,
+      "params": [
+        {
+          "name": "windowWidthDp",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "windowHeightDp",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "smallestWidthDp",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.bottomnav.BottomNavRules.useRail(int windowWidthDp, int windowHeightDp, int smallestWidthDp)"
+    },
+    {
+      "name": "keptIndex",
+      "file": "portables/bottom-nav/com/guocheng/mediapocket/bottomnav/BottomNavRules.java",
+      "line": 152,
+      "params": [
+        {
+          "name": "index",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "count",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.bottomnav.BottomNavRules.keptIndex(int index, int count)"
+    },
+    {
+      "name": "labelVisible",
+      "file": "portables/bottom-nav/com/guocheng/mediapocket/bottomnav/BottomNavRules.java",
+      "line": 158,
+      "params": [
+        {
+          "name": "rail",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "selected",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.bottomnav.BottomNavRules.labelVisible(boolean rail, boolean selected)"
+    },
+    {
+      "name": "labelSp",
+      "file": "portables/bottom-nav/com/guocheng/mediapocket/bottomnav/BottomNavRules.java",
+      "line": 162,
+      "params": [
+        {
+          "name": "rail",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.bottomnav.BottomNavRules.labelSp(boolean rail)"
+    },
+    {
+      "name": "contentLeftDp",
+      "file": "portables/bottom-nav/com/guocheng/mediapocket/bottomnav/BottomNavRules.java",
+      "line": 166,
+      "params": [
+        {
+          "name": "railVisible",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.bottomnav.BottomNavRules.contentLeftDp(boolean railVisible)"
+    },
+    {
+      "name": "contentBottomDp",
+      "file": "portables/bottom-nav/com/guocheng/mediapocket/bottomnav/BottomNavRules.java",
+      "line": 170,
+      "params": [
+        {
+          "name": "railVisible",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "detail",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "keyboard",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.bottomnav.BottomNavRules.contentBottomDp(boolean railVisible, boolean detail, boolean keyboard)"
+    },
+    {
+      "name": "bottomObstacle",
+      "file": "portables/bottom-nav/com/guocheng/mediapocket/bottomnav/BottomNavRules.java",
+      "line": 176,
+      "params": [
+        {
+          "name": "barBottom",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "imeBottom",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.bottomnav.BottomNavRules.bottomObstacle(int barBottom, int imeBottom)"
+    },
+    {
+      "name": "pillBottomMarginDp",
+      "file": "portables/bottom-nav/com/guocheng/mediapocket/bottomnav/BottomNavRules.java",
+      "line": 180,
+      "params": [
+        {
+          "name": "safeBottomDp",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.bottomnav.BottomNavRules.pillBottomMarginDp(int safeBottomDp)"
+    },
+    {
+      "name": "railLeftDp",
+      "file": "portables/bottom-nav/com/guocheng/mediapocket/bottomnav/BottomNavRules.java",
+      "line": 184,
+      "params": [
+        {
+          "name": "safeLeftDp",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.bottomnav.BottomNavRules.railLeftDp(int safeLeftDp)"
+    },
+    {
+      "name": "railTop",
+      "file": "portables/bottom-nav/com/guocheng/mediapocket/bottomnav/BottomNavRules.java",
+      "line": 188,
+      "params": [
+        {
+          "name": "parentHeight",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "railHeight",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "safeTop",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "safeBottom",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.bottomnav.BottomNavRules.railTop(int parentHeight, int railHeight, int safeTop, int safeBottom)"
+    },
+    {
+      "name": "pillItemMinDp",
+      "file": "portables/bottom-nav/com/guocheng/mediapocket/bottomnav/BottomNavRules.java",
+      "line": 194,
+      "params": [],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.bottomnav.BottomNavRules.pillItemMinDp()"
+    },
+    {
+      "name": "railItemWidthDp",
+      "file": "portables/bottom-nav/com/guocheng/mediapocket/bottomnav/BottomNavRules.java",
+      "line": 198,
+      "params": [],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.bottomnav.BottomNavRules.railItemWidthDp()"
+    },
+    {
+      "name": "railItemMinDp",
+      "file": "portables/bottom-nav/com/guocheng/mediapocket/bottomnav/BottomNavRules.java",
+      "line": 202,
+      "params": [],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.bottomnav.BottomNavRules.railItemMinDp()"
+    },
+    {
+      "name": "page",
+      "file": "portables/bottom-nav/com/guocheng/mediapocket/bottomnav/BottomNavRules.java",
+      "line": 206,
+      "params": [
+        {
+          "name": "day",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.bottomnav.BottomNavRules.page(boolean day)"
+    },
+    {
+      "name": "surface",
+      "file": "portables/bottom-nav/com/guocheng/mediapocket/bottomnav/BottomNavRules.java",
+      "line": 210,
+      "params": [
+        {
+          "name": "day",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.bottomnav.BottomNavRules.surface(boolean day)"
+    },
+    {
+      "name": "mark",
+      "file": "portables/bottom-nav/com/guocheng/mediapocket/bottomnav/BottomNavRules.java",
+      "line": 214,
+      "params": [
+        {
+          "name": "day",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.bottomnav.BottomNavRules.mark(boolean day)"
+    },
+    {
+      "name": "markEdge",
+      "file": "portables/bottom-nav/com/guocheng/mediapocket/bottomnav/BottomNavRules.java",
+      "line": 218,
+      "params": [
+        {
+          "name": "day",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.bottomnav.BottomNavRules.markEdge(boolean day)"
+    },
+    {
+      "name": "ink",
+      "file": "portables/bottom-nav/com/guocheng/mediapocket/bottomnav/BottomNavRules.java",
+      "line": 222,
+      "params": [
+        {
+          "name": "day",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.bottomnav.BottomNavRules.ink(boolean day)"
+    },
+    {
+      "name": "muted",
+      "file": "portables/bottom-nav/com/guocheng/mediapocket/bottomnav/BottomNavRules.java",
+      "line": 226,
+      "params": [
+        {
+          "name": "day",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.bottomnav.BottomNavRules.muted(boolean day)"
+    },
+    {
+      "name": "edge",
+      "file": "portables/bottom-nav/com/guocheng/mediapocket/bottomnav/BottomNavRules.java",
+      "line": 230,
+      "params": [
+        {
+          "name": "day",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.bottomnav.BottomNavRules.edge(boolean day)"
+    },
+    {
+      "name": "focus",
+      "file": "portables/bottom-nav/com/guocheng/mediapocket/bottomnav/BottomNavRules.java",
+      "line": 234,
+      "params": [
+        {
+          "name": "day",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.bottomnav.BottomNavRules.focus(boolean day)"
+    },
+    {
+      "name": "shadow",
+      "file": "portables/bottom-nav/com/guocheng/mediapocket/bottomnav/BottomNavRules.java",
+      "line": 238,
+      "params": [
+        {
+          "name": "day",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.bottomnav.BottomNavRules.shadow(boolean day)"
+    },
+    {
+      "name": "drawsTvFocusRing",
+      "file": "portables/bottom-nav/com/guocheng/mediapocket/bottomnav/BottomNavRules.java",
+      "line": 242,
+      "params": [
+        {
+          "name": "touchMode",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "textField",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "width",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "insideHomeNav",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.bottomnav.BottomNavRules.drawsTvFocusRing(boolean touchMode, boolean textField, int width, boolean insideHomeNav)"
+    },
+    {
+      "name": "motionEnabled",
+      "file": "portables/bottom-nav/com/guocheng/mediapocket/bottomnav/BottomNavRules.java",
+      "line": 247,
+      "params": [
+        {
+          "name": "animatorScale",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "transitionScale",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "windowScale",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.bottomnav.BottomNavRules.motionEnabled(float animatorScale, float transitionScale, float windowScale)"
+    },
+    {
+      "name": "slideMs",
+      "file": "portables/bottom-nav/com/guocheng/mediapocket/bottomnav/BottomNavRules.java",
+      "line": 252,
+      "params": [
+        {
+          "name": "motion",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.bottomnav.BottomNavRules.slideMs(boolean motion)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

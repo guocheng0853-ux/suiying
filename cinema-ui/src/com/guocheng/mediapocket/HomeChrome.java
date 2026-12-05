@@ -141,14 +141,14 @@ final class HomeChrome {
   });
   return wrap;
  }
- /** 给普通海报加角标（评分或集数）。 */
+ /** 给普通海报加角标（评分或集数）。影院精修：统一低调胶囊，不抢封面。 */
  void decorateBadge(FrameLayout frame,JSONObject meta){
   String badge=HomeRules.badge(meta);if(badge.isEmpty())return;
   // 避免重复叠加
   for(int i=0;i<frame.getChildCount();i++)if(frame.getChildAt(i) instanceof TextView && "badge".equals(frame.getChildAt(i).getTag()))return;
-  TextView t=a.text(badge,10,0xffffffff);t.setTag("badge");t.setPadding(dp(5),dp(3),dp(5),dp(3));
-  t.setBackground(round(badge.startsWith("★")?0xd0173b4b:0xd03a7ca8,badge.startsWith("★")?6:10));
-  FrameLayout.LayoutParams p=new FrameLayout.LayoutParams(-2,-2,Gravity.TOP|Gravity.RIGHT);p.setMargins(0,dp(6),dp(6),0);frame.addView(t,p);
+  TextView t=a.text(badge,9,0xe6ffffff);t.setTag("badge");t.setPadding(dp(4),dp(2),dp(4),dp(2));
+  t.setBackground(round(0xb0141418,8));
+  FrameLayout.LayoutParams p=new FrameLayout.LayoutParams(-2,-2,Gravity.TOP|Gravity.RIGHT);p.setMargins(0,dp(5),dp(5),0);frame.addView(t,p);
  }
  /** 绑定 Hero 文案。影视仓只留标题，有简介才显示简介。 */
  void bindHeroText(JSONObject m){

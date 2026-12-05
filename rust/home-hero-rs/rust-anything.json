@@ -1,0 +1,388 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\hh",
+  "unit": "portables/home-hero/com/guocheng/mediapocket/homehero/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "home-hero-rs",
+  "exports": [
+    {
+      "name": "underlap",
+      "file": "portables/home-hero/com/guocheng/mediapocket/homehero/HomeHeroRules.java",
+      "line": 10,
+      "params": [
+        {
+          "name": "heroHeight",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.homehero.HomeHeroRules.underlap(int heroHeight)"
+    },
+    {
+      "name": "captionFadeEnd",
+      "file": "portables/home-hero/com/guocheng/mediapocket/homehero/HomeHeroRules.java",
+      "line": 14,
+      "params": [
+        {
+          "name": "height",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "captionTop",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.homehero.HomeHeroRules.captionFadeEnd(int height, int captionTop)"
+    },
+    {
+      "name": "posterWidth",
+      "file": "portables/home-hero/com/guocheng/mediapocket/homehero/HomeHeroRules.java",
+      "line": 18,
+      "params": [
+        {
+          "name": "screenWidth",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.homehero.HomeHeroRules.posterWidth(int screenWidth)"
+    },
+    {
+      "name": "posterHeight",
+      "file": "portables/home-hero/com/guocheng/mediapocket/homehero/HomeHeroRules.java",
+      "line": 23,
+      "params": [
+        {
+          "name": "posterWidth",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.homehero.HomeHeroRules.posterHeight(int posterWidth)"
+    },
+    {
+      "name": "blendStops",
+      "file": "portables/home-hero/com/guocheng/mediapocket/homehero/HomeHeroRules.java",
+      "line": 27,
+      "params": [
+        {
+          "name": "pageColor",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "strongScrim",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int[]",
+      "prototype": "com.guocheng.mediapocket.homehero.HomeHeroRules.blendStops(int pageColor, boolean strongScrim)"
+    },
+    {
+      "name": "fadeMask",
+      "file": "portables/home-hero/com/guocheng/mediapocket/homehero/HomeHeroRules.java",
+      "line": 39,
+      "params": [],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int[]",
+      "prototype": "com.guocheng.mediapocket.homehero.HomeHeroRules.fadeMask()"
+    },
+    {
+      "name": "fadeMaskPositions",
+      "file": "portables/home-hero/com/guocheng/mediapocket/homehero/HomeHeroRules.java",
+      "line": 43,
+      "params": [],
+      "returns": "number[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "float[]",
+      "prototype": "com.guocheng.mediapocket.homehero.HomeHeroRules.fadeMaskPositions()"
+    },
+    {
+      "name": "ink",
+      "file": "portables/home-hero/com/guocheng/mediapocket/homehero/HomeHeroRules.java",
+      "line": 47,
+      "params": [
+        {
+          "name": "alpha",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "rgb",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.homehero.HomeHeroRules.ink(int alpha, int rgb)"
+    },
+    {
+      "name": "alpha",
+      "file": "portables/home-hero/com/guocheng/mediapocket/homehero/HomeHeroRules.java",
+      "line": 51,
+      "params": [
+        {
+          "name": "color",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.homehero.HomeHeroRules.alpha(int color)"
+    },
+    {
+      "name": "channel",
+      "file": "portables/home-hero/com/guocheng/mediapocket/homehero/HomeHeroRules.java",
+      "line": 55,
+      "params": [
+        {
+          "name": "color",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "shift",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.homehero.HomeHeroRules.channel(int color, int shift)"
+    },
+    {
+      "name": "sampleAlpha",
+      "file": "portables/home-hero/com/guocheng/mediapocket/homehero/HomeHeroRules.java",
+      "line": 59,
+      "params": [
+        {
+          "name": "colors",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "int[]"
+        },
+        {
+          "name": "positions",
+          "ts_type": "number[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "float[]"
+        },
+        {
+          "name": "t",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.homehero.HomeHeroRules.sampleAlpha(int[] colors, float[] positions, float t)"
+    },
+    {
+      "name": "over",
+      "file": "portables/home-hero/com/guocheng/mediapocket/homehero/HomeHeroRules.java",
+      "line": 77,
+      "params": [
+        {
+          "name": "src",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "dst",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.homehero.HomeHeroRules.over(int src, int dst)"
+    },
+    {
+      "name": "portraitHero",
+      "file": "portables/home-hero/com/guocheng/mediapocket/homehero/HomeHeroRules.java",
+      "line": 89,
+      "params": [
+        {
+          "name": "hasFusionSite",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "poster",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "bg",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.homehero.HomeHeroRules.portraitHero(boolean hasFusionSite, String poster, String bg)"
+    },
+    {
+      "name": "backdropOf",
+      "file": "portables/home-hero/com/guocheng/mediapocket/homehero/HomeHeroRules.java",
+      "line": 96,
+      "params": [
+        {
+          "name": "bg",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "poster",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.homehero.HomeHeroRules.backdropOf(String bg, String poster)"
+    },
+    {
+      "name": "posterOf",
+      "file": "portables/home-hero/com/guocheng/mediapocket/homehero/HomeHeroRules.java",
+      "line": 102,
+      "params": [
+        {
+          "name": "poster",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "bg",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.homehero.HomeHeroRules.posterOf(String poster, String bg)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

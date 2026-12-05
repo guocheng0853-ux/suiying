@@ -1,0 +1,348 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\hm",
+  "unit": "portables/home-motion/com/guocheng/mediapocket/homemotion/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "home-motion-rs",
+  "exports": [
+    {
+      "name": "scrimAlpha",
+      "file": "portables/home-motion/com/guocheng/mediapocket/homemotion/HomeMotionRules.java",
+      "line": 19,
+      "params": [
+        {
+          "name": "scrollY",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "heroHeight",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "barHeight",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "float",
+      "prototype": "com.guocheng.mediapocket.homemotion.HomeMotionRules.scrimAlpha(int scrollY, int heroHeight, int barHeight)"
+    },
+    {
+      "name": "gradientAlpha",
+      "file": "portables/home-motion/com/guocheng/mediapocket/homemotion/HomeMotionRules.java",
+      "line": 29,
+      "params": [
+        {
+          "name": "scrim",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "float",
+      "prototype": "com.guocheng.mediapocket.homemotion.HomeMotionRules.gradientAlpha(float scrim)"
+    },
+    {
+      "name": "imageCounterShift",
+      "file": "portables/home-motion/com/guocheng/mediapocket/homemotion/HomeMotionRules.java",
+      "line": 34,
+      "params": [
+        {
+          "name": "pageOffset",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "float",
+      "prototype": "com.guocheng.mediapocket.homemotion.HomeMotionRules.imageCounterShift(float pageOffset)"
+    },
+    {
+      "name": "outgoingText",
+      "file": "portables/home-motion/com/guocheng/mediapocket/homemotion/HomeMotionRules.java",
+      "line": 39,
+      "params": [
+        {
+          "name": "offset",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "float",
+      "prototype": "com.guocheng.mediapocket.homemotion.HomeMotionRules.outgoingText(float offset)"
+    },
+    {
+      "name": "incomingText",
+      "file": "portables/home-motion/com/guocheng/mediapocket/homemotion/HomeMotionRules.java",
+      "line": 43,
+      "params": [
+        {
+          "name": "offset",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "width",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "float",
+      "prototype": "com.guocheng.mediapocket.homemotion.HomeMotionRules.incomingText(float offset, int width)"
+    },
+    {
+      "name": "rubberBand",
+      "file": "portables/home-motion/com/guocheng/mediapocket/homemotion/HomeMotionRules.java",
+      "line": 51,
+      "params": [
+        {
+          "name": "drag",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "width",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "float",
+      "prototype": "com.guocheng.mediapocket.homemotion.HomeMotionRules.rubberBand(float drag, int width)"
+    },
+    {
+      "name": "overshootTension",
+      "file": "portables/home-motion/com/guocheng/mediapocket/homemotion/HomeMotionRules.java",
+      "line": 58,
+      "params": [
+        {
+          "name": "velocity",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "minVelocity",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "float",
+      "prototype": "com.guocheng.mediapocket.homemotion.HomeMotionRules.overshootTension(float velocity, int minVelocity)"
+    },
+    {
+      "name": "overshoot",
+      "file": "portables/home-motion/com/guocheng/mediapocket/homemotion/HomeMotionRules.java",
+      "line": 66,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "target",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "direction",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "hasPrevious",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "hasNext",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "float",
+      "prototype": "com.guocheng.mediapocket.homemotion.HomeMotionRules.overshoot(float value, float target, int direction, boolean hasPrevious, boolean hasNext)"
+    },
+    {
+      "name": "absorb",
+      "file": "portables/home-motion/com/guocheng/mediapocket/homemotion/HomeMotionRules.java",
+      "line": 75,
+      "params": [
+        {
+          "name": "over",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "width",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "float",
+      "prototype": "com.guocheng.mediapocket.homemotion.HomeMotionRules.absorb(float over, int width)"
+    },
+    {
+      "name": "pageScale",
+      "file": "portables/home-motion/com/guocheng/mediapocket/homemotion/HomeMotionRules.java",
+      "line": 84,
+      "params": [
+        {
+          "name": "pageOffset",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "bounce",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "width",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "float",
+      "prototype": "com.guocheng.mediapocket.homemotion.HomeMotionRules.pageScale(float pageOffset, float bounce, int width)"
+    },
+    {
+      "name": "dimAlpha",
+      "file": "portables/home-motion/com/guocheng/mediapocket/homemotion/HomeMotionRules.java",
+      "line": 91,
+      "params": [
+        {
+          "name": "progress",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.homemotion.HomeMotionRules.dimAlpha(float progress)"
+    },
+    {
+      "name": "menuScale",
+      "file": "portables/home-motion/com/guocheng/mediapocket/homemotion/HomeMotionRules.java",
+      "line": 95,
+      "params": [
+        {
+          "name": "progress",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "float",
+      "prototype": "com.guocheng.mediapocket.homemotion.HomeMotionRules.menuScale(float progress)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

@@ -1,0 +1,990 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\oq",
+  "unit": "portables/offline-queue/com/guocheng/mediapocket/offlinequeue/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "offlinequeue-rs",
+  "exports": [
+    {
+      "name": "duplicate",
+      "file": "portables/offline-queue/com/guocheng/mediapocket/offlinequeue/OfflineQueueRules.java",
+      "line": 26,
+      "params": [
+        {
+          "name": "status",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.duplicate(String status)"
+    },
+    {
+      "name": "embyKey",
+      "file": "portables/offline-queue/com/guocheng/mediapocket/offlinequeue/OfflineQueueRules.java",
+      "line": 41,
+      "params": [
+        {
+          "name": "server",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "item",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.embyKey(String server, String item)"
+    },
+    {
+      "name": "fusionKey",
+      "file": "portables/offline-queue/com/guocheng/mediapocket/offlinequeue/OfflineQueueRules.java",
+      "line": 45,
+      "params": [
+        {
+          "name": "config",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "site",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "flag",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "value",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.fusionKey(String config, String site, String flag, String value)"
+    },
+    {
+      "name": "urlKey",
+      "file": "portables/offline-queue/com/guocheng/mediapocket/offlinequeue/OfflineQueueRules.java",
+      "line": 49,
+      "params": [
+        {
+          "name": "url",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.urlKey(String url)"
+    },
+    {
+      "name": "keyOf",
+      "file": "portables/offline-queue/com/guocheng/mediapocket/offlinequeue/OfflineQueueRules.java",
+      "line": 53,
+      "params": [
+        {
+          "name": "kind",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "server",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "item",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "config",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "site",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "flag",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "value",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "url",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.keyOf(String kind, String server, String item, String config, String site, String flag, String value, String url)"
+    },
+    {
+      "name": "rank",
+      "file": "portables/offline-queue/com/guocheng/mediapocket/offlinequeue/OfflineQueueRules.java",
+      "line": 63,
+      "params": [
+        {
+          "name": "status",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.rank(String status)"
+    },
+    {
+      "name": "plan",
+      "file": "portables/offline-queue/com/guocheng/mediapocket/offlinequeue/OfflineQueueRules.java",
+      "line": 71,
+      "params": [
+        {
+          "name": "keys",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "names",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "urls",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "transcodeOnly",
+          "ts_type": "boolean[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean[]"
+        },
+        {
+          "name": "existingKeys",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "existingStatus",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String[]",
+      "prototype": "com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.plan(String[] keys, String[] names, String[] urls, boolean[] transcodeOnly, String[] existingKeys, String[] existingStatus)"
+    },
+    {
+      "name": "earlyRefuse",
+      "file": "portables/offline-queue/com/guocheng/mediapocket/offlinequeue/OfflineQueueRules.java",
+      "line": 126,
+      "params": [
+        {
+          "name": "raw",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.earlyRefuse(String raw)"
+    },
+    {
+      "name": "playerBlock",
+      "file": "portables/offline-queue/com/guocheng/mediapocket/offlinequeue/OfflineQueueRules.java",
+      "line": 136,
+      "params": [
+        {
+          "name": "url",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "infoHash",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "emby",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "knowDirect",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "direct",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "refetch",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.playerBlock(String url, boolean infoHash, boolean emby, boolean knowDirect, boolean direct, boolean refetch)"
+    },
+    {
+      "name": "loopback",
+      "file": "portables/offline-queue/com/guocheng/mediapocket/offlinequeue/OfflineQueueRules.java",
+      "line": 146,
+      "params": [
+        {
+          "name": "url",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.loopback(String url)"
+    },
+    {
+      "name": "dialogBlock",
+      "file": "portables/offline-queue/com/guocheng/mediapocket/offlinequeue/OfflineQueueRules.java",
+      "line": 155,
+      "params": [
+        {
+          "name": "status",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "earlyUrl",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "transcodeOnly",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.dialogBlock(String status, String earlyUrl, boolean transcodeOnly)"
+    },
+    {
+      "name": "accept",
+      "file": "portables/offline-queue/com/guocheng/mediapocket/offlinequeue/OfflineQueueRules.java",
+      "line": 162,
+      "params": [
+        {
+          "name": "cancelled",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "skip",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.accept(boolean cancelled, String skip)"
+    },
+    {
+      "name": "allowed",
+      "file": "portables/offline-queue/com/guocheng/mediapocket/offlinequeue/OfflineQueueRules.java",
+      "line": 167,
+      "params": [
+        {
+          "name": "block",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "indexes",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "int[]"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int[]",
+      "prototype": "com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.allowed(String[] block, int[] indexes)"
+    },
+    {
+      "name": "selectable",
+      "file": "portables/offline-queue/com/guocheng/mediapocket/offlinequeue/OfflineQueueRules.java",
+      "line": 177,
+      "params": [
+        {
+          "name": "block",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "i",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.selectable(String[] block, int i)"
+    },
+    {
+      "name": "scopeEnqueue",
+      "file": "portables/offline-queue/com/guocheng/mediapocket/offlinequeue/OfflineQueueRules.java",
+      "line": 181,
+      "params": [
+        {
+          "name": "block",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "indexes",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "int[]"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int[]",
+      "prototype": "com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.scopeEnqueue(String[] block, int[] indexes)"
+    },
+    {
+      "name": "scopeSkips",
+      "file": "portables/offline-queue/com/guocheng/mediapocket/offlinequeue/OfflineQueueRules.java",
+      "line": 190,
+      "params": [
+        {
+          "name": "block",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "indexes",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "int[]"
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String[]",
+      "prototype": "com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.scopeSkips(String[] block, int[] indexes)"
+    },
+    {
+      "name": "requestNotifyNow",
+      "file": "portables/offline-queue/com/guocheng/mediapocket/offlinequeue/OfflineQueueRules.java",
+      "line": 199,
+      "params": [
+        {
+          "name": "player",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.requestNotifyNow(boolean player)"
+    },
+    {
+      "name": "deferNotify",
+      "file": "portables/offline-queue/com/guocheng/mediapocket/offlinequeue/OfflineQueueRules.java",
+      "line": 203,
+      "params": [
+        {
+          "name": "player",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "asked",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "granted",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.deferNotify(boolean player, boolean asked, boolean granted)"
+    },
+    {
+      "name": "requestNotifyOnResume",
+      "file": "portables/offline-queue/com/guocheng/mediapocket/offlinequeue/OfflineQueueRules.java",
+      "line": 207,
+      "params": [
+        {
+          "name": "player",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "deferred",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "asked",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "granted",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.requestNotifyOnResume(boolean player, boolean deferred, boolean asked, boolean granted)"
+    },
+    {
+      "name": "redact",
+      "file": "portables/offline-queue/com/guocheng/mediapocket/offlinequeue/OfflineQueueRules.java",
+      "line": 212,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.redact(String text)"
+    },
+    {
+      "name": "findProtocol",
+      "file": "portables/offline-queue/com/guocheng/mediapocket/offlinequeue/OfflineQueueRules.java",
+      "line": 230,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "from",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.findProtocol(String text, int from)"
+    },
+    {
+      "name": "scanUrl",
+      "file": "portables/offline-queue/com/guocheng/mediapocket/offlinequeue/OfflineQueueRules.java",
+      "line": 241,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "at",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.scanUrl(String text, int at)"
+    },
+    {
+      "name": "redactMagnets",
+      "file": "portables/offline-queue/com/guocheng/mediapocket/offlinequeue/OfflineQueueRules.java",
+      "line": 248,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.redactMagnets(String text)"
+    },
+    {
+      "name": "indexOfIgnore",
+      "file": "portables/offline-queue/com/guocheng/mediapocket/offlinequeue/OfflineQueueRules.java",
+      "line": 273,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "key",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "from",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.indexOfIgnore(String text, String key, int from)"
+    },
+    {
+      "name": "region",
+      "file": "portables/offline-queue/com/guocheng/mediapocket/offlinequeue/OfflineQueueRules.java",
+      "line": 279,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "i",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "p",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.region(String text, int i, String p)"
+    },
+    {
+      "name": "hostOf",
+      "file": "portables/offline-queue/com/guocheng/mediapocket/offlinequeue/OfflineQueueRules.java",
+      "line": 321,
+      "params": [
+        {
+          "name": "url",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.hostOf(String url)"
+    },
+    {
+      "name": "summary",
+      "file": "portables/offline-queue/com/guocheng/mediapocket/offlinequeue/OfflineQueueRules.java",
+      "line": 330,
+      "params": [
+        {
+          "name": "enqueued",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "skipReasons",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.summary(int enqueued, String[] skipReasons)"
+    },
+    {
+      "name": "tail",
+      "file": "portables/offline-queue/com/guocheng/mediapocket/offlinequeue/OfflineQueueRules.java",
+      "line": 350,
+      "params": [
+        {
+          "name": "current",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "size",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int[]",
+      "prototype": "com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.tail(int current, int size)"
+    },
+    {
+      "name": "resumeIndex",
+      "file": "portables/offline-queue/com/guocheng/mediapocket/offlinequeue/OfflineQueueRules.java",
+      "line": 358,
+      "params": [
+        {
+          "name": "ids",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "played",
+          "ts_type": "boolean[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean[]"
+        },
+        {
+          "name": "started",
+          "ts_type": "boolean[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean[]"
+        },
+        {
+          "name": "preferred",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.resumeIndex(String[] ids, boolean[] played, boolean[] started, String preferred)"
+    },
+    {
+      "name": "lastTrue",
+      "file": "portables/offline-queue/com/guocheng/mediapocket/offlinequeue/OfflineQueueRules.java",
+      "line": 370,
+      "params": [
+        {
+          "name": "flags",
+          "ts_type": "boolean[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean[]"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.lastTrue(boolean[] flags)"
+    },
+    {
+      "name": "nz",
+      "file": "portables/offline-queue/com/guocheng/mediapocket/offlinequeue/OfflineQueueRules.java",
+      "line": 377,
+      "params": [
+        {
+          "name": "s",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.nz(String s)"
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "asciiWord",
+      "file": "portables/offline-queue/com/guocheng/mediapocket/offlinequeue/OfflineQueueRules.java",
+      "line": 283,
+      "reason": "uses `char`, a UTF-16 code unit"
+    },
+    {
+      "name": "urlTrail",
+      "file": "portables/offline-queue/com/guocheng/mediapocket/offlinequeue/OfflineQueueRules.java",
+      "line": 287,
+      "reason": "uses `char`, a UTF-16 code unit"
+    },
+    {
+      "name": "urlStop",
+      "file": "portables/offline-queue/com/guocheng/mediapocket/offlinequeue/OfflineQueueRules.java",
+      "line": 291,
+      "reason": "uses `char`, a UTF-16 code unit"
+    }
+  ]
+}

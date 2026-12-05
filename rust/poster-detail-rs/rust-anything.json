@@ -1,0 +1,859 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\pd",
+  "unit": "portables/poster-detail/com/guocheng/mediapocket/posterdetail/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "poster-detail-rs",
+  "exports": [
+    {
+      "name": "wide",
+      "file": "portables/poster-detail/com/guocheng/mediapocket/posterdetail/PosterDetailRules.java",
+      "line": 16,
+      "params": [
+        {
+          "name": "widthDp",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.posterdetail.PosterDetailRules.wide(int widthDp)"
+    },
+    {
+      "name": "infoColumn",
+      "file": "portables/poster-detail/com/guocheng/mediapocket/posterdetail/PosterDetailRules.java",
+      "line": 20,
+      "params": [
+        {
+          "name": "widthPx",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "density",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.posterdetail.PosterDetailRules.infoColumn(int widthPx, float density)"
+    },
+    {
+      "name": "spacerFraction",
+      "file": "portables/poster-detail/com/guocheng/mediapocket/posterdetail/PosterDetailRules.java",
+      "line": 29,
+      "params": [
+        {
+          "name": "widthDp",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "heightDp",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "float",
+      "prototype": "com.guocheng.mediapocket.posterdetail.PosterDetailRules.spacerFraction(int widthDp, int heightDp)"
+    },
+    {
+      "name": "spacer",
+      "file": "portables/poster-detail/com/guocheng/mediapocket/posterdetail/PosterDetailRules.java",
+      "line": 35,
+      "params": [
+        {
+          "name": "screenPx",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "headerPx",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "widthPx",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "density",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.posterdetail.PosterDetailRules.spacer(int screenPx, int headerPx, int widthPx, float density)"
+    },
+    {
+      "name": "fusionSpacer",
+      "file": "portables/poster-detail/com/guocheng/mediapocket/posterdetail/PosterDetailRules.java",
+      "line": 44,
+      "params": [
+        {
+          "name": "heightPx",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "headerPx",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "widthPx",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "density",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.posterdetail.PosterDetailRules.fusionSpacer(int heightPx, int headerPx, int widthPx, float density)"
+    },
+    {
+      "name": "episodes",
+      "file": "portables/poster-detail/com/guocheng/mediapocket/posterdetail/PosterDetailRules.java",
+      "line": 52,
+      "params": [
+        {
+          "name": "type",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "id",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "seriesId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "seasonId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String[]",
+      "prototype": "com.guocheng.mediapocket.posterdetail.PosterDetailRules.episodes(String type, String id, String seriesId, String seasonId)"
+    },
+    {
+      "name": "detailPage",
+      "file": "portables/poster-detail/com/guocheng/mediapocket/posterdetail/PosterDetailRules.java",
+      "line": 64,
+      "params": [
+        {
+          "name": "openedEpisode",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "seriesItemOk",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "seasonsOk",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "episodeCount",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "focusAt",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.posterdetail.PosterDetailRules.detailPage(boolean openedEpisode, boolean seriesItemOk, boolean seasonsOk, int episodeCount, int focusAt)"
+    },
+    {
+      "name": "join",
+      "file": "portables/poster-detail/com/guocheng/mediapocket/posterdetail/PosterDetailRules.java",
+      "line": 75,
+      "params": [
+        {
+          "name": "sep",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "parts",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.posterdetail.PosterDetailRules.join(String sep, String[] parts)"
+    },
+    {
+      "name": "duration",
+      "file": "portables/poster-detail/com/guocheng/mediapocket/posterdetail/PosterDetailRules.java",
+      "line": 88,
+      "params": [
+        {
+          "name": "ticks",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.posterdetail.PosterDetailRules.duration(long ticks)"
+    },
+    {
+      "name": "day",
+      "file": "portables/poster-detail/com/guocheng/mediapocket/posterdetail/PosterDetailRules.java",
+      "line": 104,
+      "params": [
+        {
+          "name": "raw",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.posterdetail.PosterDetailRules.day(String raw)"
+    },
+    {
+      "name": "episodeMeta",
+      "file": "portables/poster-detail/com/guocheng/mediapocket/posterdetail/PosterDetailRules.java",
+      "line": 112,
+      "params": [
+        {
+          "name": "season",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "episode",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "date",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "duration",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.posterdetail.PosterDetailRules.episodeMeta(int season, int episode, String name, String date, String duration)"
+    },
+    {
+      "name": "episodeTitle",
+      "file": "portables/poster-detail/com/guocheng/mediapocket/posterdetail/PosterDetailRules.java",
+      "line": 123,
+      "params": [
+        {
+          "name": "name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "episode",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.posterdetail.PosterDetailRules.episodeTitle(String name, int episode)"
+    },
+    {
+      "name": "fusionEpisodeNumber",
+      "file": "portables/poster-detail/com/guocheng/mediapocket/posterdetail/PosterDetailRules.java",
+      "line": 137,
+      "params": [
+        {
+          "name": "name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.posterdetail.PosterDetailRules.fusionEpisodeNumber(String name)"
+    },
+    {
+      "name": "positive",
+      "file": "portables/poster-detail/com/guocheng/mediapocket/posterdetail/PosterDetailRules.java",
+      "line": 153,
+      "params": [
+        {
+          "name": "n",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.posterdetail.PosterDetailRules.positive(String n)"
+    },
+    {
+      "name": "fusionJump",
+      "file": "portables/poster-detail/com/guocheng/mediapocket/posterdetail/PosterDetailRules.java",
+      "line": 162,
+      "params": [
+        {
+          "name": "names",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "episode",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.posterdetail.PosterDetailRules.fusionJump(String[] names, int episode)"
+    },
+    {
+      "name": "fusionStill",
+      "file": "portables/poster-detail/com/guocheng/mediapocket/posterdetail/PosterDetailRules.java",
+      "line": 169,
+      "params": [
+        {
+          "name": "name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "playUrl",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "vodPic",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.posterdetail.PosterDetailRules.fusionStill(String name, String playUrl, String vodPic)"
+    },
+    {
+      "name": "isImageUrl",
+      "file": "portables/poster-detail/com/guocheng/mediapocket/posterdetail/PosterDetailRules.java",
+      "line": 176,
+      "params": [
+        {
+          "name": "raw",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.posterdetail.PosterDetailRules.isImageUrl(String raw)"
+    },
+    {
+      "name": "imageIn",
+      "file": "portables/poster-detail/com/guocheng/mediapocket/posterdetail/PosterDetailRules.java",
+      "line": 190,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.posterdetail.PosterDetailRules.imageIn(String text)"
+    },
+    {
+      "name": "tileLabel",
+      "file": "portables/poster-detail/com/guocheng/mediapocket/posterdetail/PosterDetailRules.java",
+      "line": 198,
+      "params": [
+        {
+          "name": "index",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.posterdetail.PosterDetailRules.tileLabel(int index, String name)"
+    },
+    {
+      "name": "watchedMs",
+      "file": "portables/poster-detail/com/guocheng/mediapocket/posterdetail/PosterDetailRules.java",
+      "line": 203,
+      "params": [
+        {
+          "name": "pos",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "dur",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.posterdetail.PosterDetailRules.watchedMs(int pos, int dur)"
+    },
+    {
+      "name": "barMs",
+      "file": "portables/poster-detail/com/guocheng/mediapocket/posterdetail/PosterDetailRules.java",
+      "line": 207,
+      "params": [
+        {
+          "name": "pos",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "dur",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "float",
+      "prototype": "com.guocheng.mediapocket.posterdetail.PosterDetailRules.barMs(int pos, int dur)"
+    },
+    {
+      "name": "fileName",
+      "file": "portables/poster-detail/com/guocheng/mediapocket/posterdetail/PosterDetailRules.java",
+      "line": 214,
+      "params": [
+        {
+          "name": "name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.posterdetail.PosterDetailRules.fileName(String name)"
+    },
+    {
+      "name": "bytes",
+      "file": "portables/poster-detail/com/guocheng/mediapocket/posterdetail/PosterDetailRules.java",
+      "line": 221,
+      "params": [
+        {
+          "name": "n",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.posterdetail.PosterDetailRules.bytes(long n)"
+    },
+    {
+      "name": "bitrate",
+      "file": "portables/poster-detail/com/guocheng/mediapocket/posterdetail/PosterDetailRules.java",
+      "line": 229,
+      "params": [
+        {
+          "name": "bps",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.posterdetail.PosterDetailRules.bitrate(long bps)"
+    },
+    {
+      "name": "usableFusionTitle",
+      "file": "portables/poster-detail/com/guocheng/mediapocket/posterdetail/PosterDetailRules.java",
+      "line": 236,
+      "params": [
+        {
+          "name": "title",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.posterdetail.PosterDetailRules.usableFusionTitle(String title)"
+    },
+    {
+      "name": "fusionTitle",
+      "file": "portables/poster-detail/com/guocheng/mediapocket/posterdetail/PosterDetailRules.java",
+      "line": 243,
+      "params": [
+        {
+          "name": "detail",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "summary",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.posterdetail.PosterDetailRules.fusionTitle(String detail, String summary)"
+    },
+    {
+      "name": "fusionPeople",
+      "file": "portables/poster-detail/com/guocheng/mediapocket/posterdetail/PosterDetailRules.java",
+      "line": 277,
+      "params": [
+        {
+          "name": "raw",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "area",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.posterdetail.PosterDetailRules.fusionPeople(String raw, String area)"
+    },
+    {
+      "name": "names",
+      "file": "portables/poster-detail/com/guocheng/mediapocket/posterdetail/PosterDetailRules.java",
+      "line": 288,
+      "params": [
+        {
+          "name": "raw",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String[]",
+      "prototype": "com.guocheng.mediapocket.posterdetail.PosterDetailRules.names(String raw)"
+    },
+    {
+      "name": "fusionMeta",
+      "file": "portables/poster-detail/com/guocheng/mediapocket/posterdetail/PosterDetailRules.java",
+      "line": 300,
+      "params": [
+        {
+          "name": "episode",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "year",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "remarks",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.posterdetail.PosterDetailRules.fusionMeta(String episode, String year, String remarks)"
+    },
+    {
+      "name": "trimZeros",
+      "file": "portables/poster-detail/com/guocheng/mediapocket/posterdetail/PosterDetailRules.java",
+      "line": 304,
+      "params": [
+        {
+          "name": "n",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.posterdetail.PosterDetailRules.trimZeros(String n)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

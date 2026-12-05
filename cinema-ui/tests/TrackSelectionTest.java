@@ -30,6 +30,12 @@ public class TrackSelectionTest {
   check(TrackSelection.resolveAudio("unknown","zh",new String[]{"English","国语"},new int[]{1,2},1).equals("zh"),"preferred chinese audio wins once that track exists");
   check(TrackSelection.resolveAudio("zh","zh",new String[]{"English"},new int[]{1},1).equals("en"),"missing preferred audio follows the track that is actually playing");
   check(TrackSelection.rank("简体","zho")<TrackSelection.rank("繁体","zho")&&TrackSelection.rank("English","eng")<TrackSelection.rank("简体","eng")&&TrackSelection.rank("繁体","hant")<TrackSelection.rank("简体","hant")&&TrackSelection.rank("任何","all")==0,"rank prefers simplified, then traditional, and can prefer traditional");
+  check(TrackSelection.score("Forced ENG",null)==-10&&TrackSelection.score("Forced ENG","eng")==250,"sparse English keeps its preference-specific score");
+  check(TrackSelection.rank("COMMENTARY",null)==0&&TrackSelection.rank("COMMENTARY","eng")==8,"no preference preserves order, otherwise commentary ranks low");
+  String[] unnamed={"Track 1","COMMENTARY",null,"[ENG]","off"};
+  check(java.util.Arrays.equals(TrackSelection.mapped(unnamed,new String[]{null,"繁體"}),new String[]{null,"COMMENTARY","繁體","[ENG]","off"}),"title hints preserve order, casing, and null entries");
+  check(java.util.Arrays.equals(TrackSelection.mapped(unnamed,new String[]{"中文"}),new String[]{"Track 1","COMMENTARY","","[ENG]","off"}),"a count mismatch leaves all tracks in place");
+  check(unnamed[2]==null,"mapping preserves the source array");
   JSONObject listed=new JSONObject().put("title","Movie\nChinese Simplified\nEnglish").put("subtitles",new JSONArray().put(new JSONObject().put("url","http://a/cht.srt").put("lang","繁体中文")).put(new JSONObject().put("url","http://a/chs.srt").put("lang","简体中文")));
   check(TrackSelection.bestUrl(listed,"zho","en").equals("http://a/chs.srt")&&TrackSelection.bestId(listed,"zho","en")==TrackSelection.UNCHANGED,"external simplified is used before embedded tracks exist");
   listed.put("mp.tracks",new JSONObject().put("subtitles",new JSONArray().put(new JSONObject().put("id",7).put("label","繁体")).put(new JSONObject().put("id",8).put("label","简体中文"))));

@@ -1,0 +1,40 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\m3",
+  "unit": "portables/media3-error/com/guocheng/mediapocket/media3error/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "media3-error-rs",
+  "exports": [
+    {
+      "name": "message",
+      "file": "portables/media3-error/com/guocheng/mediapocket/media3error/Media3ErrorRules.java",
+      "line": 14,
+      "params": [
+        {
+          "name": "code",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "status",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.media3error.Media3ErrorRules.message(int code, int status)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

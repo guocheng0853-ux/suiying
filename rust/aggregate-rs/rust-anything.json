@@ -1,0 +1,740 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\ag",
+  "unit": "portables/aggregate/com/guocheng/mediapocket/aggregate/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "aggregate-rs",
+  "exports": [
+    {
+      "name": "source",
+      "file": "portables/aggregate/com/guocheng/mediapocket/aggregate/AggregateRules.java",
+      "line": 60,
+      "params": [
+        {
+          "name": "hasEmbyServer",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "hasFusionSite",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.aggregate.AggregateRules.source(boolean hasEmbyServer, boolean hasFusionSite)"
+    },
+    {
+      "name": "label",
+      "file": "portables/aggregate/com/guocheng/mediapocket/aggregate/AggregateRules.java",
+      "line": 66,
+      "params": [
+        {
+          "name": "source",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.aggregate.AggregateRules.label(String source)"
+    },
+    {
+      "name": "animeText",
+      "file": "portables/aggregate/com/guocheng/mediapocket/aggregate/AggregateRules.java",
+      "line": 70,
+      "params": [
+        {
+          "name": "s",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.aggregate.AggregateRules.animeText(String s)"
+    },
+    {
+      "name": "docText",
+      "file": "portables/aggregate/com/guocheng/mediapocket/aggregate/AggregateRules.java",
+      "line": 74,
+      "params": [
+        {
+          "name": "s",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.aggregate.AggregateRules.docText(String s)"
+    },
+    {
+      "name": "blockedLibrary",
+      "file": "portables/aggregate/com/guocheng/mediapocket/aggregate/AggregateRules.java",
+      "line": 78,
+      "params": [
+        {
+          "name": "type",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.aggregate.AggregateRules.blockedLibrary(String type, String name)"
+    },
+    {
+      "name": "rowForCategory",
+      "file": "portables/aggregate/com/guocheng/mediapocket/aggregate/AggregateRules.java",
+      "line": 84,
+      "params": [
+        {
+          "name": "name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.aggregate.AggregateRules.rowForCategory(String name)"
+    },
+    {
+      "name": "rowForEmby",
+      "file": "portables/aggregate/com/guocheng/mediapocket/aggregate/AggregateRules.java",
+      "line": 96,
+      "params": [
+        {
+          "name": "cardType",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "genresBlob",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "libraryName",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "collectionType",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.aggregate.AggregateRules.rowForEmby(String cardType, String genresBlob, String libraryName, String collectionType)"
+    },
+    {
+      "name": "key",
+      "file": "portables/aggregate/com/guocheng/mediapocket/aggregate/AggregateRules.java",
+      "line": 108,
+      "params": [
+        {
+          "name": "name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.aggregate.AggregateRules.key(String name)"
+    },
+    {
+      "name": "stripSequel",
+      "file": "portables/aggregate/com/guocheng/mediapocket/aggregate/AggregateRules.java",
+      "line": 117,
+      "params": [
+        {
+          "name": "name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.aggregate.AggregateRules.stripSequel(String name)"
+    },
+    {
+      "name": "sequelTag",
+      "file": "portables/aggregate/com/guocheng/mediapocket/aggregate/AggregateRules.java",
+      "line": 134,
+      "params": [
+        {
+          "name": "name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.aggregate.AggregateRules.sequelTag(String name)"
+    },
+    {
+      "name": "fold",
+      "file": "portables/aggregate/com/guocheng/mediapocket/aggregate/AggregateRules.java",
+      "line": 155,
+      "params": [
+        {
+          "name": "name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.aggregate.AggregateRules.fold(String name)"
+    },
+    {
+      "name": "cnNum",
+      "file": "portables/aggregate/com/guocheng/mediapocket/aggregate/AggregateRules.java",
+      "line": 166,
+      "params": [
+        {
+          "name": "s",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.aggregate.AggregateRules.cnNum(String s)"
+    },
+    {
+      "name": "enNum",
+      "file": "portables/aggregate/com/guocheng/mediapocket/aggregate/AggregateRules.java",
+      "line": 181,
+      "params": [
+        {
+          "name": "s",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.aggregate.AggregateRules.enNum(String s)"
+    },
+    {
+      "name": "resumeTitle",
+      "file": "portables/aggregate/com/guocheng/mediapocket/aggregate/AggregateRules.java",
+      "line": 191,
+      "params": [
+        {
+          "name": "cardTitle",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.aggregate.AggregateRules.resumeTitle(String cardTitle)"
+    },
+    {
+      "name": "yearOf",
+      "file": "portables/aggregate/com/guocheng/mediapocket/aggregate/AggregateRules.java",
+      "line": 197,
+      "params": [
+        {
+          "name": "year",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "releaseInfo",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "embyYear",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.aggregate.AggregateRules.yearOf(String year, String releaseInfo, String embyYear, String name)"
+    },
+    {
+      "name": "sameIdent",
+      "file": "portables/aggregate/com/guocheng/mediapocket/aggregate/AggregateRules.java",
+      "line": 206,
+      "params": [
+        {
+          "name": "keyA",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "yearA",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "sequelA",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "keyB",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "yearB",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "sequelB",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.aggregate.AggregateRules.sameIdent(String keyA, int yearA, String sequelA, String keyB, int yearB, String sequelB)"
+    },
+    {
+      "name": "epoch",
+      "file": "portables/aggregate/com/guocheng/mediapocket/aggregate/AggregateRules.java",
+      "line": 213,
+      "params": [
+        {
+          "name": "s",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "long",
+      "prototype": "com.guocheng.mediapocket.aggregate.AggregateRules.epoch(String s)"
+    },
+    {
+      "name": "utc",
+      "file": "portables/aggregate/com/guocheng/mediapocket/aggregate/AggregateRules.java",
+      "line": 233,
+      "params": [
+        {
+          "name": "y",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "mo",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "d",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "h",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "mi",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "se",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "long",
+      "prototype": "com.guocheng.mediapocket.aggregate.AggregateRules.utc(int y, int mo, int d, int h, int mi, int se)"
+    },
+    {
+      "name": "almostFinished",
+      "file": "portables/aggregate/com/guocheng/mediapocket/aggregate/AggregateRules.java",
+      "line": 240,
+      "params": [
+        {
+          "name": "pos",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "dur",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.aggregate.AggregateRules.almostFinished(long pos, long dur)"
+    },
+    {
+      "name": "landscape",
+      "file": "portables/aggregate/com/guocheng/mediapocket/aggregate/AggregateRules.java",
+      "line": 244,
+      "params": [
+        {
+          "name": "background",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "poster",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.aggregate.AggregateRules.landscape(String background, String poster)"
+    },
+    {
+      "name": "heroKicker",
+      "file": "portables/aggregate/com/guocheng/mediapocket/aggregate/AggregateRules.java",
+      "line": 250,
+      "params": [
+        {
+          "name": "aggHero",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "aggSource",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "hasEmby",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "hasFusion",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.aggregate.AggregateRules.heroKicker(String aggHero, String aggSource, boolean hasEmby, boolean hasFusion)"
+    },
+    {
+      "name": "waitMs",
+      "file": "portables/aggregate/com/guocheng/mediapocket/aggregate/AggregateRules.java",
+      "line": 256,
+      "params": [
+        {
+          "name": "deadlineNs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "nowNs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "capMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.aggregate.AggregateRules.waitMs(long deadlineNs, long nowNs, int capMs)"
+    },
+    {
+      "name": "stale",
+      "file": "portables/aggregate/com/guocheng/mediapocket/aggregate/AggregateRules.java",
+      "line": 263,
+      "params": [
+        {
+          "name": "savedAt",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "now",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.aggregate.AggregateRules.stale(long savedAt, long now)"
+    },
+    {
+      "name": "weakerLatest",
+      "file": "portables/aggregate/com/guocheng/mediapocket/aggregate/AggregateRules.java",
+      "line": 267,
+      "params": [
+        {
+          "name": "oldN",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "newN",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.aggregate.AggregateRules.weakerLatest(int oldN, int newN)"
+    },
+    {
+      "name": "embyKeep",
+      "file": "portables/aggregate/com/guocheng/mediapocket/aggregate/AggregateRules.java",
+      "line": 272,
+      "params": [
+        {
+          "name": "oldN",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "newN",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "failed",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "boolean[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean[]",
+      "prototype": "com.guocheng.mediapocket.aggregate.AggregateRules.embyKeep(int oldN, int newN, boolean failed)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

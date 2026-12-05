@@ -1,0 +1,318 @@
+{"fn":"locate","args":[2147483647,2147483647,1,-1,1,1,255],"ok":[0,0,0]}
+{"fn":"locate","args":[-2147483648,255,0,42,255,1,255],"error":"/ by zero","error_type":"ArithmeticException"}
+{"fn":"locate","args":[2147483647,255,2147483647,0,-100,100,255],"error":"/ by zero","error_type":"ArithmeticException"}
+{"fn":"locate","args":[-1,100,2,-100,-1,255,1],"ok":[0,0,0]}
+{"fn":"locate","args":[2,1,-1,-1,42,-1,255],"ok":[41,0,0]}
+{"fn":"locate","args":[2,0,1,7,-2147483648,7,-1],"ok":[0,0,0]}
+{"fn":"locate","args":[42,-100,7,2,2,0,1],"ok":[0,42,0]}
+{"fn":"locate","args":[255,1,42,7,7,7,1],"ok":[0,0,0]}
+{"fn":"locate","args":[7,42,42,0,100,7,-1],"error":"/ by zero","error_type":"ArithmeticException"}
+{"fn":"locate","args":[2,2,7,1,0,0,1],"ok":[0,0,0]}
+{"fn":"locate","args":[100,255,7,255,-100,1,2],"ok":[0,0,0]}
+{"fn":"locate","args":[1,7,1,100,2147483647,0,100],"ok":[1,0,0]}
+{"fn":"locate","args":[-2147483648,1,-100,2147483647,-2147483648,0,9223372036854775807],"ok":[21474836,-2147483648,0]}
+{"fn":"locate","args":[7,42,-100,100,255,-2147483648,0],"ok":[0,0,0]}
+{"fn":"locate","args":[42,2,100,100,2147483647,1,100],"ok":[0,0,2]}
+{"fn":"locate","args":[-1,-100,-2147483648,-2147483648,-1,1,2147483647],"error":"/ by zero","error_type":"ArithmeticException"}
+{"fn":"locate","args":[2,2147483647,100,0,-100,42,2147483647],"error":"/ by zero","error_type":"ArithmeticException"}
+{"fn":"locate","args":[42,100,1,42,-1,1,100],"ok":[0,0,0]}
+{"fn":"locate","args":[7,2,7,0,42,2147483647,9223372036854775807],"error":"/ by zero","error_type":"ArithmeticException"}
+{"fn":"locate","args":[-100,-100,1,255,-100,0,9223372036854775807],"ok":[0,0,0]}
+{"fn":"locate","args":[-100,-1,2,0,100,42,-100],"error":"/ by zero","error_type":"ArithmeticException"}
+{"fn":"locate","args":[-1,42,-2147483648,0,255,2147483647,2147483647],"error":"/ by zero","error_type":"ArithmeticException"}
+{"fn":"locate","args":[255,-1,2147483647,-2147483648,-1,255,42],"ok":[0,0,0]}
+{"fn":"locate","args":[100,-1,0,42,-1,-1,2],"error":"/ by zero","error_type":"ArithmeticException"}
+{"fn":"locate","args":[100,-100,-100,2,2,100,0],"ok":[0,0,0]}
+{"fn":"locate","args":[-1,100,-100,100,2,2147483647,2147483647],"ok":[0,-1,0]}
+{"fn":"locate","args":[0,-1,-2147483648,-1,255,1,-1],"ok":[0,0,0]}
+{"fn":"locate","args":[42,2,-1,100,1,-1,1],"ok":[0,0,0]}
+{"fn":"locate","args":[0,2147483647,7,255,42,0,-2147483648],"ok":[0,0,0]}
+{"fn":"locate","args":[0,2,2,0,0,42,-1],"error":"/ by zero","error_type":"ArithmeticException"}
+{"fn":"locate","args":[-1,-2147483648,-2147483648,-2147483648,-100,-100,100],"error":"/ by zero","error_type":"ArithmeticException"}
+{"fn":"locate","args":[2147483647,7,100,255,100,255,42],"ok":[0,0,0]}
+{"fn":"locate","args":[7,2147483647,-2147483648,-100,2,2,-1],"error":"/ by zero","error_type":"ArithmeticException"}
+{"fn":"locate","args":[2147483647,42,1,100,100,255,-100],"ok":[0,0,0]}
+{"fn":"locate","args":[2,7,2147483647,1,-2147483648,-100,2147483647],"ok":[1,0,0]}
+{"fn":"locate","args":[255,0,7,100,100,2,1],"ok":[0,0,0]}
+{"fn":"locate","args":[1,-1,100,255,-100,-2147483648,7],"ok":[0,0,0]}
+{"fn":"locate","args":[-100,100,0,255,-100,-100,-100],"error":"/ by zero","error_type":"ArithmeticException"}
+{"fn":"locate","args":[42,1,2147483647,-100,2147483647,2147483647,-100],"ok":[0,0,0]}
+{"fn":"locate","args":[42,-2147483648,-100,0,1,0,-1],"error":"/ by zero","error_type":"ArithmeticException"}
+{"fn":"locate","args":[2,7,-1,255,-1,255,2147483647],"ok":[0,0,0]}
+{"fn":"locate","args":[-2147483648,-100,2147483647,2,100,-2147483648,255],"ok":[-49,-2147483648,0]}
+{"fn":"locate","args":[-2147483648,100,255,2147483647,100,1,2],"ok":[0,0,0]}
+{"fn":"locate","args":[42,-1,100,255,2,42,100],"ok":[0,42,0]}
+{"fn":"locate","args":[-2147483648,2147483647,2,7,255,42,-100],"ok":[0,0,0]}
+{"fn":"locate","args":[-2147483648,2147483647,42,-100,42,7,2],"ok":[0,0,0]}
+{"fn":"locate","args":[-100,1,42,2,-100,-100,255],"ok":[0,0,0]}
+{"fn":"locate","args":[2147483647,1,42,1,-2147483648,-100,-1],"ok":[0,0,0]}
+{"fn":"locate","args":[7,-1,255,100,1,42,-100],"ok":[0,0,0]}
+{"fn":"locate","args":[1,-1,1,2,100,100,-100],"ok":[0,0,0]}
+{"fn":"locate","args":[7,2147483647,2,7,100,-2147483648,0],"ok":[0,0,0]}
+{"fn":"locate","args":[-2147483648,2147483647,-2147483648,0,7,-100,0],"error":"/ by zero","error_type":"ArithmeticException"}
+{"fn":"locate","args":[7,255,2,0,7,42,100],"error":"/ by zero","error_type":"ArithmeticException"}
+{"fn":"locate","args":[2147483647,2,7,2147483647,-100,-100,-1],"ok":[0,0,0]}
+{"fn":"locate","args":[-1,42,42,255,0,-100,255],"ok":[0,0,0]}
+{"fn":"locate","args":[42,42,7,2,42,42,7],"ok":[0,0,0]}
+{"fn":"locate","args":[42,42,255,255,-2147483648,-2147483648,-100],"ok":[0,0,0]}
+{"fn":"locate","args":[7,42,1,42,-1,255,-100],"ok":[0,0,0]}
+{"fn":"locate","args":[7,255,-1,42,7,2,42],"ok":[0,0,-1530]}
+{"fn":"locate","args":[100,7,-1,100,0,2,255],"ok":[0,0,0]}
+{"fn":"locate","args":[-1,100,-1,-2147483648,7,-1,2147483647],"ok":[0,0,-600]}
+{"fn":"locate","args":[255,100,2147483647,1,0,7,9223372036854775807],"ok":[0,0,0]}
+{"fn":"locate","args":[-2147483648,0,2,7,2,100,255],"ok":[0,-2147483648,0]}
+{"fn":"locate","args":[0,255,0,2147483647,1,2,42],"error":"/ by zero","error_type":"ArithmeticException"}
+{"fn":"locate","args":[42,-2147483648,255,-2147483648,-2147483648,255,9223372036854775807],"ok":[0,5334,0]}
+{"fn":"locate","args":[1,1,42,0,7,-100,42],"error":"/ by zero","error_type":"ArithmeticException"}
+{"fn":"locate","args":[255,7,42,-100,-2147483648,0,2147483647],"ok":[-511305,255,441]}
+{"fn":"locate","args":[-1,255,0,7,-100,0,42],"error":"/ by zero","error_type":"ArithmeticException"}
+{"fn":"locate","args":[-1,-100,1,1,100,2,7],"ok":[3,0,0]}
+{"fn":"locate","args":[2,-1,0,1,7,255,7],"error":"/ by zero","error_type":"ArithmeticException"}
+{"fn":"locate","args":[255,100,255,255,255,-100,100],"ok":[0,25500,0]}
+{"fn":"locate","args":[-2147483648,7,1,-2147483648,255,42,7],"ok":[0,0,0]}
+{"fn":"locate","args":[-100,2147483647,-2147483648,100,255,2147483647,7],"error":"/ by zero","error_type":"ArithmeticException"}
+{"fn":"locate","args":[255,2,255,2,2147483647,42,2147483647],"ok":[100256,765,0]}
+{"fn":"locate","args":[1,-1,7,100,42,100,2],"ok":[0,0,0]}
+{"fn":"locate","args":[-1,-100,-100,-2147483648,100,100,42],"error":"/ by zero","error_type":"ArithmeticException"}
+{"fn":"locate","args":[0,0,2147483647,-100,1,42,255],"ok":[0,0,0]}
+{"fn":"locate","args":[2,2147483647,-1,0,42,7,9223372036854775807],"error":"/ by zero","error_type":"ArithmeticException"}
+{"fn":"locate","args":[2,2147483647,1,100,2147483647,-100,2],"ok":[0,0,-2]}
+{"fn":"locate","args":[255,7,1,-100,2,100,-1],"ok":[0,0,0]}
+{"fn":"locate","args":[7,1,0,7,7,100,9223372036854775807],"error":"/ by zero","error_type":"ArithmeticException"}
+{"fn":"locate","args":[1,2,2,7,7,-2147483648,42],"ok":[0,0,6]}
+{"fn":"locate","args":[0,7,42,2147483647,7,1,100],"ok":[0,0,0]}
+{"fn":"locate","args":[42,7,2,0,255,2,-100],"error":"/ by zero","error_type":"ArithmeticException"}
+{"fn":"locate","args":[0,2147483647,-2147483648,-100,42,-2147483648,0],"error":"/ by zero","error_type":"ArithmeticException"}
+{"fn":"locate","args":[42,42,0,-100,0,-100,100],"error":"/ by zero","error_type":"ArithmeticException"}
+{"fn":"locate","args":[100,42,1,1,0,255,-2147483648],"ok":[0,0,0]}
+{"fn":"locate","args":[-100,100,0,2,100,2147483647,-100],"error":"/ by zero","error_type":"ArithmeticException"}
+{"fn":"locate","args":[7,-1,42,7,2147483647,42,2],"ok":[0,0,0]}
+{"fn":"locate","args":[-100,2,0,2147483647,42,0,9223372036854775807],"error":"/ by zero","error_type":"ArithmeticException"}
+{"fn":"locate","args":[-2147483648,-2147483648,42,2,2,255,2],"ok":[0,0,0]}
+{"fn":"locate","args":[2147483647,255,0,-2147483648,2147483647,2147483647,2],"error":"/ by zero","error_type":"ArithmeticException"}
+{"fn":"locate","args":[2,2,2147483647,100,255,1,2147483647],"ok":[-2,108,0]}
+{"fn":"locate","args":[42,2,42,-2147483648,-2147483648,1,100],"error":"/ by zero","error_type":"ArithmeticException"}
+{"fn":"locate","args":[-1,2147483647,-2147483648,100,2147483647,42,-1],"error":"/ by zero","error_type":"ArithmeticException"}
+{"fn":"locate","args":[2147483647,42,-2147483648,-2147483648,7,0,2147483647],"error":"/ by zero","error_type":"ArithmeticException"}
+{"fn":"locate","args":[42,-2147483648,1,-2147483648,42,2,1],"ok":[0,0,0]}
+{"fn":"locate","args":[-100,-2147483648,-1,100,2,1,0],"ok":[0,0,0]}
+{"fn":"locate","args":[2147483647,100,100,2147483647,-2147483648,2147483647,1],"ok":[0,0,0]}
+{"fn":"locate","args":[42,0,42,-100,1,7,1],"ok":[0,0,0]}
+{"fn":"locate","args":[7,-2147483648,0,42,100,100,100],"error":"/ by zero","error_type":"ArithmeticException"}
+{"fn":"locate","args":[2,255,1,-2147483648,255,2,2147483647],"ok":[0,0,64770]}
+{"fn":"locate","args":[-2147483648,42,1,-100,255,0,2],"ok":[0,0,84]}
+{"fn":"locate","args":[0,42,0,2,100,0,-1],"error":"/ by zero","error_type":"ArithmeticException"}
+{"fn":"locate","args":[7,2147483647,2147483647,0,-2147483648,7,1],"error":"/ by zero","error_type":"ArithmeticException"}
+{"fn":"locate","args":[-2147483648,255,42,-2147483648,-1,-1,-100],"error":"/ by zero","error_type":"ArithmeticException"}
+{"fn":"locate","args":[1,2,2147483647,-1,-1,2,2],"ok":[0,0,0]}
+{"fn":"locate","args":[2147483647,100,1,42,42,0,2],"ok":[0,0,200]}
+{"fn":"locate","args":[2,-100,-1,2147483647,100,2147483647,2147483647],"ok":[0,0,100]}
+{"fn":"locate","args":[255,-2147483648,255,255,-100,42,42],"ok":[0,0,0]}
+{"fn":"locate","args":[2,0,2,255,1,0,1],"ok":[0,0,0]}
+{"fn":"locate","args":[255,42,42,-1,100,1,1],"ok":[0,255,0]}
+{"fn":"locate","args":[100,0,-100,-2147483648,2,255,9223372036854775807],"error":"/ by zero","error_type":"ArithmeticException"}
+{"fn":"locate","args":[2,42,2,-100,-2147483648,7,255],"ok":[0,0,756]}
+{"fn":"locate","args":[2147483647,7,100,1,2,2147483647,-1],"ok":[0,0,0]}
+{"fn":"locate","args":[2,-100,2,-1,255,0,-1],"ok":[0,0,0]}
+{"fn":"locate","args":[-1,-2147483648,2147483647,2,100,-2147483648,42],"ok":[-21,0,0]}
+{"fn":"locate","args":[255,2147483647,100,-100,2147483647,1,0],"ok":[0,0,0]}
+{"fn":"locate","args":[42,-100,7,7,1,1,2147483647],"ok":[0,0,0]}
+{"fn":"locate","args":[-7,2147483647,1,-1,1,1,255],"ok":[0,0,0]}
+{"fn":"locate","args":[-1,2147483647,1,-1,1,1,255],"ok":[0,0,0]}
+{"fn":"locate","args":[0,2147483647,1,-1,1,1,255],"ok":[0,0,0]}
+{"fn":"locate","args":[2147483647,-7,1,-1,1,1,255],"ok":[0,0,0]}
+{"fn":"locate","args":[2147483647,-1,1,-1,1,1,255],"ok":[0,0,0]}
+{"fn":"locate","args":[2147483647,0,1,-1,1,1,255],"ok":[0,0,0]}
+{"fn":"locate","args":[2147483647,2147483647,-7,-1,1,1,255],"ok":[0,0,0]}
+{"fn":"locate","args":[2147483647,2147483647,-1,-1,1,1,255],"ok":[0,0,0]}
+{"fn":"locate","args":[2147483647,2147483647,0,-1,1,1,255],"error":"/ by zero","error_type":"ArithmeticException"}
+{"fn":"locate","args":[2147483647,2147483647,1,-7,1,1,255],"ok":[0,0,0]}
+{"fn":"locate","args":[2147483647,2147483647,1,0,1,1,255],"error":"/ by zero","error_type":"ArithmeticException"}
+{"fn":"locate","args":[2147483647,2147483647,1,-1,-7,1,255],"ok":[0,0,0]}
+{"fn":"locate","args":[2147483647,2147483647,1,-1,-1,1,255],"ok":[0,0,0]}
+{"fn":"locate","args":[2147483647,2147483647,1,-1,0,1,255],"ok":[0,0,0]}
+{"fn":"locate","args":[2147483647,2147483647,1,-1,1,-7,255],"ok":[0,0,0]}
+{"fn":"locate","args":[2147483647,2147483647,1,-1,1,-1,255],"ok":[0,0,0]}
+{"fn":"locate","args":[2147483647,2147483647,1,-1,1,0,255],"ok":[0,0,0]}
+{"fn":"locate","args":[2147483647,2147483647,1,-1,1,1,-7],"ok":[0,0,0]}
+{"fn":"locate","args":[2147483647,2147483647,1,-1,1,1,-1],"ok":[0,0,0]}
+{"fn":"locate","args":[2147483647,2147483647,1,-1,1,1,0],"ok":[0,0,0]}
+{"fn":"locate","args":[2147483647,2147483647,1,-1,1,1,2147483648],"ok":[0,0,0]}
+{"fn":"locate","args":[2147483647,2147483647,1,-1,1,1,-2147483649],"ok":[0,0,0]}
+{"fn":"locate","args":[2147483647,2147483647,1,-1,1,1,9007199254740993],"ok":[0,0,0]}
+{"fn":"locate","args":[2147483647,2147483647,1,-1,1,1,9223372036854775807],"ok":[0,0,0]}
+{"fn":"locate","args":[2147483647,2147483647,1,-1,1,1,-9223372036854775808],"ok":[0,0,0]}
+{"fn":"path","args":["rld ","Hello World  padded  ",-100,-1],"ok":"/Videos/rld+/Trickplay/-100/-1.jpg?MediaSourceId=Hello+World++padded++"}
+{"fn":"path","args":["straße","aße",1,2147483647],"ok":"/Videos/stra%C3%9Fe/Trickplay/1/2147483647.jpg?MediaSourceId=a%C3%9Fe"}
+{"fn":"path","args":["dé","ünïcödé",1,255],"ok":"/Videos/d%C3%A9/Trickplay/1/255.jpg?MediaSourceId=%C3%BCn%C3%AFc%C3%B6d%C3%A9"}
+{"fn":"path","args":["{name} has {count} items","﻿bom",100,-2147483648],"ok":"/Videos/%7Bname%7D+has+%7Bcount%7D+items/Trickplay/100/-2147483648.jpg?MediaSourceId=%EF%BB%BFbom"}
+{"fn":"path","args":["\ud83d\ude00","Hello World",-2147483648,7],"ok":"/Videos/%F0%9F%98%80/Trickplay/-2147483648/7.jpg?MediaSourceId=Hello+World"}
+{"fn":"path","args":["emoji \ud83d\udc4d\ud83c\udffd mix","abc",0,-2147483648],"ok":"/Videos/emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix/Trickplay/0/-2147483648.jpg?MediaSourceId=abc"}
+{"fn":"path","args":[".leading","日本語のテキストa.b.c",0,100],"ok":"/Videos/.leading/Trickplay/0/100.jpg?MediaSourceId=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88a.b.c"}
+{"fn":"path","args":["a.b.c","a\ud83d\ude00b\ud83d\ude00c",-100,-1],"ok":"/Videos/a.b.c/Trickplay/-100/-1.jpg?MediaSourceId=a%F0%9F%98%80b%F0%9F%98%80c"}
+{"fn":"path","args":["a..b","line1\nline2",-2147483648,2],"ok":"/Videos/a..b/Trickplay/-2147483648/2.jpg?MediaSourceId=line1%0Aline2"}
+{"fn":"path","args":["ns:key.path",".PATH",-2147483648,-2147483648],"ok":"/Videos/ns%3Akey.path/Trickplay/-2147483648/-2147483648.jpg?MediaSourceId=.PATH"}
+{"fn":"path","args":["abc","\ud83d\ude00",255,255],"ok":"/Videos/abc/Trickplay/255/255.jpg?MediaSourceId=%F0%9F%98%80"}
+{"fn":"path","args":["emoji \ud83d\udc4d\ud83c\udffd mix","hello",42,255],"ok":"/Videos/emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix/Trickplay/42/255.jpg?MediaSourceId=hello"}
+{"fn":"path","args":["line1\nline2","ünïcödé",1,2],"ok":"/Videos/line1%0Aline2/Trickplay/1/2.jpg?MediaSourceId=%C3%BCn%C3%AFc%C3%B6d%C3%A9"}
+{"fn":"path","args":["trailing.","ail",100,2147483647],"ok":"/Videos/trailing./Trickplay/100/2147483647.jpg?MediaSourceId=ail"}
+{"fn":"path","args":["","a..b",2147483647,0],"ok":"/Videos//Trickplay/2147483647/0.jpg?MediaSourceId=a..b"}
+{"fn":"path","args":["\ud83d\ude00ΣΊΣΥΦΟΣ","İstanbul",42,-1],"ok":"/Videos/%F0%9F%98%80%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3/Trickplay/42/-1.jpg?MediaSourceId=%C4%B0stanbul"}
+{"fn":"path","args":["a..b",".",7,2],"ok":"/Videos/a..b/Trickplay/7/2.jpg?MediaSourceId=."}
+{"fn":"path","args":[":HELLO","{name} has {count} items",2147483647,1],"ok":"/Videos/%3AHELLO/Trickplay/2147483647/1.jpg?MediaSourceId=%7Bname%7D+has+%7Bcount%7D+items"}
+{"fn":"path","args":["é","a..b",2,255],"ok":"/Videos/e%CC%81/Trickplay/2/255.jpg?MediaSourceId=a..b"}
+{"fn":"path","args":["RC/A/B","src/a/b.ts",7,100],"ok":"/Videos/RC%2FA%2FB/Trickplay/7/100.jpg?MediaSourceId=src%2Fa%2Fb.ts"}
+{"fn":"path","args":["ΣΊΣΥΦΟΣ","é",2,42],"ok":"/Videos/%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3/Trickplay/2/42.jpg?MediaSourceId=e%CC%81"}
+{"fn":"path","args":["helloΣΊΣΥΦΟΣ","ab",100,100],"ok":"/Videos/hello%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3/Trickplay/100/100.jpg?MediaSourceId=ab"}
+{"fn":"path","args":["a:b:ctrailing.",":ΣΊΣΥΦΟΣ",-100,0],"ok":"/Videos/a%3Ab%3Actrailing./Trickplay/-100/0.jpg?MediaSourceId=%3A%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3"}
+{"fn":"path","args":["emoji \ud83d\udc4d\ud83c\udffd mixns:key.path","abc",-100,0],"ok":"/Videos/emoji+%F0%9F%91%8D%F0%9F%8F%BD+mixns%3Akey.path/Trickplay/-100/0.jpg?MediaSourceId=abc"}
+{"fn":"path","args":["hello worldemoji \ud83d\udc4d\ud83c\udffd mix","src/a/b.ts",42,2147483647],"ok":"/Videos/hello+worldemoji+%F0%9F%91%8D%F0%9F%8F%BD+mix/Trickplay/42/2147483647.jpg?MediaSourceId=src%2Fa%2Fb.ts"}
+{"fn":"path","args":["key_name-1","hello",-1,0],"ok":"/Videos/key_name-1/Trickplay/-1/0.jpg?MediaSourceId=hello"}
+{"fn":"path","args":["́","é",7,2],"ok":"/Videos/%CC%81/Trickplay/7/2.jpg?MediaSourceId=e%CC%81"}
+{"fn":"path","args":["./x/**/*.json","{name} has {count} items",1,2147483647],"ok":"/Videos/.%2Fx%2F**%2F*.json/Trickplay/1/2147483647.jpg?MediaSourceId=%7Bname%7D+has+%7Bcount%7D+items"}
+{"fn":"path","args":["","hello world",-1,42],"ok":"/Videos//Trickplay/-1/42.jpg?MediaSourceId=hello+world"}
+{"fn":"path","args":["ab",".leading",-1,42],"ok":"/Videos/ab/Trickplay/-1/42.jpg?MediaSourceId=.leading"}
+{"fn":"path","args":["HELLO","",2147483647,-2147483648],"ok":"/Videos/HELLO/Trickplay/2147483647/-2147483648.jpg"}
+{"fn":"path","args":["a\ud83d\ude00b\ud83d\ude00c","hello world",0,42],"ok":"/Videos/a%F0%9F%98%80b%F0%9F%98%80c/Trickplay/0/42.jpg?MediaSourceId=hello+world"}
+{"fn":"path","args":["Hello WorldHello World","emoji \ud83d\udc4d\ud83c\udffd mix日本語のテキスト",2147483647,100],"ok":"/Videos/Hello+WorldHello+World/Trickplay/2147483647/100.jpg?MediaSourceId=emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88"}
+{"fn":"path","args":["hello","L",0,255],"ok":"/Videos/hello/Trickplay/0/255.jpg?MediaSourceId=L"}
+{"fn":"path","args":["hello world","l",-1,2],"ok":"/Videos/hello+world/Trickplay/-1/2.jpg?MediaSourceId=l"}
+{"fn":"path","args":["É","é",2,100],"ok":"/Videos/E%CC%81/Trickplay/2/100.jpg?MediaSourceId=e%CC%81"}
+{"fn":"path","args":["e","ünïcödéstraße",1,1],"ok":"/Videos/e/Trickplay/1/1.jpg?MediaSourceId=%C3%BCn%C3%AFc%C3%B6d%C3%A9stra%C3%9Fe"}
+{"fn":"path","args":["a.b.c","trailing.trailing.",2,1],"ok":"/Videos/a.b.c/Trickplay/2/1.jpg?MediaSourceId=trailing.trailing."}
+{"fn":"path","args":["a:b:c","a.b.c",100,42],"ok":"/Videos/a%3Ab%3Ac/Trickplay/100/42.jpg?MediaSourceId=a.b.c"}
+{"fn":"path","args":["src/a/b.ts","ts",7,255],"ok":"/Videos/src%2Fa%2Fb.ts/Trickplay/7/255.jpg?MediaSourceId=ts"}
+{"fn":"path","args":["abünïcödé","ΣΊΣΥΦΟΣ",2147483647,-100],"ok":"/Videos/ab%C3%BCn%C3%AFc%C3%B6d%C3%A9/Trickplay/2147483647/-100.jpg?MediaSourceId=%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3"}
+{"fn":"path","args":["ab","line1\nline2",2,7],"ok":"/Videos/ab/Trickplay/2/7.jpg?MediaSourceId=line1%0Aline2"}
+{"fn":"path","args":["ab\ud83d\ude00","B\ud83d\ude00",2,7],"ok":"/Videos/ab%F0%9F%98%80/Trickplay/2/7.jpg?MediaSourceId=B%F0%9F%98%80"}
+{"fn":"path","args":["ab","straße",-1,2],"ok":"/Videos/ab/Trickplay/-1/2.jpg?MediaSourceId=stra%C3%9Fe"}
+{"fn":"path","args":["a.b.c","a.b.",1,-100],"ok":"/Videos/a.b.c/Trickplay/1/-100.jpg?MediaSourceId=a.b."}
+{"fn":"path","args":["a:b:c","straßeemoji \ud83d\udc4d\ud83c\udffd mix",42,100],"ok":"/Videos/a%3Ab%3Ac/Trickplay/42/100.jpg?MediaSourceId=stra%C3%9Feemoji+%F0%9F%91%8D%F0%9F%8F%BD+mix"}
+{"fn":"path","args":["hello","tab\tseparated",42,2],"ok":"/Videos/hello/Trickplay/42/2.jpg?MediaSourceId=tab%09separated"}
+{"fn":"path","args":["a.b.c","key_name-1",2,1],"ok":"/Videos/a.b.c/Trickplay/2/1.jpg?MediaSourceId=key_name-1"}
+{"fn":"path","args":["a\ud83d\ude00b\ud83d\ude00c","emoji \ud83d\udc4d\ud83c\udffd mix",7,0],"ok":"/Videos/a%F0%9F%98%80b%F0%9F%98%80c/Trickplay/7/0.jpg?MediaSourceId=emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix"}
+{"fn":"path","args":["\ud83d\ude00","é",1,2],"ok":"/Videos/%F0%9F%98%80/Trickplay/1/2.jpg?MediaSourceId=e%CC%81"}
+{"fn":"path","args":["./x/**/*.json","./x/**/*.jsonab",7,1],"ok":"/Videos/.%2Fx%2F**%2F*.json/Trickplay/7/1.jpg?MediaSourceId=.%2Fx%2F**%2F*.jsonab"}
+{"fn":"path","args":["line1\nline2","trailing.İstanbul",0,255],"ok":"/Videos/line1%0Aline2/Trickplay/0/255.jpg?MediaSourceId=trailing.%C4%B0stanbul"}
+{"fn":"path","args":["\ud83d\ude00","a..b",42,-2147483648],"ok":"/Videos/%F0%9F%98%80/Trickplay/42/-2147483648.jpg?MediaSourceId=a..b"}
+{"fn":"path","args":["é","́",-2147483648,-2147483648],"ok":"/Videos/e%CC%81/Trickplay/-2147483648/-2147483648.jpg?MediaSourceId=%CC%81"}
+{"fn":"path","args":["日本語のテキスト","straße",42,255],"ok":"/Videos/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88/Trickplay/42/255.jpg?MediaSourceId=stra%C3%9Fe"}
+{"fn":"path","args":["BC","abc",1,2],"ok":"/Videos/BC/Trickplay/1/2.jpg?MediaSourceId=abc"}
+{"fn":"path","args":["日本語のテキスト","./x/**/*.json",7,-2147483648],"ok":"/Videos/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88/Trickplay/7/-2147483648.jpg?MediaSourceId=.%2Fx%2F**%2F*.json"}
+{"fn":"path","args":["a.b.c","trailing../x/**/*.json",-2147483648,2],"ok":"/Videos/a.b.c/Trickplay/-2147483648/2.jpg?MediaSourceId=trailing..%2Fx%2F**%2F*.json"}
+{"fn":"path","args":["key_name-1","  padded  src/a/b.ts",2147483647,100],"ok":"/Videos/key_name-1/Trickplay/2147483647/100.jpg?MediaSourceId=++padded++src%2Fa%2Fb.ts"}
+{"fn":"path","args":["abc","src/a/b.ts",1,-1],"ok":"/Videos/abc/Trickplay/1/-1.jpg?MediaSourceId=src%2Fa%2Fb.ts"}
+{"fn":"path","args":["HELLO","{name} has {count} items",-2147483648,0],"ok":"/Videos/HELLO/Trickplay/-2147483648/0.jpg?MediaSourceId=%7Bname%7D+has+%7Bcount%7D+items"}
+{"fn":"path","args":["日本語のテキスト","a\ud83d\ude00b\ud83d\ude00c",-100,100],"ok":"/Videos/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88/Trickplay/-100/100.jpg?MediaSourceId=a%F0%9F%98%80b%F0%9F%98%80c"}
+{"fn":"path","args":["é","trailing.",100,100],"ok":"/Videos/e%CC%81/Trickplay/100/100.jpg?MediaSourceId=trailing."}
+{"fn":"path","args":[":",":",100,1],"ok":"/Videos/%3A/Trickplay/100/1.jpg?MediaSourceId=%3A"}
+{"fn":"path","args":["ns:key.path","hello worldünïcödé",-1,2],"ok":"/Videos/ns%3Akey.path/Trickplay/-1/2.jpg?MediaSourceId=hello+world%C3%BCn%C3%AFc%C3%B6d%C3%A9"}
+{"fn":"path","args":["{name} has {count} itemsa..b","abc.leading",2147483647,-1],"ok":"/Videos/%7Bname%7D+has+%7Bcount%7D+itemsa..b/Trickplay/2147483647/-1.jpg?MediaSourceId=abc.leading"}
+{"fn":"path","args":["ab","{name} has {count} items{name} has {count} items",42,7],"ok":"/Videos/ab/Trickplay/42/7.jpg?MediaSourceId=%7Bname%7D+has+%7Bcount%7D+items%7Bname%7D+has+%7Bcount%7D+items"}
+{"fn":"path","args":["  padded  line1\nline2","LINE1",255,0],"ok":"/Videos/++padded++line1%0Aline2/Trickplay/255/0.jpg?MediaSourceId=LINE1"}
+{"fn":"path","args":["a\ud83d\ude00b\ud83d\ude00c",":",-1,2147483647],"ok":"/Videos/a%F0%9F%98%80b%F0%9F%98%80c/Trickplay/-1/2147483647.jpg?MediaSourceId=%3A"}
+{"fn":"path","args":["abc","a\ud83d\ude00b\ud83d\ude00c",100,255],"ok":"/Videos/abc/Trickplay/100/255.jpg?MediaSourceId=a%F0%9F%98%80b%F0%9F%98%80c"}
+{"fn":"path","args":["trailing.","a",100,-1],"ok":"/Videos/trailing./Trickplay/100/-1.jpg?MediaSourceId=a"}
+{"fn":"path","args":["l","İstanbul",-100,255],"ok":"/Videos/l/Trickplay/-100/255.jpg?MediaSourceId=%C4%B0stanbul"}
+{"fn":"path","args":["HELLO","ΣΊΣΥΦΟΣ",0,100],"ok":"/Videos/HELLO/Trickplay/0/100.jpg?MediaSourceId=%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3"}
+{"fn":"path","args":["ΣΊΣΥΦΟΣ","日本語のテキスト",255,2],"ok":"/Videos/%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3/Trickplay/255/2.jpg?MediaSourceId=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88"}
+{"fn":"path","args":["./x/**/*.json","/x/**/*.jso",1,1],"ok":"/Videos/.%2Fx%2F**%2F*.json/Trickplay/1/1.jpg?MediaSourceId=%2Fx%2F**%2F*.jso"}
+{"fn":"path","args":["c","abc",-1,-100],"ok":"/Videos/c/Trickplay/-1/-100.jpg?MediaSourceId=abc"}
+{"fn":"path","args":["a.b.c\ud83d\ude00",".leading",-100,1],"ok":"/Videos/a.b.c%F0%9F%98%80/Trickplay/-100/1.jpg?MediaSourceId=.leading"}
+{"fn":"path","args":[".leading","İstanbul",7,100],"ok":"/Videos/.leading/Trickplay/7/100.jpg?MediaSourceId=%C4%B0stanbul"}
+{"fn":"path","args":["line1\nline2","",42,7],"ok":"/Videos/line1%0Aline2/Trickplay/42/7.jpg"}
+{"fn":"path","args":["﻿bom","hello worldsrc/a/b.ts",7,100],"ok":"/Videos/%EF%BB%BFbom/Trickplay/7/100.jpg?MediaSourceId=hello+worldsrc%2Fa%2Fb.ts"}
+{"fn":"path","args":["a:b:c","emoji \ud83d\udc4d\ud83c\udffd mix",100,100],"ok":"/Videos/a%3Ab%3Ac/Trickplay/100/100.jpg?MediaSourceId=emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix"}
+{"fn":"path","args":[":","a.b.c",42,7],"ok":"/Videos/%3A/Trickplay/42/7.jpg?MediaSourceId=a.b.c"}
+{"fn":"path","args":["İstanbul","ΣΊΣΥΦΟΣ",2147483647,1],"ok":"/Videos/%C4%B0stanbul/Trickplay/2147483647/1.jpg?MediaSourceId=%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3"}
+{"fn":"path","args":[":","Hello World",42,1],"ok":"/Videos/%3A/Trickplay/42/1.jpg?MediaSourceId=Hello+World"}
+{"fn":"path","args":["straße","a:b:c",-2147483648,-2147483648],"ok":"/Videos/stra%C3%9Fe/Trickplay/-2147483648/-2147483648.jpg?MediaSourceId=a%3Ab%3Ac"}
+{"fn":"path","args":["\ud83d\ude00","\ud83d\ude00",100,0],"ok":"/Videos/%F0%9F%98%80/Trickplay/100/0.jpg?MediaSourceId=%F0%9F%98%80"}
+{"fn":"path","args":["ns:key.path","S:",-1,0],"ok":"/Videos/ns%3Akey.path/Trickplay/-1/0.jpg?MediaSourceId=S%3A"}
+{"fn":"path","args":["","\ud83d\ude00",7,100],"ok":"/Videos//Trickplay/7/100.jpg?MediaSourceId=%F0%9F%98%80"}
+{"fn":"path","args":["HELLO  padded  ","HELLO",255,7],"ok":"/Videos/HELLO++padded++/Trickplay/255/7.jpg?MediaSourceId=HELLO"}
+{"fn":"path","args":[":","abc",255,100],"ok":"/Videos/%3A/Trickplay/255/100.jpg?MediaSourceId=abc"}
+{"fn":"path","args":["ns:key.path.leading","n",2,-1],"ok":"/Videos/ns%3Akey.path.leading/Trickplay/2/-1.jpg?MediaSourceId=n"}
+{"fn":"path","args":["\ud83d\ude00","İstanbul",-2147483648,42],"ok":"/Videos/%F0%9F%98%80/Trickplay/-2147483648/42.jpg?MediaSourceId=%C4%B0stanbul"}
+{"fn":"path","args":["﻿bom","",1,-100],"ok":"/Videos/%EF%BB%BFbom/Trickplay/1/-100.jpg"}
+{"fn":"path","args":["c","a:b:c",1,100],"ok":"/Videos/c/Trickplay/1/100.jpg?MediaSourceId=a%3Ab%3Ac"}
+{"fn":"path","args":["ünïcödé","dé",2,0],"ok":"/Videos/%C3%BCn%C3%AFc%C3%B6d%C3%A9/Trickplay/2/0.jpg?MediaSourceId=d%C3%A9"}
+{"fn":"path","args":["a:b:c","ns:key.path",42,-1],"ok":"/Videos/a%3Ab%3Ac/Trickplay/42/-1.jpg?MediaSourceId=ns%3Akey.path"}
+{"fn":"path","args":["straße:","ns:key.path",2,255],"ok":"/Videos/stra%C3%9Fe%3A/Trickplay/2/255.jpg?MediaSourceId=ns%3Akey.path"}
+{"fn":"path","args":["g.","trailing.",-100,0],"ok":"/Videos/g./Trickplay/-100/0.jpg?MediaSourceId=trailing."}
+{"fn":"path","args":["Hello World","trailing.",2,2147483647],"ok":"/Videos/Hello+World/Trickplay/2/2147483647.jpg?MediaSourceId=trailing."}
+{"fn":"path","args":["line1\nline2","a:b:c",7,7],"ok":"/Videos/line1%0Aline2/Trickplay/7/7.jpg?MediaSourceId=a%3Ab%3Ac"}
+{"fn":"path","args":["line1\nline2a\ud83d\ude00b\ud83d\ude00c","﻿bom",255,2],"ok":"/Videos/line1%0Aline2a%F0%9F%98%80b%F0%9F%98%80c/Trickplay/255/2.jpg?MediaSourceId=%EF%BB%BFbom"}
+{"fn":"path","args":["\ud83d\ude00","a",2,7],"ok":"/Videos/%F0%9F%98%80/Trickplay/2/7.jpg?MediaSourceId=a"}
+{"fn":"path","args":["\ud83d\ude00ns:key.path","p",255,255],"ok":"/Videos/%F0%9F%98%80ns%3Akey.path/Trickplay/255/255.jpg?MediaSourceId=p"}
+{"fn":"path","args":["C","a\ud83d\ude00b\ud83d\ude00ca.b.c",0,-2147483648],"ok":"/Videos/C/Trickplay/0/-2147483648.jpg?MediaSourceId=a%F0%9F%98%80b%F0%9F%98%80ca.b.c"}
+{"fn":"path","args":["abc","BC",255,1],"ok":"/Videos/abc/Trickplay/255/1.jpg?MediaSourceId=BC"}
+{"fn":"path","args":["","a\ud83d\ude00b\ud83d\ude00c",-1,-2147483648],"ok":"/Videos//Trickplay/-1/-2147483648.jpg?MediaSourceId=a%F0%9F%98%80b%F0%9F%98%80c"}
+{"fn":"path","args":["key_name-1","key_name-1",-2147483648,-1],"ok":"/Videos/key_name-1/Trickplay/-2147483648/-1.jpg?MediaSourceId=key_name-1"}
+{"fn":"path","args":["a.b.c","İstanbulİstanbul",7,-100],"ok":"/Videos/a.b.c/Trickplay/7/-100.jpg?MediaSourceId=%C4%B0stanbul%C4%B0stanbul"}
+{"fn":"path","args":["tab\tseparated","PA",100,0],"ok":"/Videos/tab%09separated/Trickplay/100/0.jpg?MediaSourceId=PA"}
+{"fn":"path","args":["a:b:c","a\ud83d\ude00b\ud83d\ude00c",1,-1],"ok":"/Videos/a%3Ab%3Ac/Trickplay/1/-1.jpg?MediaSourceId=a%F0%9F%98%80b%F0%9F%98%80c"}
+{"fn":"path","args":["﻿bom","ünïcödé",2,1],"ok":"/Videos/%EF%BB%BFbom/Trickplay/2/1.jpg?MediaSourceId=%C3%BCn%C3%AFc%C3%B6d%C3%A9"}
+{"fn":"path","args":["aa:b:c",":B",-2147483648,255],"ok":"/Videos/aa%3Ab%3Ac/Trickplay/-2147483648/255.jpg?MediaSourceId=%3AB"}
+{"fn":"path","args":["のテキス","日本語のテキスト",42,1],"ok":"/Videos/%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9/Trickplay/42/1.jpg?MediaSourceId=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88"}
+{"fn":"path","args":["é","HELLO",100,-100],"ok":"/Videos/e%CC%81/Trickplay/100/-100.jpg?MediaSourceId=HELLO"}
+{"fn":"path","args":["a:b:c","a",255,-100],"ok":"/Videos/a%3Ab%3Ac/Trickplay/255/-100.jpg?MediaSourceId=a"}
+{"fn":"path","args":["Hello","Hello World",-1,2],"ok":"/Videos/Hello/Trickplay/-1/2.jpg?MediaSourceId=Hello+World"}
+{"fn":"path","args":["\ud83d\ude00",":",-1,-1],"ok":"/Videos/%F0%9F%98%80/Trickplay/-1/-1.jpg?MediaSourceId=%3A"}
+{"fn":"path","args":["é","a.b.c",-1,2147483647],"ok":"/Videos/e%CC%81/Trickplay/-1/2147483647.jpg?MediaSourceId=a.b.c"}
+{"fn":"path","args":["日本語のテキスト","line1\nline2",-100,7],"ok":"/Videos/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88/Trickplay/-100/7.jpg?MediaSourceId=line1%0Aline2"}
+{"fn":"path","args":["hello",".leading",2,0],"ok":"/Videos/hello/Trickplay/2/0.jpg?MediaSourceId=.leading"}
+{"fn":"path","args":["straße",":",-2147483648,-100],"ok":"/Videos/stra%C3%9Fe/Trickplay/-2147483648/-100.jpg?MediaSourceId=%3A"}
+{"fn":"path","args":["é","é",1,2147483647],"ok":"/Videos/e%CC%81/Trickplay/1/2147483647.jpg?MediaSourceId=e%CC%81"}
+{"fn":"path","args":["a","a.b.cΣΊΣΥΦΟΣ",-100,1],"ok":"/Videos/a/Trickplay/-100/1.jpg?MediaSourceId=a.b.c%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3"}
+{"fn":"path","args":["ünïcödé\ud83d\ude00","  padded  ",7,1],"ok":"/Videos/%C3%BCn%C3%AFc%C3%B6d%C3%A9%F0%9F%98%80/Trickplay/7/1.jpg?MediaSourceId=++padded++"}
+{"fn":"path","args":["trailing.:","a..b",0,255],"ok":"/Videos/trailing.%3A/Trickplay/0/255.jpg?MediaSourceId=a..b"}
+{"fn":"path","args":["éhello world","﻿bom",2,7],"ok":"/Videos/e%CC%81hello+world/Trickplay/2/7.jpg?MediaSourceId=%EF%BB%BFbom"}
+{"fn":"path","args":["a:b:c","HELLO",100,-2147483648],"ok":"/Videos/a%3Ab%3Ac/Trickplay/100/-2147483648.jpg?MediaSourceId=HELLO"}
+{"fn":"path","args":["hello","é",7,1],"ok":"/Videos/hello/Trickplay/7/1.jpg?MediaSourceId=e%CC%81"}
+{"fn":"path","args":["é","  padded  ",-2147483648,2147483647],"ok":"/Videos/e%CC%81/Trickplay/-2147483648/2147483647.jpg?MediaSourceId=++padded++"}
+{"fn":"path","args":["ab","src/a/b.ts",42,-2147483648],"ok":"/Videos/ab/Trickplay/42/-2147483648.jpg?MediaSourceId=src%2Fa%2Fb.ts"}
+{"fn":"path","args":[".leading","ΣΊΣΥΦΟΣ",-1,-1],"ok":"/Videos/.leading/Trickplay/-1/-1.jpg?MediaSourceId=%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3"}
+{"fn":"path","args":["straßeHello World","é",1,1],"ok":"/Videos/stra%C3%9FeHello+World/Trickplay/1/1.jpg?MediaSourceId=e%CC%81"}
+{"fn":"path","args":["trailing.key_name-1","ab",100,2],"ok":"/Videos/trailing.key_name-1/Trickplay/100/2.jpg?MediaSourceId=ab"}
+{"fn":"path","args":["src/a/b.ts","src/a/b.",2147483647,-100],"ok":"/Videos/src%2Fa%2Fb.ts/Trickplay/2147483647/-100.jpg?MediaSourceId=src%2Fa%2Fb."}
+{"fn":"path","args":["a\ud83d\ude00b\ud83d\ude00c{name} has {count} items","HELLO",0,255],"ok":"/Videos/a%F0%9F%98%80b%F0%9F%98%80c%7Bname%7D+has+%7Bcount%7D+items/Trickplay/0/255.jpg?MediaSourceId=HELLO"}
+{"fn":"path","args":["  padded  ","ünïcödé",-100,2147483647],"ok":"/Videos/++padded++/Trickplay/-100/2147483647.jpg?MediaSourceId=%C3%BCn%C3%AFc%C3%B6d%C3%A9"}
+{"fn":"path","args":["Hello World","key_name-1",-100,0],"ok":"/Videos/Hello+World/Trickplay/-100/0.jpg?MediaSourceId=key_name-1"}
+{"fn":"path","args":["straße","ns:key.path",42,1],"ok":"/Videos/stra%C3%9Fe/Trickplay/42/1.jpg?MediaSourceId=ns%3Akey.path"}
+{"fn":"path","args":["hello world","a..b",100,7],"ok":"/Videos/hello+world/Trickplay/100/7.jpg?MediaSourceId=a..b"}
+{"fn":"path","args":["﻿bom","a.b.c",-1,-100],"ok":"/Videos/%EF%BB%BFbom/Trickplay/-1/-100.jpg?MediaSourceId=a.b.c"}
+{"fn":"path","args":["emoji \ud83d\udc4d\ud83c\udffd mix","ab",-2147483648,100],"ok":"/Videos/emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix/Trickplay/-2147483648/100.jpg?MediaSourceId=ab"}
+{"fn":"path","args":[":a..b","a\ud83d\ude00b\ud83d\ude00cns:key.path",1,2147483647],"ok":"/Videos/%3Aa..b/Trickplay/1/2147483647.jpg?MediaSourceId=a%F0%9F%98%80b%F0%9F%98%80cns%3Akey.path"}
+{"fn":"path","args":["a.b.c","İstanbul",7,-1],"ok":"/Videos/a.b.c/Trickplay/7/-1.jpg?MediaSourceId=%C4%B0stanbul"}
+{"fn":"path","args":["ΣΊΣΥΦΟΣ","key_name-1",0,255],"ok":"/Videos/%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3/Trickplay/0/255.jpg?MediaSourceId=key_name-1"}
+{"fn":"path","args":["a.","a.b.c",2,42],"ok":"/Videos/a./Trickplay/2/42.jpg?MediaSourceId=a.b.c"}
+{"fn":"path","args":["{name} has {count} items","emoji \ud83d\udc4d\ud83c\udffd mix",-1,7],"ok":"/Videos/%7Bname%7D+has+%7Bcount%7D+items/Trickplay/-1/7.jpg?MediaSourceId=emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix"}
+{"fn":"path","args":["line1\nline2","src/a/b.ts",0,2],"ok":"/Videos/line1%0Aline2/Trickplay/0/2.jpg?MediaSourceId=src%2Fa%2Fb.ts"}
+{"fn":"path","args":["Hello World","İstanbul",42,1],"ok":"/Videos/Hello+World/Trickplay/42/1.jpg?MediaSourceId=%C4%B0stanbul"}
+{"fn":"path","args":["  padded  ","ns:key.path",42,100],"ok":"/Videos/++padded++/Trickplay/42/100.jpg?MediaSourceId=ns%3Akey.path"}
+{"fn":"path","args":["a","tab\tseparatedkey_name-1",-2147483648,2],"ok":"/Videos/a/Trickplay/-2147483648/2.jpg?MediaSourceId=tab%09separatedkey_name-1"}
+{"fn":"path","args":["a..b","HELLO",100,0],"ok":"/Videos/a..b/Trickplay/100/0.jpg?MediaSourceId=HELLO"}
+{"fn":"path","args":["line1\nline2","é",42,255],"ok":"/Videos/line1%0Aline2/Trickplay/42/255.jpg?MediaSourceId=e%CC%81"}
+{"fn":"path","args":["a","tab\tseparated",42,255],"ok":"/Videos/a/Trickplay/42/255.jpg?MediaSourceId=tab%09separated"}
+{"fn":"path","args":["b","ab",42,2147483647],"ok":"/Videos/b/Trickplay/42/2147483647.jpg?MediaSourceId=ab"}
+{"fn":"path","args":["HELLOa","ns:key.path",255,-1],"ok":"/Videos/HELLOa/Trickplay/255/-1.jpg?MediaSourceId=ns%3Akey.path"}
+{"fn":"path","args":["tab\tseparated",":",255,7],"ok":"/Videos/tab%09separated/Trickplay/255/7.jpg?MediaSourceId=%3A"}
+{"fn":"path","args":["sa","src/a/b.tsa:b:c",-2147483648,255],"ok":"/Videos/sa/Trickplay/-2147483648/255.jpg?MediaSourceId=src%2Fa%2Fb.tsa%3Ab%3Ac"}
+{"fn":"path","args":["trailing.ünïcödé","a\ud83d\ude00b\ud83d\ude00c",255,-100],"ok":"/Videos/trailing.%C3%BCn%C3%AFc%C3%B6d%C3%A9/Trickplay/255/-100.jpg?MediaSourceId=a%F0%9F%98%80b%F0%9F%98%80c"}
+{"fn":"path","args":["ΣΊΣΥΦΟΣ","emoji \ud83d\udc4d\ud83c\udffd mix",7,42],"ok":"/Videos/%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3/Trickplay/7/42.jpg?MediaSourceId=emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix"}
+{"fn":"path","args":["{name} has {count} itemskey_name-1","日本語のテキスト",7,1],"ok":"/Videos/%7Bname%7D+has+%7Bcount%7D+itemskey_name-1/Trickplay/7/1.jpg?MediaSourceId=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88"}
+{"fn":"path","args":[".PATH.LEADI","ns:key.path.leading",-2147483648,-1],"ok":"/Videos/.PATH.LEADI/Trickplay/-2147483648/-1.jpg?MediaSourceId=ns%3Akey.path.leading"}
+{"fn":"path","args":["src/a/b.ts","hello worldé",-1,-2147483648],"ok":"/Videos/src%2Fa%2Fb.ts/Trickplay/-1/-2147483648.jpg?MediaSourceId=hello+worlde%CC%81"}
+{"fn":"path","args":["key_name-1","straße",-1,255],"ok":"/Videos/key_name-1/Trickplay/-1/255.jpg?MediaSourceId=stra%C3%9Fe"}
+{"fn":"path","args":["a..bünïcödé","emoji \ud83d\udc4d\ud83c\udffd mixé",-2147483648,1],"ok":"/Videos/a..b%C3%BCn%C3%AFc%C3%B6d%C3%A9/Trickplay/-2147483648/1.jpg?MediaSourceId=emoji+%F0%9F%91%8D%F0%9F%8F%BD+mixe%CC%81"}
+{"fn":"path","args":["a..b","straße",-1,7],"ok":"/Videos/a..b/Trickplay/-1/7.jpg?MediaSourceId=stra%C3%9Fe"}
+{"fn":"path","args":["abc","hello",42,0],"ok":"/Videos/abc/Trickplay/42/0.jpg?MediaSourceId=hello"}
+{"fn":"path","args":["ns:key.path","a:b:c",1,2],"ok":"/Videos/ns%3Akey.path/Trickplay/1/2.jpg?MediaSourceId=a%3Ab%3Ac"}
+{"fn":"path","args":["./x/**/*.jsona\ud83d\ude00b\ud83d\ude00c","trailing.",0,0],"ok":"/Videos/.%2Fx%2F**%2F*.jsona%F0%9F%98%80b%F0%9F%98%80c/Trickplay/0/0.jpg?MediaSourceId=trailing."}
+{"fn":"path","args":["\ud83d\ude00","\ud83d\ude00",2147483647,-1],"ok":"/Videos/%F0%9F%98%80/Trickplay/2147483647/-1.jpg?MediaSourceId=%F0%9F%98%80"}
+{"fn":"path","args":["emoji \ud83d\udc4d\ud83c\udffd mix{name} has {count} items"," mix{name} has {count} item",1,7],"ok":"/Videos/emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix%7Bname%7D+has+%7Bcount%7D+items/Trickplay/1/7.jpg?MediaSourceId=+mix%7Bname%7D+has+%7Bcount%7D+item"}
+{"fn":"path","args":["hello","line1\nline2",255,-1],"ok":"/Videos/hello/Trickplay/255/-1.jpg?MediaSourceId=line1%0Aline2"}
+{"fn":"path","args":["a","﻿bom",-7,2],"ok":"/Videos/a/Trickplay/-7/2.jpg?MediaSourceId=%EF%BB%BFbom"}
+{"fn":"path","args":["a","﻿bom",-1,2],"ok":"/Videos/a/Trickplay/-1/2.jpg?MediaSourceId=%EF%BB%BFbom"}
+{"fn":"path","args":["a","﻿bom",0,2],"ok":"/Videos/a/Trickplay/0/2.jpg?MediaSourceId=%EF%BB%BFbom"}

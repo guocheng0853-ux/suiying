@@ -280,10 +280,10 @@ final class EmbyApi {
  static JSONObject sessionBody(String itemId,String mediaSourceId,String playSessionId,long positionTicks,boolean paused,boolean direct)throws JSONException{
   return new JSONObject().put("ItemId",itemId).put("MediaSourceId",mediaSourceId==null?"":mediaSourceId).put("PlaySessionId",playSessionId==null?"":playSessionId).put("PositionTicks",Math.max(0L,positionTicks)).put("IsPaused",paused).put("CanSeek",true).put("PlayMethod",direct?"DirectStream":"Transcode");
  }
- static String watchId(String serverId,String itemId){return "emby:"+serverId+":"+itemId;}
- static boolean isEmbyId(String id){return id!=null&&id.startsWith("emby:")&&id.split(":").length>=3;}
- static String itemOf(String watchId){if(!isEmbyId(watchId))return "";String[] p=watchId.split(":",3);return p.length<3?"":p[2];}
- static String serverOf(String watchId){if(!isEmbyId(watchId))return "";String[] p=watchId.split(":",3);return p.length<3?"":p[1];}
+ static String watchId(String serverId,String itemId){return com.guocheng.mediapocket.embyid.EmbyIdRules.watchId(serverId,itemId);}
+ static boolean isEmbyId(String id){return com.guocheng.mediapocket.embyid.EmbyIdRules.isEmbyId(id);}
+ static String itemOf(String watchId){return com.guocheng.mediapocket.embyid.EmbyIdRules.itemOf(watchId);}
+ static String serverOf(String watchId){return com.guocheng.mediapocket.embyid.EmbyIdRules.serverOf(watchId);}
  static String runtimeLabel(long ticks){long min=ticksToMs(ticks)/60000L;if(min<=0)return "";long h=min/60,m=min%60;return h>0?(m>0?h+"h "+m+"m":h+"h"):min+" min";}
  static String rating(JSONObject item){if(item==null||!item.has("CommunityRating")||item.isNull("CommunityRating"))return "";double v=item.optDouble("CommunityRating",0);if(v<=0)return "";return String.format(Locale.ROOT,"%.1f",v);}
  static String primaryTag(JSONObject item){JSONObject tags=item==null?null:item.optJSONObject("ImageTags");return tags==null?"":tags.optString("Primary");}

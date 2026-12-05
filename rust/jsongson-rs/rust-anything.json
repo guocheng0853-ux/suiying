@@ -1,0 +1,145 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\Users\\李俊飞\\Documents\\ChatGPT\\suiying\\.worktrees\\rust-anything-whole-app-26d5\\portables\\json-gson",
+  "unit": "com/guocheng/mediapocket/jsongson/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "jsongson-rs",
+  "exports": [
+    {
+      "name": "isEmpty",
+      "file": "com/guocheng/mediapocket/jsongson/JsonGsonRules.java",
+      "line": 8,
+      "params": [
+        {
+          "name": "kind",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "arraySize",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.jsongson.JsonGsonRules.isEmpty(int kind, int arraySize, String text)"
+    },
+    {
+      "name": "trimBounds",
+      "file": "com/guocheng/mediapocket/jsongson/JsonGsonRules.java",
+      "line": 15,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "long",
+      "prototype": "com.guocheng.mediapocket.jsongson.JsonGsonRules.trimBounds(String text)"
+    },
+    {
+      "name": "trimBatch",
+      "file": "com/guocheng/mediapocket/jsongson/JsonGsonRules.java",
+      "line": 22,
+      "params": [
+        {
+          "name": "values",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "long[]",
+      "prototype": "com.guocheng.mediapocket.jsongson.JsonGsonRules.trimBatch(String[] values)"
+    },
+    {
+      "name": "listMode",
+      "file": "com/guocheng/mediapocket/jsongson/JsonGsonRules.java",
+      "line": 28,
+      "params": [
+        {
+          "name": "present",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "object",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.jsongson.JsonGsonRules.listMode(boolean present, boolean object)"
+    },
+    {
+      "name": "objectMode",
+      "file": "com/guocheng/mediapocket/jsongson/JsonGsonRules.java",
+      "line": 32,
+      "params": [
+        {
+          "name": "empty",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "primitive",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.jsongson.JsonGsonRules.objectMode(boolean empty, boolean primitive)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

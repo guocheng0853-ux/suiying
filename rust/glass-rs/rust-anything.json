@@ -1,0 +1,180 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\gl",
+  "unit": "portables/glass/com/guocheng/mediapocket/glass/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "glass-rs",
+  "exports": [
+    {
+      "name": "dropDown",
+      "file": "portables/glass/com/guocheng/mediapocket/glass/GlassRules.java",
+      "line": 29,
+      "params": [
+        {
+          "name": "screenW",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "screenH",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "menuW",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "anchorRight",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "anchorBottom",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "edge",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "gap",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int[]",
+      "prototype": "com.guocheng.mediapocket.glass.GlassRules.dropDown(int screenW, int screenH, int menuW, int anchorRight, int anchorBottom, int edge, int gap)"
+    },
+    {
+      "name": "player",
+      "file": "portables/glass/com/guocheng/mediapocket/glass/GlassRules.java",
+      "line": 42,
+      "params": [
+        {
+          "name": "inPlayer",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "paper",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.glass.GlassRules.player(boolean inPlayer, boolean paper)"
+    },
+    {
+      "name": "tint",
+      "file": "portables/glass/com/guocheng/mediapocket/glass/GlassRules.java",
+      "line": 46,
+      "params": [
+        {
+          "name": "blur",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.glass.GlassRules.tint(boolean blur)"
+    },
+    {
+      "name": "worstContrast",
+      "file": "portables/glass/com/guocheng/mediapocket/glass/GlassRules.java",
+      "line": 51,
+      "params": [
+        {
+          "name": "blur",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "double",
+      "prototype": "com.guocheng.mediapocket.glass.GlassRules.worstContrast(boolean blur)"
+    },
+    {
+      "name": "sideWindow",
+      "file": "portables/glass/com/guocheng/mediapocket/glass/GlassRules.java",
+      "line": 61,
+      "params": [
+        {
+          "name": "screenH",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "panelW",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "edgePx",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int[]",
+      "prototype": "com.guocheng.mediapocket.glass.GlassRules.sideWindow(int screenH, int panelW, int edgePx)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

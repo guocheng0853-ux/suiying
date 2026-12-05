@@ -1,0 +1,152 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\sy",
+  "unit": "portables/synopsis/com/guocheng/mediapocket/synopsis/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "synopsis-rs",
+  "exports": [
+    {
+      "name": "plain",
+      "file": "portables/synopsis/com/guocheng/mediapocket/synopsis/SynopsisTextRules.java",
+      "line": 39,
+      "params": [
+        {
+          "name": "html",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.synopsis.SynopsisTextRules.plain(String html)"
+    },
+    {
+      "name": "decode",
+      "file": "portables/synopsis/com/guocheng/mediapocket/synopsis/SynopsisTextRules.java",
+      "line": 52,
+      "params": [
+        {
+          "name": "s",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.synopsis.SynopsisTextRules.decode(String s)"
+    },
+    {
+      "name": "scan",
+      "file": "portables/synopsis/com/guocheng/mediapocket/synopsis/SynopsisTextRules.java",
+      "line": 62,
+      "params": [
+        {
+          "name": "s",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "ampersand",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.synopsis.SynopsisTextRules.scan(String s, boolean ampersand)"
+    },
+    {
+      "name": "entity",
+      "file": "portables/synopsis/com/guocheng/mediapocket/synopsis/SynopsisTextRules.java",
+      "line": 91,
+      "params": [
+        {
+          "name": "body",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.synopsis.SynopsisTextRules.entity(String body)"
+    },
+    {
+      "name": "numeric",
+      "file": "portables/synopsis/com/guocheng/mediapocket/synopsis/SynopsisTextRules.java",
+      "line": 98,
+      "params": [
+        {
+          "name": "body",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.synopsis.SynopsisTextRules.numeric(String body)"
+    },
+    {
+      "name": "letter",
+      "file": "portables/synopsis/com/guocheng/mediapocket/synopsis/SynopsisTextRules.java",
+      "line": 117,
+      "params": [
+        {
+          "name": "c",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.synopsis.SynopsisTextRules.letter(int c)"
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "word",
+      "file": "portables/synopsis/com/guocheng/mediapocket/synopsis/SynopsisTextRules.java",
+      "line": 113,
+      "reason": "uses `char`, a UTF-16 code unit"
+    }
+  ]
+}

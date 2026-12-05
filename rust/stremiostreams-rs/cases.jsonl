@@ -1,0 +1,573 @@
+{"fn":"playable","args":["line1\nline2a",true,"abc"],"ok":true}
+{"fn":"playable","args":["日本語のテキスト",false,"a..bé"],"ok":true}
+{"fn":"playable","args":["İstanbul",false,"HELLO"],"ok":true}
+{"fn":"playable","args":["İstanbul",true,"İstanbul﻿bom"],"ok":true}
+{"fn":"playable","args":["a:b:c",true,"./x/**/*.json"],"ok":true}
+{"fn":"playable","args":["İstanbulHello World",false,"ünïcödé"],"ok":true}
+{"fn":"playable","args":["./x/**/*.json",true,"a.b.c"],"ok":true}
+{"fn":"playable","args":["{name} has {count} items",true,"./x/**/*.json"],"ok":true}
+{"fn":"playable","args":["{name} has {count} items",false,"a\ud83d\ude00b\ud83d\ude00c"],"ok":true}
+{"fn":"playable","args":["abc",true,"\ud83d\ude00"],"ok":true}
+{"fn":"playable","args":["キス",false,"日本語のテキスト"],"ok":true}
+{"fn":"playable","args":["日本語のテキスト",true,"straße"],"ok":true}
+{"fn":"playable","args":["ΣΥΦΟΣ",true,"ΣΊΣΥΦΟΣ"],"ok":true}
+{"fn":"playable","args":["a.b.chello",true,"a\ud83d\ude00b\ud83d\ude00c"],"ok":true}
+{"fn":"playable","args":["hello world",true,"ΣΊΣΥΦΟΣ"],"ok":true}
+{"fn":"playable","args":["./x/**/*.json",true,"  padded  "],"ok":true}
+{"fn":"playable","args":["Hello Worldhello world",true,"ünïcödé"],"ok":true}
+{"fn":"playable","args":["﻿bom",false,"bo"],"ok":true}
+{"fn":"playable","args":["ns:key.path",true,"ns:key.pat"],"ok":true}
+{"fn":"playable","args":["hello world",false,"{name} has {count} items"],"ok":true}
+{"fn":"playable","args":["emoji \ud83d\udc4d\ud83c\udffd mix",false,"İstanbultab\tseparated"],"ok":true}
+{"fn":"playable","args":["a\ud83d\ude00b\ud83d\ude00c",true,"emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":true}
+{"fn":"playable","args":["ö",true,"ns:key.pathünïcödé"],"ok":true}
+{"fn":"playable","args":["HELLO日本語のテキスト",true,""],"ok":true}
+{"fn":"playable","args":["abc",false,"key_name-1"],"ok":true}
+{"fn":"playable","args":[".leading",false,"ΣΊΣΥΦΟΣab"],"ok":true}
+{"fn":"playable","args":[":ΣΊΣΥΦΟΣ",true,"Σ"],"ok":true}
+{"fn":"playable","args":["tab\tseparated",true,"İstanbul"],"ok":true}
+{"fn":"playable","args":["ΣΊΣΥΦΟΣ",false,"a\ud83d\ude00b\ud83d\ude00c"],"ok":true}
+{"fn":"playable","args":["{name} has {count} items\ud83d\ude00",true,"é"],"ok":true}
+{"fn":"playable","args":["İstanbul\ud83d\ude00",true,"a"],"ok":true}
+{"fn":"playable","args":["a",false,"a:b:ca"],"ok":true}
+{"fn":"playable","args":["ΣΊΣΥΦΟΣ",false,"a:b:c"],"ok":true}
+{"fn":"playable","args":["trailing.",false,"ünïcödé:"],"ok":true}
+{"fn":"playable","args":["tab\tseparated",true,"Hello World"],"ok":true}
+{"fn":"playable","args":["HELLO",false,".leading"],"ok":true}
+{"fn":"playable","args":["﻿bom",true,"\ud83d\ude00"],"ok":true}
+{"fn":"playable","args":["é",true,"tab\tseparated"],"ok":true}
+{"fn":"playable","args":["a:b:c",false,".leading"],"ok":true}
+{"fn":"playable","args":["İstanbul",true,"abc"],"ok":true}
+{"fn":"playable","args":["ΣΊΣΥΦΟΣ",true,"ünïcödéΣΊΣΥΦΟΣ"],"ok":true}
+{"fn":"playable","args":["é",true,"key_name-1"],"ok":true}
+{"fn":"playable","args":[":",true,":"],"ok":true}
+{"fn":"playable","args":["tab\tseparated",false,"a..b"],"ok":true}
+{"fn":"playable","args":[":",false,"hello"],"ok":true}
+{"fn":"playable","args":["a\ud83d\ude00b\ud83d\ude00chello world",false,"ünïcödé"],"ok":true}
+{"fn":"playable","args":["a\ud83d\ude00b\ud83d\ude00c",true,"a.b.cHELLO"],"ok":true}
+{"fn":"playable","args":["abca.b.c",true,"."],"ok":true}
+{"fn":"playable","args":["HELLO",false,"ELLO"],"ok":true}
+{"fn":"playable","args":["a.",false,"a.b.c"],"ok":true}
+{"fn":"playable","args":["trailing.Hello World",false,"  padded  "],"ok":true}
+{"fn":"playable","args":["ΣΊΣΥΦΟΣ",false,"İstanbulΣΊΣΥΦΟΣ"],"ok":true}
+{"fn":"playable","args":["trailing.",true,"a..b"],"ok":true}
+{"fn":"playable","args":["hello world",false,"WORL"],"ok":true}
+{"fn":"playable","args":["a",true,"a"],"ok":true}
+{"fn":"playable","args":["ünïcödé",true,"日本語のテキスト"],"ok":true}
+{"fn":"playable","args":["hello",false,"./x/**/*.json.leading"],"ok":true}
+{"fn":"playable","args":["straßeΣΊΣΥΦΟΣ",false,""],"ok":true}
+{"fn":"playable","args":["EY_NAME",false,"key_name-1"],"ok":true}
+{"fn":"playable","args":["日本語のテキスト{name} has {count} items",false,"a..b"],"ok":true}
+{"fn":"playable","args":["",true,"\ud83d\ude00"],"ok":true}
+{"fn":"playable","args":["helloHello World",false,"hello world"],"ok":true}
+{"fn":"playable","args":["a:b:c",true,"trailing."],"ok":true}
+{"fn":"playable","args":["ΣΊΣΥΦΟΣ",false,"hello"],"ok":true}
+{"fn":"playable","args":["./x/**/*.json",false,"**/*"],"ok":true}
+{"fn":"playable","args":["key_name-1",true,"hellokey_name-1"],"ok":true}
+{"fn":"playable","args":["ünïcödé",false,"emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":true}
+{"fn":"playable","args":["\ud83d\ude00",false,"日本語のテキスト"],"ok":true}
+{"fn":"playable","args":["ab",true,"a"],"ok":true}
+{"fn":"playable","args":["src/a/b.ts",true,".ts"],"ok":true}
+{"fn":"playable","args":["a:b:c",false,"./x/**/*.json"],"ok":true}
+{"fn":"playable","args":[".leading",false,"Hello World"],"ok":true}
+{"fn":"playable","args":["key_name-1",false,"tab\tseparated"],"ok":true}
+{"fn":"playable","args":["\ud83d\ude00src/a/b.ts",true,"\ud83d\ude00"],"ok":true}
+{"fn":"playable","args":[":",false,":"],"ok":true}
+{"fn":"playable","args":["key_name-1hello world",true,"{name} has {count} items./x/**/*.json"],"ok":true}
+{"fn":"playable","args":["  padded  ",true,":"],"ok":true}
+{"fn":"playable","args":["key_name-1",false,"ab"],"ok":true}
+{"fn":"playable","args":["bc",true,"abc"],"ok":true}
+{"fn":"playable","args":[":",true,"ünïcödé"],"ok":true}
+{"fn":"playable","args":["a:b:c",true,"line1\nline2"],"ok":true}
+{"fn":"playable","args":["  padded  ./x/**/*.json",true,"straße"],"ok":true}
+{"fn":"playable","args":[":c",true,"a:b:c"],"ok":true}
+{"fn":"playable","args":["straße",false,".leading"],"ok":true}
+{"fn":"playable","args":["traili",false,"trailing."],"ok":true}
+{"fn":"playable","args":["trailing.",false,".leading"],"ok":true}
+{"fn":"playable","args":["s",true,"İstanbulns:key.path"],"ok":true}
+{"fn":"playable","args":["tab\tseparated",true,"ab"],"ok":true}
+{"fn":"playable","args":["key_name-1a\ud83d\ude00b\ud83d\ude00c",true,"a"],"ok":true}
+{"fn":"playable","args":["./x/**/*.json",false,"jso"],"ok":true}
+{"fn":"playable","args":["Hello World",false,"a:b:c"],"ok":true}
+{"fn":"playable","args":["a\ud83d\ude00b\ud83d\ude00c",false,"a.b.c"],"ok":true}
+{"fn":"playable","args":["key_name-1",false,"\ud83d\ude00"],"ok":true}
+{"fn":"playable","args":[".leading",true,"ns:key.path"],"ok":true}
+{"fn":"playable","args":["ΣΊΣΥΦΟΣ",true,"a:b:c"],"ok":true}
+{"fn":"playable","args":[".leading",true,"a..b"],"ok":true}
+{"fn":"playable","args":["abca\ud83d\ude00b\ud83d\ude00c",false,"./x/**/*.jsonline1\nline2"],"ok":true}
+{"fn":"playable","args":["ΣΊΣΥΦΟΣ",false,"abc"],"ok":true}
+{"fn":"playable","args":["HELLO",true,"a..b"],"ok":true}
+{"fn":"playable","args":["a\ud83d\ude00b\ud83d\ude00c",false,"{name} has {count} items"],"ok":true}
+{"fn":"playable","args":["a",true,"{name} has {count} items"],"ok":true}
+{"fn":"playable","args":["İstanbul",true,"ab"],"ok":true}
+{"fn":"playable","args":["emoji \ud83d\udc4d\ud83c\udffd mixsrc/a/b.ts",false,"HELLOabc"],"ok":true}
+{"fn":"playable","args":["tab\tseparated",false,"日本語のテキスト"],"ok":true}
+{"fn":"playable","args":["G",false,".leading"],"ok":true}
+{"fn":"playable","args":["a..b",false,"key_name-1"],"ok":true}
+{"fn":"playable","args":["日本語のテキスト",false,".leading"],"ok":true}
+{"fn":"playable","args":["src/a/b.ts",true,"éa..b"],"ok":true}
+{"fn":"playable","args":["key_name-1",false,":"],"ok":true}
+{"fn":"playable","args":["trailing.",false,"é"],"ok":true}
+{"fn":"playable","args":["a\ud83d\ude00b\ud83d\ude00ca.b.c",true,"trailing."],"ok":true}
+{"fn":"playable","args":["﻿bom",false,"straße"],"ok":true}
+{"fn":"playable","args":["trailing.a..b",false,"ΣΊΣΥΦΟΣ"],"ok":true}
+{"fn":"playable","args":["a.b.c",false,"key_name-1"],"ok":true}
+{"fn":"playable","args":["İstanbul",true,"emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":true}
+{"fn":"playable","args":["abc",true,"src/a/b.ts"],"ok":true}
+{"fn":"playable","args":["e",true,"abstraße"],"ok":true}
+{"fn":"playable","args":["é",false,"{name} has {count} itemsé"],"ok":true}
+{"fn":"playable","args":["a\ud83d\ude00b\ud83d\ude00c",false,"C"],"ok":true}
+{"fn":"playable","args":["aß",false,"straße"],"ok":true}
+{"fn":"playable","args":["straße",false,"abc"],"ok":true}
+{"fn":"playable","args":["INE1\nLINE2.LEA",true,"line1\nline2.leading"],"ok":true}
+{"fn":"playable","args":["ELLO",false,"HELLO"],"ok":true}
+{"fn":"playable","args":["a:b:c",true,"ns:key.path"],"ok":true}
+{"fn":"playable","args":[".leadingΣΊΣΥΦΟΣ",false,"Ο"],"ok":true}
+{"fn":"playable","args":["ab",false,"a"],"ok":true}
+{"fn":"playable","args":["ji \ud83d\udc4d\ud83c\udffd mix",false,"emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":true}
+{"fn":"playable","args":["abcstraße",false,"a"],"ok":true}
+{"fn":"playable","args":["line1\nline2",true,"\nLI"],"ok":true}
+{"fn":"playable","args":["ΣΊΣΥΦΟΣ",false,"ünïcödé"],"ok":true}
+{"fn":"playable","args":["ab",true,"é.leading"],"ok":true}
+{"fn":"playable","args":["ünïcödé",false,"ünï"],"ok":true}
+{"fn":"playable","args":["ns:key.path",true,"﻿bomline1\nline2"],"ok":true}
+{"fn":"playable","args":["tab\tseparated",true,"line1\nline2"],"ok":true}
+{"fn":"playable","args":["a/b.t",true,"src/a/b.ts"],"ok":true}
+{"fn":"playable","args":["ße",false,"straße"],"ok":true}
+{"fn":"playable","args":["ΣΊΣΥΦΟΣ",false,"ns:key.path"],"ok":true}
+{"fn":"playable","args":["a\ud83d\ude00b\ud83d\ude00cns:key.path",true,"a\ud83d\ude00b\ud83d\ude00cns:key.path"],"ok":true}
+{"fn":"playable","args":["Hello World",false,"Hello World./x/**/*.json"],"ok":true}
+{"fn":"playable","args":["İstanbul",true,"\ud83d\ude00"],"ok":true}
+{"fn":"playable","args":["ünïcödé:",true,"ΣΊΣΥΦΟΣİstanbul"],"ok":true}
+{"fn":"playable","args":["a.b.c",false,"src/a/b.tsΣΊΣΥΦΟΣ"],"ok":true}
+{"fn":"playable","args":["ünïcödé",false,"hello"],"ok":true}
+{"fn":"playable","args":["trailing.",false,""],"ok":true}
+{"fn":"playable","args":["ns:key.pathstraße",true,"trailing."],"ok":true}
+{"fn":"playable","args":["  padded  ",true,"Hello World"],"ok":true}
+{"fn":"playable","args":["  padded  ",false,"HELLOstraße"],"ok":true}
+{"fn":"playable","args":[".leading",true,"a..btrailing."],"ok":true}
+{"fn":"playable","args":["straße",true,"line1\nline2"],"ok":true}
+{"fn":"playable","args":["ab",false,"a:b:c"],"ok":true}
+{"fn":"playable","args":["hellotrailing.",false,"a.b.c"],"ok":true}
+{"fn":"playable","args":["key_name-1",true,":"],"ok":true}
+{"fn":"playable","args":["a.b.c",false,"a..b"],"ok":true}
+{"fn":"playable","args":["ns:key.path",true,"ünïcödé"],"ok":true}
+{"fn":"playable","args":["hellohello",false,"key_name-1"],"ok":true}
+{"fn":"playable","args":["a\ud83d\ude00b\ud83d\ude00c",true,"ns:key.path"],"ok":true}
+{"fn":"playable","args":["./x/**/*.json",true,"O"],"ok":true}
+{"fn":"playable","args":["src/a/b.ts",false,""],"ok":true}
+{"fn":"playable","args":["\ud83d\ude00",true,"a..b"],"ok":true}
+{"fn":"playable","args":["trailing.\ud83d\ude00",false,"ns:key.path"],"ok":true}
+{"fn":"playable","args":["abc",true,"HELLO"],"ok":true}
+{"fn":"playable","args":["",false,"src/a/b.ts"],"ok":false}
+{"fn":"playable","args":["",true,"éa.b.c"],"ok":true}
+{"fn":"playable","args":["EY.PATH",false,"ns:key.pathemoji \ud83d\udc4d\ud83c\udffd mix"],"ok":true}
+{"fn":"playable","args":["abc",false,"tab\tseparatedsrc/a/b.ts"],"ok":true}
+{"fn":"playable","args":["key_name-1",false,"key_name-1"],"ok":true}
+{"fn":"playable","args":["a..ba\ud83d\ude00b\ud83d\ude00c",true,"./x/**/*.json"],"ok":true}
+{"fn":"playable","args":["﻿bom",true,"{name} has {count} items"],"ok":true}
+{"fn":"playable","args":["trailing.",false,"a"],"ok":true}
+{"fn":"playable","args":["Hello World",true,"tab\tseparated"],"ok":true}
+{"fn":"playable","args":["hello world",true,"HELLO{name} has {count} items"],"ok":true}
+{"fn":"playable","args":[":",false,"日本語のテキスト"],"ok":true}
+{"fn":"playable","args":["line1\nline2",false,"e1\nline2"],"ok":true}
+{"fn":"playable","args":["ab",true,"trailing."],"ok":true}
+{"fn":"playable","args":[".leadingline1\nline2",true,"line1\nline2"],"ok":true}
+{"fn":"playable","args":["trailing.",true,"hello"],"ok":true}
+{"fn":"playable","args":["Hello World",false,"a..b"],"ok":true}
+{"fn":"playable","args":["ünïcödé",false,"tab\tseparated"],"ok":true}
+{"fn":"playable","args":["İstanbul",true,"a.b.c"],"ok":true}
+{"fn":"playable","args":["hello",true,"a./x/**/*.json"],"ok":true}
+{"fn":"playable","args":["ünïcödé",false,"ünïcödé./x/**/*.json"],"ok":true}
+{"fn":"playable","args":["a",false,"a"],"ok":true}
+{"fn":"playable","args":["line1\nline2",false,"emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":true}
+{"fn":"playable","args":["a\ud83d\ude00b\ud83d\ude00c",true,"é"],"ok":true}
+{"fn":"playable","args":["HELLO",false,"﻿bom"],"ok":true}
+{"fn":"playable","args":["Hello World",true,"Hello World"],"ok":true}
+{"fn":"playable","args":["a\ud83d\ude00b\ud83d\ude00c",true,"a..b.leading"],"ok":true}
+{"fn":"playable","args":["ns:key.path",false,"ünïcödé\ud83d\ude00"],"ok":true}
+{"fn":"playable","args":["tab\tseparatedsrc/a/b.ts",true,"a..b"],"ok":true}
+{"fn":"playable","args":["ス",true,"src/a/b.ts日本語のテキスト"],"ok":true}
+{"fn":"playable","args":["  padded  ",true,"ab"],"ok":true}
+{"fn":"playable","args":["a\ud83d\ude00b\ud83d\ude00c",false,"key_name-1"],"ok":true}
+{"fn":"playable","args":["日本語のテキスト",true,"İstanbul"],"ok":true}
+{"fn":"playable","args":["ab",false,":HELLO"],"ok":true}
+{"fn":"playable","args":["key_name-1",true,"ab"],"ok":true}
+{"fn":"playable","args":["ab",false,"a\ud83d\ude00b\ud83d\ude00csrc/a/b.ts"],"ok":true}
+{"fn":"playable","args":["a..bhello",true,"hello world"],"ok":true}
+{"fn":"playable","args":[":",false,"a"],"ok":true}
+{"fn":"playable","args":["straße",false,"ΣΊΣΥΦΟΣ"],"ok":true}
+{"fn":"playable","args":["{name} has {count} itemstab\tseparated",true,"\ud83d\ude00"],"ok":true}
+{"fn":"playable","args":["héllo wörld",true,"abc"],"ok":true}
+{"fn":"playable","args":["\ud83d\udc4d\ud83c\udffd thumbs",true,"abc"],"ok":true}
+{"fn":"playable","args":["日本語",true,"abc"],"ok":true}
+{"fn":"playable","args":["",true,"abc"],"ok":true}
+{"fn":"playable","args":["é",true,"abc"],"ok":true}
+{"fn":"playable","args":["straße",true,"abc"],"ok":true}
+{"fn":"playable","args":["ılık ırmak",true,"abc"],"ok":true}
+{"fn":"playable","args":["\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family",true,"abc"],"ok":true}
+{"fn":"playable","args":["a b",true,"abc"],"ok":true}
+{"fn":"playable","args":["ΣΊΣΥΦΟΣ",true,"abc"],"ok":true}
+{"fn":"playable","args":["a\ud83d\ude00b",true,"abc"],"ok":true}
+{"fn":"playable","args":["﻿bom",true,"abc"],"ok":true}
+{"fn":"playable","args":["a²b x½ y①",true,"abc"],"ok":true}
+{"fn":"playable","args":["aⅠb Ⅻ",true,"abc"],"ok":true}
+{"fn":"playable","args":["a\ud801\udc00b \ud835\udc00bc",true,"abc"],"ok":true}
+{"fn":"playable","args":["कि ٣٤",true,"abc"],"ok":true}
+{"fn":"playable","args":["Iı İi",true,"abc"],"ok":true}
+{"fn":"playable","args":["K K k",true,"abc"],"ok":true}
+{"fn":"playable","args":["ſ s S",true,"abc"],"ok":true}
+{"fn":"playable","args":["x‍y \ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67",true,"abc"],"ok":true}
+{"fn":"playable","args":["a b c　d",true,"abc"],"ok":true}
+{"fn":"playable","args":["١٢٣ ٤٥",true,"abc"],"ok":true}
+{"fn":"playable","args":["\ud835\udfd8\ud835\udfd9 ²³",true,"abc"],"ok":true}
+{"fn":"playable","args":["snake_case foo-bar o'neil",true,"abc"],"ok":true}
+{"fn":"playable","args":["ǅungla Ǆ",true,"abc"],"ok":true}
+{"fn":"playable","args":["one\r\ntwo threefour",true,"abc"],"ok":true}
+{"fn":"playable","args":["café café",true,"abc"],"ok":true}
+{"fn":"playable","args":["ΣΑΣ σας ς",true,"abc"],"ok":true}
+{"fn":"playable","args":["line1\nline2a",true,"héllo wörld"],"ok":true}
+{"fn":"playable","args":["line1\nline2a",true,"\ud83d\udc4d\ud83c\udffd thumbs"],"ok":true}
+{"fn":"playable","args":["line1\nline2a",true,"日本語"],"ok":true}
+{"fn":"playable","args":["line1\nline2a",true,""],"ok":true}
+{"fn":"playable","args":["line1\nline2a",true,"é"],"ok":true}
+{"fn":"playable","args":["line1\nline2a",true,"İstanbul"],"ok":true}
+{"fn":"playable","args":["line1\nline2a",true,"straße"],"ok":true}
+{"fn":"playable","args":["line1\nline2a",true,"ılık ırmak"],"ok":true}
+{"fn":"playable","args":["line1\nline2a",true,"\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family"],"ok":true}
+{"fn":"playable","args":["line1\nline2a",true,"a b"],"ok":true}
+{"fn":"playable","args":["line1\nline2a",true,"ΣΊΣΥΦΟΣ"],"ok":true}
+{"fn":"playable","args":["line1\nline2a",true,"a\ud83d\ude00b"],"ok":true}
+{"fn":"playable","args":["line1\nline2a",true,"﻿bom"],"ok":true}
+{"fn":"playable","args":["line1\nline2a",true,"a²b x½ y①"],"ok":true}
+{"fn":"playable","args":["line1\nline2a",true,"aⅠb Ⅻ"],"ok":true}
+{"fn":"playable","args":["line1\nline2a",true,"a\ud801\udc00b \ud835\udc00bc"],"ok":true}
+{"fn":"playable","args":["line1\nline2a",true,"कि ٣٤"],"ok":true}
+{"fn":"playable","args":["line1\nline2a",true,"Iı İi"],"ok":true}
+{"fn":"playable","args":["line1\nline2a",true,"K K k"],"ok":true}
+{"fn":"playable","args":["line1\nline2a",true,"ſ s S"],"ok":true}
+{"fn":"playable","args":["line1\nline2a",true,"x‍y \ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67"],"ok":true}
+{"fn":"playable","args":["line1\nline2a",true,"a b c　d"],"ok":true}
+{"fn":"playable","args":["line1\nline2a",true,"١٢٣ ٤٥"],"ok":true}
+{"fn":"playable","args":["line1\nline2a",true,"\ud835\udfd8\ud835\udfd9 ²³"],"ok":true}
+{"fn":"playable","args":["line1\nline2a",true,"snake_case foo-bar o'neil"],"ok":true}
+{"fn":"playable","args":["line1\nline2a",true,"ǅungla Ǆ"],"ok":true}
+{"fn":"playable","args":["line1\nline2a",true,"one\r\ntwo threefour"],"ok":true}
+{"fn":"playable","args":["line1\nline2a",true,"café café"],"ok":true}
+{"fn":"playable","args":["line1\nline2a",true,"ΣΑΣ σας ς"],"ok":true}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["  padded  ",true,"./x/**/*.json﻿bom","","﻿bom",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["\ud83d\ude00",true,"hello","o","Hello World",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["ß",false,"straße","ünïcödé","ΣΊΣΥΦΟΣ",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["a.b.c",false,"tab\tseparated","a..b","HELLO",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["{name} has {count} itemsline1\nline2",false,"line1\nline2","  padded  ","d",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["HE",false,"HELLO","a:b:c","{name} has {count} items",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["日本語のテキスト",false,"ünïcödé","hello","Hello World",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":[":He",false,"./x/**/*.json",":Hello World","a:b:c",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["line1\nline2a\ud83d\ude00b\ud83d\ude00c",false,"\ud83d\ude00","Hello Worldline1\nline2","İstanbul",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["日本語のテキスト",true,"a:b:ca","straßetab\tseparated",":",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["﻿bom",false,"a.b.c",":","tab\tseparated",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["hello world",false,"日本語のテキスト","./x/**/*.json","\ud83d\ude00",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["tab\tseparatedline1\nline2",false,"{name} has {count} itemsünïcödé","straße","\ud83d\ude00",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["  padded  a\ud83d\ude00b\ud83d\ude00c",true,"","line1\nline2","{name} has {count} itemsİstanbul",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["",false,"raßeünïcöd","straßeünïcödé","./x/**/*.json",true],"ok":"YouTube · 本应用不支持"}
+{"fn":"kind","args":["hello world",false,"ΣΊΣΥΦΟΣ","ns:key.path","  padded  ",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["hello world",false,"key_name-1","日本語のテキスト","tab\tseparated",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["ΣΊΣΥΦΟΣns:key.path",true,"ünïcödé","./x/**/*.json","﻿bom",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["stanbul",true,"İstanbul","trailing.","\ud83d\ude00ΣΊΣΥΦΟΣ",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["",false,"key_name-1",":","hello",false],"ok":"YouTube · 本应用不支持"}
+{"fn":"kind","args":["worl",false,"emoji \ud83d\udc4d\ud83c\udffd mix","emoji \ud83d\udc4d\ud83c\udffd mix","hello world",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["ns:key.path",false,"日本語のテキスト","İstanbultrailing.","ΣΊΣΥΦΟΣ",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":[":a",false,"ns:key.path","\ud83d\ude00","hello",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["g",false,".leading","tab\tseparated","a.b.c",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["straße﻿bom",true,"a..b","a","\ud83d\ude00",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["Hello World",false,"abc","﻿bom","ab",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["﻿bomHello World",false,"",":","a.b.c",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["emoji \ud83d\udc4d\ud83c\udffd mix",true,"\ud83d\ude00","hello world","a:b:ctrailing.",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["﻿bom",true,"a.b.c","src/a/b.ts","tab\tseparated",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["a..b",false,"abHELLO","key_name-1","key_name-1",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["src/a/b.ts",false,"a","a\ud83d\ude00b\ud83d\ude00c","",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["B",false,"helloa\ud83d\ude00b\ud83d\ude00c","hello worldé","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":[":",false,"trailing.","a","a:b:c",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["trailing.",true,".ts","src/a/b.ts","﻿bom",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":[":",false,"trailing.","ab","İstanbul",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["\ud83d\ude00",true,"\ud83d\ude00","\ud83d\ude00","key_name-1",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":[":a",false,"a\ud83d\ude00b",".leadinga\ud83d\ude00b\ud83d\ude00c","﻿bom",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["straße",true,"\ud83d\ude00﻿bom","İstanbul","HELLO",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.jsona..b",true,"/","  padded  ","a..b",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["{name} has {count} items",false,"\ud83d\ude00","\ud83d\ude00",".leading:",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["hello",true,"hello","./x/**/*.json","line1\nline2",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["a:b:c",false,"HELLO","","ünïcödé",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["﻿boma..b",true,"Hello World:","Hello World","a",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["a.b.c",true,"HELLO","","HELL",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["a.b.c",true,":é","ns:key.patha.b.c","́",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["HELLO",false,"HEL","HELLO","HELLOtrailing.",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["ünïcödé",false,"tab\tseparated","straße","ünïcödé",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["İstanbultab\tseparated",true,"\ud83d\ude00","\ud83d\ude00","line1\nline2",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":[":tab\tseparated",true,"abc","a..b","a:b:c",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["straße",false,"hello","ünïcödéline1\nline2","abc",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"ns:key.path","helloemoji \ud83d\udc4d\ud83c\udffd mix","ab",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["a.b.cΣΊΣΥΦΟΣ",false,"ünïcödé","abc","日本語のテキスト",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["a:b:c",true,"{name} has {count} items","HELLO","ns:key.path  padded  ",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["straße",true,"trailing.","line1\nline2","  padded  ",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["key_name-1",false,":","abcünïcödé","straße",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["line1\nline2",false,"*.JSON","src/a/b.ts","./x/**/*.json",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["hello world",true,"abİstanbul","a.b.c","hello worlda",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["a\ud83d\ude00b\ud83d\ude00c",false,"a..b",":","trailing.a\ud83d\ude00b\ud83d\ude00c",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["  padded  ",true,":{name} has {count} items","ns:key.path","a..ba\ud83d\ude00b\ud83d\ude00c",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["straßeline1\nline2",true,"﻿bom","lin","ns:key.path",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["日本語のテキスト",false,"ns:key.path","tab\tseparateda..b","﻿bomtrailing.",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["line1\nline2",false,"hello","key_name-1","straße",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["a:b:c",true,"ünïcödé","ab","hello\ud83d\ude00",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["ΣΊΣΥΦΟΣ.leading",false,"ns:key.path","ünïcödé","line1\nline2./x/**/*.json",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["",true,"ns:key.pathİstanbul","lin","line1\nline2",false],"ok":"P2P · 种子"}
+{"fn":"kind","args":["HELLO{name} has {count} items",false,"emoji \ud83d\udc4d\ud83c\udffd mix","ab","İstanbul",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["a\ud83d\ude00b\ud83d\ude00c",false,"key_name-1trailing.","key_name-1","tab\tseparatedİstanbul",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["ΣΊΣΥΦΟΣ",false,"n","",".leading",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["{name} has {count} items",false,"ΣΊΣΥΦΟΣ",":tab\tseparated","a..b",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",true,"trailing.","a\ud83d\ude00b\ud83d\ude00cabc","ΣΊΣΥΦΟΣ",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["a",true,"é","hello world","HELLO",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["key_name-1",false,":trailing.","hello world","line1\nline2",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["ey.pat",true,"HELLO","日本語のテキスト","ns:key.path",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["a",false,"a","emoji \ud83d\udc4d\ud83c\udffd mix","ΣΊΣΥΦΟΣ",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["line1\nline2",false,"straße","ns:key.path","\ud83d\ude00",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"\ud83d\ude00","line1\nline2","*.jso",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["ünïcödé",false,"line1\nline2:","NE2:","trailing.",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["straßeİstanbul",false,"ab","emoji \ud83d\udc4d\ud83c\udffd mix","a:b:cab",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,":","\ud83d\ude00","a.b.c",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["HELLO",false,"İstanbul",":","hello world",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["tab\tseparated",false,"é","line1\nline2","tab\tseparated",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["﻿bom",true,"ΣΊΣΥΦΟΣ",":","Ο",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["İstanbul",true,"a","b","ab",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["ΣΊΣΥΦΟΣ",false,"abc","HELLO","a.b.c",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["ΣΊΣΥΦΟΣ",true,"","abca","日本語のテキスト",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["a..b",true,"a\ud83d\ude00b\ud83d\ude00c﻿bom","  padded  ","\ud83d\ude00",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["a﻿bom",false,"trailing.","g","hellons:key.path",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["ünïcödé",true,"dé","a","﻿bomtrailing.",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["e",false,"ünïcödé","é","{name} has {count} items",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["ünïcödé",false,".leading","İstanbul","hello",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":[".leadinga:b:c",false,"ab","a..b","key_name-1",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["emoji \ud83d\udc4d\ud83c\udffd mixé",true,"line1\nline2","ga",".leadingab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["é",false,"a","﻿bom","straße",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["{name} has {count} items",false,"ateda..","  padded  ","tab\tseparateda..b",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["ünïcödé",false,"src/a/b.ts","İstanbul","  padded  ",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["LLOemoji \ud83d\udc4d\ud83c\udffd ",true,"a\ud83d\ude00b\ud83d\ude00c","HELLOemoji \ud83d\udc4d\ud83c\udffd mix","Hello World",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["line1\nline2",false,"a\ud83d\ude00b\ud83d\ude00c","é","src/a/b.ts",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["key_name-1a:b:c",true,"straße","  padded  ","\ud83d\ude00",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":[".leadinga..b",false,"abc","a:b:c","a",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["\ud83d\ude00",false,"HELLO","key_name-1","a.b.cHello World",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["hello world",true,"emoji \ud83d\udc4d\ud83c\udffd mix","a:b:cab","ns:key.path",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":[".leading",false,"tab\tseparated","e","line1\nline2",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["﻿bom",true,"ünïcödé.leading","ab","key_name-1",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["line1\nline2",false,"ns:key.pathİstanbul","ünïcödé.leading","  padded  ",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["日本語のテキスト",true,"  padded  ","D","\ud83d\ude00",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["abc",false,"a..b","ΣΊΣΥΦΟΣ","abc日本語のテキスト",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["ΣΊΣΥΦΟΣ",true,"﻿bom","a..b",":",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["ΣΊΣΥΦΟΣtab\tseparated",false,"hello world","ns:key.path","abc",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["trailing.",true,"tab\tseparated","./x/**/*.jsoné","./x/**/*.json",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":[":HELLO",true,"src/a/b.ts","a..b","straße",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["key_name-1",false,"src/a/b.ts","N","a..b",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["日本語のテキスト",true,"  padded  ","ΣΊΣΥΦΟΣ","  padded  ",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["\ud83d\ude00",true,"ΣΊΣΥΦΟΣtrailing.","a:b:c","﻿bom",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["  padded  ",false,"ab","Hello World","emoji \ud83d\udc4d\ud83c\udffd mix",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["X﻿BO",false,"  padded  ","emoji \ud83d\udc4d\ud83c\udffd mix﻿bom","\ud83d\ude00hello world",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["line1\nline2日本語のテキスト",false,"a","straße","line1\nline2",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["  padded  ",true,"a\ud83d\ude00b\ud83d\ude00c","straße","b",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["tab\tseparatedé",false,"ünïcödé","abc","ünïcödé",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":[":",false,"src/a/b.ts","line1\nline2","Hello WorldHello World",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["﻿bom",false,"a\ud83d\ude00b\ud83d\ude00c",".leading","\ud83d\ude00",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["HELLO",true,"O","a\ud83d\ude00b\ud83d\ude00c","hello",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["\ud83d\ude00﻿bom",false,"﻿bom","tab\tseparated","OM",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["Hello World",false,"{name} has {count} items","name} has {count} i","İstanbul",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":[":",true,"abünïcödé","日本語のテキスト","line1\nline2Hello World",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["﻿b",false,"trailing.key_name-1","﻿bom","key_name-1",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":[":",false,"emoji \ud83d\udc4d\ud83c\udffd mix","Hello World","tab\tseparated",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["st",true,"İstanbul","tab\tseparated","a\ud83d\ude00b\ud83d\ude00c",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["abc",true,"hello world","\ud83d\ude00","日本語のテキスト",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["a:b:cHello World",true,"line1\nline2","\ud83d\ude00","HELLO",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":[".leading",true,"helloünïcödé"," ","  padded  ",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["a:b:c",false,"Hello World","abc","a..bemoji \ud83d\udc4d\ud83c\udffd mix",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["  padded  ",false,"a","a..b","tab\tseparated",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["hello",true,"Hello World","a:b:c","straße",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["{name} has {count} items",false,"\ud83d\ude00","HELLO","a",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["HELLOns:key.path",true,"a\ud83d\ude00b\ud83d\ude00c","  padded  ",".leading",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["a\ud83d\ude00b\ud83d\ude00c",true,".leading","Hello World","é:",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["ünïcödé",false,"line1\nline2","é","  padded  ",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["Hello World",false,"a..bünïcödé","a","emoji \ud83d\udc4d\ud83c\udffd mix",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["a.b.c﻿bom",false,"hello world","src/a/b.ts","line1\nline2\ud83d\ude00",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["a",true,"a.b.c","日本語のテキスト","tab\tseparated",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["key_name-1",false,"hello world","日本語のテキスト","hello world",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["日本語のテキスト",false,"line1\nline2ΣΊΣΥΦΟΣ","  padded  ","İstanbul",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["D",true,"HELLO","Hello World","{name} has {count} items",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["line1\nline2",false,"key_name-1hello world","trailing.","abc",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["ünïcödé",true,"emoji \ud83d\udc4d\ud83c\udffd mix","a..b","hello",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["tab\tseparated",false,"\tsepa","a..bns:key.path","emoji \ud83d\udc4d\ud83c\udffd mix",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["ns:key.pathstraße",false,"tab\tseparated","﻿bom","src/a/b.ts",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["trailing.",false,"a..b","abcHELLO","hello",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["  padded  ",false,"./x/**/*.jsonkey_name-1","ab","﻿bom",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["ünïcödé",true,"ab","./x/**/*.json","é",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["a",true,"abc","本語","日本語のテキスト",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["İstanbul",false,"tab\tseparated","İstanbul","straße",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["EY",false,"straßeab","a:b:c","key_name-1trailing.",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["tab\tseparated",false,"hello","straßea.b.c","﻿bom",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["add",false,"./x/**/*.json","  padded  ","é",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["日本語のテキスト",true,"ΣΊΣΥΦΟΣ","{name} has {count} items","{name} has {count} items",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["ns:key.path",true,"ab","HELLO日本語のテキスト","ab",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["B",true,"日本語のテキスト","a..b","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["src/a/b.ts",true,"a..b","\ud83d\ude00","İstanbul",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":[".leading",true,"  padded  emoji \ud83d\udc4d\ud83c\udffd mix","key_name-1","tab\tseparated",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["a..b",false,"ΣΊΣΥΦΟΣ","key_name-1","hello",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["﻿bom",false,"abtrailing.","\ud83d\ude00","a\ud83d\ude00b\ud83d\ude00c",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["Hello World",true,"straße","HELLO","a:b:c",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["HELLOkey_name-1",true,"hello","\ud83d\ude00","ns:key.path",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["line1\nline2a.b.c",true,"ns:key.path","emoji \ud83d\udc4d\ud83c\udffd mix","key_name-1",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["a..ba.b.c",false,"m","日本語のテキスト﻿bom","emoji \ud83d\udc4d\ud83c\udffd mix",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["hello",true,"line1\nline2","日本語のテキスト","key_name-1",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":[":",true,".leadingkey_name-1","İstanbul","src/a/b.ts./x/**/*.json",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["y.pathtab\tse",true,"ΣΊΣΥΦΟΣ","ns:key.pathtab\tseparated","\ud83d\ude00",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["a..b",false,"","HELLO","emoji \ud83d\udc4d\ud83c\udffd mix",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["a:b:c",true,"ΣΊΣΥΦΟΣ","ΣΊΣΥΦΟΣ","",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["hello world{name} has {count} items",true,"ΣΊΣΥΦΟΣ","﻿boma\ud83d\ude00b\ud83d\ude00c","a.b.cünïcödé",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["a.b.c",true,"\ud83d\ude00","\ud83d\ude00","helloa.b.c",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["ab",true,"./x/**/*.json","/*.js","日本語のテキスト",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["  padded  ",false,"﻿bom","b","abc",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["﻿bom",false,":HELLO","emoji \ud83d\udc4d\ud83c\udffd mix﻿bom","src/a/b.ts",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["key_name-1",true,"ab","A","src/a/b.ts",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["日本語のテキスト",true,":","line1\nline2:","﻿bom",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["Hello World",true,"a:b:c","﻿bom","  padded  ",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["a\ud83d\ude00b\ud83d\ude00",true,"﻿bom","HELLOa\ud83d\ude00b\ud83d\ude00c","a",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["a\ud83d\ude00b\ud83d\ude00c",true,"İstanbulline1\nline2","key_name-1","tab\tseparated",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["a:b:c",false,"key_name-1","abc","",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["a.b.c",false,"﻿bomstraße","hello","İstanbul",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["emoji \ud83d\udc4d\ud83c\udffd mix",false,"a:","Hello World","trailing.",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["src/a/b.ts",true,"\ud83d\ude00","src/a/b.tshello","key_name-1",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["abc",false,"İstanbul","abc","日本語のテキスト",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"a:b:c","./x/**/*.json","x/**/*.j",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["a",true,"-","﻿bom","key_name-1",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["hello\ud83d\ude00",true,"é",".leading","a:b:c",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["\ud83d\ude00",true,"a","a\ud83d\ude00b\ud83d\ude00c","",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":[":",false,"trailing.","i","trailing.",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["llo W",true,"﻿bom","a..b","Hello World",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["日本語のテキストkey_name-1",false,"s","a..b","a..bsrc/a/b.ts",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["ΣΊΣΥΦΟΣ",false,"﻿bom","ΣΊΣΥΦΟΣ","src/a/b.ts",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["a.b.c",true,"line1\nline2","src/a/b.tshello world","﻿bom",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["\ud83d\ude00",true,"Hello World","straßens:key.path","key_name-1",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["a:b:c",false,"hello","l","",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["ns:key.pathé",false,"\ud83d\ude00./x/**/*.json","NS:KEY.PATH","ns:key.path",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["src/a/b.tsns:key.path",false,"ΣΊΣΥΦΟΣ","tab\tseparated","İstanbul",false],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["héllo wörld",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["\ud83d\udc4d\ud83c\udffd thumbs",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["日本語",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"YouTube · 本应用不支持"}
+{"fn":"kind","args":["é",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["İstanbul",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["straße",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["ılık ırmak",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["a b",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["ΣΊΣΥΦΟΣ",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["a\ud83d\ude00b",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["﻿bom",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["a²b x½ y①",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["aⅠb Ⅻ",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["a\ud801\udc00b \ud835\udc00bc",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["कि ٣٤",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["Iı İi",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["K K k",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["ſ s S",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["x‍y \ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["a b c　d",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["١٢٣ ٤٥",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["\ud835\udfd8\ud835\udfd9 ²³",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["snake_case foo-bar o'neil",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["ǅungla Ǆ",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["one\r\ntwo threefour",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["café café",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["ΣΑΣ σας ς",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"héllo wörld","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"\ud83d\udc4d\ud83c\udffd thumbs","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"日本語","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"é","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"İstanbul","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"straße","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"ılık ırmak","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"a b","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"ΣΊΣΥΦΟΣ","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"a\ud83d\ude00b","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"﻿bom","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"a²b x½ y①","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"aⅠb Ⅻ","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"a\ud801\udc00b \ud835\udc00bc","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"कि ٣٤","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"Iı İi","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"K K k","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"ſ s S","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"x‍y \ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"a b c　d","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"١٢٣ ٤٥","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"\ud835\udfd8\ud835\udfd9 ²³","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"snake_case foo-bar o'neil","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"ǅungla Ǆ","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"one\r\ntwo threefour","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"café café","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"ΣΑΣ σας ς","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","héllo wörld","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","\ud83d\udc4d\ud83c\udffd thumbs","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","日本語","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","é","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","İstanbul","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","straße","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","ılık ırmak","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","a b","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","ΣΊΣΥΦΟΣ","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","a\ud83d\ude00b","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","﻿bom","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","a²b x½ y①","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","aⅠb Ⅻ","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","a\ud801\udc00b \ud835\udc00bc","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","कि ٣٤","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","Iı İi","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","K K k","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","ſ s S","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","x‍y \ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","a b c　d","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","١٢٣ ٤٥","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","\ud835\udfd8\ud835\udfd9 ²³","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","snake_case foo-bar o'neil","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","ǅungla Ǆ","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","one\r\ntwo threefour","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","café café","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","ΣΑΣ σας ς","ab",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","héllo wörld",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","\ud83d\udc4d\ud83c\udffd thumbs",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","日本語",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","é",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","İstanbul",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","straße",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ılık ırmak",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","a b",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ΣΊΣΥΦΟΣ",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","a\ud83d\ude00b",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","﻿bom",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","a²b x½ y①",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","aⅠb Ⅻ",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","a\ud801\udc00b \ud835\udc00bc",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","कि ٣٤",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","Iı İi",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","K K k",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ſ s S",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","x‍y \ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","a b c　d",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","١٢٣ ٤٥",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","\ud835\udfd8\ud835\udfd9 ²³",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","snake_case foo-bar o'neil",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ǅungla Ǆ",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","one\r\ntwo threefour",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","café café",true],"ok":"外部网页 · 不在应用内播放"}
+{"fn":"kind","args":["./x/**/*.json",false,"./x/**/*.json","trailing.emoji \ud83d\udc4d\ud83c\udffd mix","ΣΑΣ σας ς",true],"ok":"外部网页 · 不在应用内播放"}

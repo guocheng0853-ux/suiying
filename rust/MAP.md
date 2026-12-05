@@ -1,0 +1,195 @@
+# MAP — 随影 → Rust
+
+Goal: portable MediaPocket logic in Rust, proven by rust-anything, loaded through JNI into the existing APK.
+
+## ADRs
+See `DECISIONS.md` (ADR-001 … ADR-007).
+
+## Out of scope
+- `cinema-ui/base.apk` natives (VLC, jlibtorrent, QuickJS host)
+- Android Activity / View UI hosts
+- `cinema-ui/tools/*` dex patch CLIs
+- Compile-only stubs
+
+## Units
+
+| Unit | State | Notes |
+| --- | --- | --- |
+| `cinema-ui/.../rules/` (via `portables/spider-component`) | done — gate 483/483 + JNI in APK (0.1.191) | pure Java in `portables/`; shadow + `.so` in cinema-ui |
+| `cinema-ui/.../config/` (via `portables/config-text`) | done — gate 1515/1515 + JNI wiring (ADR-010) | shadow + `ConfigTextRsNative` + `libconfig_text_rs.so` in cinema-ui |
+| fullscreen cluster (`FullscreenRules` / `VideoFullscreenRules` / `Media3ControlRules`) | diff 1644/1644 + JNI in APK (0.1.194) | shadow + `FullscreenRsNative` + `libfullscreen_rs.so` |
+| `BufferRules` (via `portables/buffer`) | diff 612/612 + JNI in APK (0.1.195) | `byteAt`/`secondary`/`contiguousEndPieces` via `BufferRsNative`; `Have`/`contiguousEnd` stay Java |
+| `PlaybackEndRules` (via `portables/playback-end`) | diff 1765/1765 + JNI in APK (0.1.196) | most methods via `PlaybackEndRsNative`; `unwindDecodeSession` stays Java |
+| `GlassRules` (via `portables/glass`) | diff 311/311 + JNI in APK (0.1.197) | shadow + `GlassRsNative` + `libglass_rs.so` |
+| `SceneRules` (via `portables/scene`) | diff 420/420 + JNI in APK (0.1.198) | shadow + `SceneRsNative` + `libscene_rs.so` |
+| `CarouselRules` (via `portables/carousel`) | diff 741/741 + JNI in APK (0.1.199) | shadow + `CarouselRsNative` + `libcarousel_rs.so` |
+| `HomeMotionRules` (via `portables/home-motion`) | diff 1468/1468 + JNI in APK (0.1.200) | shadow + `HomeMotionRsNative` + `libhome_motion_rs.so` |
+| `PlaybackFailureRules` (via `portables/playback-failure`) | diff 293/293 + JNI in APK (0.1.201) | shadow + `PlaybackFailureRsNative` + `libplayback_failure_rs.so` |
+| `DecodePolicyRules` (via `portables/decode-policy`) | diff 238/238 + JNI in APK (0.1.202) | shadow + `DecodePolicyRsNative` + `libdecode_policy_rs.so` |
+| `PlayerChromeRules` (via `portables/player-chrome`) | diff 240/240 + JNI in APK (0.1.202) | shadow + `PlayerChromeRsNative` + `libplayer_chrome_rs.so` |
+| `EmbyResumeRules` (via `portables/emby-resume`) | diff 224/224 + JNI in APK (0.1.203) | shadow + `EmbyResumeRsNative` + `libemby_resume_rs.so` |
+| `ClawUnpinRules` (via `portables/claw-unpin`) | diff 263/263 + JNI in APK (0.1.203) | shadow + `ClawUnpinRsNative` + `libclaw_unpin_rs.so` |
+| `MarketInstallRules` (via `portables/market-install`) | diff 219/219 + JNI in APK (0.1.203) | shadow + `MarketInstallRsNative` + `libmarket_install_rs.so` |
+| `PlayerSwitchRules` (via `portables/player-switch`) | diff 209/209 + JNI in APK (0.1.204) | shadow + `PlayerSwitchRsNative` + `libplayer_switch_rs.so` |
+| `KeyboardRules` (via `portables/keyboard`) | diff 229/229 + JNI in APK (0.1.204) | shadow + `KeyboardRsNative` + `libkeyboard_rs.so` |
+| `Media3ErrorRules` (via `portables/media3-error`) | diff 131/131 + JNI in APK (0.1.204) | shadow + `Media3ErrorRsNative` + `libmedia3_error_rs.so` |
+| `DetailSplitRules` (via `portables/detail-split`) | diff 270/270 + JNI in APK (0.1.205) | shadow + `DetailSplitRsNative` + `libdetail_split_rs.so` |
+| `EmbyRecoveryRules` (via `portables/emby-recovery`) | diff 912/912 + JNI in APK (0.1.205) | shadow + `EmbyRecoveryRsNative` + `libemby_recovery_rs.so` |
+| `MediaMatchRules` (via `portables/media-match`) | diff 897/897 + JNI in APK (0.1.205) | shadow + `MediaMatchRsNative` + `libmedia_match_rs.so` |
+| `OfflineRules` (via `portables/offline`) | diff 2615/2615 + JNI in APK (0.1.206) | shadow + `OfflineRsNative` + `liboffline_rs.so` |
+| `PlayerGlassRules` (via `portables/player-glass`) | diff 1448/1448 + JNI in APK (0.1.206) | shadow + `PlayerGlassRsNative` + `libplayer_glass_rs.so` |
+| `AudioEffectRules` (via `portables/audio-effect`) | diff 1271/1271 + JNI in APK (0.1.206) | shadow + `AudioEffectRsNative` + `libaudio_effect_rs.so` |
+| `PlayerGestureRules` (via `portables/player-gesture`) | diff 2019/2019 + JNI in APK (0.1.207) | shadow + `PlayerGestureRsNative`; tapDelta/burstDelta stay Java (overloads) |
+| `PaperLayoutRules` (via `portables/paper-layout`) | diff 45/45 + JNI in APK (0.1.207) | shadow + `PaperLayoutRsNative` + `libpaper_layout_rs.so` |
+| `SettingsRules` (via `portables/settings`) | diff 1029/1029 + JNI in APK (0.1.207) | shadow + `SettingsRsNative` + `libsettings_rs.so` |
+| `DolbyRules` (via `portables/dolby`) | diff 1115/1115 + JNI in APK (0.1.208) | shadow + `DolbyRsNative` |
+| Dolby `kind` flattened (via `portables/dolby-kind`) | diff 415/415 + JNI in APK (0.1.247) | `DolbykindRsNative`; JSON stream walk stays Java |
+| `EpisodeActionsRules` (via `portables/episode-actions`) | diff 1802/1802 + JNI in APK (0.1.248) | `EpisodeactionsRsNative`; list/sort stay Java |
+| OnlineSubtitle hit helpers (via `portables/online-subtitle-hit`) | diff 855/855 + JNI in APK (0.1.248) | `OnlinesubtitlehitRsNative`; JSON parse stays Java |
+| `FollowRules` (via `portables/follow`) | diff 837/837 + JNI in APK (0.1.208) | shadow + `FollowRsNative`; JSON helpers stay Java; `notice` hardened |
+| `UpdateRules` (via `portables/update`) | diff 736/736 + JNI in APK (0.1.208) | shadow + `UpdateRsNative`; `release` stays Java (JSONObject) |
+| `MediaBadgeRules` (via `portables/media-badge`) | diff 1197/1197 + JNI in APK (0.1.209) | shadow + `MediaBadgeRsNative`; badges/episodeTitle stay Java |
+| `CastRules` (via `portables/cast`) | diff 422/422 + JNI in APK (0.1.209) | shadow + `CastRsNative`; facade flattens JSONObject → url/headers |
+| `SubtitleTextRules` (via `portables/subtitle-text`) | diff 519/519 + JNI in APK (0.1.209) | shadow + `SubtitleTextRsNative` |
+| `AutoNextRules` (via `portables/auto-next`) | diff 176/176 + JNI in APK (0.1.210) | shadow + `AutoNextRsNative`; next/label stay Java |
+| `SniffRules` (via `portables/sniff`) | diff 480/480 + JNI in APK (0.1.210) | shadow + `SniffRsNative`; parseJson/parsers stay Java; fancy-regex for lookaround |
+| `TrickplayRules` (via `portables/trickplay`) | diff 318/318 + JNI in APK (0.1.210) | shadow + `TrickplayRsNative`; pick stays Java; locate div0 → ArithmeticException |
+| `PlayerTouchRules` (via `portables/player-touch`) | diff 389/389 + JNI in APK (0.1.211) | shadow + `PlayerTouchRsNative`; Java NaN Math.max
+| `TorrentStartupRules` (via `portables/torrent-startup`) | diff 737/737 + JNI in APK (0.1.211) | shadow + `TorrentStartupRsNative`; backups stay Java
+| `PlaybackReviewRules` (via `portables/playback-review`) | diff 1465/1465 + JNI in APK (0.1.211) | shadow + `PlaybackReviewRsNative`;
+| `EpisodeSourceRules` (via `portables/episode-source`) | diff 628/628 + JNI in APK (0.1.212) | shadow + `EpisodeSourceRsNative`; order stays Java |
+| `ExternalPlayerRules` (via `portables/external-player`) | diff 617/617 + JNI in APK (0.1.212) | shadow + `ExternalPlayerRsNative` |
+| `RetiredSourceRules` (via `portables/retired-source`) | diff 633/633 + JNI in APK (0.1.212) | shadow + `RetiredSourceRsNative`; clean/profiles stay Java |
+| `ExternalPlayRules` (via `portables/external-play`) | diff 2585/2585 + JNI in APK (0.1.213) | shadow + `ExternalPlayRsNative`; stream/pairs/addProfile stay Java |
+| `SourceSearchRules` (via `portables/source-search`) | diff 762/762 + JNI in APK (0.1.213) | shadow + `SourceSearchRsNative`; uses MediaMatch clean/key |
+| `DanmuRules` (via `portables/danmu`) | diff 869/869 + JNI in APK (0.1.213) | shadow + `DanmuRsNative`; layout stays Java |
+| `SubtitleVlcRules` (via `portables/subtitle-vlc`) | diff 671/671 + JNI in APK (0.1.214) | shadow + `SubtitleVlcRsNative`; prefs flattened to sizeIdx/look/color/bold/liftDp |
+| `FusionPlaybackRules` (via `portables/fusion-playback`) | diff 1592/1592 + JNI in APK (0.1.214) | shadow + `FusionPlaybackRsNative`; routeList/alternatives/episodeChoices stay Java; sameFilm takes MediaMatch keys |
+| `HomeHeroRules` (via `portables/home-hero`) | diff 1457/1457 + JNI in APK (0.1.214) | shadow + `HomeHeroRsNative`; JSON helpers stay Java; sampleAlpha/fadeMaskPositions via invoke |
+| `FusionReconnectRules` (via `portables/fusion-reconnect`) | diff 1692/1692 + JNI in APK (0.1.215) | shadow + `FusionReconnectRsNative`; Route-list helpers stay Java; resumed takes mmss |
+| `PosterDetailRules` (via `portables/poster-detail`) | diff 5607/5607 + JNI in APK (0.1.215) | shadow + `PosterDetailRsNative`; Card/emby/JSON helpers stay Java |
+| `BottomNavRules` (via `portables/bottom-nav`) | diff 3040/3040 + JNI in APK (0.1.215) | shadow + `BottomNavRsNative`; Box/Slide stay Java; java_max_f32 for NaN |
+| `OnlineSubtitleRules` (via `portables/online-subtitle`) | diff 2996/2996 + JNI in APK (0.1.216) | shadow + `OnlinesubtitleRsNative`; Hit/JSON/unwrap stay Java; ASCII `\p{Cntrl}` |
+| `DanDanPlayRules` (via `portables/dandanplay`) | diff 2253/2253 + JNI in APK (0.1.216) | shadow + `DandanplayRsNative`; Hit/Cue/JSON/autoPick stay Java; comment→String[] |
+| `PlayerOverlayRules` (via `portables/player-overlay`) | diff 5156/5156 + JNI in APK (0.1.216) | shadow + `PlayeroverlayRsNative`; meta/JSON stay Java; headers flattened; legacySpeed bool |
+| `PlayerMotionRules` (via `portables/player-motion`) | diff 11/11 + JNI in APK (0.1.217) | shadow + `PlayermotionRsNative`; constant accessors |
+| `TvPosterRules` (via `portables/tv-poster`) | diff 892/892 + JNI in APK (0.1.217) | shadow + `TvposterRsNative`; `resolve` stays Java; Picture flattened |
+| `PlaybackBackendRules` (via `portables/playback-backend`) | diff 2105/2105 + JNI in APK (0.1.217) | shadow + `PlaybackbackendRsNative`; StreamInfo/SourceCard helpers stay Java |
+| `OfflineQueueRules` (via `portables/offline-queue`) | diff 5683/5683 + JNI in APK (0.1.218) | shadow + `OfflinequeueRsNative`; keyOf/index/prepend/downloadSource/rememberLine/plan(List) stay Java |
+| `HomeRules` (via `portables/home`) | diff 4053/4053 + JNI in APK (0.1.218) | shadow + `HomeRsNative`; sourceOptions/dedupeHistory/hero*/badge/runtimeMinutes/selectedEmbyServer/hideResume stay Java |
+| `AggregateRules` (via `portables/aggregate`) | diff 5168/5168 + JNI in APK (0.1.218) | shadow + `AggregateRsNative`; merge/resume/pickHomeHeroes/groupCategories + Ident/Mix/EmbyKeep stay Java; int wrap for weakerLatest |
+| `BackupRules` (via `portables/backup`) | diff 2527/2527 + JNI in APK (0.1.219) | shadow + `BackupRsNative`; encode/wrap/seal/crypto stay Java; UTC+8 fileName |
+| Backup JSON strip/merge/sealed (via `portables/backup-json`) | diff 925/925 + JNI in APK (0.1.245) | `BackupjsonRsNative`; no org.json in portable |
+| Backup summary/openError/cellArrayLen (via `portables/backup-summary`) | diff 539/539 + JNI in APK (0.1.246) | `BackupsummaryRsNative` |
+| Backup encode/seal gates (via `portables/backup-encode`) | diff 442/442 + JNI in APK (0.1.247) | `BackupencodeRsNative`; cell JSON / AES stay Java |
+| AutoNext next/label flattened (via `portables/auto-next-ids`) | diff 1101/1101 + JNI in APK (0.1.246) | `AutonextidsRsNative`; EpisodeActions list/label stay Java |
+| `SourceCardRules` (via `portables/source-card`) | diff 2258/2258 + JNI in APK (0.1.219) | shadow + `SourcecardRsNative`; StreamInfo/JSONObject + replaceAuto stay Java |
+| `StremioStreams` playable/kind (via `portables/stremio-streams`) | diff 573/573 + JNI in APK (0.1.219) | shadow + `StremiostreamsRsNative`; fetch/network stay Java |
+| `SynopsisText` (via `portables/synopsis`) | diff 1127/1127 + JNI in APK (0.1.220) | shadow + `SynopsisRsNative`; `word(char)` stays Java |
+| `RequestHeaders` (via `portables/request-headers`) | diff 1161/1161 + JNI in APK (0.1.220) | shadow + `RequestheadersRsNative`; URL→proto/host/port facade |
+| `SpeedHold` (via `portables/speed-hold`) | diff 285/285 + JNI in APK (0.1.220) | shadow + `SpeedholdRsNative`; overloads stay Java; clampRate inlined |
+| `StreamInfoRules` (via `portables/stream-info`) | diff 2173/2173 + JNI in APK (0.1.221) | `StreaminfoRsNative`; DolbyRules + JSONObject memo stay Java |
+| `BifIndexRules` (via `portables/bif`) | diff 646/646 + JNI in APK (0.1.221) | `BifRsNative` |
+| `HeaderRouteRules` (via `portables/header-route`) | diff 1144/1144 + JNI in APK (0.1.221) | `HeaderrouteRsNative`; ServerSocket proxy stays Java |
+| `PieceDeadlinesRules` (via `portables/piece-deadlines`) | diff 693/693 + JNI in APK (0.1.222) | `PiecedeadlinesRsNative`; facade keeps LinkedHashMap |
+| `HttpRangeRules` (via `portables/http-range`) | diff 1693/1693 + JNI in APK (0.1.222) | `HttprangeRsNative`; SeekCap state flattened |
+| `MagnetLinksRules` (via `portables/magnet-links`) | diff 1357/1357 + JNI in APK (0.1.222) | `MagnetlinksRsNative`; Info/JSONArray stay Java |
+| `LevelHudMetrics` (via `portables/level-hud`) | diff 554/554 + JNI in APK (0.1.223) | `LevelhudRsNative`; i32 wrap + Java Math.round |
+| `LevelIconGeometry` (via `portables/level-icon`) | diff 24/24 + JNI in APK (0.1.223) | `LeveliconRsNative`; `volume` via JNI; Sink `draw` stays Java; `drawOps` gold in portable |
+| `SubtitleCueClock` (via `portables/subtitle-cue`) | diff 1128/1128 + JNI in APK (0.1.223) | `SubtitlecueRsNative`; Cue/Delayed stay Java |
+| `PlayerLayoutMetrics` (via `portables/player-layout`) | diff 1425/1425 + JNI in APK (0.1.224) | `PlayerlayoutRsNative`; Box/Overlay stay Java; measureFlat |
+| `PlayerIconPaths` (via `portables/player-icon`) | diff 60/60 + JNI in APK (0.1.244) | `PlayericonRsNative`; `shapes`/`shapeTexts` drive `build`; Shape/of stay Java |
+| `RangeAccelerator.span` (via `portables/range-span`) | diff 247/247 + JNI in APK (0.1.224) | `RangespanRsNative`; network I/O stays Java |
+| `PlayerStatus` (via `portables/player-status`) | diff 449/449 + JNI in APK (0.1.225) | `PlayerstatusRsNative` |
+| `DebugText` (via `portables/debug-text`) | diff 223/223 + JNI in APK (0.1.225) | `DebugtextRsNative`; ASCII `\b` via `(^|[^A-Za-z0-9_])` |
+| `Ui` scale (via `portables/ui-scale`) | diff 470/470 + JNI in APK (0.1.225) | `UiscaleRsNative`; `onFill` stays Java (contrast) |
+| `OfflineProgress` (via `portables/offline-progress`) | diff 154/154 + JNI in APK (0.1.226) | `OfflineprogressRsNative`; i64 wrap for due |
+| `InstallDefaults` (via `portables/install-defaults`) | diff 844/844 + JNI in APK (0.1.226) | `InstalldefaultsRsNative`; Choice stays Java |
+| `UriUtil.resolve` (via `portables/uri-util`) | diff 444/444 + JNI in APK (0.1.226) | `UriutilRsNative`; first runtime-src; UTF-16 indices |
+| `PosterSample` (via `portables/poster-sample`) | diff 306/306 + JNI in APK (0.1.227) | `PostersampleRsNative`; i32 wrap for sampleSize |
+| `DetailMetadata` info/useful (via `portables/detail-meta`) | diff 545/545 + JNI in APK (0.1.227) | `DetailmetaRsNative`; merge/fetch stay Java |
+| `Util` text (via `portables/catvod-util`) | diff 689/689 + JNI in APK (0.1.227) | `CatvodutilRsNative`; chop=substring; Base64/IP stay Java |
+| `Crypto.md5` (via `portables/crypto`) | diff 211/211 + JNI in APK (0.1.228) | `CryptoRsNative`; file/AES/RSA stay Java |
+| `Auth` basic/qop/digest/header (via `portables/auth`) | diff 1280/1280 + JNI in APK (0.1.228) | `AuthRsNative`; OkHttp digest() stays Java |
+| `Json` isObj/isArray (via `portables/json-check`) | diff 422/422 + JNI in APK (0.1.228) | `JsoncheckRsNative` |
+| `Trans` s2t/t2s (via `portables/trans`) | diff 422/422 + JNI in APK (0.1.229) | `TransRsNative`; locale ENABLE stays Java |
+| `Crypto` mode/PEM/pad (via `portables/crypto-mode`) | diff 1046/1046 + JNI in APK (0.1.229) | `CryptomodeRsNative`; Cipher/RSA stay Java |
+| `ExternalSubtitleStore` paths (via `portables/subtitle-store`) | diff 1055/1055 + JNI in APK (0.1.229) | `SubtitlestoreRsNative`; I/O stays Java |
+| `Auth.parseDigest` (via `portables/auth-parse`) | diff 459/459 + JNI in APK (0.1.230) | `AuthparseRsNative` |
+| `Util` Base64 (via `portables/catvod-b64`) | diff 704/704 + JNI in APK (0.1.230) | `Catvodb64RsNative`; byte[] encode stays Android |
+| `Asset`/IPv4 helpers (via `portables/asset-ip`) | diff 456/456 + JNI in APK (0.1.230) | `AssetipRsNative` |
+| `Crypto` toHex / URL-safe b64 (via `portables/crypto-hex`) | diff 293/293 + JNI in APK (0.1.231) | `CryptohexRsNative` |
+| `Crypto` RsaMode (via `portables/crypto-rsa`) | diff 644/644 + JNI in APK (0.1.231) | `CryptorsaRsNative`; Cipher stays Java; GSE via sneaky |
+| `Path` wall names + Prefers Number (via `portables/path-pref`) | diff 224/224 + JNI in APK (0.1.231) | `PathprefRsNative` |
+| `SubtitleAuto` labels/URLs (via `portables/subtitle-auto`) | diff 3625/3625 + JNI in APK (0.1.239) | `SubtitleautoRsNative`; +`decide`/`secondary`/`vlcPoll` |
+| `SubtitleAuto.sidecarHeaders` (via `portables/sidecar-headers`) | diff 204/204 + JNI in APK (0.1.239) | `SidecarheadersRsNative` |
+| `TrackSelection.contains` (via `portables/track-contains`) | diff 154/154 + JNI in APK (0.1.239) | `TrackcontainsRsNative` |
+| Json Gson helpers (via `portables/json-gson`) | diff 602/602 + JNI in APK (0.1.240) | `JsongsonRsNative` |
+| Path local/sort (via `portables/path-local`) | diff 489/489 + JNI in APK (0.1.240) | `PathlocalRsNative` |
+| Prefers Number (via `portables/path-pref`) | diff 475/475 + JNI in APK (0.1.240) | `PathprefRsNative` |
+| `Crypto.padBytes` (via `portables/crypto-mode`) | diff 1100/1100 + JNI in APK (0.1.243) | `CryptomodeRsNative` |
+| Auth `digestUri`/`formatCnonce` (via `portables/auth`) | diff 1760/1760 + JNI in APK (0.1.243) | `AuthRsNative` |
+| `LevelIconGeometry.drawOps` (via `portables/level-icon`) | diff 24/24 + JNI in APK (0.1.243) | `LeveliconRsNative` |
+| RSA chunk math (via `portables/crypto-rsa-chunk`) | diff 396/396 + JNI in APK (0.1.243) | `CryptorsachunkRsNative` |
+| Gesture `tapDeltaStep`/`burstDeltaStep` (via `portables/player-gesture`) | invoke + JNI in APK (0.1.243) | `PlayerGestureRsNative` |
+| Sniff JSON helpers (via `portables/sniff-json`) | diff 1113/1113 + JNI in APK (0.1.243) | `SniffjsonRsNative` |
+| Trickplay pick (via `portables/trickplay-pick`) | diff 95/95 + JNI in APK (0.1.243) | `TrickplaypickRsNative` |
+| Follow JSON helpers (via `portables/follow-json`) | diff 996/996 + JNI in APK (0.1.244) | `FollowjsonRsNative`; JSONObject facade stays Java |
+| MediaBadge title/chineseSub (via `portables/media-badge-title`) | diff 495/495 + JNI in APK (0.1.245) | `MediabadgetitleRsNative`; badges JSON walk stays Java |
+| `SubtitlePrefs` tables (via `portables/subtitle-prefs`) | diff 2801/2801 + JNI in APK (0.1.232) | `SubtitleprefsRsNative` |
+| `TrackSelection` flags (via `portables/track-flags`) | diff 881/881 + JNI in APK (0.1.232) | `TrackflagsRsNative` |
+| `TrackSelection.script` (via `portables/track-flags`) | gate 2099/2099 + signed APK (0.1.233) | typed JNI on three ABIs; ASCII code boundaries; Java `Locale.ROOT` normalization |
+| `TrackSelection.score` / `rank` / `mapped` (via `portables/track-flags`) | gate 3146/3146 + JNI in APK (0.1.234) | typed score/rank, array wire for title mapping; 393 application comparisons match 0.1.233 |
+| `TrackSelection.pick` (via `portables/track-flags`) | diff 2319/2319 + JNI in APK (0.1.235) | `TrackflagsRsNative.invoke("pick")` |
+| `PlaybackPrefs.has/matches` (via `portables/playback-match`) | diff 506/506 + JNI in APK (0.1.235) | `PlaybackmatchRsNative` |
+| `TrackSelection.audioLanguage` (via `portables/track-audio`) | diff 711/711 + JNI in APK (0.1.236) | `TrackaudioRsNative`; +`observedAudio`/`resolveAudio` |
+| `PlaybackPrefs` speed helpers (via `portables/playback-speed`) | diff 532/532 + JNI in APK (0.1.236) | `PlaybackspeedRsNative` |
+| `TrackSelection.languages` (via `portables/track-langs`) | diff 446/446 + JNI in APK (0.1.237) | `TracklangsRsNative` |
+| `SubtitleAuto.safeSecondaryHeaders` (via `portables/secondary-headers`) | diff 442/442 + JNI in APK (0.1.237) | `SecondaryheadersRsNative` |
+| `PlaybackPrefs.pick/index/holdLabel` (via `portables/playback-pick`) | diff 452/452 + JNI in APK (0.1.238) | `PlaybackpickRsNative` |
+| `TrackSelection.sameSource` (via `portables/stream-same`) | diff 241/241 + JNI in APK (0.1.238) | `StreamsameRsNative` |
+| CatVod `Json` value rules (via `portables/json-gson`) | gate 602/602 + JNI in APK (0.1.240) | Gson adapters preserve parse/coercion errors; batch trim returns UTF-16 bounds |
+| CatVod `Path.exists(File)` / `local` / `sort` (via `portables/path-local`) | gate 489/489 + JNI in APK (0.1.240) | file probes and Unicode comparator use Java; three native decisions |
+| CatVod `Prefers.put(Number)` (via `portables/path-pref`) | gate 475/475 + JNI in APK (0.1.240) | `numberKind` selects float/int; Java calls Number and SharedPreferences |
+| Other pure-logic leftovers | open | remaining runtime-src / helpers |
+| `NetworkTrace.kind` (via `portables/content-kind`) | gate 97/97 + JNI in APK (0.1.258) | `ContentkindRsNative` + `libcontentkind_rs.so` in `runtime-native`; NetworkTrace.kind → ContentKindRules |
+| Emby watchId / isEmbyId (via `portables/emby-id`) | gate 1177/1177 + JNI in APK (0.1.258) | `EmbyidRsNative` + `libembyid_rs.so` in `runtime-native`; EmbyApi helpers → EmbyIdRules |
+| `LinkProbe.kind` (via `portables/link-probe`) | gate 193/193 + JNI in APK (0.1.259) | `LinkprobeRsNative` + `liblinkprobe_rs.so` in `runtime-native`; LinkProbe.kind → LinkProbeRules; playlist flag stays in HeaderRoute.Sniff |
+| `OnlineSubtitle.unwrap` (via `portables/online-subtitle-unwrap`) | gate 332/332 + JNI in APK (0.1.260) | `OnlinesubtitleunwrapRsNative` + `libonlinesubtitleunwrap_rs.so` in `runtime-native`; `OnlineSubtitleRules.unwrap` → `OnlineSubtitleUnwrapRules`; ZIP pick .ass/.ssa > .srt > .vtt, first wins ties, 2 MiB cap |
+| `LinkProbe.firstUri` (via `portables/link-probe-uri`) | claimed by session 2026-12-05 | first non-comment m3u line;
+| `cinema-ui/src/com/guocheng/mediapocket/` hosts | keep | UI / Android / network |
+| `cinema-ui/runtime-src/**` | open | TVBox runtime; after Rules |
+| stubs / tools / scripts | keep | Not product runtime |
+
+## Open questions
+- Whether QuickJS spider host ever moves, or only config/verify stays Rust
+
+## Next
+1. Signed 0.1.248 (episode-actions + online-subtitle-hit + subtitle box width fix). See `HANDOFF.md`.
+2. Android NDK linker under SDK `ndk/27.2.12479018/...` (R: drive gone).
+3. Next leftovers: backup wrap/AES cells, OnlineSubtitle JSON Hits, runtime-src helpers…
+3. Optional null `long[]` JNI: invoke with `Object.class` then convert (TypeRef<long[]> mismatches on null)
+7. Java `(?i)\b` without UNICODE_CHARACTER_CLASS: use `(?i)(^|[^A-Za-z0-9_])` (avoid `(?-u)` + `\s` UTF-8 errors)
+3. Keep packaging via `cinema-ui/build/build_win.py` on Windows; host builds via `C:\ra\build-host.cmd`; Android via cargo and the SDK NDK `clang.cmd` linkers (MCP android build strips `.cmd`)
+4. Java `String.format("%.1f", float)` Infinity/large: use Java-style Infinity + f64 Display+".0" for |v|≥1e16
+5. Java Pattern `\p{Cntrl}` without UNICODE_CHARACTER_CLASS = ASCII controls only (`\x00-\x1F\x7F`)
+6. Java int overflow on layout math: use i32 wrapping + `java_round_f32` (Infinity→MAX)
+8. Do not `refresh` after replacing a full `port.rs` that adds exports — re-bridge then copy port+cases (refresh can drop new exports).
+
+## Migration notes (handy fixes found along the way)
+- Host build: put `[build] target-dir = "C:/ra-target/<crate>"` + `linker = "rust-lld"` in `.cargo/config.toml`; use `C:\ra\build-host.cmd` (clears `RUSTFLAGS=-fuse-ld=lld`).
+- Android build: `.cargo/config.toml` linkers point to the SDK NDK `.../clang.cmd`; build with `cargo` directly (rust-anything MCP `build --profile android` drops `.cmd` → Win32 error 193).
+- Java `Pattern \d` is ASCII `[0-9]`; Rust `\d` is Unicode — port with `[0-9]`.
+- Java lookaround regex → `fancy-regex` in Rust.
+- `tileW*tileH==0` → Java `ArithmeticException: / by zero`; port returns that error string.
+- `RustAnythingJson.convert`: check `v == null` **before** `c.isArray()` so null `String[]` answers work.
+- Prefer empty `String[]` over null for JNI-returned arrays when callers can treat length 0 as none.
+- Java `Math.round(float)` = `(int)floor(a+0.5f)` (half toward +∞); Rust `f32::round` is half away from 0 — use `java_round_f32`.
+- Java Pattern `\s` without UNICODE_CHARACTER_CLASS is only `[ \t\n\x0B\f\r]`; do not use Rust `split_whitespace`.
+- Cursor sandbox may redirect `CARGO_TARGET_DIR` away from `.cargo/config.toml` `target-dir`; copy Android `.so` from the sandbox cargo-target when packaging.
+- `build_win.py` `javac` uses `@javac-args.txt` (Win32 CreateProcess path-length 206 on long worktrees).
+- Empty `CARGO_TARGET_DIR=` in PowerShell is not “unset”; `Remove-Item Env:CARGO_TARGET_DIR` before Android cargo builds.
+- Backup `fileName` uses Asia/Shanghai (UTC+8) to match JVM default; `i64::MIN` sentinel matches recorded Java Calendar garbage.
+
+
+

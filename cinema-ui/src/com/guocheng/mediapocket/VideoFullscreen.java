@@ -17,9 +17,18 @@ import android.widget.FrameLayout;
 final class VideoFullscreen {
  private VideoFullscreen(){}
  static final WeakHashMap<Activity,Integer> SEEN=new WeakHashMap<>();
- /** Hide bars again only when the window size or orientation changes, so a swipe can still reveal them briefly. */
- static void apply(Activity a){try{if(a==null||a.isFinishing())return;int sw=a.getResources().getConfiguration().smallestScreenWidthDp;if(!VideoFullscreenRules.tablet(sw))return;int sig=a.getResources().getConfiguration().orientation*100000+a.getResources().getDisplayMetrics().widthPixels*10000+a.getResources().getDisplayMetrics().heightPixels;if(!Integer.valueOf(sig).equals(SEEN.get(a))){SEEN.put(a,sig);hideBars(a.getWindow());FullscreenMode.immersive(a);}fill(a);}catch(Exception ignored){}}
- static void hideBars(Window w){if(w==null)return;if(Build.VERSION.SDK_INT>=30){w.setDecorFitsSystemWindows(false);WindowInsetsController c=w.getInsetsController();if(c!=null){c.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);c.hide(WindowInsets.Type.systemBars());}}View decor=w.getDecorView();decor.setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_STABLE|View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN|View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION|View.SYSTEM_UI_FLAG_FULLSCREEN|View.SYSTEM_UI_FLAG_HIDE_NAVIGATION|View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);}
+ /** Keep system bars hidden; ColorOS taskbar / gesture pill otherwise sits on the video. */
+ static void apply(Activity a){try{if(a==null||a.isFinishing())return;int sw=a.getResources().getConfiguration().smallestScreenWidthDp;if(!VideoFullscreenRules.tablet(sw))return;hideBars(a.getWindow());FullscreenMode.immersive(a);int sig=a.getResources().getConfiguration().orientation*100000+a.getResources().getDisplayMetrics().widthPixels*10000+a.getResources().getDisplayMetrics().heightPixels;SEEN.put(a,sig);fill(a);}catch(Exception ignored){}}
+ static void hideBars(Window w){if(w==null)return;
+  w.addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
+  // 平板要铺满到物理底边；清掉 NO_LIMITS 会在手势条位置留一条黑缝。
+  w.addFlags(WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS);
+  w.setStatusBarColor(0x00000000);w.setNavigationBarColor(0x00000000);
+  if(Build.VERSION.SDK_INT>=29)w.setNavigationBarContrastEnforced(false);
+  if(Build.VERSION.SDK_INT>=35)try{w.setStatusBarContrastEnforced(false);}catch(Throwable ignored){}
+  if(Build.VERSION.SDK_INT>=28){WindowManager.LayoutParams lp=w.getAttributes();lp.layoutInDisplayCutoutMode=Build.VERSION.SDK_INT>=30?WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS:WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;w.setAttributes(lp);}
+  if(Build.VERSION.SDK_INT>=30){w.setDecorFitsSystemWindows(false);WindowInsetsController c=w.getInsetsController();if(c!=null){c.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);c.hide(WindowInsets.Type.systemBars());}}
+  View decor=w.getDecorView();decor.setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_STABLE|View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN|View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION|View.SYSTEM_UI_FLAG_FULLSCREEN|View.SYSTEM_UI_FLAG_HIDE_NAVIGATION|View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);}
  /** Dialog window. Phones return immediately. A tablet fills the pad, including when the activity window is a centered hole. */
  static void dialog(Activity a,Window w){try{if(a==null||w==null)return;int sw=a.getResources().getConfiguration().smallestScreenWidthDp;if(!VideoFullscreenRules.tablet(sw))return;int[] box=bounds(a);boolean multi=Build.VERSION.SDK_INT>=24&&a.isInMultiWindowMode();int[] size=VideoFullscreenRules.dialogWindow(box[0],box[1],box[2],box[3],multi,sw);if(size[0]<=0||size[1]<=0)return;w.setLayout(size[0],size[1]);if(Build.VERSION.SDK_INT>=30)w.setDecorFitsSystemWindows(false);WindowManager.LayoutParams lp=w.getAttributes();lp.width=size[0];lp.height=size[1];lp.gravity=Gravity.TOP|Gravity.START;lp.horizontalMargin=0f;lp.verticalMargin=0f;if(Build.VERSION.SDK_INT>=28)lp.layoutInDisplayCutoutMode=Build.VERSION.SDK_INT>=30?WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS:WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;w.setAttributes(lp);hideBars(w);}catch(Exception ignored){}}
  /** screenW, screenH, windowW, windowH. The screen is the whole pad; the window may be the compat hole. */

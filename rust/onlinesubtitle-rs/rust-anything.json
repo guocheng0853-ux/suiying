@@ -1,0 +1,355 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\os",
+  "unit": "portables/online-subtitle/com/guocheng/mediapocket/onlinesubtitle/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "onlinesubtitle-rs",
+  "exports": [
+    {
+      "name": "assrtReady",
+      "file": "portables/online-subtitle/com/guocheng/mediapocket/onlinesubtitle/OnlineSubtitleRules.java",
+      "line": 17,
+      "params": [
+        {
+          "name": "token",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.onlinesubtitle.OnlineSubtitleRules.assrtReady(String token)"
+    },
+    {
+      "name": "openReady",
+      "file": "portables/online-subtitle/com/guocheng/mediapocket/onlinesubtitle/OnlineSubtitleRules.java",
+      "line": 21,
+      "params": [
+        {
+          "name": "key",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.onlinesubtitle.OnlineSubtitleRules.openReady(String key)"
+    },
+    {
+      "name": "missing",
+      "file": "portables/online-subtitle/com/guocheng/mediapocket/onlinesubtitle/OnlineSubtitleRules.java",
+      "line": 25,
+      "params": [
+        {
+          "name": "assrt",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "open",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.onlinesubtitle.OnlineSubtitleRules.missing(String assrt, String open)"
+    },
+    {
+      "name": "enc",
+      "file": "portables/online-subtitle/com/guocheng/mediapocket/onlinesubtitle/OnlineSubtitleRules.java",
+      "line": 30,
+      "params": [
+        {
+          "name": "raw",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.onlinesubtitle.OnlineSubtitleRules.enc(String raw)"
+    },
+    {
+      "name": "assrtSearch",
+      "file": "portables/online-subtitle/com/guocheng/mediapocket/onlinesubtitle/OnlineSubtitleRules.java",
+      "line": 38,
+      "params": [
+        {
+          "name": "token",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "query",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.onlinesubtitle.OnlineSubtitleRules.assrtSearch(String token, String query)"
+    },
+    {
+      "name": "assrtDetail",
+      "file": "portables/online-subtitle/com/guocheng/mediapocket/onlinesubtitle/OnlineSubtitleRules.java",
+      "line": 42,
+      "params": [
+        {
+          "name": "token",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "id",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.onlinesubtitle.OnlineSubtitleRules.assrtDetail(String token, long id)"
+    },
+    {
+      "name": "openSearch",
+      "file": "portables/online-subtitle/com/guocheng/mediapocket/onlinesubtitle/OnlineSubtitleRules.java",
+      "line": 46,
+      "params": [
+        {
+          "name": "query",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.onlinesubtitle.OnlineSubtitleRules.openSearch(String query)"
+    },
+    {
+      "name": "xunleiSearch",
+      "file": "portables/online-subtitle/com/guocheng/mediapocket/onlinesubtitle/OnlineSubtitleRules.java",
+      "line": 50,
+      "params": [
+        {
+          "name": "name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.onlinesubtitle.OnlineSubtitleRules.xunleiSearch(String name)"
+    },
+    {
+      "name": "joinLangs",
+      "file": "portables/online-subtitle/com/guocheng/mediapocket/onlinesubtitle/OnlineSubtitleRules.java",
+      "line": 54,
+      "params": [
+        {
+          "name": "a",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "sep",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.onlinesubtitle.OnlineSubtitleRules.joinLangs(String[] a, String sep)"
+    },
+    {
+      "name": "folder",
+      "file": "portables/online-subtitle/com/guocheng/mediapocket/onlinesubtitle/OnlineSubtitleRules.java",
+      "line": 66,
+      "params": [
+        {
+          "name": "title",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.onlinesubtitle.OnlineSubtitleRules.folder(String title)"
+    },
+    {
+      "name": "file",
+      "file": "portables/online-subtitle/com/guocheng/mediapocket/onlinesubtitle/OnlineSubtitleRules.java",
+      "line": 74,
+      "params": [
+        {
+          "name": "name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "content",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "byte[]"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.onlinesubtitle.OnlineSubtitleRules.file(String name, byte[] content)"
+    },
+    {
+      "name": "extOf",
+      "file": "portables/online-subtitle/com/guocheng/mediapocket/onlinesubtitle/OnlineSubtitleRules.java",
+      "line": 90,
+      "params": [
+        {
+          "name": "b",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "byte[]"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.onlinesubtitle.OnlineSubtitleRules.extOf(byte[] b)"
+    },
+    {
+      "name": "osMessage",
+      "file": "portables/online-subtitle/com/guocheng/mediapocket/onlinesubtitle/OnlineSubtitleRules.java",
+      "line": 116,
+      "params": [
+        {
+          "name": "raw",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.onlinesubtitle.OnlineSubtitleRules.osMessage(String raw)"
+    },
+    {
+      "name": "choice",
+      "file": "portables/online-subtitle/com/guocheng/mediapocket/onlinesubtitle/OnlineSubtitleRules.java",
+      "line": 125,
+      "params": [
+        {
+          "name": "source",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "id",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "fileId",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.onlinesubtitle.OnlineSubtitleRules.choice(String source, long id, long fileId)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

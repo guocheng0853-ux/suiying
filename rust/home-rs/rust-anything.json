@@ -1,0 +1,613 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\hm2",
+  "unit": "portables/home/com/guocheng/mediapocket/home/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "home-rs",
+  "exports": [
+    {
+      "name": "tabIcon",
+      "file": "portables/home/com/guocheng/mediapocket/home/HomeRules.java",
+      "line": 18,
+      "params": [
+        {
+          "name": "i",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.home.HomeRules.tabIcon(int i)"
+    },
+    {
+      "name": "navAlias",
+      "file": "portables/home/com/guocheng/mediapocket/home/HomeRules.java",
+      "line": 22,
+      "params": [
+        {
+          "name": "selected",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.home.HomeRules.navAlias(String selected)"
+    },
+    {
+      "name": "tabIndex",
+      "file": "portables/home/com/guocheng/mediapocket/home/HomeRules.java",
+      "line": 30,
+      "params": [
+        {
+          "name": "selected",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.home.HomeRules.tabIndex(String selected)"
+    },
+    {
+      "name": "progress",
+      "file": "portables/home/com/guocheng/mediapocket/home/HomeRules.java",
+      "line": 36,
+      "params": [
+        {
+          "name": "positionMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "durationMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "runtimeMinutes",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "float",
+      "prototype": "com.guocheng.mediapocket.home.HomeRules.progress(int positionMs, int durationMs, int runtimeMinutes)"
+    },
+    {
+      "name": "shouldStoreDuration",
+      "file": "portables/home/com/guocheng/mediapocket/home/HomeRules.java",
+      "line": 48,
+      "params": [
+        {
+          "name": "durationMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "storedMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.home.HomeRules.shouldStoreDuration(int durationMs, int storedMs)"
+    },
+    {
+      "name": "cardTitle",
+      "file": "portables/home/com/guocheng/mediapocket/home/HomeRules.java",
+      "line": 52,
+      "params": [
+        {
+          "name": "fusionTitle",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "hasFusionSite",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.home.HomeRules.cardTitle(String fusionTitle, String name, boolean hasFusionSite)"
+    },
+    {
+      "name": "resumeLine",
+      "file": "portables/home/com/guocheng/mediapocket/home/HomeRules.java",
+      "line": 63,
+      "params": [
+        {
+          "name": "base",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "posMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "durMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.home.HomeRules.resumeLine(String base, int posMs, int durMs)"
+    },
+    {
+      "name": "sourceHint",
+      "file": "portables/home/com/guocheng/mediapocket/home/HomeRules.java",
+      "line": 78,
+      "params": [
+        {
+          "name": "id",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "type",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.home.HomeRules.sourceHint(String id, String type)"
+    },
+    {
+      "name": "episodeLabel",
+      "file": "portables/home/com/guocheng/mediapocket/home/HomeRules.java",
+      "line": 88,
+      "params": [
+        {
+          "name": "lastEpisode",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.home.HomeRules.episodeLabel(String lastEpisode)"
+    },
+    {
+      "name": "numericBadge",
+      "file": "portables/home/com/guocheng/mediapocket/home/HomeRules.java",
+      "line": 101,
+      "params": [
+        {
+          "name": "raw",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.home.HomeRules.numericBadge(String raw)"
+    },
+    {
+      "name": "embyServersLabel",
+      "file": "portables/home/com/guocheng/mediapocket/home/HomeRules.java",
+      "line": 114,
+      "params": [
+        {
+          "name": "n",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.home.HomeRules.embyServersLabel(int n)"
+    },
+    {
+      "name": "keepsHomeProvider",
+      "file": "portables/home/com/guocheng/mediapocket/home/HomeRules.java",
+      "line": 118,
+      "params": [
+        {
+          "name": "optionId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.home.HomeRules.keepsHomeProvider(String optionId)"
+    },
+    {
+      "name": "selectedId",
+      "file": "portables/home/com/guocheng/mediapocket/home/HomeRules.java",
+      "line": 122,
+      "params": [
+        {
+          "name": "provider",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "sourceId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.home.HomeRules.selectedId(String provider, String sourceId)"
+    },
+    {
+      "name": "labelFor",
+      "file": "portables/home/com/guocheng/mediapocket/home/HomeRules.java",
+      "line": 134,
+      "params": [
+        {
+          "name": "id",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.home.HomeRules.labelFor(String id)"
+    },
+    {
+      "name": "apply",
+      "file": "portables/home/com/guocheng/mediapocket/home/HomeRules.java",
+      "line": 143,
+      "params": [
+        {
+          "name": "optionId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String[]",
+      "prototype": "com.guocheng.mediapocket.home.HomeRules.apply(String optionId)"
+    },
+    {
+      "name": "keepOnResume",
+      "file": "portables/home/com/guocheng/mediapocket/home/HomeRules.java",
+      "line": 159,
+      "params": [
+        {
+          "name": "homeVisible",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "childCount",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.home.HomeRules.keepOnResume(boolean homeVisible, int childCount)"
+    },
+    {
+      "name": "keepOnResume2",
+      "file": "portables/home/com/guocheng/mediapocket/home/HomeRules.java",
+      "line": 163,
+      "params": [
+        {
+          "name": "homeVisible",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "detailVisible",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "childCount",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.home.HomeRules.keepOnResume2(boolean homeVisible, boolean detailVisible, int childCount)"
+    },
+    {
+      "name": "sectionShown",
+      "file": "portables/home/com/guocheng/mediapocket/home/HomeRules.java",
+      "line": 167,
+      "params": [
+        {
+          "name": "hidden",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "key",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.home.HomeRules.sectionShown(String hidden, String key)"
+    },
+    {
+      "name": "toggleSection",
+      "file": "portables/home/com/guocheng/mediapocket/home/HomeRules.java",
+      "line": 173,
+      "params": [
+        {
+          "name": "hidden",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "key",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.home.HomeRules.toggleSection(String hidden, String key)"
+    },
+    {
+      "name": "resumeHidden",
+      "file": "portables/home/com/guocheng/mediapocket/home/HomeRules.java",
+      "line": 186,
+      "params": [
+        {
+          "name": "store",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "id",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.home.HomeRules.resumeHidden(String[] store, String id)"
+    },
+    {
+      "name": "showKey",
+      "file": "portables/home/com/guocheng/mediapocket/home/HomeRules.java",
+      "line": 192,
+      "params": [
+        {
+          "name": "fusionSite",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "fusionVideo",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "fusionConfig",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "embyServer",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "embySeries",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "embyItem",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "id",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.home.HomeRules.showKey(String fusionSite, String fusionVideo, String fusionConfig, String embyServer, String embySeries, String embyItem, String id)"
+    },
+    {
+      "name": "libraryTiles",
+      "file": "portables/home/com/guocheng/mediapocket/home/HomeRules.java",
+      "line": 217,
+      "params": [],
+      "returns": "string[][]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String[][]",
+      "prototype": "com.guocheng.mediapocket.home.HomeRules.libraryTiles()"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}
