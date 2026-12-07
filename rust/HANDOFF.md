@@ -1,6 +1,6 @@
 # Handoff — 随影（MediaPocket）整体项目：Rust 迁移 · 交接给 WorkBuddy
 
-更新：2026-12-07 · 当前停在 **`0.1.288` / versionCode `289`**（打包安装见 §2）
+更新：2026-12-07 · 当前停在 **`0.1.289` / versionCode `290`**（打包安装见 §2）
 接手后先读本文，再读 `rust/DECISIONS.md`（ADR-001…010）、`rust/MAP.md`（每个单元的状态表）、`rust/GLOSSARY.md`。
 
 ---
@@ -30,15 +30,28 @@
 
 | 项 | 值 |
 |---|---|
-| versionName / versionCode | `0.1.288` / `289` |
+| versionName / versionCode | `0.1.289` / `290` |
 | 包名 | `com.guocheng.mediapocket.next` |
-| 最新 APK | `C:\mp\deliverables\MediaPocket-0.1.288-magnet-pick-jni-arm64.apk`（另保留 0.1.278–0.1.287 作回退） |
-| 已安装设备 | `cf1de64e`（OPD2401 平板）和 `11a279bc`（PJZ110 手机）都是 0.1.288 |
-| Rust crate 数 | 123（`rust/*-rs`） |
-| portables 数 | 172（`portables/*`） |
-| JNI 桥 `*RsNative.java` | 178 |
-| 每个 ABI 的 `.so` | 179（arm64-v8a、armeabi-v7a、x86_64 各一套） |
+| 最新 APK | `C:\mp\deliverables\MediaPocket-0.1.289-backup-seal-jni-arm64.apk`（另保留 0.1.278–0.1.288 作回退） |
+| 已安装设备 | `cf1de64e`（OPD2401 平板）和 `11a279bc`（PJZ110 手机）都是 0.1.289 |
+| Rust crate 数 | 127（`rust/*-rs`） |
+| portables 数 | 176（`portables/*`） |
+| JNI 桥 `*RsNative.java` | 182 |
+| `.so` 数 | arm64-v8a 182；armeabi-v7a 与 x86_64 各 152（缺 29 个，见 §8 的"已知缺口"） |
 | 分支 | `cursor/rust-anything-whole-app-26d5`（工作树：`C:\Users\李俊飞\Documents\ChatGPT\suiying\.worktrees\rust-anything-whole-app-26d5`） |
+
+### 0.1.289 这一轮
+
+| 改动 | 迁到 | diff |
+|---|---|---|
+| `BackupRules.seal` / `unseal` 的加解密核心：PBKDF2-HMAC-SHA256（256 位密钥，`KDF_ITER` 迭代）+ AES/GCM/NoPadding（128 位 tag，12 字节 IV）；输出是密文在前、tag 在后 | `backupseal-rs` | 150/150 |
+
+- Java 壳 `com.guocheng.mediapocket.backupseal.BackupSealRules` 只做 null 检查，再 `invoke` 到 `rustanything.BackupsealRsNative`。`BackupRules` 的 JSON、口令检查（`sealPasswordFault` / `unsealPasswordFault` / `sealIterFault`）和错误包装（非 IAE 统一为"密码不对，或备份已损坏"）都留在 Java，原来的 `cipher` 方法已删除。
+- 有意的偏差（portable 注释里写明）：解密时 IV 不是 12 字节（应用从不生成）或密文短于 16 字节，统一抛 `IllegalStateException("bad ciphertext or password")`，用户看到的还是"密码不对，或备份已损坏"。原来的 JDK 会尝试用非 12 字节的 IV 解密。salt 为空和 `iter ≤ 0` 保留 IAE 原消息。
+- 第一次 record 时 AEAD 错误对不上：宿主的错误映射只能把 `Type: msg` 变成 RuntimeException 子类，而 `AEADBadTagException` 是受检异常。所以 portable 改成只抛 `IllegalStateException`，再 record 就是 150/150。
+- 设备端检查：`app_process` 跑 `C:\mp\rscheck\src289\RsCheck289.java`（不在仓库里），两台设备都是 ALL PASS：中文、emoji 口令的 Rust 输出和设备上的 Java cipher 逐字节一致；错口令、篡改、空 salt 的消息一致；256 KB 数据加密 Rust 约 307 ms，原生 Java 约 190 ms。
+- 版本号 `0.1.289` / versionCode `290`；`AndroidManifest.xml`、`build_win.py`、`build_ui.py` 同步改。
+- 没做：`gate`（同上，本机工具链问题）。
 
 ### 0.1.288 这一轮
 
@@ -265,7 +278,7 @@ C 盘空间：今天清理后约 14–15GB 空闲。已清理：`C:\ra\*\rust\*\
 
 ## 8. 下一步候选（从易到难）
 
-已确认是纯逻辑、尚未迁移的小函数（0.1.281 迁了 safe / Whisper URL / digest；0.1.282 迁了 SHA-256 / magnet；0.1.283 迁了 unreachable 主机分类 / 海报失败原因 / isBlob；0.1.284 迁了 clock / emptySearch / httpReason + stateName；0.1.285–0.1.286 迁了 noiseText / key / forVideo / didl / episode / allFresh；0.1.287 迁了 HomeNavBar.blend）。
+已确认是纯逻辑、尚未迁移的小函数（0.1.281 迁了 safe / Whisper URL / digest；0.1.282 迁了 SHA-256 / magnet；0.1.283 迁了 unreachable 主机分类 / 海报失败原因 / isBlob；0.1.284 迁了 clock / emptySearch / httpReason + stateName；0.1.285–0.1.286 迁了 noiseText / key / forVideo / didl / episode / allFresh；0.1.287 迁了 HomeNavBar.blend；0.1.289 迁了 BackupRules.seal/unseal 的加解密核心）。
 
 0.1.284 那轮扫 Facade 时还看到、可以排下一轮的（都是字符串或整数进出、不碰 Android）：
 - `PlayerOverlay.noiseText`（一组 `contains`）、`PreviewFetch.key`（字符串拼接、null 变空串）、`SubtitleHttp.credential`（注意 `equalsIgnoreCase` 是逐字符大小写折叠，`K` 开尔文符号也算 `k`）、`AggregateHome.allFresh`（布尔数组全真）、`DlnaClient.didl`（依赖 `CastRules.mime`，先确认它是否已在 Rust 里）。
@@ -274,8 +287,9 @@ C 盘空间：今天清理后约 14–15GB 空闲。已清理：`C:\ra\*\rust\*\
 
 1. `EmbyClient.host(String)`：`URI.getHost` 仍留 Java，取出之后几乎没有逻辑。
 2. `EmbyCue` 本地片头表读写：`readIntro` / `writeIntro` / `clearIntro`（需要自己处理 JSON，且 `JSONObject.toString` 的键序是 HashMap 序，比较时要特别小心）。
-6. Backup 的 wrap / AES 部分（`BackupRules.wrap/seal/unseal/cipher`），目前只迁移了 gate / summary / strip / merge。
+6. Backup 的 wrap 部分（`BackupRules.wrap`），以及 `seal/unseal` 里的 JSON 和口令检查（仍在 Java）。`seal/unseal` 的加解密核心已在 0.1.289 迁到 `backupseal-rs`。
 7. `cinema-ui/runtime-src/**`（TVBox 运行时）里的纯逻辑。**范围大，开工前先 `analyze` 并和用户确认。**
+8. **已知缺口（0.1.289 之前就有，不是本轮引入）**：29 个单元只有 arm64-v8a 的 `.so`，armeabi-v7a 和 x86_64 缺失（例如 `libbackup_rs.so`、`libbif_rs.so`、`libuiscale_rs.so`、`liburiutil_rs.so` 等）。两台测试设备都是 arm64，所以装机验证不受影响；但 32 位 ARM 或 x86 模拟器上调用这些单元会 `UnsatisfiedLinkError`。补法：对这 29 个 crate 各交叉编译 `armv7-linux-androideabi` 和 `x86_64-linux-android`，再拷进 `runtime-native`。
 
 可选的收尾工作：给已落地的 crate 补 `gate`；用 `rust-anything report` 给 PR 出报告和 `card.svg`。
 
