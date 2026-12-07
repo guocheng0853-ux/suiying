@@ -1,0 +1,47 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\tq",
+  "unit": "portables/torrent-episode/com/guocheng/mediapocket/torrentepisode/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "torrentepisode-rs",
+  "exports": [
+    {
+      "name": "episode",
+      "file": "portables/torrent-episode/com/guocheng/mediapocket/torrentepisode/TorrentEpisodeRules.java",
+      "line": 10,
+      "params": [
+        {
+          "name": "title",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "season",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "episode",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.torrentepisode.TorrentEpisodeRules.episode(String title, int season, int episode)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

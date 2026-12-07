@@ -1,0 +1,33 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\nz",
+  "unit": "portables/player-noise/com/guocheng/mediapocket/playernoise/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "playernoise-rs",
+  "exports": [
+    {
+      "name": "noiseText",
+      "file": "portables/player-noise/com/guocheng/mediapocket/playernoise/PlayerNoiseRules.java",
+      "line": 7,
+      "params": [
+        {
+          "name": "blob",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.playernoise.PlayerNoiseRules.noiseText(String blob)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

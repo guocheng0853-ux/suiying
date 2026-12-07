@@ -1,0 +1,47 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\hn",
+  "unit": "portables/home-nav-blend/com/guocheng/mediapocket/homenavblend/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "homenavblend-rs",
+  "exports": [
+    {
+      "name": "blend",
+      "file": "portables/home-nav-blend/com/guocheng/mediapocket/homenavblend/HomeNavBlendRules.java",
+      "line": 7,
+      "params": [
+        {
+          "name": "from",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "to",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "t",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.homenavblend.HomeNavBlendRules.blend(int from, int to, float t)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

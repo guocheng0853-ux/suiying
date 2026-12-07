@@ -1,0 +1,47 @@
+{"fn":"httpReason","args":[42],"ok":"HTTP 42：请求未成功"}
+{"fn":"httpReason","args":[-2147483648],"ok":"HTTP -2147483648：请求未成功"}
+{"fn":"httpReason","args":[2147483647],"ok":"HTTP 2147483647：服务器暂时出错"}
+{"fn":"httpReason","args":[-1],"ok":"HTTP -1：请求未成功"}
+{"fn":"httpReason","args":[1],"ok":"HTTP 1：请求未成功"}
+{"fn":"httpReason","args":[2],"ok":"HTTP 2：请求未成功"}
+{"fn":"httpReason","args":[7],"ok":"HTTP 7：请求未成功"}
+{"fn":"httpReason","args":[255],"ok":"HTTP 255：请求未成功"}
+{"fn":"httpReason","args":[0],"ok":"HTTP 0：请求未成功"}
+{"fn":"httpReason","args":[100],"ok":"HTTP 100：请求未成功"}
+{"fn":"httpReason","args":[-100],"ok":"HTTP -100：请求未成功"}
+{"fn":"httpReason","args":[-7],"ok":"HTTP -7：请求未成功"}
+{"fn":"stateName","args":[0],"ok":"等待"}
+{"fn":"stateName","args":[2147483647],"ok":"等待"}
+{"fn":"stateName","args":[255],"ok":"等待"}
+{"fn":"stateName","args":[-1],"ok":"等待"}
+{"fn":"stateName","args":[2],"ok":"通过"}
+{"fn":"stateName","args":[7],"ok":"等待"}
+{"fn":"stateName","args":[-2147483648],"ok":"等待"}
+{"fn":"stateName","args":[-100],"ok":"等待"}
+{"fn":"stateName","args":[100],"ok":"等待"}
+{"fn":"stateName","args":[1],"ok":"检查中"}
+{"fn":"stateName","args":[42],"ok":"等待"}
+{"fn":"stateName","args":[-7],"ok":"等待"}
+{"fn":"httpReason","args":[0],"ok":"HTTP 0：请求未成功"}
+{"fn":"httpReason","args":[200],"ok":"HTTP 200：请求未成功"}
+{"fn":"httpReason","args":[300],"ok":"HTTP 300：请求未成功"}
+{"fn":"httpReason","args":[400],"ok":"HTTP 400：请求未成功"}
+{"fn":"httpReason","args":[401],"ok":"HTTP 401：登录已失效，请重新登录"}
+{"fn":"httpReason","args":[403],"ok":"HTTP 403：服务器拒绝访问，请检查账号权限"}
+{"fn":"httpReason","args":[404],"ok":"HTTP 404：接口或影片不存在"}
+{"fn":"httpReason","args":[409],"ok":"HTTP 409：服务器存在播放会话限制"}
+{"fn":"httpReason","args":[499],"ok":"HTTP 499：请求未成功"}
+{"fn":"httpReason","args":[500],"ok":"HTTP 500：服务器暂时出错"}
+{"fn":"httpReason","args":[503],"ok":"HTTP 503：服务器暂时出错"}
+{"fn":"httpReason","args":[599],"ok":"HTTP 599：服务器暂时出错"}
+{"fn":"httpReason","args":[600],"ok":"HTTP 600：服务器暂时出错"}
+{"fn":"httpReason","args":[-1],"ok":"HTTP -1：请求未成功"}
+{"fn":"httpReason","args":[2147483647],"ok":"HTTP 2147483647：服务器暂时出错"}
+{"fn":"httpReason","args":[-2147483648],"ok":"HTTP -2147483648：请求未成功"}
+{"fn":"stateName","args":[0],"ok":"等待"}
+{"fn":"stateName","args":[1],"ok":"检查中"}
+{"fn":"stateName","args":[2],"ok":"通过"}
+{"fn":"stateName","args":[3],"ok":"未通过"}
+{"fn":"stateName","args":[4],"ok":"未检查"}
+{"fn":"stateName","args":[5],"ok":"等待"}
+{"fn":"stateName","args":[-1],"ok":"等待"}

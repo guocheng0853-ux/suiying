@@ -1,0 +1,47 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\pq",
+  "unit": "portables/preview-fetch-key/com/guocheng/mediapocket/previewfetchkey/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "previewfetchkey-rs",
+  "exports": [
+    {
+      "name": "key",
+      "file": "portables/preview-fetch-key/com/guocheng/mediapocket/previewfetchkey/PreviewFetchKeyRules.java",
+      "line": 7,
+      "params": [
+        {
+          "name": "sid",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "item",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "media",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.previewfetchkey.PreviewFetchKeyRules.key(String sid, String item, String media)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

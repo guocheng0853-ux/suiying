@@ -1,0 +1,31 @@
+{"fn":"trim","args":[""]}
+{"fn":"trim","args":["/"]}
+{"fn":"trim","args":["//"]}
+{"fn":"trim","args":["///"]}
+{"fn":"trim","args":[" a/b/ "]}
+{"fn":"trim","args":["\t\n//"]}
+{"fn":"trim","args":["http://x//"]}
+{"fn":"trim","args":["https://example.com/"]}
+{"fn":"trim","args":[" /"]}
+{"fn":"trim","args":["中文/"]}
+{"fn":"trim","args":["//a//"]}
+{"fn":"trim","args":["  "]}
+{"fn":"jobUrl","args":[""]}
+{"fn":"jobUrl","args":["https://example.com/"]}
+{"fn":"jobUrl","args":[" //x/// "]}
+{"fn":"jobUrl","args":["中文//"]}
+{"fn":"srtUrl","args":["https://example.com",""]}
+{"fn":"srtUrl","args":["https://example.com/","abc"]}
+{"fn":"srtUrl","args":["//base//","a/b"]}
+{"fn":"srtUrl","args":[" 中文/","任务 1"]}
+{"fn":"srtUrl","args":["","//"]}
+{"fn":"statusLabel","args":["queued"]}
+{"fn":"statusLabel","args":["downloading"]}
+{"fn":"statusLabel","args":["transcribing"]}
+{"fn":"statusLabel","args":["done"]}
+{"fn":"statusLabel","args":["failed"]}
+{"fn":"statusLabel","args":[""]}
+{"fn":"statusLabel","args":["Queued"]}
+{"fn":"statusLabel","args":[" done"]}
+{"fn":"statusLabel","args":["unknown-status"]}
+{"fn":"statusLabel","args":["中文"]}

@@ -1,0 +1,33 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\sp",
+  "unit": "portables/spider-empty-search/com/guocheng/mediapocket/spideremptysearch/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "spideremptysearch-rs",
+  "exports": [
+    {
+      "name": "emptySearch",
+      "file": "portables/spider-empty-search/com/guocheng/mediapocket/spideremptysearch/SpiderEmptySearchRules.java",
+      "line": 7,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.spideremptysearch.SpiderEmptySearchRules.emptySearch(String value)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\fd",
+  "unit": "portables/whisper-cloud/com/guocheng/mediapocket/whispercloud/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "whispercloud-rs",
+  "exports": [
+    {
+      "name": "unreachableHost",
+      "file": "portables/whisper-cloud/com/guocheng/mediapocket/whispercloud/WhisperCloudRules.java",
+      "line": 13,
+      "params": [
+        {
+          "name": "host",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.whispercloud.WhisperCloudRules.unreachableHost(String host)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

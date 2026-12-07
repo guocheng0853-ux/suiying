@@ -1,0 +1,68 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\mk",
+  "unit": "portables/magnet-pick/com/guocheng/mediapocket/magnetpick/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "magnetpick-rs",
+  "exports": [
+    {
+      "name": "pick",
+      "file": "portables/magnet-pick/com/guocheng/mediapocket/magnetpick/MagnetPickRules.java",
+      "line": 13,
+      "params": [
+        {
+          "name": "video",
+          "ts_type": "boolean[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean[]"
+        },
+        {
+          "name": "gotNumber",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "int[]"
+        },
+        {
+          "name": "gotSeason",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "int[]"
+        },
+        {
+          "name": "sizes",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "long[]"
+        },
+        {
+          "name": "wantNumber",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "wantSeason",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.magnetpick.MagnetPickRules.pick(boolean[] video, int[] gotNumber, int[] gotSeason, long[] sizes, int wantNumber, int wantSeason)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

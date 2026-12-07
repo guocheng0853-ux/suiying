@@ -1,0 +1,29 @@
+{"fn":"emptySearch","args":[""]}
+{"fn":"emptySearch","args":[" "]}
+{"fn":"emptySearch","args":["\t\n\r\f"]}
+{"fn":"emptySearch","args":["\u000B"]}
+{"fn":"emptySearch","args":["\u0001\u0002"]}
+{"fn":"emptySearch","args":["\u00A0"]}
+{"fn":"emptySearch","args":["\u3000{}"]}
+{"fn":"emptySearch","args":["{}"]}
+{"fn":"emptySearch","args":[" { } "]}
+{"fn":"emptySearch","args":["{\n}"]}
+{"fn":"emptySearch","args":["{\u000B}"]}
+{"fn":"emptySearch","args":["{\u00A0}"]}
+{"fn":"emptySearch","args":["{\"list\":[]}"]}
+{"fn":"emptySearch","args":["{\"list\" : [ ] }"]}
+{"fn":"emptySearch","args":["{\"list\"\u000B:\u000C[\r]}"]}
+{"fn":"emptySearch","args":["{\"list\"\u00A0:[]}"]}
+{"fn":"emptySearch","args":["{\"list\":[1]}"]}
+{"fn":"emptySearch","args":["{\"list\":["]}
+{"fn":"emptySearch","args":["\"list\":[]"]}
+{"fn":"emptySearch","args":["\"list\" []"]}
+{"fn":"emptySearch","args":["\"List\":[]"]}
+{"fn":"emptySearch","args":["{\"list\":[]\"list\":[1]}"]}
+{"fn":"emptySearch","args":["{\"list\":[1],\"list\":[]}"]}
+{"fn":"emptySearch","args":["😀{\"list\":[]}😀"]}
+{"fn":"emptySearch","args":["😀{}"]}
+{"fn":"emptySearch","args":["{}😀"]}
+{"fn":"emptySearch","args":["中文 {\"list\"\n:\t[  ]\n}"]}
+{"fn":"emptySearch","args":["null"]}
+{"fn":"emptySearch","args":["{\"list\":[],\"total\":0}"]}

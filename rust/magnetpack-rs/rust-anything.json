@@ -1,0 +1,33 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\mg",
+  "unit": "portables/magnet-pack/com/guocheng/mediapocket/magnetpack/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "magnetpack-rs",
+  "exports": [
+    {
+      "name": "packName",
+      "file": "portables/magnet-pack/com/guocheng/mediapocket/magnetpack/MagnetPackRules.java",
+      "line": 13,
+      "params": [
+        {
+          "name": "magnetName",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.magnetpack.MagnetPackRules.packName(String magnetName)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

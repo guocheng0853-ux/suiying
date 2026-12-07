@@ -1,0 +1,33 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\tc",
+  "unit": "portables/tv-clock/com/guocheng/mediapocket/tvclock/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "tvclock-rs",
+  "exports": [
+    {
+      "name": "clock",
+      "file": "portables/tv-clock/com/guocheng/mediapocket/tvclock/TvClockRules.java",
+      "line": 9,
+      "params": [
+        {
+          "name": "ms",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.tvclock.TvClockRules.clock(int ms)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}
