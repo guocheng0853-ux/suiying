@@ -1,18 +1,21 @@
 package com.guocheng.mediapocket.linkprobeuri;
 
-/**
- * Portable {@code LinkProbe.firstUri}: first non-empty, non-comment line of an m3u(8) body.
- * Returns empty string when none (host maps empty → null).
- */
+/** LinkProbeUriRules for the APK via {@link rustanything.LinkprobeuriRsNative} (ADR-010). */
 public final class LinkProbeUriRules {
   private LinkProbeUriRules() {}
 
+  /**
+   * First non-empty, non-comment line of an m3u body. Null and "none" are {@code ""}; {@code
+   * LinkProbe.firstUri} maps that empty string back to null.
+   */
   public static String firstUri(String text) {
     if (text == null) return "";
-    for (String line : text.split("\r?\n")) {
-      String t = line.trim();
-      if (!t.isEmpty() && !t.startsWith("#")) return t;
-    }
-    return "";
+    String out =
+        (String)
+            rustanything.LinkprobeuriRsNative.invoke(
+                "firstUri",
+                new rustanything.RustAnythingJson.TypeRef<String>() {}.type(),
+                text);
+    return out == null ? "" : out;
   }
 }

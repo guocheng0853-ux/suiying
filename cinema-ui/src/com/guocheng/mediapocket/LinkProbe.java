@@ -99,10 +99,14 @@ public final class LinkProbe {
   }
   throw new IOException("跳转次数过多");
  }
- static String host(String url){try{return new URL(url).getHost();}catch(Exception e){return "服务器";}}
+ static String host(String url){return com.guocheng.mediapocket.linkprobereason.LinkProbeReasonRules.host(url);}
  static String reason(Throwable e){
   Throwable t=e;while(t.getCause()!=null&&t.getCause()!=t)t=t.getCause();
-  if(t instanceof SocketTimeoutException)return "超时";if(t instanceof UnknownHostException)return "域名解析失败";if(t instanceof javax.net.ssl.SSLException)return "TLS/证书错误";if(t instanceof ConnectException)return "连接被拒绝";
-  String m=t.getMessage();if(m==null)return t.getClass().getSimpleName();return m.replaceAll("https?://\\S+","[地址]");
+  String category="other";
+  if(t instanceof SocketTimeoutException)category="timeout";
+  else if(t instanceof UnknownHostException)category="dns";
+  else if(t instanceof javax.net.ssl.SSLException)category="ssl";
+  else if(t instanceof ConnectException)category="connect";
+  return com.guocheng.mediapocket.linkprobereason.LinkProbeReasonRules.reason(category,t.getClass().getSimpleName(),t.getMessage());
  }
 }

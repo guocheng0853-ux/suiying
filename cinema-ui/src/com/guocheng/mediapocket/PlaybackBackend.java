@@ -5,7 +5,7 @@ final class PlaybackBackend {
  static final String VLC="mp.playback.vlc";
  static volatile Set<String> audioTypes;
  private PlaybackBackend(){}
- static String mime(String codec){String c=codec==null?"":codec.toLowerCase(Locale.ROOT);switch(c){case "ac3":return "audio/ac3";case "eac3":return "audio/eac3";case "truehd":return "audio/true-hd";case "dts":return "audio/vnd.dts";case "dtshd":return "audio/vnd.dts.hd";case "aac":return "audio/mp4a-latm";case "flac":return "audio/flac";case "opus":return "audio/opus";case "mp3":return "audio/mpeg";default:return "";}}
+ static String mime(String codec){return com.guocheng.mediapocket.playbackmime.PlaybackMimeRules.mime(codec);}
  static Set<String> supported(){Set<String> cached=audioTypes;if(cached!=null)return cached;try{Set<String> found=new HashSet<>();for(MediaCodecInfo info:new MediaCodecList(MediaCodecList.ALL_CODECS).getCodecInfos())if(!info.isEncoder())for(String type:info.getSupportedTypes())if(type.startsWith("audio/"))found.add(type.toLowerCase(Locale.ROOT));audioTypes=found;return found;}catch(RuntimeException e){return null;}}
  static boolean needsAudioFallback(Activity a,JSONObject stream){
   if(stream==null)return false;JSONArray tracks=stream.optJSONArray("emby.audio");JSONObject selected=null;String language=a.getSharedPreferences("data",0).getString("emby.audioLang","");
