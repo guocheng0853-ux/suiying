@@ -1,6 +1,6 @@
 # Handoff — 随影（MediaPocket）整体项目：Rust 迁移 · 交接给 WorkBuddy
 
-更新：2026-12-07 · 当前停在 **`0.1.289` / versionCode `290`**（打包安装见 §2）
+更新：2026-12-08 · 当前停在 **`0.1.290` / versionCode `291`**（打包安装见 §2）
 接手后先读本文，再读 `rust/DECISIONS.md`（ADR-001…010）、`rust/MAP.md`（每个单元的状态表）、`rust/GLOSSARY.md`。
 
 ---
@@ -30,15 +30,25 @@
 
 | 项 | 值 |
 |---|---|
-| versionName / versionCode | `0.1.289` / `290` |
+| versionName / versionCode | `0.1.290` / `291` |
 | 包名 | `com.guocheng.mediapocket.next` |
-| 最新 APK | `C:\mp\deliverables\MediaPocket-0.1.289-backup-seal-jni-arm64.apk`（另保留 0.1.278–0.1.288 作回退） |
-| 已安装设备 | `cf1de64e`（OPD2401 平板）和 `11a279bc`（PJZ110 手机）都是 0.1.289 |
+| 最新 APK | `C:\mp\deliverables\MediaPocket-0.1.290-abi-gap-fill-arm64.apk`（另保留 0.1.278–0.1.289 作回退） |
+| 已安装设备 | `cf1de64e`（OPD2401 平板）和 `11a279bc`（PJZ110 手机）都是 0.1.290 |
 | Rust crate 数 | 127（`rust/*-rs`） |
 | portables 数 | 176（`portables/*`） |
 | JNI 桥 `*RsNative.java` | 182 |
-| `.so` 数 | arm64-v8a 182；armeabi-v7a 与 x86_64 各 152（缺 29 个，见 §8 的"已知缺口"） |
+| `.so` 数 | arm64-v8a / armeabi-v7a / x86_64 各 182（0.1.290 补齐了之前缺的 29 个） |
 | 分支 | `cursor/rust-anything-whole-app-26d5`（工作树：`C:\Users\李俊飞\Documents\ChatGPT\suiying\.worktrees\rust-anything-whole-app-26d5`） |
+
+### 0.1.290 这一轮
+
+补齐 29 个单元缺失的 `armeabi-v7a` / `x86_64` `.so`（不是新逻辑迁移）。名单：`backup` / `bif` / `catvodutil` / `crypto` / `debugtext` / `detailmeta` / `episodeactions` / `headerroute` / `httprange` / `installdefaults` / `jsoncheck` / `levelhud` / `magnetlinks` / `offlineprogress` / `onlinesubtitlehit` / `piecedeadlines` / `playerlayout` / `playerstatus` / `postersample` / `rangespan` / `requestheaders` / `sourcecard` / `speedhold` / `streaminfo` / `stremiostreams` / `subtitlecue` / `synopsis` / `uiscale` / `uriutil`。
+
+- 23 个源码只在 `C:\ra\<x>\rust\` 下，不在 worktree 的 `rust/`；6 个（`backup` / `requestheaders` / `sourcecard` / `speedhold` / `stremiostreams` / `synopsis`）在 worktree。
+- 重建了每个单元的三个 ABI（共 87 次）。对已发布的 arm64 `.so` 做 SHA256：27/29 字节完全一致；`episodeactions` / `onlinesubtitlehit` 仅因 `CARGO_HOME` 路径嵌入不同（导出符号一致），源码可信。
+- 旧 `.cargo/config.toml` 里不少指向不存在的 `R:/toolchains`；`C:\ra` 下的本地拷贝已改成 NDK 27 路径，worktree 入库的 6 个没用改文件，而是用 `CARGO_TARGET_*_LINKER` 环境变量覆盖。
+- 版本号 `0.1.290` / versionCode `291`；三个 ABI 现在都是 182 个 `lib*_rs.so`。
+- 没做新单元；设备端检查沿用现有 arm64（两台都是 arm64，本轮对它们的行为不变）。
 
 ### 0.1.289 这一轮
 
@@ -289,7 +299,7 @@ C 盘空间：今天清理后约 14–15GB 空闲。已清理：`C:\ra\*\rust\*\
 2. `EmbyCue` 本地片头表读写：`readIntro` / `writeIntro` / `clearIntro`（需要自己处理 JSON，且 `JSONObject.toString` 的键序是 HashMap 序，比较时要特别小心）。
 6. Backup 的 wrap 部分（`BackupRules.wrap`），以及 `seal/unseal` 里的 JSON 和口令检查（仍在 Java）。`seal/unseal` 的加解密核心已在 0.1.289 迁到 `backupseal-rs`。
 7. `cinema-ui/runtime-src/**`（TVBox 运行时）里的纯逻辑。**范围大，开工前先 `analyze` 并和用户确认。**
-8. **已知缺口（0.1.289 之前就有，不是本轮引入）**：29 个单元只有 arm64-v8a 的 `.so`，armeabi-v7a 和 x86_64 缺失（例如 `libbackup_rs.so`、`libbif_rs.so`、`libuiscale_rs.so`、`liburiutil_rs.so` 等）。两台测试设备都是 arm64，所以装机验证不受影响；但 32 位 ARM 或 x86 模拟器上调用这些单元会 `UnsatisfiedLinkError`。补法：对这 29 个 crate 各交叉编译 `armv7-linux-androideabi` 和 `x86_64-linux-android`，再拷进 `runtime-native`。
+8. ~~已知缺口：29 个单元只有 arm64 `.so`~~ —— **已在 0.1.290 补齐**（三个 ABI 各 182）。另：约 90 个已发布的 `lib*_rs.so` 对应的 crate 源码只在本机 `C:\ra\` 下，不在仓库 `rust/` 里；若要在别的机器重编，需要先把这些 crate 拷进仓库或从 `C:\ra` 恢复。
 
 可选的收尾工作：给已落地的 crate 补 `gate`；用 `rust-anything report` 给 PR 出报告和 `card.svg`。
 
