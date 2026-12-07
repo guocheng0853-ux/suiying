@@ -156,7 +156,38 @@ See `DECISIONS.md` (ADR-001 … ADR-007).
 | Emby watchId / isEmbyId (via `portables/emby-id`) | gate 1177/1177 + JNI in APK (0.1.258) | `EmbyidRsNative` + `libembyid_rs.so` in `runtime-native`; EmbyApi helpers → EmbyIdRules |
 | `LinkProbe.kind` (via `portables/link-probe`) | gate 193/193 + JNI in APK (0.1.259) | `LinkprobeRsNative` + `liblinkprobe_rs.so` in `runtime-native`; LinkProbe.kind → LinkProbeRules; playlist flag stays in HeaderRoute.Sniff |
 | `OnlineSubtitle.unwrap` (via `portables/online-subtitle-unwrap`) | gate 332/332 + JNI in APK (0.1.260) | `OnlinesubtitleunwrapRsNative` + `libonlinesubtitleunwrap_rs.so` in `runtime-native`; `OnlineSubtitleRules.unwrap` → `OnlineSubtitleUnwrapRules`; ZIP pick .ass/.ssa > .srt > .vtt, first wins ties, 2 MiB cap |
-| `LinkProbe.firstUri` (via `portables/link-probe-uri`) | claimed by session 2026-12-05 | first non-comment m3u line;
+| `LinkProbe.firstUri` (via `portables/link-probe-uri`) | diff 247/247 + JNI in APK (0.1.261) | `LinkprobeuriRsNative` + `liblinkprobeuri_rs.so` in `runtime-native`; `LinkProbe.firstUri` → `LinkProbeUriRules`; empty string means none, host maps empty → null |
+| `LinkProbe.host` / `reason` (via `portables/link-probe-reason`) | diff 534/534 + JNI in APK (0.1.262) | `LinkprobereasonRsNative` + `liblinkprobereason_rs.so`; Throwable unwrap stays in LinkProbe; reason categories timeout/dns/ssl/connect |
+| Emby text/ticks helpers (via `portables/emby-text`) | diff 2805/2805 + JNI in APK (0.1.263) | `EmbytextRsNative` + `libembytext_rs.so`; clean/enc/withKey/client*/login*/ticks/played/progress/staticUrl/subtitleExt |
+| Emby URI helpers (via `portables/emby-uri`) | diff 764/764 + JNI in APK (0.1.264) | `EmbyuriRsNative` + `libembyuri_rs.so`; server/join/sameServer/withClient/keyed/imageUrl |
+| Emby path/auth helpers (via `portables/emby-path`) | diff 727/727 + JNI in APK (0.1.265) | `EmbypathRsNative` + `libembypath_rs.so`; authorization/hideResume/thumbnailSet/bif/thumbnailIndex/runtimeLabel |
+| Emby stream URL helpers (via `portables/emby-stream`) | diff 505/505 + JNI in APK (0.1.266) | `EmbystreamRsNative` + `libembystream_rs.so`; authenticateUrl/thumbnailImageUrl/chapterImage/directUrl |
+| Emby `serverReason` (via `portables/emby-reason`) | diff 115/115 + JNI in APK (0.1.267) | `EmbyreasonRsNative` + `libembyreason_rs.so`; JSON string peek + HTML/URL/token sanitize; UTF-16 truncate |
+| EmbyCue pure rules (via `portables/emby-cue`) | diff 1075/1075 + JNI in APK (0.1.268) | `EmbycueRsNative` + `libembycue_rs.so`; skip/intro/subtitle/path helpers; JSON/集合门面 stay Java |
+| EmbyCue track match (via `portables/emby-cue-track`) | diff 493/493 + JNI in APK (0.1.269) | `EmbycuetrackRsNative` + `libembycuetrack_rs.so`; matchTrack/containsLang |
+| EmbyCue home sections (via `portables/emby-cue-home`) | diff 477/477 + JNI in APK (0.1.270) | `EmbycuehomeRsNative` + `libembycuehome_rs.so`; sectionKey/homeOrder; JSON walk stays Java |
+| EmbyCue lib helpers (via `portables/emby-cue-lib`) | diff 951/951 + JNI in APK (0.1.271) | `EmbycuelibRsNative` + `libembycuelib_rs.so`; hidden/toggleHidden/backupLines/retryable |
+| EmbyApi labels (via `portables/emby-label`) | diff 652/652 + JNI in APK (0.1.272) | `EmbylabelRsNative` + `libembylabel_rs.so`; rating/line/libraryTypeOk/conflict |
+| EmbyApi explain (via `portables/emby-explain`) | diff 498/498 + JNI in APK (0.1.273) | `EmbyexplainRsNative` + `libembyexplain_rs.so`; explain/clientNotice; Throwable unwrap stays Java |
+| EmbyApi authAttempt (via `portables/emby-auth`) | diff 232/232 + JNI in APK (0.1.274) | `EmbyauthRsNative` + `libembyauth_rs.so`; flat `{client,retry,error}` |
+| EmbyApi.clientOf / EmbyCue.seriesKey (via `portables/emby-series`) | diff 469/469 + JNI in APK (0.1.275) | `EmbyseriesRsNative` + `libembyseries_rs.so` |
+| EmbyApi.transcodeUrl query (via `portables/emby-transcode`) | diff 278/278 + JNI in APK (0.1.275) | `EmbytranscodeRsNative` + `libembytranscode_rs.so` |
+| EmbyApi.fallbackImage / addImage (via `portables/emby-image-ref`) | diff 733/733 + JNI in APK (0.1.275) | `EmbyimagerefRsNative` + `libembyimageref_rs.so` |
+| EmbyCue.withoutResume (via `portables/emby-cue-next`) | diff 209/209 + JNI in APK (0.1.276) | `EmbycuenextRsNative` + `libembycuenext_rs.so` |
+| EmbyCue.bases (via `portables/emby-bases`) | diff 206/206 + JNI in APK (0.1.276) | `EmbybasesRsNative` + `libembybases_rs.so` |
+| EmbyCue.pickHeroes (via `portables/emby-cue-heroes`) | diff 209/209 + JNI in APK (0.1.276) | `EmbycueheroesRsNative` + `libembycueheroes_rs.so` |
+| EmbyCue.spans (via `portables/emby-spans`) | diff 210/210 + JNI in APK (0.1.277) | `EmbyspansRsNative` + `libembyspans_rs.so` |
+| EmbyCue.cachedLatest (via `portables/emby-cache-latest`) | diff 197/197 + JNI in APK (0.1.277) | `EmbycachelatestRsNative` + `libembycachelatest_rs.so` |
+| EmbyApi.thumbnailTicks/Tags (via `portables/emby-thumb`) | diff 411/411 + JNI in APK (0.1.277) | `EmbythumbRsNative` + `libembythumb_rs.so` |
+| EmbyCue.chapters (via `portables/emby-chapters`) | diff 622/622 + JNI in APK (0.1.278) | `EmbychaptersRsNative` + `libembychapters_rs.so` |
+| EmbyApi.primaryTag/backdropTag (via `portables/emby-tags`) | diff 426/426 + JNI in APK (0.1.278) | `EmbytagsRsNative` + `libembytags_rs.so` |
+| EmbyApi.audio label (via `portables/emby-audio-label`) | diff 239/239 + JNI in APK (0.1.278) | `EmbyaudiolabelRsNative` + `libembyaudiolabel_rs.so` |
+| EmbyApi.subtitles name (via `portables/emby-subtitle-label`) | diff 216/216 + JNI in APK (0.1.279) | `EmbysubtitlelabelRsNative` + `libembysubtitlelabel_rs.so` |
+| EmbyCue.versions name (via `portables/emby-version-label`) | diff 473/473 + JNI in APK (0.1.279) | `EmbyversionlabelRsNative` + `libembyversionlabel_rs.so` |
+| EmbyApi.explicitStatic pieces (via `portables/emby-static-url`) | diff 906/906 + JNI in APK (0.1.279) | `EmbystaticurlRsNative` + `libembystaticurl_rs.so` |
+| DlnaCastDialog.stateText (via `portables/dlna-state-text`) | diff 221/221 + JNI in APK (0.1.280) | `DlnastatetextRsNative` + `libdlnastatetext_rs.so` |
+| DlnaClient.escape (via `portables/dlna-xml-escape`) | diff 216/216 + JNI in APK (0.1.280) | `DlnaxmlescapeRsNative` + `libdlnaxmlescape_rs.so` |
+| PlaybackBackend.mime (via `portables/playback-mime`) | diff 223/223 + JNI in APK (0.1.280) | `PlaybackmimeRsNative` + `libplaybackmime_rs.so` |
 | `cinema-ui/src/com/guocheng/mediapocket/` hosts | keep | UI / Android / network |
 | `cinema-ui/runtime-src/**` | open | TVBox runtime; after Rules |
 | stubs / tools / scripts | keep | Not product runtime |
@@ -165,9 +196,9 @@ See `DECISIONS.md` (ADR-001 … ADR-007).
 - Whether QuickJS spider host ever moves, or only config/verify stays Rust
 
 ## Next
-1. Signed 0.1.248 (episode-actions + online-subtitle-hit + subtitle box width fix). See `HANDOFF.md`.
+1. Signed 0.1.280 (DLNA stateText/escape + playback mime). Source for 0.1.262-0.1.280 is committed locally in three batches; not pushed yet, and the new `runtime-native` `.so` files are still untracked. See `HANDOFF.md`.
 2. Android NDK linker under SDK `ndk/27.2.12479018/...` (R: drive gone).
-3. Next leftovers: backup wrap/AES cells, OnlineSubtitle JSON Hits, runtime-src helpers…
+3. Next leftovers: EmbyCue versions/intro JSON, backup wrap/AES, runtime-src helpers…
 3. Optional null `long[]` JNI: invoke with `Object.class` then convert (TypeRef<long[]> mismatches on null)
 7. Java `(?i)\b` without UNICODE_CHARACTER_CLASS: use `(?i)(^|[^A-Za-z0-9_])` (avoid `(?-u)` + `\s` UTF-8 errors)
 3. Keep packaging via `cinema-ui/build/build_win.py` on Windows; host builds via `C:\ra\build-host.cmd`; Android via cargo and the SDK NDK `clang.cmd` linkers (MCP android build strips `.cmd`)
