@@ -47,7 +47,7 @@ public final class PlaybackOrientation {
  /** 播放页底下的 Activity 回到前台时，清掉泄漏的横竖屏锁。 */
  public static void releaseHost(Activity a){if(a==null||a.isFinishing())return;try{if(hostShouldRelease(a.getRequestedOrientation()))apply(a,UNSPECIFIED);}catch(Exception ignored){}}
  /** 0.1.65：竖屏视频（高明显大于宽，如 9:16 短剧）用传感器竖屏，其余横屏。尺寸未知返回 NONE。 */
- static int forVideo(int w,int h){if(w<=0||h<=0)return NONE;return h>w*1.05f?SENSOR_PORTRAIT:SENSOR_LANDSCAPE;}
+ static int forVideo(int w,int h){return com.guocheng.mediapocket.playbackorientation.PlaybackOrientationRules.forVideo(w,h);}
  /** 播放器报告视频尺寸后调用（PlayerChrome 每 250ms）。只在尺寸变化（换了视频）时判断一次，手动「旋转」后本集不再改回；画中画期间不动。 */
  static void windowChanged(Activity a){if(a==null||a.isFinishing())return;State s=ALL.get(a);if(s==null||s.restore==NONE||s.pip!=NONE)return;boolean multi=a.isInMultiWindowMode();int sw=smallest(a);if(s.multi!=multi){s.multi=multi;int desired=VideoFullscreenRules.tablet(sw)?UNSPECIFIED:forVideo(s.videoW,s.videoH);apply(a,windowRequest(multi,sw,desired==NONE?playback():desired));}else if(multi)apply(a,UNSPECIFIED);}
  static void fitVideo(Activity a,int w,int h){if(a==null||a.isFinishing())return;State s=ALL.get(a);if(s==null||s.restore==NONE||s.pip!=NONE)return;windowChanged(a);if(s.multi||VideoFullscreenRules.tablet(smallest(a)))return;if(w<=0||h<=0||(w==s.videoW&&h==s.videoH))return;s.videoW=w;s.videoH=h;int want=forVideo(w,h);if(want!=NONE){DebugLog.event("方向","视频 "+w+"x"+h+" → "+(want==SENSOR_PORTRAIT?"竖屏":"横屏"));apply(a,want);}}

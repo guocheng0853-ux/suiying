@@ -60,7 +60,7 @@ public final class HeaderRoute {
    String encoded=Base64Url.encode(target.getBytes(StandardCharsets.UTF_8));
    return prefix()+id+"/"+encoded+"/"+tail(target);
   }
-  static String digest(String s){try{byte[] d=java.security.MessageDigest.getInstance("SHA-256").digest(s.getBytes(StandardCharsets.UTF_8));StringBuilder b=new StringBuilder();for(int i=0;i<10;i++)b.append(String.format(Locale.ROOT,"%02x",d[i]));return b.toString();}catch(Exception e){return Integer.toHexString(s.hashCode());}}
+  static String digest(String s){return com.guocheng.mediapocket.headerroutedigest.HeaderRouteDigestRules.digest(s);}
   /** 保留原文件名的扩展名，帮助 VLC 选择解复用器。 */
   static String tail(String target){return com.guocheng.mediapocket.headerroute.HeaderRouteRules.tail(target);}
   void loop(){while(!socket.isClosed()){try{Socket c=socket.accept();try{pool.execute(()->serve(c));}catch(RejectedExecutionException busy){close(c);}}catch(IOException e){if(socket.isClosed())return;}}}

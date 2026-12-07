@@ -11,7 +11,7 @@ final class SubtitleStyle {
  static final String[] LIFTS={"0","1","2","3"},LIFT_LABELS={"贴底","稍高","中等","较高"};static final int[] LIFT_DP={0,24,56,96};
  static final int TAG=0x7f0a7302;
  static SharedPreferences prefs(Activity a){return a.getSharedPreferences("data",0);}
- static int index(String[] values,String v,int def){for(int i=0;i<values.length;i++)if(values[i].equals(v))return i;return def;}
+ static int index(String[] values,String v,int def){if(v==null)return def;return com.guocheng.mediapocket.subtitleprefs.SubtitlePrefsRules.index(values,v,def);}
  static int sizeSp(SharedPreferences p){return SIZE_SP[index(SIZES,p.getString("sub.size","normal"),1)];}
  static String look(SharedPreferences p){return LOOKS[index(LOOKS,p.getString("sub.look","shadow"),0)];}
  static int liftDp(SharedPreferences p){return LIFT_DP[index(LIFTS,p.getString("sub.lift","0"),0)];}

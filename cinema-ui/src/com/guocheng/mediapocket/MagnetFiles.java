@@ -7,12 +7,11 @@ import org.json.*;import java.io.File;import java.util.*;import java.util.regex.
  * 取不到或匹配不唯一就不改，保持原行为。必须在后台线程调用。
  */
 final class MagnetFiles {
- static final Pattern PACK=Pattern.compile("(?i)(\\bS\\d{1,2}\\b(?!\\s*E\\d)|\\bS\\d{1,2}(?:[-~]S?\\d{1,2})\\b|\\bcomplete\\b|\\bseason\\s*\\d+\\b(?!.*\\bE\\d)|全集|合集|全\\s*\\d+\\s*集|\\d+\\s*[-~～]\\s*\\d+\\s*集|第\\s*\\d+\\s*[-~～]\\s*\\d+\\s*集)");
  static final Pattern VIDEO=Pattern.compile("(?i)\\.(mkv|mp4|avi|webm|ts|m2ts|mov|wmv|flv)$");
  private MagnetFiles(){}
  /** 详情选集里有至少两集指向同一个哈希，或磁力名像整季包。 */
  static boolean packLikely(String infoHash,String magnetName,JSONObject detail){
-  if(magnetName!=null&&PACK.matcher(magnetName).find())return true;
+  if(magnetName!=null&&com.guocheng.mediapocket.magnetpack.MagnetPackRules.packName(magnetName))return true;
   if(detail==null||infoHash==null||infoHash.isEmpty())return false;
   int same=0;
   for(String group:detail.optString("vod_play_url").split("\\$\\$\\$",-1))for(String item:group.split("#")){String[] ep=item.split("\\$",2);if(ep.length<2)continue;MagnetLinks.Info m=MagnetLinks.parse(ep[1]);if(m!=null&&infoHash.equalsIgnoreCase(m.infoHash)&&++same>=2)return true;}
@@ -24,18 +23,16 @@ final class MagnetFiles {
   */
  static int choose(String[] paths,long[] sizes,String episode,String context){
   if(paths==null||paths.length==0)return -1;
-  FusionPlaybackRules.Episode want=FusionPlaybackRules.episode(episode==null?"":episode,context==null?"":context);if(want.number<=0)return -1;
-  int videos=0,best=-1;long bestSize=-1;
-  for(int i=0;i<paths.length;i++){
-   String path=paths[i]==null?"":paths[i];if(!VIDEO.matcher(path).find())continue;videos++;
+  FusionPlaybackRules.Episode want=FusionPlaybackRules.episode(episode==null?"":episode,context==null?"":context);
+  int n=paths.length;boolean[] video=new boolean[n];int[] num=new int[n],season=new int[n];long[] size=new long[n];
+  for(int i=0;i<n;i++){
+   String path=paths[i]==null?"":paths[i];if(!VIDEO.matcher(path).find())continue;video[i]=true;
    String name=path.substring(Math.max(path.lastIndexOf('/'),path.lastIndexOf('\\'))+1);
    String folder=path.length()>name.length()?path.substring(0,path.length()-name.length()):"";
    FusionPlaybackRules.Episode got=FusionPlaybackRules.episode(name,folder);
-   if(got.number!=want.number)continue;
-   if(want.season>=0&&got.season>=0&&want.season!=got.season)continue;
-   long size=sizes!=null&&i<sizes.length?sizes[i]:0;if(size>bestSize){bestSize=size;best=i;}
+   num[i]=got.number;season[i]=got.season;size[i]=sizes!=null&&i<sizes.length?sizes[i]:0;
   }
-  return videos<=1?-1:best;
+  return com.guocheng.mediapocket.magnetpick.MagnetPickRules.pick(video,num,season,size,want.number,want.season);
  }
  /** 在后台线程调用：像合集且没有 fileIdx 时取元数据并写入 fileIdx。返回说明文字（用于状态/记录），不改则返回空串。 */
  static String select(JSONObject stream,String episode,String context,JSONObject detail,int timeoutSec,File cacheDir){

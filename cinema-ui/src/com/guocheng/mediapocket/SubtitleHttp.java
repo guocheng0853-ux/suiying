@@ -6,7 +6,7 @@ import java.net.*;import java.io.*;import java.util.*;
  */
 final class SubtitleHttp {
  static int effectivePort(URL u){return RequestHeaders.port(u);}
- static boolean credential(String n){return n.equalsIgnoreCase("Cookie")||n.equalsIgnoreCase("Authorization");}
+ static boolean credential(String n){if(n==null)throw new NullPointerException();return com.guocheng.mediapocket.requestheaders.RequestHeadersRules.credential(n);}
  static byte[] download(String raw,Map<String,String> extra)throws Exception{return download(raw,extra,null);}
  static byte[] download(String raw,Map<String,String> extra,String credentialHost)throws Exception{
   TvPosterRules.Picture p=TvPosterRules.parse(raw);URL u=new URL(p.url);

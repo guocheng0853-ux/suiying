@@ -61,7 +61,7 @@ final class PlayerOverlay {
   buryState(a);
   LinearLayout bottom=bar(a,"bottom");if(bottom==null)return;for(int i=bottom.getChildCount()-1;i>=0;i--){View v=bottom.getChildAt(i);if(v instanceof ViewGroup){hideNoiseDeep((ViewGroup)v);continue;}if(!(v instanceof TextView)||v instanceof Button)continue;if(isOurs(v))continue;if(!noiseText(text(v)))continue;bury(v);}}
  static boolean isOurs(View v){Object tag=v.getTag();return tag instanceof String&&((String)tag).startsWith("mp-");}
- static boolean noiseText(String blob){return blob.contains("播放源")||blob.contains("准备连接")||blob.contains("缓冲")||blob.contains("视频轨")||blob.contains("窗口")||blob.contains("正在播放")||blob.contains("HTTP")||blob.contains("硬件")||blob.contains("本源还等")||blob.contains("总尝试");}
+ static boolean noiseText(String blob){return com.guocheng.mediapocket.playernoise.PlayerNoiseRules.noiseText(blob);}
  static void hideNoiseDeep(ViewGroup g){for(int i=g.getChildCount()-1;i>=0;i--){View v=g.getChildAt(i);if(v instanceof ViewGroup){hideNoiseDeep((ViewGroup)v);continue;}if(!(v instanceof TextView)||v instanceof Button||isOurs(v)||!noiseText(text(v)))continue;bury(v);}}
  static void buryState(Activity a){Object raw=OnlineSubtitleSearch.field(a,"state");if(raw instanceof View)bury((View)raw);}
  static void bury(View v){if(v==null)return;v.setVisibility(View.GONE);v.setAlpha(0f);ViewGroup.LayoutParams lp=v.getLayoutParams();if(lp!=null){lp.width=0;lp.height=0;v.setLayoutParams(lp);}if(v.getParent() instanceof ViewGroup)((ViewGroup)v.getParent()).removeView(v);}
