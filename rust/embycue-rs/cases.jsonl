@@ -1,0 +1,1075 @@
+{"fn":"skipMode","args":["straßeline1\nline2"],"ok":"ask"}
+{"fn":"skipMode","args":["./x/**/*.json"],"ok":"ask"}
+{"fn":"skipMode","args":["a\ud83d\ude00b\ud83d\ude00ca:b:c"],"ok":"ask"}
+{"fn":"skipMode","args":["Hello World"],"ok":"ask"}
+{"fn":"skipMode","args":["a..b"],"ok":"ask"}
+{"fn":"skipMode","args":["éΣΊΣΥΦΟΣ"],"ok":"ask"}
+{"fn":"skipMode","args":["HELLO"],"ok":"ask"}
+{"fn":"skipMode","args":["a\ud83d\ude00b\ud83d\ude00c"],"ok":"ask"}
+{"fn":"skipMode","args":["é"],"ok":"ask"}
+{"fn":"skipMode","args":["﻿bom"],"ok":"ask"}
+{"fn":"skipMode","args":[""],"ok":"ask"}
+{"fn":"skipMode","args":["key_name-1a:b:c"],"ok":"ask"}
+{"fn":"skipMode","args":["日本語のテキスト"],"ok":"ask"}
+{"fn":"skipMode","args":["abc"],"ok":"ask"}
+{"fn":"skipMode","args":["ab"],"ok":"ask"}
+{"fn":"skipMode","args":["src/a/b.ts"],"ok":"ask"}
+{"fn":"skipMode","args":["a"],"ok":"ask"}
+{"fn":"skipMode","args":["a.b.ckey_name-1"],"ok":"ask"}
+{"fn":"skipMode","args":["{name} has {count} items"],"ok":"ask"}
+{"fn":"skipMode","args":["a.b.c"],"ok":"ask"}
+{"fn":"skipMode","args":["ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix"],"ok":"ask"}
+{"fn":"skipMode","args":["\ud83d\ude00\ud83d\ude00"],"ok":"ask"}
+{"fn":"skipMode","args":["emoji \ud83d\udc4d\ud83c\udffd mixns:key.path"],"ok":"ask"}
+{"fn":"skipMode","args":["İstanbulΣΊΣΥΦΟΣ"],"ok":"ask"}
+{"fn":"skipMode","args":[".leading"],"ok":"ask"}
+{"fn":"skipMode","args":["line1\nline2"],"ok":"ask"}
+{"fn":"skipMode","args":["./x/**/*.jsonhello world"],"ok":"ask"}
+{"fn":"skipMode","args":["İstanbul"],"ok":"ask"}
+{"fn":"skipMode","args":["ΣΊΣΥΦΟΣ"],"ok":"ask"}
+{"fn":"skipMode","args":["key_name-1"],"ok":"ask"}
+{"fn":"skipMode","args":["tab\tseparated"],"ok":"ask"}
+{"fn":"skipMode","args":["\ud83d\ude00"],"ok":"ask"}
+{"fn":"skipMode","args":["  padded  "],"ok":"ask"}
+{"fn":"skipMode","args":[":"],"ok":"ask"}
+{"fn":"skipMode","args":["a:b:c"],"ok":"ask"}
+{"fn":"skipMode","args":["hello world"],"ok":"ask"}
+{"fn":"skipMode","args":["hello"],"ok":"ask"}
+{"fn":"skipMode","args":["ns:key.path"],"ok":"ask"}
+{"fn":"skipMode","args":["HELLO:"],"ok":"ask"}
+{"fn":"skipMode","args":["{name} has {count} items  padded  "],"ok":"ask"}
+{"fn":"skipMode","args":["héllo wörld"],"ok":"ask"}
+{"fn":"skipMode","args":["\ud83d\udc4d\ud83c\udffd thumbs"],"ok":"ask"}
+{"fn":"skipMode","args":["日本語"],"ok":"ask"}
+{"fn":"skipMode","args":["straße"],"ok":"ask"}
+{"fn":"skipMode","args":["ılık ırmak"],"ok":"ask"}
+{"fn":"skipMode","args":["\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family"],"ok":"ask"}
+{"fn":"skipMode","args":["a b"],"ok":"ask"}
+{"fn":"skipMode","args":["a\ud83d\ude00b"],"ok":"ask"}
+{"fn":"skipMode","args":["a²b x½ y①"],"ok":"ask"}
+{"fn":"skipMode","args":["aⅠb Ⅻ"],"ok":"ask"}
+{"fn":"skipMode","args":["a\ud801\udc00b \ud835\udc00bc"],"ok":"ask"}
+{"fn":"skipMode","args":["कि ٣٤"],"ok":"ask"}
+{"fn":"isMarker","args":["line1\nline2src/a/b.ts"],"ok":false}
+{"fn":"isMarker","args":["ns:key.pathabc"],"ok":false}
+{"fn":"isMarker","args":["\ud83d\ude00a..b"],"ok":false}
+{"fn":"isMarker","args":["./x/**/*.json"],"ok":false}
+{"fn":"isMarker","args":["é"],"ok":false}
+{"fn":"isMarker","args":["{name} has {count} itemsé"],"ok":false}
+{"fn":"isMarker","args":["日本語のテキスト"],"ok":false}
+{"fn":"isMarker","args":["  padded  "],"ok":false}
+{"fn":"isMarker","args":[":"],"ok":false}
+{"fn":"isMarker","args":["Hello World"],"ok":false}
+{"fn":"isMarker","args":["a:b:c"],"ok":false}
+{"fn":"isMarker","args":["a..b"],"ok":false}
+{"fn":"isMarker","args":["\ud83d\ude00"],"ok":false}
+{"fn":"isMarker","args":["ΣΊΣΥΦΟΣkey_name-1"],"ok":false}
+{"fn":"isMarker","args":["{name} has {count} items"],"ok":false}
+{"fn":"isMarker","args":["hello world:"],"ok":false}
+{"fn":"isMarker","args":["a"],"ok":false}
+{"fn":"isMarker","args":["İstanbul"],"ok":false}
+{"fn":"isMarker","args":["line1\nline2"],"ok":false}
+{"fn":"isMarker","args":["trailing."],"ok":false}
+{"fn":"isMarker","args":["key_name-1"],"ok":false}
+{"fn":"isMarker","args":["a.b.cab"],"ok":false}
+{"fn":"isMarker","args":["HELLO"],"ok":false}
+{"fn":"isMarker","args":["src/a/b.ts"],"ok":false}
+{"fn":"isMarker","args":["ns:key.path"],"ok":false}
+{"fn":"isMarker","args":["ünïcödé"],"ok":false}
+{"fn":"isMarker","args":["﻿bom"],"ok":false}
+{"fn":"isMarker","args":["HELLO:"],"ok":false}
+{"fn":"isMarker","args":["tab\tseparated"],"ok":false}
+{"fn":"isMarker","args":["Hello Worldünïcödé"],"ok":false}
+{"fn":"isMarker","args":["ab"],"ok":false}
+{"fn":"isMarker","args":["straße"],"ok":false}
+{"fn":"isMarker","args":[""],"ok":false}
+{"fn":"isMarker","args":[":é"],"ok":false}
+{"fn":"isMarker","args":["éstraße"],"ok":false}
+{"fn":"isMarker","args":["straßeemoji \ud83d\udc4d\ud83c\udffd mix"],"ok":false}
+{"fn":"isMarker","args":["hello worlda"],"ok":false}
+{"fn":"isMarker","args":["abc"],"ok":false}
+{"fn":"isMarker","args":["﻿bomhello"],"ok":false}
+{"fn":"isMarker","args":["a\ud83d\ude00b\ud83d\ude00c  padded  "],"ok":false}
+{"fn":"isMarker","args":["héllo wörld"],"ok":false}
+{"fn":"isMarker","args":["\ud83d\udc4d\ud83c\udffd thumbs"],"ok":false}
+{"fn":"isMarker","args":["日本語"],"ok":false}
+{"fn":"isMarker","args":["ılık ırmak"],"ok":false}
+{"fn":"isMarker","args":["\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family"],"ok":false}
+{"fn":"isMarker","args":["a b"],"ok":false}
+{"fn":"isMarker","args":["ΣΊΣΥΦΟΣ"],"ok":false}
+{"fn":"isMarker","args":["a\ud83d\ude00b"],"ok":false}
+{"fn":"isMarker","args":["a²b x½ y①"],"ok":false}
+{"fn":"isMarker","args":["aⅠb Ⅻ"],"ok":false}
+{"fn":"isMarker","args":["a\ud801\udc00b \ud835\udc00bc"],"ok":false}
+{"fn":"isMarker","args":["कि ٣٤"],"ok":false}
+{"fn":"anySpan","args":[255,2],"ok":true}
+{"fn":"anySpan","args":[100,42],"ok":true}
+{"fn":"anySpan","args":[-2147483648,7],"ok":true}
+{"fn":"anySpan","args":[7,255],"ok":true}
+{"fn":"anySpan","args":[100,7],"ok":true}
+{"fn":"anySpan","args":[255,255],"ok":true}
+{"fn":"anySpan","args":[-100,2147483647],"ok":true}
+{"fn":"anySpan","args":[0,255],"ok":true}
+{"fn":"anySpan","args":[255,-100],"ok":true}
+{"fn":"anySpan","args":[-100,9223372036854775807],"ok":true}
+{"fn":"anySpan","args":[7,1],"ok":true}
+{"fn":"anySpan","args":[-100,-100],"ok":false}
+{"fn":"anySpan","args":[1,7],"ok":true}
+{"fn":"anySpan","args":[-1,1],"ok":true}
+{"fn":"anySpan","args":[-1,-1],"ok":false}
+{"fn":"anySpan","args":[100,1],"ok":true}
+{"fn":"anySpan","args":[100,0],"ok":true}
+{"fn":"anySpan","args":[2,2],"ok":true}
+{"fn":"anySpan","args":[100,2147483647],"ok":true}
+{"fn":"anySpan","args":[-100,2],"ok":true}
+{"fn":"anySpan","args":[255,-2147483648],"ok":true}
+{"fn":"anySpan","args":[7,0],"ok":true}
+{"fn":"anySpan","args":[-100,7],"ok":true}
+{"fn":"anySpan","args":[255,0],"ok":true}
+{"fn":"anySpan","args":[100,-1],"ok":true}
+{"fn":"anySpan","args":[2147483647,2147483647],"ok":true}
+{"fn":"anySpan","args":[2,255],"ok":true}
+{"fn":"anySpan","args":[-1,-100],"ok":false}
+{"fn":"anySpan","args":[0,9223372036854775807],"ok":true}
+{"fn":"anySpan","args":[0,2],"ok":true}
+{"fn":"anySpan","args":[7,-1],"ok":true}
+{"fn":"anySpan","args":[42,-1],"ok":true}
+{"fn":"anySpan","args":[255,42],"ok":true}
+{"fn":"anySpan","args":[9223372036854775807,42],"ok":true}
+{"fn":"anySpan","args":[2,-100],"ok":true}
+{"fn":"anySpan","args":[-1,9223372036854775807],"ok":true}
+{"fn":"anySpan","args":[255,2147483647],"ok":true}
+{"fn":"anySpan","args":[7,42],"ok":true}
+{"fn":"anySpan","args":[255,-1],"ok":true}
+{"fn":"anySpan","args":[7,2],"ok":true}
+{"fn":"anySpan","args":[-7,2],"ok":true}
+{"fn":"anySpan","args":[-1,2],"ok":true}
+{"fn":"anySpan","args":[2147483648,2],"ok":true}
+{"fn":"anySpan","args":[-2147483649,2],"ok":true}
+{"fn":"anySpan","args":[9007199254740993,2],"ok":true}
+{"fn":"anySpan","args":[9223372036854775807,2],"ok":true}
+{"fn":"anySpan","args":[-9223372036854775808,2],"ok":true}
+{"fn":"anySpan","args":[255,-7],"ok":true}
+{"fn":"anySpan","args":[255,2147483648],"ok":true}
+{"fn":"anySpan","args":[255,-2147483649],"ok":true}
+{"fn":"anySpan","args":[255,9007199254740993],"ok":true}
+{"fn":"anySpan","args":[255,9223372036854775807],"ok":true}
+{"fn":"anySpan","args":[255,-9223372036854775808],"ok":true}
+{"fn":"prefer","args":[42,2,100,7,-1],"ok":[42,2,100]}
+{"fn":"prefer","args":[255,100,2147483647,0,-1],"ok":[255,100,2147483647]}
+{"fn":"prefer","args":[-100,0,9223372036854775807,100,2147483647],"ok":[100,2147483647,9223372036854775807]}
+{"fn":"prefer","args":[1,255,2147483647,255,9223372036854775807],"ok":[1,255,2147483647]}
+{"fn":"prefer","args":[1,2147483647,2147483647,-1,2],"ok":[1,2147483647,2147483647]}
+{"fn":"prefer","args":[0,255,9223372036854775807,9223372036854775807,7],"ok":[0,255,9223372036854775807]}
+{"fn":"prefer","args":[1,2147483647,2147483647,100,-1],"ok":[1,2147483647,2147483647]}
+{"fn":"prefer","args":[-100,9223372036854775807,1,2147483647,7],"ok":[-100,9223372036854775807,1]}
+{"fn":"prefer","args":[1,42,255,-2147483648,255],"ok":[1,42,255]}
+{"fn":"prefer","args":[0,255,2147483647,-2147483648,255],"ok":[0,255,2147483647]}
+{"fn":"prefer","args":[9223372036854775807,-1,1,9223372036854775807,42],"ok":[9223372036854775807,-1,1]}
+{"fn":"prefer","args":[2,-1,-100,7,-100],"ok":[2,-1,-100]}
+{"fn":"prefer","args":[-100,2,-100,-2147483648,-100],"ok":[-100,2,-100]}
+{"fn":"prefer","args":[100,42,7,-2147483648,100],"ok":[100,42,7]}
+{"fn":"prefer","args":[-100,1,2147483647,42,0],"ok":[-100,1,2147483647]}
+{"fn":"prefer","args":[-2147483648,42,2,7,7],"ok":[-2147483648,42,2]}
+{"fn":"prefer","args":[0,255,-1,255,100],"ok":[0,255,-1]}
+{"fn":"prefer","args":[255,255,-100,100,-100],"ok":[255,255,-100]}
+{"fn":"prefer","args":[0,42,2147483647,0,42],"ok":[0,42,2147483647]}
+{"fn":"prefer","args":[0,9223372036854775807,-1,1,1],"ok":[0,9223372036854775807,-1]}
+{"fn":"prefer","args":[9223372036854775807,100,2147483647,0,7],"ok":[0,7,2147483647]}
+{"fn":"prefer","args":[7,7,42,7,1],"ok":[7,7,42]}
+{"fn":"prefer","args":[-1,9223372036854775807,7,7,1],"ok":[-1,9223372036854775807,7]}
+{"fn":"prefer","args":[255,255,-1,100,-2147483648],"ok":[255,255,-1]}
+{"fn":"prefer","args":[7,-2147483648,100,100,-1],"ok":[7,-2147483648,100]}
+{"fn":"prefer","args":[-1,-2147483648,100,255,255],"ok":[-1,-2147483648,100]}
+{"fn":"prefer","args":[1,2,9223372036854775807,9223372036854775807,-2147483648],"ok":[1,2,9223372036854775807]}
+{"fn":"prefer","args":[2,42,-2147483648,2147483647,1],"ok":[2,42,-2147483648]}
+{"fn":"prefer","args":[1,100,0,-2147483648,2],"ok":[1,100,0]}
+{"fn":"prefer","args":[255,-2147483648,0,255,-100],"ok":[255,-2147483648,0]}
+{"fn":"prefer","args":[-1,2147483647,-2147483648,-1,2147483647],"ok":[-1,2147483647,-2147483648]}
+{"fn":"prefer","args":[-1,100,7,2,7],"ok":[2,7,7]}
+{"fn":"prefer","args":[2147483647,9223372036854775807,9223372036854775807,100,1],"ok":[2147483647,9223372036854775807,9223372036854775807]}
+{"fn":"prefer","args":[2,2,0,2,1],"ok":[2,2,0]}
+{"fn":"prefer","args":[0,255,100,2147483647,9223372036854775807],"ok":[0,255,100]}
+{"fn":"prefer","args":[0,255,0,-2147483648,100],"ok":[0,255,0]}
+{"fn":"prefer","args":[1,2147483647,2,2147483647,42],"ok":[1,2147483647,2]}
+{"fn":"prefer","args":[-1,255,-100,0,255],"ok":[0,255,-100]}
+{"fn":"prefer","args":[0,9223372036854775807,-1,-1,0],"ok":[0,9223372036854775807,-1]}
+{"fn":"prefer","args":[-100,-1,-100,100,-100],"ok":[-100,-1,-100]}
+{"fn":"prefer","args":[-7,2,100,7,-1],"ok":[-7,2,100]}
+{"fn":"prefer","args":[-1,2,100,7,-1],"ok":[-1,2,100]}
+{"fn":"prefer","args":[0,2,100,7,-1],"ok":[0,2,100]}
+{"fn":"prefer","args":[2147483648,2,100,7,-1],"ok":[2147483648,2,100]}
+{"fn":"prefer","args":[-2147483649,2,100,7,-1],"ok":[-2147483649,2,100]}
+{"fn":"prefer","args":[9007199254740993,2,100,7,-1],"ok":[9007199254740993,2,100]}
+{"fn":"prefer","args":[9223372036854775807,2,100,7,-1],"ok":[9223372036854775807,2,100]}
+{"fn":"prefer","args":[-9223372036854775808,2,100,7,-1],"ok":[-9223372036854775808,2,100]}
+{"fn":"prefer","args":[42,-7,100,7,-1],"ok":[42,-7,100]}
+{"fn":"prefer","args":[42,-1,100,7,-1],"ok":[42,-1,100]}
+{"fn":"prefer","args":[42,0,100,7,-1],"ok":[42,0,100]}
+{"fn":"prefer","args":[42,2147483648,100,7,-1],"ok":[42,2147483648,100]}
+{"fn":"prefer","args":[42,-2147483649,100,7,-1],"ok":[42,-2147483649,100]}
+{"fn":"prefer","args":[42,9007199254740993,100,7,-1],"ok":[42,9007199254740993,100]}
+{"fn":"prefer","args":[42,9223372036854775807,100,7,-1],"ok":[42,9223372036854775807,100]}
+{"fn":"prefer","args":[42,-9223372036854775808,100,7,-1],"ok":[42,-9223372036854775808,100]}
+{"fn":"prefer","args":[42,2,-7,7,-1],"ok":[42,2,-7]}
+{"fn":"prefer","args":[42,2,-1,7,-1],"ok":[42,2,-1]}
+{"fn":"prefer","args":[42,2,0,7,-1],"ok":[42,2,0]}
+{"fn":"prefer","args":[42,2,2147483648,7,-1],"ok":[42,2,2147483648]}
+{"fn":"prefer","args":[42,2,-2147483649,7,-1],"ok":[42,2,-2147483649]}
+{"fn":"prefer","args":[42,2,9007199254740993,7,-1],"ok":[42,2,9007199254740993]}
+{"fn":"prefer","args":[42,2,9223372036854775807,7,-1],"ok":[42,2,9223372036854775807]}
+{"fn":"prefer","args":[42,2,-9223372036854775808,7,-1],"ok":[42,2,-9223372036854775808]}
+{"fn":"prefer","args":[42,2,100,-7,-1],"ok":[42,2,100]}
+{"fn":"prefer","args":[42,2,100,-1,-1],"ok":[42,2,100]}
+{"fn":"prefer","args":[42,2,100,0,-1],"ok":[42,2,100]}
+{"fn":"prefer","args":[42,2,100,2147483648,-1],"ok":[42,2,100]}
+{"fn":"prefer","args":[42,2,100,-2147483649,-1],"ok":[42,2,100]}
+{"fn":"prefer","args":[42,2,100,9007199254740993,-1],"ok":[42,2,100]}
+{"fn":"prefer","args":[42,2,100,9223372036854775807,-1],"ok":[42,2,100]}
+{"fn":"prefer","args":[42,2,100,-9223372036854775808,-1],"ok":[42,2,100]}
+{"fn":"prefer","args":[42,2,100,7,-7],"ok":[42,2,100]}
+{"fn":"prefer","args":[42,2,100,7,0],"ok":[42,2,100]}
+{"fn":"prefer","args":[42,2,100,7,2147483648],"ok":[7,2147483648,100]}
+{"fn":"prefer","args":[42,2,100,7,-2147483649],"ok":[42,2,100]}
+{"fn":"prefer","args":[42,2,100,7,9007199254740993],"ok":[7,9007199254740993,100]}
+{"fn":"prefer","args":[42,2,100,7,9223372036854775807],"ok":[7,9223372036854775807,100]}
+{"fn":"prefer","args":[42,2,100,7,-9223372036854775808],"ok":[42,2,100]}
+{"fn":"introLeft","args":[255,1],"ok":5}
+{"fn":"introLeft","args":[2147483647,2147483647],"ok":5}
+{"fn":"introLeft","args":[-2147483648,2],"ok":5}
+{"fn":"introLeft","args":[100,9223372036854775807],"ok":1511828494}
+{"fn":"introLeft","args":[-2147483648,2147483647],"ok":5}
+{"fn":"introLeft","args":[100,-1],"ok":5}
+{"fn":"introLeft","args":[2,-100],"ok":5}
+{"fn":"introLeft","args":[-2147483648,-2147483648],"ok":5}
+{"fn":"introLeft","args":[-100,100],"ok":5}
+{"fn":"introLeft","args":[7,2147483647],"ok":0}
+{"fn":"introLeft","args":[-1,2147483647],"ok":5}
+{"fn":"introLeft","args":[9223372036854775807,100],"ok":5}
+{"fn":"introLeft","args":[-1,-2147483648],"ok":5}
+{"fn":"introLeft","args":[-100,-1],"ok":5}
+{"fn":"introLeft","args":[1,-2147483648],"ok":5}
+{"fn":"introLeft","args":[-2147483648,-100],"ok":5}
+{"fn":"introLeft","args":[1,255],"ok":5}
+{"fn":"introLeft","args":[1,-1],"ok":5}
+{"fn":"introLeft","args":[-2147483648,100],"ok":5}
+{"fn":"introLeft","args":[42,7],"ok":5}
+{"fn":"introLeft","args":[255,100],"ok":5}
+{"fn":"introLeft","args":[-1,0],"ok":5}
+{"fn":"introLeft","args":[100,0],"ok":5}
+{"fn":"introLeft","args":[-2147483648,1],"ok":5}
+{"fn":"introLeft","args":[9223372036854775807,2147483647],"ok":5}
+{"fn":"introLeft","args":[2,-1],"ok":5}
+{"fn":"introLeft","args":[2147483647,42],"ok":5}
+{"fn":"introLeft","args":[0,255],"ok":5}
+{"fn":"introLeft","args":[-100,-2147483648],"ok":5}
+{"fn":"introLeft","args":[2,42],"ok":5}
+{"fn":"introLeft","args":[7,255],"ok":5}
+{"fn":"introLeft","args":[7,1],"ok":5}
+{"fn":"introLeft","args":[1,2],"ok":5}
+{"fn":"introLeft","args":[2,9223372036854775807],"ok":1511828494}
+{"fn":"introLeft","args":[-1,-1],"ok":5}
+{"fn":"introLeft","args":[1,7],"ok":5}
+{"fn":"introLeft","args":[2147483647,255],"ok":5}
+{"fn":"introLeft","args":[9223372036854775807,255],"ok":5}
+{"fn":"introLeft","args":[0,2147483647],"ok":0}
+{"fn":"introLeft","args":[100,-2147483648],"ok":5}
+{"fn":"introLeft","args":[-7,1],"ok":5}
+{"fn":"introLeft","args":[-1,1],"ok":5}
+{"fn":"introLeft","args":[0,1],"ok":5}
+{"fn":"introLeft","args":[2147483648,1],"ok":5}
+{"fn":"introLeft","args":[-2147483649,1],"ok":5}
+{"fn":"introLeft","args":[9007199254740993,1],"ok":5}
+{"fn":"introLeft","args":[9223372036854775807,1],"ok":5}
+{"fn":"introLeft","args":[-9223372036854775808,1],"ok":5}
+{"fn":"introLeft","args":[255,-7],"ok":5}
+{"fn":"introLeft","args":[255,-1],"ok":5}
+{"fn":"introLeft","args":[255,0],"ok":5}
+{"fn":"introLeft","args":[255,2147483648],"ok":0}
+{"fn":"introLeft","args":[255,-2147483649],"ok":5}
+{"fn":"introLeft","args":[255,9007199254740993],"ok":0}
+{"fn":"introLeft","args":[255,9223372036854775807],"ok":1511828494}
+{"fn":"introLeft","args":[255,-9223372036854775808],"ok":1511828494}
+{"fn":"introCountdown","args":[0],"ok":"0 秒后跳过片头，点击取消"}
+{"fn":"introCountdown","args":[-1],"ok":"0 秒后跳过片头，点击取消"}
+{"fn":"introCountdown","args":[-2147483648],"ok":"0 秒后跳过片头，点击取消"}
+{"fn":"introCountdown","args":[100],"ok":"100 秒后跳过片头，点击取消"}
+{"fn":"introCountdown","args":[42],"ok":"42 秒后跳过片头，点击取消"}
+{"fn":"introCountdown","args":[7],"ok":"7 秒后跳过片头，点击取消"}
+{"fn":"introCountdown","args":[-100],"ok":"0 秒后跳过片头，点击取消"}
+{"fn":"introCountdown","args":[2],"ok":"2 秒后跳过片头，点击取消"}
+{"fn":"introCountdown","args":[255],"ok":"255 秒后跳过片头，点击取消"}
+{"fn":"introCountdown","args":[1],"ok":"1 秒后跳过片头，点击取消"}
+{"fn":"introCountdown","args":[2147483647],"ok":"2147483647 秒后跳过片头，点击取消"}
+{"fn":"introCountdown","args":[-7],"ok":"0 秒后跳过片头，点击取消"}
+{"fn":"stepSubtitleOffset","args":[-100,1],"ok":0}
+{"fn":"stepSubtitleOffset","args":[2147483647,2147483647],"ok":-5000}
+{"fn":"stepSubtitleOffset","args":[1,-100],"ok":-99}
+{"fn":"stepSubtitleOffset","args":[-100,0],"ok":0}
+{"fn":"stepSubtitleOffset","args":[1,255],"ok":101}
+{"fn":"stepSubtitleOffset","args":[7,42],"ok":107}
+{"fn":"stepSubtitleOffset","args":[42,1],"ok":142}
+{"fn":"stepSubtitleOffset","args":[2,7],"ok":102}
+{"fn":"stepSubtitleOffset","args":[255,-1],"ok":155}
+{"fn":"stepSubtitleOffset","args":[0,2147483647],"ok":100}
+{"fn":"stepSubtitleOffset","args":[0,42],"ok":100}
+{"fn":"stepSubtitleOffset","args":[42,0],"ok":142}
+{"fn":"stepSubtitleOffset","args":[100,2147483647],"ok":200}
+{"fn":"stepSubtitleOffset","args":[100,7],"ok":200}
+{"fn":"stepSubtitleOffset","args":[42,42],"ok":142}
+{"fn":"stepSubtitleOffset","args":[1,2147483647],"ok":101}
+{"fn":"stepSubtitleOffset","args":[2147483647,1],"ok":-5000}
+{"fn":"stepSubtitleOffset","args":[1,0],"ok":101}
+{"fn":"stepSubtitleOffset","args":[-1,100],"ok":99}
+{"fn":"stepSubtitleOffset","args":[42,2],"ok":142}
+{"fn":"stepSubtitleOffset","args":[1,-2147483648],"ok":-99}
+{"fn":"stepSubtitleOffset","args":[-1,2147483647],"ok":99}
+{"fn":"stepSubtitleOffset","args":[255,100],"ok":355}
+{"fn":"stepSubtitleOffset","args":[0,-100],"ok":-100}
+{"fn":"stepSubtitleOffset","args":[-100,42],"ok":0}
+{"fn":"stepSubtitleOffset","args":[255,2147483647],"ok":355}
+{"fn":"stepSubtitleOffset","args":[2,2],"ok":102}
+{"fn":"stepSubtitleOffset","args":[255,1],"ok":355}
+{"fn":"stepSubtitleOffset","args":[42,255],"ok":142}
+{"fn":"stepSubtitleOffset","args":[-2147483648,-100],"ok":5000}
+{"fn":"stepSubtitleOffset","args":[100,-2147483648],"ok":0}
+{"fn":"stepSubtitleOffset","args":[-1,-2147483648],"ok":-101}
+{"fn":"stepSubtitleOffset","args":[2,-2147483648],"ok":-98}
+{"fn":"stepSubtitleOffset","args":[-2147483648,2],"ok":-5000}
+{"fn":"stepSubtitleOffset","args":[-7,1],"ok":93}
+{"fn":"stepSubtitleOffset","args":[-1,1],"ok":99}
+{"fn":"stepSubtitleOffset","args":[0,1],"ok":100}
+{"fn":"stepSubtitleOffset","args":[-100,-7],"ok":-200}
+{"fn":"stepSubtitleOffset","args":[-100,-1],"ok":-200}
+{"fn":"skipToMs","args":[42,0,7,-2147483648,-2147483648,"hello world"],"ok":-1}
+{"fn":"skipToMs","args":[-100,7,0,255,-2147483648,"\ud83d\ude00ünïcödé"],"ok":-1}
+{"fn":"skipToMs","args":[255,1,-1,7,7,"a..b"],"ok":-1}
+{"fn":"skipToMs","args":[0,42,2,7,9223372036854775807,"日本語のテキスト"],"ok":42}
+{"fn":"skipToMs","args":[100,2147483647,2,1,7,"HELLO日本語のテキスト"],"ok":-1}
+{"fn":"skipToMs","args":[2,100,0,1,1,"  padded  "],"ok":-1}
+{"fn":"skipToMs","args":[255,2,-100,7,9223372036854775807,"ünïcödé"],"ok":-1}
+{"fn":"skipToMs","args":[100,-1,255,7,100,"trailing."],"ok":-1}
+{"fn":"skipToMs","args":[-100,-2147483648,0,0,-2147483648,"Hello World"],"ok":-1}
+{"fn":"skipToMs","args":[2,7,-2147483648,2147483647,0,"src/a/b.ts"],"ok":-1}
+{"fn":"skipToMs","args":[255,42,-2147483648,255,2147483647,"\ud83d\ude00"],"ok":-1}
+{"fn":"skipToMs","args":[7,9223372036854775807,2,255,7,"trailing.a\ud83d\ude00b\ud83d\ude00c"],"ok":9223372036854775807}
+{"fn":"skipToMs","args":[42,100,-100,-100,-100,"ünïcödé"],"ok":-1}
+{"fn":"skipToMs","args":[7,-2147483648,9223372036854775807,-100,100,"ΣΊΣΥΦΟΣ"],"ok":-1}
+{"fn":"skipToMs","args":[-2147483648,7,7,1,100,"ab"],"ok":-1}
+{"fn":"skipToMs","args":[9223372036854775807,255,9223372036854775807,9223372036854775807,100,"straße"],"ok":-1}
+{"fn":"skipToMs","args":[42,-2147483648,2147483647,2147483647,2,"straße"],"ok":-1}
+{"fn":"skipToMs","args":[2,9223372036854775807,-2147483648,2147483647,42,"tab\tseparated"],"ok":9223372036854775807}
+{"fn":"skipToMs","args":[0,2147483647,2,2147483647,2,"\ud83d\ude00"],"ok":-1}
+{"fn":"skipToMs","args":[-100,-2147483648,-1,0,255,".leading"],"ok":-1}
+{"fn":"skipToMs","args":[2,255,2147483647,42,9223372036854775807,"a"],"ok":255}
+{"fn":"skipToMs","args":[0,-1,-100,2147483647,-1,"HELLOns:key.path"],"ok":-1}
+{"fn":"skipToMs","args":[255,-1,42,-1,2,"tab\tseparatedünïcödé"],"ok":-1}
+{"fn":"skipToMs","args":[-1,0,7,9223372036854775807,9223372036854775807,":key_name-1"],"ok":-1}
+{"fn":"skipToMs","args":[100,-100,255,-100,2,"İstanbul"],"ok":-1}
+{"fn":"skipToMs","args":[9223372036854775807,-1,255,7,-1,"straßeab"],"ok":-1}
+{"fn":"skipToMs","args":[42,42,7,255,1,"  padded  "],"ok":-1}
+{"fn":"skipToMs","args":[100,-1,-2147483648,0,-2147483648,".leading"],"ok":-1}
+{"fn":"skipToMs","args":[2,42,-2147483648,255,42,"a.b.c"],"ok":-1}
+{"fn":"skipToMs","args":[-1,255,0,-100,7,".leading"],"ok":-1}
+{"fn":"skipToMs","args":[2,-2147483648,0,7,9223372036854775807,"./x/**/*.json"],"ok":9223372036854775007}
+{"fn":"skipToMs","args":[-1,2,-100,100,255,"abc"],"ok":-1}
+{"fn":"skipToMs","args":[2,1,7,-2147483648,-100,"é"],"ok":-1}
+{"fn":"skipToMs","args":[7,-100,-1,-1,9223372036854775807,"line1\nline2"],"ok":-1}
+{"fn":"skipToMs","args":[255,-1,255,0,1,"line1\nline2"],"ok":-1}
+{"fn":"skipToMs","args":[1,2,-1,7,7,"emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":-1}
+{"fn":"skipToMs","args":[42,100,-2147483648,2,1,"key_name-1"],"ok":-1}
+{"fn":"skipToMs","args":[42,100,0,-2147483648,2,"﻿bom"],"ok":-1}
+{"fn":"skipToMs","args":[255,255,0,1,2147483647,"日本語のテキスト"],"ok":2147482847}
+{"fn":"skipToMs","args":[0,1,9223372036854775807,42,-100,"İstanbul"],"ok":-1}
+{"fn":"skipToMs","args":[-7,0,7,-2147483648,-2147483648,"hello world"],"ok":-1}
+{"fn":"skipToMs","args":[-1,0,7,-2147483648,-2147483648,"hello world"],"ok":-1}
+{"fn":"skipToMs","args":[0,0,7,-2147483648,-2147483648,"hello world"],"ok":-1}
+{"fn":"skipToMs","args":[2147483648,0,7,-2147483648,-2147483648,"hello world"],"ok":-1}
+{"fn":"skipToMs","args":[-2147483649,0,7,-2147483648,-2147483648,"hello world"],"ok":-1}
+{"fn":"skipToMs","args":[9007199254740993,0,7,-2147483648,-2147483648,"hello world"],"ok":-1}
+{"fn":"skipToMs","args":[9223372036854775807,0,7,-2147483648,-2147483648,"hello world"],"ok":-1}
+{"fn":"skipToMs","args":[-9223372036854775808,0,7,-2147483648,-2147483648,"hello world"],"ok":-1}
+{"fn":"skipToMs","args":[42,-7,7,-2147483648,-2147483648,"hello world"],"ok":-1}
+{"fn":"skipToMs","args":[42,-1,7,-2147483648,-2147483648,"hello world"],"ok":-1}
+{"fn":"skipToMs","args":[42,2147483648,7,-2147483648,-2147483648,"hello world"],"ok":-1}
+{"fn":"skipToMs","args":[42,-2147483649,7,-2147483648,-2147483648,"hello world"],"ok":-1}
+{"fn":"skipToMs","args":[42,9007199254740993,7,-2147483648,-2147483648,"hello world"],"ok":-1}
+{"fn":"skipToMs","args":[42,9223372036854775807,7,-2147483648,-2147483648,"hello world"],"ok":-1}
+{"fn":"skipToMs","args":[42,-9223372036854775808,7,-2147483648,-2147483648,"hello world"],"ok":-1}
+{"fn":"skipToMs","args":[42,0,-7,-2147483648,-2147483648,"hello world"],"ok":-1}
+{"fn":"skipToMs","args":[42,0,-1,-2147483648,-2147483648,"hello world"],"ok":-1}
+{"fn":"skipToMs","args":[42,0,0,-2147483648,-2147483648,"hello world"],"ok":-1}
+{"fn":"skipToMs","args":[42,0,2147483648,-2147483648,-2147483648,"hello world"],"ok":-1}
+{"fn":"skipToMs","args":[42,0,-2147483649,-2147483648,-2147483648,"hello world"],"ok":-1}
+{"fn":"skipToMs","args":[42,0,9007199254740993,-2147483648,-2147483648,"hello world"],"ok":-1}
+{"fn":"skipToMs","args":[42,0,9223372036854775807,-2147483648,-2147483648,"hello world"],"ok":-1}
+{"fn":"skipToMs","args":[42,0,-9223372036854775808,-2147483648,-2147483648,"hello world"],"ok":-1}
+{"fn":"skipToMs","args":[42,0,7,-7,-2147483648,"hello world"],"ok":-1}
+{"fn":"skipToMs","args":[42,0,7,-1,-2147483648,"hello world"],"ok":-1}
+{"fn":"skipToMs","args":[42,0,7,0,-2147483648,"hello world"],"ok":-1}
+{"fn":"skipToMs","args":[42,0,7,2147483648,-2147483648,"hello world"],"ok":-1}
+{"fn":"skipToMs","args":[42,0,7,-2147483649,-2147483648,"hello world"],"ok":-1}
+{"fn":"skipToMs","args":[42,0,7,9007199254740993,-2147483648,"hello world"],"ok":-1}
+{"fn":"skipToMs","args":[42,0,7,9223372036854775807,-2147483648,"hello world"],"ok":-1}
+{"fn":"skipToMs","args":[42,0,7,-9223372036854775808,-2147483648,"hello world"],"ok":-1}
+{"fn":"skipToMs","args":[42,0,7,-2147483648,-7,"hello world"],"ok":-1}
+{"fn":"skipToMs","args":[42,0,7,-2147483648,-1,"hello world"],"ok":-1}
+{"fn":"skipToMs","args":[42,0,7,-2147483648,0,"hello world"],"ok":-1}
+{"fn":"skipToMs","args":[42,0,7,-2147483648,2147483648,"hello world"],"ok":-1}
+{"fn":"skipToMs","args":[42,0,7,-2147483648,-2147483649,"hello world"],"ok":-1}
+{"fn":"skipToMs","args":[42,0,7,-2147483648,9007199254740993,"hello world"],"ok":-1}
+{"fn":"skipToMs","args":[42,0,7,-2147483648,9223372036854775807,"hello world"],"ok":-1}
+{"fn":"skipToMs","args":[42,0,7,-2147483648,-9223372036854775808,"hello world"],"ok":-1}
+{"fn":"skipToMs","args":[42,0,7,-2147483648,-2147483648,"héllo wörld"],"ok":-1}
+{"fn":"skipToMs","args":[42,0,7,-2147483648,-2147483648,"\ud83d\udc4d\ud83c\udffd thumbs"],"ok":-1}
+{"fn":"skipToMs","args":[42,0,7,-2147483648,-2147483648,"日本語"],"ok":-1}
+{"fn":"skipToMs","args":[42,0,7,-2147483648,-2147483648,""],"ok":-1}
+{"fn":"skipToMs","args":[42,0,7,-2147483648,-2147483648,"é"],"ok":-1}
+{"fn":"skipToMs","args":[42,0,7,-2147483648,-2147483648,"İstanbul"],"ok":-1}
+{"fn":"skipToMs","args":[42,0,7,-2147483648,-2147483648,"straße"],"ok":-1}
+{"fn":"skipToMs","args":[42,0,7,-2147483648,-2147483648,"ılık ırmak"],"ok":-1}
+{"fn":"skipToMs","args":[42,0,7,-2147483648,-2147483648,"\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family"],"ok":-1}
+{"fn":"skipToMs","args":[42,0,7,-2147483648,-2147483648,"a b"],"ok":-1}
+{"fn":"skipToMs","args":[42,0,7,-2147483648,-2147483648,"ΣΊΣΥΦΟΣ"],"ok":-1}
+{"fn":"skipToMs","args":[42,0,7,-2147483648,-2147483648,"a\ud83d\ude00b"],"ok":-1}
+{"fn":"skipToMs","args":[42,0,7,-2147483648,-2147483648,"﻿bom"],"ok":-1}
+{"fn":"skipToMs","args":[42,0,7,-2147483648,-2147483648,"a²b x½ y①"],"ok":-1}
+{"fn":"skipToMs","args":[42,0,7,-2147483648,-2147483648,"aⅠb Ⅻ"],"ok":-1}
+{"fn":"skipToMs","args":[42,0,7,-2147483648,-2147483648,"a\ud801\udc00b \ud835\udc00bc"],"ok":-1}
+{"fn":"skipToMs","args":[42,0,7,-2147483648,-2147483648,"कि ٣٤"],"ok":-1}
+{"fn":"skipText","args":[2,-1,7,-2147483648,-100],"ok":""}
+{"fn":"skipText","args":[7,7,2,9223372036854775807,-2147483648],"ok":""}
+{"fn":"skipText","args":[-2147483648,9223372036854775807,1,2,255],"ok":""}
+{"fn":"skipText","args":[100,7,0,2,-100],"ok":""}
+{"fn":"skipText","args":[42,-1,255,-1,255],"ok":""}
+{"fn":"skipText","args":[2,2,100,2,-2147483648],"ok":""}
+{"fn":"skipText","args":[100,42,9223372036854775807,255,2],"ok":""}
+{"fn":"skipText","args":[-2147483648,-2147483648,-100,7,2147483647],"ok":""}
+{"fn":"skipText","args":[-2147483648,2,42,2147483647,255],"ok":""}
+{"fn":"skipText","args":[0,-1,2,-100,100],"ok":""}
+{"fn":"skipText","args":[-2147483648,9223372036854775807,7,-2147483648,9223372036854775807],"ok":""}
+{"fn":"skipText","args":[100,9223372036854775807,42,2147483647,0],"ok":"跳过片头"}
+{"fn":"skipText","args":[-2147483648,7,1,100,0],"ok":""}
+{"fn":"skipText","args":[-100,2,2147483647,1,100],"ok":""}
+{"fn":"skipText","args":[2147483647,100,100,42,9223372036854775807],"ok":""}
+{"fn":"skipText","args":[1,-2147483648,2,-1,2147483647],"ok":""}
+{"fn":"skipText","args":[9223372036854775807,2,0,42,1],"ok":""}
+{"fn":"skipText","args":[255,100,2147483647,255,255],"ok":""}
+{"fn":"skipText","args":[255,0,2147483647,7,7],"ok":""}
+{"fn":"skipText","args":[-100,100,255,1,100],"ok":""}
+{"fn":"skipText","args":[0,42,9223372036854775807,9223372036854775807,1],"ok":""}
+{"fn":"skipText","args":[2147483647,100,-2147483648,-2147483648,9223372036854775807],"ok":""}
+{"fn":"skipText","args":[2,-100,-2147483648,1,42],"ok":""}
+{"fn":"skipText","args":[2147483647,2,42,-100,-1],"ok":""}
+{"fn":"skipText","args":[-100,2,-2147483648,42,-2147483648],"ok":""}
+{"fn":"skipText","args":[-1,42,0,-100,9223372036854775807],"ok":""}
+{"fn":"skipText","args":[2,1,7,2,-1],"ok":""}
+{"fn":"skipText","args":[1,-2147483648,2,-2147483648,255],"ok":""}
+{"fn":"skipText","args":[100,2,1,2,100],"ok":""}
+{"fn":"skipText","args":[100,2147483647,0,9223372036854775807,-100],"ok":""}
+{"fn":"skipText","args":[42,1,-1,7,9223372036854775807],"ok":""}
+{"fn":"skipText","args":[0,9223372036854775807,100,255,1],"ok":"跳过片头"}
+{"fn":"skipText","args":[42,-1,9223372036854775807,-100,255],"ok":""}
+{"fn":"skipText","args":[1,0,-2147483648,9223372036854775807,-100],"ok":""}
+{"fn":"skipText","args":[-100,0,255,-100,-1],"ok":""}
+{"fn":"skipText","args":[2,2147483647,0,-2147483648,2147483647],"ok":""}
+{"fn":"skipText","args":[7,0,9223372036854775807,9223372036854775807,-1],"ok":""}
+{"fn":"skipText","args":[-1,0,-1,2,1],"ok":""}
+{"fn":"skipText","args":[2147483647,1,-100,7,9223372036854775807],"ok":""}
+{"fn":"skipText","args":[7,0,42,-1,42],"ok":""}
+{"fn":"skipText","args":[-7,-1,7,-2147483648,-100],"ok":""}
+{"fn":"skipText","args":[-1,-1,7,-2147483648,-100],"ok":""}
+{"fn":"skipText","args":[0,-1,7,-2147483648,-100],"ok":""}
+{"fn":"skipText","args":[2147483648,-1,7,-2147483648,-100],"ok":""}
+{"fn":"skipText","args":[-2147483649,-1,7,-2147483648,-100],"ok":""}
+{"fn":"skipText","args":[9007199254740993,-1,7,-2147483648,-100],"ok":""}
+{"fn":"skipText","args":[9223372036854775807,-1,7,-2147483648,-100],"ok":""}
+{"fn":"skipText","args":[-9223372036854775808,-1,7,-2147483648,-100],"ok":""}
+{"fn":"skipText","args":[2,-7,7,-2147483648,-100],"ok":""}
+{"fn":"skipText","args":[2,0,7,-2147483648,-100],"ok":""}
+{"fn":"skipText","args":[2,2147483648,7,-2147483648,-100],"ok":""}
+{"fn":"skipText","args":[2,-2147483649,7,-2147483648,-100],"ok":""}
+{"fn":"skipText","args":[2,9007199254740993,7,-2147483648,-100],"ok":""}
+{"fn":"skipText","args":[2,9223372036854775807,7,-2147483648,-100],"ok":""}
+{"fn":"skipText","args":[2,-9223372036854775808,7,-2147483648,-100],"ok":""}
+{"fn":"skipText","args":[2,-1,-7,-2147483648,-100],"ok":""}
+{"fn":"skipText","args":[2,-1,-1,-2147483648,-100],"ok":""}
+{"fn":"skipText","args":[2,-1,0,-2147483648,-100],"ok":""}
+{"fn":"skipText","args":[2,-1,2147483648,-2147483648,-100],"ok":""}
+{"fn":"skipText","args":[2,-1,-2147483649,-2147483648,-100],"ok":""}
+{"fn":"skipText","args":[2,-1,9007199254740993,-2147483648,-100],"ok":""}
+{"fn":"skipText","args":[2,-1,9223372036854775807,-2147483648,-100],"ok":""}
+{"fn":"skipText","args":[2,-1,-9223372036854775808,-2147483648,-100],"ok":""}
+{"fn":"skipText","args":[2,-1,7,-7,-100],"ok":""}
+{"fn":"skipText","args":[2,-1,7,-1,-100],"ok":""}
+{"fn":"skipText","args":[2,-1,7,0,-100],"ok":""}
+{"fn":"skipText","args":[2,-1,7,2147483648,-100],"ok":""}
+{"fn":"skipText","args":[2,-1,7,-2147483649,-100],"ok":""}
+{"fn":"skipText","args":[2,-1,7,9007199254740993,-100],"ok":""}
+{"fn":"skipText","args":[2,-1,7,9223372036854775807,-100],"ok":""}
+{"fn":"skipText","args":[2,-1,7,-9223372036854775808,-100],"ok":""}
+{"fn":"skipText","args":[2,-1,7,-2147483648,-7],"ok":""}
+{"fn":"skipText","args":[2,-1,7,-2147483648,-1],"ok":""}
+{"fn":"skipText","args":[2,-1,7,-2147483648,0],"ok":""}
+{"fn":"skipText","args":[2,-1,7,-2147483648,2147483648],"ok":""}
+{"fn":"skipText","args":[2,-1,7,-2147483648,-2147483649],"ok":""}
+{"fn":"skipText","args":[2,-1,7,-2147483648,9007199254740993],"ok":""}
+{"fn":"skipText","args":[2,-1,7,-2147483648,9223372036854775807],"ok":""}
+{"fn":"skipText","args":[2,-1,7,-2147483648,-9223372036854775808],"ok":""}
+{"fn":"showChapterMarks","args":[true,true,2,true],"ok":true}
+{"fn":"showChapterMarks","args":[false,false,-2147483648,true],"ok":false}
+{"fn":"showChapterMarks","args":[false,true,0,false],"ok":false}
+{"fn":"showChapterMarks","args":[true,false,0,true],"ok":false}
+{"fn":"showChapterMarks","args":[true,true,2147483647,false],"ok":false}
+{"fn":"showChapterMarks","args":[false,true,2147483647,false],"ok":false}
+{"fn":"showChapterMarks","args":[true,true,1,false],"ok":false}
+{"fn":"showChapterMarks","args":[false,true,-1,true],"ok":false}
+{"fn":"showChapterMarks","args":[false,true,255,true],"ok":false}
+{"fn":"showChapterMarks","args":[true,true,-1,false],"ok":false}
+{"fn":"showChapterMarks","args":[false,false,100,true],"ok":false}
+{"fn":"showChapterMarks","args":[false,false,1,true],"ok":false}
+{"fn":"showChapterMarks","args":[false,true,2147483647,true],"ok":false}
+{"fn":"showChapterMarks","args":[true,false,1,true],"ok":false}
+{"fn":"showChapterMarks","args":[false,false,42,true],"ok":false}
+{"fn":"showChapterMarks","args":[false,true,-2147483648,true],"ok":false}
+{"fn":"showChapterMarks","args":[true,false,7,true],"ok":false}
+{"fn":"showChapterMarks","args":[true,true,1,true],"ok":true}
+{"fn":"showChapterMarks","args":[false,true,-1,false],"ok":false}
+{"fn":"showChapterMarks","args":[false,false,7,false],"ok":false}
+{"fn":"showChapterMarks","args":[true,true,255,true],"ok":true}
+{"fn":"showChapterMarks","args":[false,true,42,true],"ok":false}
+{"fn":"showChapterMarks","args":[true,true,-2147483648,false],"ok":false}
+{"fn":"showChapterMarks","args":[true,false,255,true],"ok":false}
+{"fn":"showChapterMarks","args":[false,true,100,true],"ok":false}
+{"fn":"showChapterMarks","args":[false,false,-1,false],"ok":false}
+{"fn":"showChapterMarks","args":[false,false,0,false],"ok":false}
+{"fn":"showChapterMarks","args":[false,true,7,false],"ok":false}
+{"fn":"showChapterMarks","args":[false,false,1,false],"ok":false}
+{"fn":"showChapterMarks","args":[true,false,-1,true],"ok":false}
+{"fn":"showChapterMarks","args":[true,false,-2147483648,true],"ok":false}
+{"fn":"showChapterMarks","args":[false,false,255,true],"ok":false}
+{"fn":"showChapterMarks","args":[false,true,-100,true],"ok":false}
+{"fn":"showChapterMarks","args":[true,false,-2147483648,false],"ok":false}
+{"fn":"showChapterMarks","args":[false,false,100,false],"ok":false}
+{"fn":"showChapterMarks","args":[true,false,42,false],"ok":false}
+{"fn":"showChapterMarks","args":[true,true,-7,true],"ok":false}
+{"fn":"showChapterMarks","args":[true,true,-1,true],"ok":false}
+{"fn":"showChapterMarks","args":[true,true,0,true],"ok":false}
+{"fn":"showSkipButton","args":["abc",true,false,1],"ok":false}
+{"fn":"showSkipButton","args":["a",true,false,2147483647],"ok":false}
+{"fn":"showSkipButton","args":["emoji \ud83d\udc4d\ud83c\udffd mix",false,true,9223372036854775807],"ok":true}
+{"fn":"showSkipButton","args":["trailing.",true,false,9223372036854775807],"ok":false}
+{"fn":"showSkipButton","args":["./x/**/*.json",true,false,2],"ok":false}
+{"fn":"showSkipButton","args":["İstanbultab\tseparated",true,false,7],"ok":false}
+{"fn":"showSkipButton","args":[".leading",false,true,-2147483648],"ok":true}
+{"fn":"showSkipButton","args":["\ud83d\ude00",true,true,255],"ok":false}
+{"fn":"showSkipButton","args":["ns:key.path",false,true,-100],"ok":true}
+{"fn":"showSkipButton","args":["./x/**/*.json",true,false,0],"ok":false}
+{"fn":"showSkipButton","args":["ns:key.path",true,true,100],"ok":false}
+{"fn":"showSkipButton","args":["trailing.",true,false,-2147483648],"ok":false}
+{"fn":"showSkipButton","args":["",false,true,-1],"ok":true}
+{"fn":"showSkipButton","args":["HELLO",true,true,2147483647],"ok":false}
+{"fn":"showSkipButton","args":["a.b.c",true,true,2],"ok":false}
+{"fn":"showSkipButton","args":["trailing.",true,false,100],"ok":false}
+{"fn":"showSkipButton","args":["\ud83d\ude00",false,false,9223372036854775807],"ok":false}
+{"fn":"showSkipButton","args":["{name} has {count} items",true,false,-100],"ok":false}
+{"fn":"showSkipButton","args":["straße",false,true,42],"ok":true}
+{"fn":"showSkipButton","args":["  padded  ",false,false,9223372036854775807],"ok":false}
+{"fn":"showSkipButton","args":["./x/**/*.json",false,true,9223372036854775807],"ok":true}
+{"fn":"showSkipButton","args":["abc",false,false,-2147483648],"ok":false}
+{"fn":"showSkipButton","args":["key_name-1",true,true,9223372036854775807],"ok":false}
+{"fn":"showSkipButton","args":["a:b:c",false,false,1],"ok":true}
+{"fn":"showSkipButton","args":["  padded  ",true,false,-100],"ok":false}
+{"fn":"showSkipButton","args":["  padded  ",false,false,-2147483648],"ok":false}
+{"fn":"showSkipButton","args":["a\ud83d\ude00b\ud83d\ude00c",true,false,100],"ok":false}
+{"fn":"showSkipButton","args":["ünïcödé",false,true,2147483647],"ok":true}
+{"fn":"showSkipButton","args":["İstanbul",false,false,2147483647],"ok":false}
+{"fn":"showSkipButton","args":["line1\nline2İstanbul",false,false,1],"ok":true}
+{"fn":"showSkipButton","args":["\ud83d\ude00",false,false,-2147483648],"ok":false}
+{"fn":"showSkipButton","args":["trailing.hello",true,true,1],"ok":false}
+{"fn":"showSkipButton","args":["hello world",false,true,-1],"ok":true}
+{"fn":"showSkipButton","args":["key_name-1",true,true,42],"ok":false}
+{"fn":"showSkipButton","args":[".leading:",false,false,7],"ok":true}
+{"fn":"showSkipButton","args":["a:b:c",false,true,42],"ok":true}
+{"fn":"showSkipButton","args":["İstanbul",false,true,7],"ok":true}
+{"fn":"showSkipButton","args":["ΣΊΣΥΦΟΣ",false,true,2147483647],"ok":true}
+{"fn":"showSkipButton","args":["emoji \ud83d\udc4d\ud83c\udffd mix",false,true,2147483647],"ok":true}
+{"fn":"showSkipButton","args":["ünïcödé",false,false,2],"ok":true}
+{"fn":"showSkipButton","args":["héllo wörld",true,false,1],"ok":false}
+{"fn":"showSkipButton","args":["\ud83d\udc4d\ud83c\udffd thumbs",true,false,1],"ok":false}
+{"fn":"showSkipButton","args":["日本語",true,false,1],"ok":false}
+{"fn":"showSkipButton","args":["",true,false,1],"ok":false}
+{"fn":"showSkipButton","args":["é",true,false,1],"ok":false}
+{"fn":"showSkipButton","args":["İstanbul",true,false,1],"ok":false}
+{"fn":"showSkipButton","args":["straße",true,false,1],"ok":false}
+{"fn":"showSkipButton","args":["ılık ırmak",true,false,1],"ok":false}
+{"fn":"showSkipButton","args":["\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family",true,false,1],"ok":false}
+{"fn":"showSkipButton","args":["a b",true,false,1],"ok":false}
+{"fn":"showSkipButton","args":["ΣΊΣΥΦΟΣ",true,false,1],"ok":false}
+{"fn":"showSkipButton","args":["a\ud83d\ude00b",true,false,1],"ok":false}
+{"fn":"showSkipButton","args":["﻿bom",true,false,1],"ok":false}
+{"fn":"showSkipButton","args":["a²b x½ y①",true,false,1],"ok":false}
+{"fn":"showSkipButton","args":["aⅠb Ⅻ",true,false,1],"ok":false}
+{"fn":"showSkipButton","args":["a\ud801\udc00b \ud835\udc00bc",true,false,1],"ok":false}
+{"fn":"showSkipButton","args":["कि ٣٤",true,false,1],"ok":false}
+{"fn":"showSkipButton","args":["abc",true,false,-7],"ok":false}
+{"fn":"showSkipButton","args":["abc",true,false,-1],"ok":false}
+{"fn":"showSkipButton","args":["abc",true,false,0],"ok":false}
+{"fn":"showSkipButton","args":["abc",true,false,2147483648],"ok":false}
+{"fn":"showSkipButton","args":["abc",true,false,-2147483649],"ok":false}
+{"fn":"showSkipButton","args":["abc",true,false,9007199254740993],"ok":false}
+{"fn":"showSkipButton","args":["abc",true,false,9223372036854775807],"ok":false}
+{"fn":"showSkipButton","args":["abc",true,false,-9223372036854775808],"ok":false}
+{"fn":"nextDue","args":[false,false,true,-1,2147483647,255],"ok":false}
+{"fn":"nextDue","args":[true,false,false,42,-2147483648,-2147483648],"ok":false}
+{"fn":"nextDue","args":[true,true,true,1,7,-100],"ok":false}
+{"fn":"nextDue","args":[true,true,false,1,2147483647,2147483647],"ok":false}
+{"fn":"nextDue","args":[true,false,false,2147483647,9223372036854775807,1],"ok":false}
+{"fn":"nextDue","args":[false,false,false,2147483647,0,2],"ok":false}
+{"fn":"nextDue","args":[true,true,false,2147483647,-1,-1],"ok":false}
+{"fn":"nextDue","args":[true,true,false,255,2147483647,-1],"ok":false}
+{"fn":"nextDue","args":[false,true,true,-100,7,255],"ok":false}
+{"fn":"nextDue","args":[true,true,true,-1,1,-100],"ok":false}
+{"fn":"nextDue","args":[false,true,false,2147483647,-1,9223372036854775807],"ok":false}
+{"fn":"nextDue","args":[true,false,true,1,-1,-2147483648],"ok":false}
+{"fn":"nextDue","args":[false,false,false,-2147483648,-1,42],"ok":false}
+{"fn":"nextDue","args":[false,true,true,2147483647,255,42],"ok":false}
+{"fn":"nextDue","args":[false,false,false,0,2147483647,-100],"ok":false}
+{"fn":"nextDue","args":[true,true,false,9223372036854775807,0,100],"ok":true}
+{"fn":"nextDue","args":[true,true,false,1,255,7],"ok":false}
+{"fn":"nextDue","args":[false,true,true,42,2147483647,-2147483648],"ok":false}
+{"fn":"nextDue","args":[true,false,false,0,1,255],"ok":false}
+{"fn":"nextDue","args":[false,false,true,7,255,1],"ok":false}
+{"fn":"nextDue","args":[false,true,false,-100,9223372036854775807,0],"ok":false}
+{"fn":"nextDue","args":[false,false,true,255,2147483647,2],"ok":false}
+{"fn":"nextDue","args":[false,false,false,0,7,2147483647],"ok":false}
+{"fn":"nextDue","args":[false,true,false,2,0,-100],"ok":false}
+{"fn":"nextDue","args":[true,true,false,42,255,2147483647],"ok":false}
+{"fn":"nextDue","args":[true,false,false,255,9223372036854775807,-100],"ok":false}
+{"fn":"nextDue","args":[true,false,true,-1,0,2],"ok":false}
+{"fn":"nextDue","args":[false,true,false,-2147483648,1,9223372036854775807],"ok":false}
+{"fn":"nextDue","args":[false,false,false,-100,9223372036854775807,42],"ok":false}
+{"fn":"nextDue","args":[true,false,true,100,1,100],"ok":false}
+{"fn":"nextDue","args":[true,true,false,-2147483648,0,2],"ok":false}
+{"fn":"nextDue","args":[false,false,true,-100,255,2147483647],"ok":false}
+{"fn":"nextDue","args":[true,true,false,42,42,255],"ok":false}
+{"fn":"nextDue","args":[true,false,false,-1,9223372036854775807,0],"ok":false}
+{"fn":"nextDue","args":[true,true,false,1,-2147483648,2147483647],"ok":false}
+{"fn":"nextDue","args":[false,false,true,7,1,2147483647],"ok":false}
+{"fn":"nextDue","args":[false,true,true,9223372036854775807,-100,7],"ok":false}
+{"fn":"nextDue","args":[false,true,false,7,42,2147483647],"ok":false}
+{"fn":"nextDue","args":[false,false,false,9223372036854775807,2,100],"ok":false}
+{"fn":"nextDue","args":[false,false,true,255,0,0],"ok":false}
+{"fn":"nextDue","args":[false,false,true,-7,2147483647,255],"ok":false}
+{"fn":"nextDue","args":[false,false,true,0,2147483647,255],"ok":false}
+{"fn":"nextDue","args":[false,false,true,2147483648,2147483647,255],"ok":false}
+{"fn":"nextDue","args":[false,false,true,-2147483649,2147483647,255],"ok":false}
+{"fn":"nextDue","args":[false,false,true,9007199254740993,2147483647,255],"ok":false}
+{"fn":"nextDue","args":[false,false,true,9223372036854775807,2147483647,255],"ok":false}
+{"fn":"nextDue","args":[false,false,true,-9223372036854775808,2147483647,255],"ok":false}
+{"fn":"nextDue","args":[false,false,true,-1,-7,255],"ok":false}
+{"fn":"nextDue","args":[false,false,true,-1,-1,255],"ok":false}
+{"fn":"nextDue","args":[false,false,true,-1,0,255],"ok":false}
+{"fn":"nextDue","args":[false,false,true,-1,2147483648,255],"ok":false}
+{"fn":"nextDue","args":[false,false,true,-1,-2147483649,255],"ok":false}
+{"fn":"nextDue","args":[false,false,true,-1,9007199254740993,255],"ok":false}
+{"fn":"nextDue","args":[false,false,true,-1,9223372036854775807,255],"ok":false}
+{"fn":"nextDue","args":[false,false,true,-1,-9223372036854775808,255],"ok":false}
+{"fn":"nextDue","args":[false,false,true,-1,2147483647,-7],"ok":false}
+{"fn":"nextDue","args":[false,false,true,-1,2147483647,-1],"ok":false}
+{"fn":"nextDue","args":[false,false,true,-1,2147483647,0],"ok":false}
+{"fn":"nextDue","args":[false,false,true,-1,2147483647,2147483648],"ok":false}
+{"fn":"nextDue","args":[false,false,true,-1,2147483647,-2147483649],"ok":false}
+{"fn":"nextDue","args":[false,false,true,-1,2147483647,9007199254740993],"ok":false}
+{"fn":"nextDue","args":[false,false,true,-1,2147483647,9223372036854775807],"ok":false}
+{"fn":"nextDue","args":[false,false,true,-1,2147483647,-9223372036854775808],"ok":false}
+{"fn":"countdownSeconds","args":[-100],"ok":10}
+{"fn":"countdownSeconds","args":[255],"ok":10}
+{"fn":"countdownSeconds","args":[-2147483648],"ok":10}
+{"fn":"countdownSeconds","args":[100],"ok":10}
+{"fn":"countdownSeconds","args":[42],"ok":10}
+{"fn":"countdownSeconds","args":[-1],"ok":10}
+{"fn":"countdownSeconds","args":[2],"ok":10}
+{"fn":"countdownSeconds","args":[0],"ok":10}
+{"fn":"countdownSeconds","args":[2147483647],"ok":0}
+{"fn":"countdownSeconds","args":[9223372036854775807],"ok":0}
+{"fn":"countdownSeconds","args":[1],"ok":10}
+{"fn":"countdownSeconds","args":[7],"ok":10}
+{"fn":"countdownSeconds","args":[-7],"ok":10}
+{"fn":"countdownSeconds","args":[2147483648],"ok":0}
+{"fn":"countdownSeconds","args":[-2147483649],"ok":10}
+{"fn":"countdownSeconds","args":[9007199254740993],"ok":0}
+{"fn":"countdownSeconds","args":[-9223372036854775808],"ok":10}
+{"fn":"playLabel","args":[-2147483648],"ok":"播放"}
+{"fn":"playLabel","args":[42],"ok":"播放"}
+{"fn":"playLabel","args":[255],"ok":"播放"}
+{"fn":"playLabel","args":[0],"ok":"播放"}
+{"fn":"playLabel","args":[1],"ok":"播放"}
+{"fn":"playLabel","args":[-100],"ok":"播放"}
+{"fn":"playLabel","args":[100],"ok":"播放"}
+{"fn":"playLabel","args":[2147483647],"ok":"继续 596:31:23"}
+{"fn":"playLabel","args":[2],"ok":"播放"}
+{"fn":"playLabel","args":[9223372036854775807],"ok":"继续 2562047788015:12:55"}
+{"fn":"playLabel","args":[7],"ok":"播放"}
+{"fn":"playLabel","args":[-1],"ok":"播放"}
+{"fn":"playLabel","args":[-7],"ok":"播放"}
+{"fn":"playLabel","args":[2147483648],"ok":"继续 596:31:23"}
+{"fn":"playLabel","args":[-2147483649],"ok":"播放"}
+{"fn":"playLabel","args":[9007199254740993],"ok":"继续 2501999792:59:00"}
+{"fn":"playLabel","args":[-9223372036854775808],"ok":"播放"}
+{"fn":"fileName","args":["trailing."],"ok":"trailing."}
+{"fn":"fileName","args":["a.b.c"],"ok":"a.b.c"}
+{"fn":"fileName","args":["line1\nline2emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":"line1\nline2emoji \ud83d\udc4d\ud83c\udffd mix"}
+{"fn":"fileName","args":["a"],"ok":"a"}
+{"fn":"fileName","args":["line1\nline2İstanbul"],"ok":"line1\nline2İstanbul"}
+{"fn":"fileName","args":["line1\nline2"],"ok":"line1\nline2"}
+{"fn":"fileName","args":[".leading{name} has {count} items"],"ok":".leading{name} has {count} items"}
+{"fn":"fileName","args":["HELLO"],"ok":"HELLO"}
+{"fn":"fileName","args":["﻿bom"],"ok":"﻿bom"}
+{"fn":"fileName","args":["a..b"],"ok":"a..b"}
+{"fn":"fileName","args":["./x/**/*.jsonabc"],"ok":"*.jsonabc"}
+{"fn":"fileName","args":["emoji \ud83d\udc4d\ud83c\udffd mix日本語のテキスト"],"ok":"emoji \ud83d\udc4d\ud83c\udffd mix日本語のテキスト"}
+{"fn":"fileName","args":["{name} has {count} items"],"ok":"{name} has {count} items"}
+{"fn":"fileName","args":["emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":"emoji \ud83d\udc4d\ud83c\udffd mix"}
+{"fn":"fileName","args":["  padded  "],"ok":"  padded  "}
+{"fn":"fileName","args":["Hello World"],"ok":"Hello World"}
+{"fn":"fileName","args":["src/a/b.ts"],"ok":"b.ts"}
+{"fn":"fileName","args":["ΣΊΣΥΦΟΣabc"],"ok":"ΣΊΣΥΦΟΣabc"}
+{"fn":"fileName","args":["abc.leading"],"ok":"abc.leading"}
+{"fn":"fileName","args":["abc"],"ok":"abc"}
+{"fn":"fileName","args":["é"],"ok":"é"}
+{"fn":"fileName","args":["İstanbul"],"ok":"İstanbul"}
+{"fn":"fileName","args":["key_name-1"],"ok":"key_name-1"}
+{"fn":"fileName","args":["a:b:ca\ud83d\ude00b\ud83d\ude00c"],"ok":"a:b:ca\ud83d\ude00b\ud83d\ude00c"}
+{"fn":"fileName","args":["key_name-1a..b"],"ok":"key_name-1a..b"}
+{"fn":"fileName","args":["hello world"],"ok":"hello world"}
+{"fn":"fileName","args":["\ud83d\ude00"],"ok":"\ud83d\ude00"}
+{"fn":"fileName","args":[":"],"ok":":"}
+{"fn":"fileName","args":["ab"],"ok":"ab"}
+{"fn":"fileName","args":["  padded  Hello World"],"ok":"  padded  Hello World"}
+{"fn":"fileName","args":["a:b:c"],"ok":"a:b:c"}
+{"fn":"fileName","args":["aa:b:c"],"ok":"aa:b:c"}
+{"fn":"fileName","args":["hello"],"ok":"hello"}
+{"fn":"fileName","args":["日本語のテキストünïcödé"],"ok":"日本語のテキストünïcödé"}
+{"fn":"fileName","args":["ünïcödé"],"ok":"ünïcödé"}
+{"fn":"fileName","args":["straße"],"ok":"straße"}
+{"fn":"fileName","args":["trailing.a"],"ok":"trailing.a"}
+{"fn":"fileName","args":["src/a/b.tsab"],"ok":"b.tsab"}
+{"fn":"fileName","args":["tab\tseparated"],"ok":"tab\tseparated"}
+{"fn":"fileName","args":["a\ud83d\ude00b\ud83d\ude00c"],"ok":"a\ud83d\ude00b\ud83d\ude00c"}
+{"fn":"fileName","args":["héllo wörld"],"ok":"héllo wörld"}
+{"fn":"fileName","args":["\ud83d\udc4d\ud83c\udffd thumbs"],"ok":"\ud83d\udc4d\ud83c\udffd thumbs"}
+{"fn":"fileName","args":["日本語"],"ok":"日本語"}
+{"fn":"fileName","args":[""],"ok":""}
+{"fn":"fileName","args":["ılık ırmak"],"ok":"ılık ırmak"}
+{"fn":"fileName","args":["\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family"],"ok":"\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family"}
+{"fn":"fileName","args":["a b"],"ok":"a b"}
+{"fn":"fileName","args":["ΣΊΣΥΦΟΣ"],"ok":"ΣΊΣΥΦΟΣ"}
+{"fn":"fileName","args":["a\ud83d\ude00b"],"ok":"a\ud83d\ude00b"}
+{"fn":"fileName","args":["a²b x½ y①"],"ok":"a²b x½ y①"}
+{"fn":"fileName","args":["aⅠb Ⅻ"],"ok":"aⅠb Ⅻ"}
+{"fn":"fileName","args":["a\ud801\udc00b \ud835\udc00bc"],"ok":"a\ud801\udc00b \ud835\udc00bc"}
+{"fn":"fileName","args":["कि ٣٤"],"ok":"कि ٣٤"}
+{"fn":"episodePageDone","args":[7,42,1,-2147483648],"ok":false}
+{"fn":"episodePageDone","args":[42,1,1,2],"ok":true}
+{"fn":"episodePageDone","args":[-2147483648,100,100,-100],"ok":false}
+{"fn":"episodePageDone","args":[1,-2147483648,2147483647,0],"ok":true}
+{"fn":"episodePageDone","args":[0,7,2,-100],"ok":false}
+{"fn":"episodePageDone","args":[-2147483648,255,7,42],"ok":false}
+{"fn":"episodePageDone","args":[0,2,2147483647,-2147483648],"ok":true}
+{"fn":"episodePageDone","args":[-100,0,-2147483648,100],"ok":true}
+{"fn":"episodePageDone","args":[-100,-100,-100,-100],"ok":true}
+{"fn":"episodePageDone","args":[42,42,-1,7],"ok":true}
+{"fn":"episodePageDone","args":[-1,2147483647,7,7],"ok":true}
+{"fn":"episodePageDone","args":[7,255,2147483647,-2147483648],"ok":true}
+{"fn":"episodePageDone","args":[-2147483648,1,7,0],"ok":true}
+{"fn":"episodePageDone","args":[-1,0,0,2147483647],"ok":true}
+{"fn":"episodePageDone","args":[0,0,0,-100],"ok":true}
+{"fn":"episodePageDone","args":[-2147483648,42,-1,2],"ok":false}
+{"fn":"episodePageDone","args":[-2147483648,2,-2147483648,-2147483648],"ok":false}
+{"fn":"episodePageDone","args":[255,1,-2147483648,255],"ok":true}
+{"fn":"episodePageDone","args":[-100,255,1,7],"ok":true}
+{"fn":"episodePageDone","args":[2147483647,2147483647,0,2147483647],"ok":false}
+{"fn":"episodePageDone","args":[2147483647,-1,42,0],"ok":true}
+{"fn":"episodePageDone","args":[-2147483648,42,-2147483648,-2147483648],"ok":false}
+{"fn":"episodePageDone","args":[255,100,1,255],"ok":true}
+{"fn":"episodePageDone","args":[255,42,7,42],"ok":true}
+{"fn":"episodePageDone","args":[0,7,0,0],"ok":true}
+{"fn":"episodePageDone","args":[100,255,2147483647,7],"ok":true}
+{"fn":"episodePageDone","args":[7,-2147483648,2,100],"ok":true}
+{"fn":"episodePageDone","args":[42,2,42,42],"ok":true}
+{"fn":"episodePageDone","args":[2147483647,1,100,-1],"ok":true}
+{"fn":"episodePageDone","args":[42,255,0,255],"ok":true}
+{"fn":"episodePageDone","args":[0,42,7,7],"ok":true}
+{"fn":"episodePageDone","args":[42,2,2,2147483647],"ok":false}
+{"fn":"mark","args":[0,-1],"ok":-1.0}
+{"fn":"mark","args":[42,-1],"ok":-1.0}
+{"fn":"mark","args":[100,1],"ok":1.0}
+{"fn":"mark","args":[0,2147483647],"ok":0.0}
+{"fn":"mark","args":[0,-2147483648],"ok":-1.0}
+{"fn":"mark","args":[-100,42],"ok":-1.0}
+{"fn":"mark","args":[255,-1],"ok":-1.0}
+{"fn":"mark","args":[100,-2147483648],"ok":-1.0}
+{"fn":"mark","args":[7,9223372036854775807],"ok":7.589415207398531e-19}
+{"fn":"mark","args":[9223372036854775807,9223372036854775807],"ok":1.0}
+{"fn":"mark","args":[9223372036854775807,0],"ok":-1.0}
+{"fn":"mark","args":[42,-100],"ok":-1.0}
+{"fn":"mark","args":[2,0],"ok":-1.0}
+{"fn":"mark","args":[-1,-100],"ok":-1.0}
+{"fn":"mark","args":[-2147483648,-2147483648],"ok":-1.0}
+{"fn":"mark","args":[-100,2],"ok":-1.0}
+{"fn":"mark","args":[9223372036854775807,-1],"ok":-1.0}
+{"fn":"mark","args":[-2147483648,42],"ok":-1.0}
+{"fn":"mark","args":[-1,1],"ok":-1.0}
+{"fn":"mark","args":[1,7],"ok":0.1428571492433548}
+{"fn":"mark","args":[2,2147483647],"ok":9.313225746154785e-10}
+{"fn":"mark","args":[255,-2147483648],"ok":-1.0}
+{"fn":"mark","args":[-2147483648,1],"ok":-1.0}
+{"fn":"mark","args":[-100,255],"ok":-1.0}
+{"fn":"mark","args":[2147483647,255],"ok":1.0}
+{"fn":"mark","args":[-100,2147483647],"ok":-1.0}
+{"fn":"mark","args":[-2147483648,-1],"ok":-1.0}
+{"fn":"mark","args":[9223372036854775807,255],"ok":1.0}
+{"fn":"mark","args":[1,9223372036854775807],"ok":1.0842021724855044e-19}
+{"fn":"mark","args":[-100,100],"ok":-1.0}
+{"fn":"mark","args":[42,1],"ok":1.0}
+{"fn":"mark","args":[9223372036854775807,100],"ok":1.0}
+{"fn":"mark","args":[0,255],"ok":0.0}
+{"fn":"mark","args":[2147483647,0],"ok":-1.0}
+{"fn":"mark","args":[100,42],"ok":1.0}
+{"fn":"mark","args":[255,42],"ok":1.0}
+{"fn":"mark","args":[100,2147483647],"ok":4.6566128730773926e-8}
+{"fn":"mark","args":[0,2],"ok":0.0}
+{"fn":"mark","args":[1,2],"ok":0.5}
+{"fn":"mark","args":[7,-2147483648],"ok":-1.0}
+{"fn":"mark","args":[-7,-1],"ok":-1.0}
+{"fn":"mark","args":[-1,-1],"ok":-1.0}
+{"fn":"mark","args":[2147483648,-1],"ok":-1.0}
+{"fn":"mark","args":[-2147483649,-1],"ok":-1.0}
+{"fn":"mark","args":[9007199254740993,-1],"ok":-1.0}
+{"fn":"mark","args":[-9223372036854775808,-1],"ok":-1.0}
+{"fn":"mark","args":[0,-7],"ok":-1.0}
+{"fn":"mark","args":[0,0],"ok":-1.0}
+{"fn":"mark","args":[0,2147483648],"ok":0.0}
+{"fn":"mark","args":[0,-2147483649],"ok":-1.0}
+{"fn":"mark","args":[0,9007199254740993],"ok":0.0}
+{"fn":"mark","args":[0,9223372036854775807],"ok":0.0}
+{"fn":"mark","args":[0,-9223372036854775808],"ok":-1.0}
+{"fn":"episodesPath","args":["日本語のテキスト","emoji \ud83d\udc4d\ud83c\udffd mix","src/a/b.ts",-2147483648,-2147483648],"ok":"/Shows/emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix/Episodes?UserId=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=src%2Fa%2Fb.ts"}
+{"fn":"episodesPath","args":["emoji \ud83d\udc4d\ud83c\udffd mix","\ud83c\udffd","日本語のテキスト",2,-1],"ok":"/Shows/%F0%9F%8F%BD/Episodes?UserId=emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=2&Limit=1&SeasonId=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88"}
+{"fn":"episodesPath","args":["a..b./x/**/*.json","abc","HELLO",-100,2147483647],"ok":"/Shows/abc/Episodes?UserId=a..b.%2Fx%2F**%2F*.json&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=2147483647&SeasonId=HELLO"}
+{"fn":"episodesPath","args":["line1\nline2","line1\nline2","HELLO",255,7],"ok":"/Shows/line1%0Aline2/Episodes?UserId=line1%0Aline2&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=255&Limit=7&SeasonId=HELLO"}
+{"fn":"episodesPath","args":["{name} has {count} items./x/**/*.json","İstanbul","ΣΊΣΥΦΟΣ",1,100],"ok":"/Shows/%C4%B0stanbul/Episodes?UserId=%7Bname%7D+has+%7Bcount%7D+items.%2Fx%2F**%2F*.json&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=1&Limit=100&SeasonId=%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3"}
+{"fn":"episodesPath","args":["./x/**/*.json","日本語のテキスト﻿bom","HELLO",1,-2147483648],"ok":"/Shows/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%EF%BB%BFbom/Episodes?UserId=.%2Fx%2F**%2F*.json&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=1&Limit=1&SeasonId=HELLO"}
+{"fn":"episodesPath","args":["src/a/b.ts","ΣΊΣΥΦΟΣünïcödé","./x/**/*.json",42,2147483647],"ok":"/Shows/%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3%C3%BCn%C3%AFc%C3%B6d%C3%A9/Episodes?UserId=src%2Fa%2Fb.ts&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=42&Limit=2147483647&SeasonId=.%2Fx%2F**%2F*.json"}
+{"fn":"episodesPath","args":["﻿bom","./x/**/*.jsonstraße","Hello World",1,255],"ok":"/Shows/.%2Fx%2F**%2F*.jsonstra%C3%9Fe/Episodes?UserId=%EF%BB%BFbom&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=1&Limit=255&SeasonId=Hello+World"}
+{"fn":"episodesPath","args":["a.b.c","c","{name} has {count} itemsa..b",42,42],"ok":"/Shows/c/Episodes?UserId=a.b.c&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=42&Limit=42&SeasonId=%7Bname%7D+has+%7Bcount%7D+itemsa..b"}
+{"fn":"episodesPath","args":["a.b.cΣΊΣΥΦΟΣ","ΣΊΣΥΦΟΣa\ud83d\ude00b\ud83d\ude00c","ns:key.path",2,100],"ok":"/Shows/%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3a%F0%9F%98%80b%F0%9F%98%80c/Episodes?UserId=a.b.c%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=2&Limit=100&SeasonId=ns%3Akey.path"}
+{"fn":"episodesPath","args":["a.b.csrc/a/b.ts","日本語のテキスト","ünïcödé",0,2],"ok":"/Shows/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88/Episodes?UserId=a.b.csrc%2Fa%2Fb.ts&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=2&SeasonId=%C3%BCn%C3%AFc%C3%B6d%C3%A9"}
+{"fn":"episodesPath","args":["{name} has {count} items","İstanbultab\tseparated","} ",1,-1],"ok":"/Shows/%C4%B0stanbultab%09separated/Episodes?UserId=%7Bname%7D+has+%7Bcount%7D+items&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=1&Limit=1&SeasonId=%7D+"}
+{"fn":"episodesPath","args":["{name} has {count} items","  padded  ","key_name-1",100,100],"ok":"/Shows/++padded++/Episodes?UserId=%7Bname%7D+has+%7Bcount%7D+items&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=100&Limit=100&SeasonId=key_name-1"}
+{"fn":"episodesPath","args":["line1\nline2","./x/**/*.json","Hello World",2147483647,2],"ok":"/Shows/.%2Fx%2F**%2F*.json/Episodes?UserId=line1%0Aline2&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=2147483647&Limit=2&SeasonId=Hello+World"}
+{"fn":"episodesPath","args":["éHELLO","hello world","",1,100],"ok":"/Shows/hello+world/Episodes?UserId=e%CC%81HELLO&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=1&Limit=100"}
+{"fn":"episodesPath","args":["hello","日本語のテキスト","a..b",100,0],"ok":"/Shows/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88/Episodes?UserId=hello&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=100&Limit=1&SeasonId=a..b"}
+{"fn":"episodesPath","args":["straße","a.b.c","tab\tseparatedİstanbul",7,2147483647],"ok":"/Shows/a.b.c/Episodes?UserId=stra%C3%9Fe&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=7&Limit=2147483647&SeasonId=tab%09separated%C4%B0stanbul"}
+{"fn":"episodesPath","args":["  padded  ","hello","ell",2,2],"ok":"/Shows/hello/Episodes?UserId=++padded++&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=2&Limit=2&SeasonId=ell"}
+{"fn":"episodesPath","args":["{name} has {count} itemsİstanbul","ΣΊΣΥΦΟΣ","line1\nline2",255,2],"ok":"/Shows/%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3/Episodes?UserId=%7Bname%7D+has+%7Bcount%7D+items%C4%B0stanbul&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=255&Limit=2&SeasonId=line1%0Aline2"}
+{"fn":"episodesPath","args":["line1\nline2ünïcödé","ab","a",42,7],"ok":"/Shows/ab/Episodes?UserId=line1%0Aline2%C3%BCn%C3%AFc%C3%B6d%C3%A9&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=42&Limit=7&SeasonId=a"}
+{"fn":"episodesPath","args":["HELLO","a..b","ns:key.path",1,42],"ok":"/Shows/a..b/Episodes?UserId=HELLO&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=1&Limit=42&SeasonId=ns%3Akey.path"}
+{"fn":"episodesPath","args":["a","Hello World","abc",7,42],"ok":"/Shows/Hello+World/Episodes?UserId=a&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=7&Limit=42&SeasonId=abc"}
+{"fn":"episodesPath","args":[".leading","abctrailing.","ns:key.path",1,1],"ok":"/Shows/abctrailing./Episodes?UserId=.leading&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=1&Limit=1&SeasonId=ns%3Akey.path"}
+{"fn":"episodesPath","args":["a","abc","ab",2,42],"ok":"/Shows/abc/Episodes?UserId=a&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=2&Limit=42&SeasonId=ab"}
+{"fn":"episodesPath","args":["src/a/b.ts","a\ud83d\ude00b\ud83d\ude00c","ab:",0,255],"ok":"/Shows/a%F0%9F%98%80b%F0%9F%98%80c/Episodes?UserId=src%2Fa%2Fb.ts&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=255&SeasonId=ab%3A"}
+{"fn":"episodesPath","args":["﻿bom","line1\nline2","  padded  ",2147483647,1],"ok":"/Shows/line1%0Aline2/Episodes?UserId=%EF%BB%BFbom&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=2147483647&Limit=1&SeasonId=++padded++"}
+{"fn":"episodesPath","args":["src/a/b.ts","ns:key.path","日本語のテキスト",100,1],"ok":"/Shows/ns%3Akey.path/Episodes?UserId=src%2Fa%2Fb.ts&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=100&Limit=1&SeasonId=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88"}
+{"fn":"episodesPath","args":["straße",".leading","ünïcödé",100,-100],"ok":"/Shows/.leading/Episodes?UserId=stra%C3%9Fe&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=100&Limit=1&SeasonId=%C3%BCn%C3%AFc%C3%B6d%C3%A9"}
+{"fn":"episodesPath","args":["a.b.c","hello world","key_name-1src/a/b.ts",7,0],"ok":"/Shows/hello+world/Episodes?UserId=a.b.c&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=7&Limit=1&SeasonId=key_name-1src%2Fa%2Fb.ts"}
+{"fn":"episodesPath","args":[".leading","in","a.b.c",0,42],"ok":"/Shows/in/Episodes?UserId=.leading&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=42&SeasonId=a.b.c"}
+{"fn":"episodesPath","args":["abc","","HELLO",-2147483648,100],"ok":"/Shows//Episodes?UserId=abc&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=100&SeasonId=HELLO"}
+{"fn":"episodesPath","args":["a\ud83d\ude00b\ud83d\ude00ca:b:c","src/a/b.ts","a..b",2,42],"ok":"/Shows/src%2Fa%2Fb.ts/Episodes?UserId=a%F0%9F%98%80b%F0%9F%98%80ca%3Ab%3Ac&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=2&Limit=42&SeasonId=a..b"}
+{"fn":"episodesPath","args":["a",":a\ud83d\ude00b\ud83d\ude00c","HELLOabc",-1,2147483647],"ok":"/Shows/%3Aa%F0%9F%98%80b%F0%9F%98%80c/Episodes?UserId=a&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=2147483647&SeasonId=HELLOabc"}
+{"fn":"episodesPath","args":["ns:key.path","key_name-1","é",100,7],"ok":"/Shows/key_name-1/Episodes?UserId=ns%3Akey.path&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=100&Limit=7&SeasonId=e%CC%81"}
+{"fn":"episodesPath","args":["ahello","emoji \ud83d\udc4d\ud83c\udffd mixünïcödé","a\ud83d\ude00b\ud83d\ude00c",-1,1],"ok":"/Shows/emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix%C3%BCn%C3%AFc%C3%B6d%C3%A9/Episodes?UserId=ahello&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=a%F0%9F%98%80b%F0%9F%98%80c"}
+{"fn":"episodesPath","args":["héllo wörld","emoji \ud83d\udc4d\ud83c\udffd mix","src/a/b.ts",-2147483648,-2147483648],"ok":"/Shows/emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix/Episodes?UserId=h%C3%A9llo+w%C3%B6rld&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=src%2Fa%2Fb.ts"}
+{"fn":"episodesPath","args":["\ud83d\udc4d\ud83c\udffd thumbs","emoji \ud83d\udc4d\ud83c\udffd mix","src/a/b.ts",-2147483648,-2147483648],"ok":"/Shows/emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix/Episodes?UserId=%F0%9F%91%8D%F0%9F%8F%BD+thumbs&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=src%2Fa%2Fb.ts"}
+{"fn":"episodesPath","args":["日本語","emoji \ud83d\udc4d\ud83c\udffd mix","src/a/b.ts",-2147483648,-2147483648],"ok":"/Shows/emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix/Episodes?UserId=%E6%97%A5%E6%9C%AC%E8%AA%9E&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=src%2Fa%2Fb.ts"}
+{"fn":"episodesPath","args":["","emoji \ud83d\udc4d\ud83c\udffd mix","src/a/b.ts",-2147483648,-2147483648],"ok":"/Shows/emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix/Episodes?UserId=&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=src%2Fa%2Fb.ts"}
+{"fn":"episodesPath","args":["é","emoji \ud83d\udc4d\ud83c\udffd mix","src/a/b.ts",-2147483648,-2147483648],"ok":"/Shows/emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix/Episodes?UserId=e%CC%81&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=src%2Fa%2Fb.ts"}
+{"fn":"episodesPath","args":["İstanbul","emoji \ud83d\udc4d\ud83c\udffd mix","src/a/b.ts",-2147483648,-2147483648],"ok":"/Shows/emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix/Episodes?UserId=%C4%B0stanbul&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=src%2Fa%2Fb.ts"}
+{"fn":"episodesPath","args":["straße","emoji \ud83d\udc4d\ud83c\udffd mix","src/a/b.ts",-2147483648,-2147483648],"ok":"/Shows/emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix/Episodes?UserId=stra%C3%9Fe&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=src%2Fa%2Fb.ts"}
+{"fn":"episodesPath","args":["ılık ırmak","emoji \ud83d\udc4d\ud83c\udffd mix","src/a/b.ts",-2147483648,-2147483648],"ok":"/Shows/emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix/Episodes?UserId=%C4%B1l%C4%B1k+%C4%B1rmak&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=src%2Fa%2Fb.ts"}
+{"fn":"episodesPath","args":["\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family","emoji \ud83d\udc4d\ud83c\udffd mix","src/a/b.ts",-2147483648,-2147483648],"ok":"/Shows/emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix/Episodes?UserId=%F0%9F%91%A8%E2%80%8D%F0%9F%91%A9%E2%80%8D%F0%9F%91%A7+family&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=src%2Fa%2Fb.ts"}
+{"fn":"episodesPath","args":["a b","emoji \ud83d\udc4d\ud83c\udffd mix","src/a/b.ts",-2147483648,-2147483648],"ok":"/Shows/emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix/Episodes?UserId=a%C2%A0b&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=src%2Fa%2Fb.ts"}
+{"fn":"episodesPath","args":["ΣΊΣΥΦΟΣ","emoji \ud83d\udc4d\ud83c\udffd mix","src/a/b.ts",-2147483648,-2147483648],"ok":"/Shows/emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix/Episodes?UserId=%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=src%2Fa%2Fb.ts"}
+{"fn":"episodesPath","args":["a\ud83d\ude00b","emoji \ud83d\udc4d\ud83c\udffd mix","src/a/b.ts",-2147483648,-2147483648],"ok":"/Shows/emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix/Episodes?UserId=a%F0%9F%98%80b&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=src%2Fa%2Fb.ts"}
+{"fn":"episodesPath","args":["﻿bom","emoji \ud83d\udc4d\ud83c\udffd mix","src/a/b.ts",-2147483648,-2147483648],"ok":"/Shows/emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix/Episodes?UserId=%EF%BB%BFbom&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=src%2Fa%2Fb.ts"}
+{"fn":"episodesPath","args":["a²b x½ y①","emoji \ud83d\udc4d\ud83c\udffd mix","src/a/b.ts",-2147483648,-2147483648],"ok":"/Shows/emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix/Episodes?UserId=a%C2%B2b+x%C2%BD+y%E2%91%A0&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=src%2Fa%2Fb.ts"}
+{"fn":"episodesPath","args":["aⅠb Ⅻ","emoji \ud83d\udc4d\ud83c\udffd mix","src/a/b.ts",-2147483648,-2147483648],"ok":"/Shows/emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix/Episodes?UserId=a%E2%85%A0b+%E2%85%AB&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=src%2Fa%2Fb.ts"}
+{"fn":"episodesPath","args":["a\ud801\udc00b \ud835\udc00bc","emoji \ud83d\udc4d\ud83c\udffd mix","src/a/b.ts",-2147483648,-2147483648],"ok":"/Shows/emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix/Episodes?UserId=a%F0%90%90%80b+%F0%9D%90%80bc&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=src%2Fa%2Fb.ts"}
+{"fn":"episodesPath","args":["कि ٣٤","emoji \ud83d\udc4d\ud83c\udffd mix","src/a/b.ts",-2147483648,-2147483648],"ok":"/Shows/emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix/Episodes?UserId=%E0%A4%95%E0%A4%BF+%D9%A3%D9%A4&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=src%2Fa%2Fb.ts"}
+{"fn":"episodesPath","args":["日本語のテキスト","héllo wörld","src/a/b.ts",-2147483648,-2147483648],"ok":"/Shows/h%C3%A9llo+w%C3%B6rld/Episodes?UserId=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=src%2Fa%2Fb.ts"}
+{"fn":"episodesPath","args":["日本語のテキスト","\ud83d\udc4d\ud83c\udffd thumbs","src/a/b.ts",-2147483648,-2147483648],"ok":"/Shows/%F0%9F%91%8D%F0%9F%8F%BD+thumbs/Episodes?UserId=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=src%2Fa%2Fb.ts"}
+{"fn":"episodesPath","args":["日本語のテキスト","日本語","src/a/b.ts",-2147483648,-2147483648],"ok":"/Shows/%E6%97%A5%E6%9C%AC%E8%AA%9E/Episodes?UserId=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=src%2Fa%2Fb.ts"}
+{"fn":"episodesPath","args":["日本語のテキスト","","src/a/b.ts",-2147483648,-2147483648],"ok":"/Shows//Episodes?UserId=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=src%2Fa%2Fb.ts"}
+{"fn":"episodesPath","args":["日本語のテキスト","é","src/a/b.ts",-2147483648,-2147483648],"ok":"/Shows/e%CC%81/Episodes?UserId=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=src%2Fa%2Fb.ts"}
+{"fn":"episodesPath","args":["日本語のテキスト","İstanbul","src/a/b.ts",-2147483648,-2147483648],"ok":"/Shows/%C4%B0stanbul/Episodes?UserId=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=src%2Fa%2Fb.ts"}
+{"fn":"episodesPath","args":["日本語のテキスト","straße","src/a/b.ts",-2147483648,-2147483648],"ok":"/Shows/stra%C3%9Fe/Episodes?UserId=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=src%2Fa%2Fb.ts"}
+{"fn":"episodesPath","args":["日本語のテキスト","ılık ırmak","src/a/b.ts",-2147483648,-2147483648],"ok":"/Shows/%C4%B1l%C4%B1k+%C4%B1rmak/Episodes?UserId=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=src%2Fa%2Fb.ts"}
+{"fn":"episodesPath","args":["日本語のテキスト","\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family","src/a/b.ts",-2147483648,-2147483648],"ok":"/Shows/%F0%9F%91%A8%E2%80%8D%F0%9F%91%A9%E2%80%8D%F0%9F%91%A7+family/Episodes?UserId=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=src%2Fa%2Fb.ts"}
+{"fn":"episodesPath","args":["日本語のテキスト","a b","src/a/b.ts",-2147483648,-2147483648],"ok":"/Shows/a%C2%A0b/Episodes?UserId=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=src%2Fa%2Fb.ts"}
+{"fn":"episodesPath","args":["日本語のテキスト","ΣΊΣΥΦΟΣ","src/a/b.ts",-2147483648,-2147483648],"ok":"/Shows/%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3/Episodes?UserId=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=src%2Fa%2Fb.ts"}
+{"fn":"episodesPath","args":["日本語のテキスト","a\ud83d\ude00b","src/a/b.ts",-2147483648,-2147483648],"ok":"/Shows/a%F0%9F%98%80b/Episodes?UserId=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=src%2Fa%2Fb.ts"}
+{"fn":"episodesPath","args":["日本語のテキスト","﻿bom","src/a/b.ts",-2147483648,-2147483648],"ok":"/Shows/%EF%BB%BFbom/Episodes?UserId=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=src%2Fa%2Fb.ts"}
+{"fn":"episodesPath","args":["日本語のテキスト","a²b x½ y①","src/a/b.ts",-2147483648,-2147483648],"ok":"/Shows/a%C2%B2b+x%C2%BD+y%E2%91%A0/Episodes?UserId=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=src%2Fa%2Fb.ts"}
+{"fn":"episodesPath","args":["日本語のテキスト","aⅠb Ⅻ","src/a/b.ts",-2147483648,-2147483648],"ok":"/Shows/a%E2%85%A0b+%E2%85%AB/Episodes?UserId=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=src%2Fa%2Fb.ts"}
+{"fn":"episodesPath","args":["日本語のテキスト","a\ud801\udc00b \ud835\udc00bc","src/a/b.ts",-2147483648,-2147483648],"ok":"/Shows/a%F0%90%90%80b+%F0%9D%90%80bc/Episodes?UserId=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=src%2Fa%2Fb.ts"}
+{"fn":"episodesPath","args":["日本語のテキスト","कि ٣٤","src/a/b.ts",-2147483648,-2147483648],"ok":"/Shows/%E0%A4%95%E0%A4%BF+%D9%A3%D9%A4/Episodes?UserId=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=src%2Fa%2Fb.ts"}
+{"fn":"episodesPath","args":["日本語のテキスト","emoji \ud83d\udc4d\ud83c\udffd mix","héllo wörld",-2147483648,-2147483648],"ok":"/Shows/emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix/Episodes?UserId=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=h%C3%A9llo+w%C3%B6rld"}
+{"fn":"episodesPath","args":["日本語のテキスト","emoji \ud83d\udc4d\ud83c\udffd mix","\ud83d\udc4d\ud83c\udffd thumbs",-2147483648,-2147483648],"ok":"/Shows/emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix/Episodes?UserId=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=%F0%9F%91%8D%F0%9F%8F%BD+thumbs"}
+{"fn":"episodesPath","args":["日本語のテキスト","emoji \ud83d\udc4d\ud83c\udffd mix","日本語",-2147483648,-2147483648],"ok":"/Shows/emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix/Episodes?UserId=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=%E6%97%A5%E6%9C%AC%E8%AA%9E"}
+{"fn":"episodesPath","args":["日本語のテキスト","emoji \ud83d\udc4d\ud83c\udffd mix","",-2147483648,-2147483648],"ok":"/Shows/emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix/Episodes?UserId=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1"}
+{"fn":"episodesPath","args":["日本語のテキスト","emoji \ud83d\udc4d\ud83c\udffd mix","é",-2147483648,-2147483648],"ok":"/Shows/emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix/Episodes?UserId=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=e%CC%81"}
+{"fn":"episodesPath","args":["日本語のテキスト","emoji \ud83d\udc4d\ud83c\udffd mix","İstanbul",-2147483648,-2147483648],"ok":"/Shows/emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix/Episodes?UserId=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=%C4%B0stanbul"}
+{"fn":"episodesPath","args":["日本語のテキスト","emoji \ud83d\udc4d\ud83c\udffd mix","straße",-2147483648,-2147483648],"ok":"/Shows/emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix/Episodes?UserId=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=stra%C3%9Fe"}
+{"fn":"episodesPath","args":["日本語のテキスト","emoji \ud83d\udc4d\ud83c\udffd mix","ılık ırmak",-2147483648,-2147483648],"ok":"/Shows/emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix/Episodes?UserId=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=%C4%B1l%C4%B1k+%C4%B1rmak"}
+{"fn":"episodesPath","args":["日本語のテキスト","emoji \ud83d\udc4d\ud83c\udffd mix","\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family",-2147483648,-2147483648],"ok":"/Shows/emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix/Episodes?UserId=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=%F0%9F%91%A8%E2%80%8D%F0%9F%91%A9%E2%80%8D%F0%9F%91%A7+family"}
+{"fn":"episodesPath","args":["日本語のテキスト","emoji \ud83d\udc4d\ud83c\udffd mix","a b",-2147483648,-2147483648],"ok":"/Shows/emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix/Episodes?UserId=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=a%C2%A0b"}
+{"fn":"episodesPath","args":["日本語のテキスト","emoji \ud83d\udc4d\ud83c\udffd mix","ΣΊΣΥΦΟΣ",-2147483648,-2147483648],"ok":"/Shows/emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix/Episodes?UserId=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3"}
+{"fn":"episodesPath","args":["日本語のテキスト","emoji \ud83d\udc4d\ud83c\udffd mix","a\ud83d\ude00b",-2147483648,-2147483648],"ok":"/Shows/emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix/Episodes?UserId=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=a%F0%9F%98%80b"}
+{"fn":"episodesPath","args":["日本語のテキスト","emoji \ud83d\udc4d\ud83c\udffd mix","﻿bom",-2147483648,-2147483648],"ok":"/Shows/emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix/Episodes?UserId=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=%EF%BB%BFbom"}
+{"fn":"episodesPath","args":["日本語のテキスト","emoji \ud83d\udc4d\ud83c\udffd mix","a²b x½ y①",-2147483648,-2147483648],"ok":"/Shows/emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix/Episodes?UserId=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=a%C2%B2b+x%C2%BD+y%E2%91%A0"}
+{"fn":"episodesPath","args":["日本語のテキスト","emoji \ud83d\udc4d\ud83c\udffd mix","aⅠb Ⅻ",-2147483648,-2147483648],"ok":"/Shows/emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix/Episodes?UserId=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=a%E2%85%A0b+%E2%85%AB"}
+{"fn":"episodesPath","args":["日本語のテキスト","emoji \ud83d\udc4d\ud83c\udffd mix","a\ud801\udc00b \ud835\udc00bc",-2147483648,-2147483648],"ok":"/Shows/emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix/Episodes?UserId=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=a%F0%90%90%80b+%F0%9D%90%80bc"}
+{"fn":"episodesPath","args":["日本語のテキスト","emoji \ud83d\udc4d\ud83c\udffd mix","कि ٣٤",-2147483648,-2147483648],"ok":"/Shows/emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix/Episodes?UserId=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=%E0%A4%95%E0%A4%BF+%D9%A3%D9%A4"}
+{"fn":"episodesPath","args":["日本語のテキスト","emoji \ud83d\udc4d\ud83c\udffd mix","src/a/b.ts",-7,-2147483648],"ok":"/Shows/emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix/Episodes?UserId=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=src%2Fa%2Fb.ts"}
+{"fn":"episodesPath","args":["日本語のテキスト","emoji \ud83d\udc4d\ud83c\udffd mix","src/a/b.ts",-1,-2147483648],"ok":"/Shows/emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix/Episodes?UserId=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=src%2Fa%2Fb.ts"}
+{"fn":"episodesPath","args":["日本語のテキスト","emoji \ud83d\udc4d\ud83c\udffd mix","src/a/b.ts",0,-2147483648],"ok":"/Shows/emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix/Episodes?UserId=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=src%2Fa%2Fb.ts"}
+{"fn":"episodesPath","args":["日本語のテキスト","emoji \ud83d\udc4d\ud83c\udffd mix","src/a/b.ts",-2147483648,-7],"ok":"/Shows/emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix/Episodes?UserId=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=src%2Fa%2Fb.ts"}
+{"fn":"episodesPath","args":["日本語のテキスト","emoji \ud83d\udc4d\ud83c\udffd mix","src/a/b.ts",-2147483648,-1],"ok":"/Shows/emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix/Episodes?UserId=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=src%2Fa%2Fb.ts"}
+{"fn":"episodesPath","args":["日本語のテキスト","emoji \ud83d\udc4d\ud83c\udffd mix","src/a/b.ts",-2147483648,0],"ok":"/Shows/emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix/Episodes?UserId=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=1&SeasonId=src%2Fa%2Fb.ts"}
+{"fn":"libraryPath","args":["line1\nline2",".leading","Hello World",-1,"INE",false],"ok":"/Users/line1%0Aline2/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["{name} has {count} itemsstraße","é","ns:key.path",42,"HELLO",false],"ok":"/Users/%7Bname%7D+has+%7Bcount%7D+itemsstra%C3%9Fe/Items?ParentId=e%CC%81&Recursive=true&IncludeItemTypes=ns%3Akey.path&SortBy=SortName&SortOrder=Ascending&StartIndex=42&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=HELLO"}
+{"fn":"libraryPath","args":[":straße","hello world","a.b.c",255,"hello",false],"ok":"/Users/%3Astra%C3%9Fe/Items?ParentId=hello+world&Recursive=true&IncludeItemTypes=a.b.c&SortBy=SortName&SortOrder=Ascending&StartIndex=255&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=hello"}
+{"fn":"libraryPath","args":["İstanbul","﻿boma..b","a.b.c",0,"a",true],"ok":"/Users/%C4%B0stanbul/Items?ParentId=%EF%BB%BFboma..b&Recursive=true&IncludeItemTypes=a.b.c&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=a&Filters=IsFavorite"}
+{"fn":"libraryPath","args":["HELLO","a.b.cHELLO","İstanbul",-2147483648,"a..b",true],"ok":"/Users/HELLO/Items?ParentId=a.b.cHELLO&Recursive=true&IncludeItemTypes=%C4%B0stanbul&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=a..b&Filters=IsFavorite"}
+{"fn":"libraryPath","args":["ns:key.path","a:b:c","..b",7,"a..b",false],"ok":"/Users/ns%3Akey.path/Items?ParentId=a%3Ab%3Ac&Recursive=true&IncludeItemTypes=..b&SortBy=SortName&SortOrder=Ascending&StartIndex=7&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=a..b"}
+{"fn":"libraryPath","args":[".leading","\ud83d\ude00src/a/b.ts","aba..b",42,"hello",true],"ok":"/Users/.leading/Items?ParentId=%F0%9F%98%80src%2Fa%2Fb.ts&Recursive=true&IncludeItemTypes=aba..b&SortBy=SortName&SortOrder=Ascending&StartIndex=42&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=hello&Filters=IsFavorite"}
+{"fn":"libraryPath","args":[".leadingemoji \ud83d\udc4d\ud83c\udffd mix","straße","straße",2147483647,"line1\nline2",true],"ok":"/Users/.leadingemoji+%F0%9F%91%8D%F0%9F%8F%BD+mix/Items?ParentId=stra%C3%9Fe&Recursive=true&IncludeItemTypes=stra%C3%9Fe&SortBy=SortName&SortOrder=Ascending&StartIndex=2147483647&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=line1%0Aline2&Filters=IsFavorite"}
+{"fn":"libraryPath","args":["a.b.c","ünïcödéé",":",2147483647,"a\ud83d\ude00b\ud83d\ude00c",false],"ok":"/Users/a.b.c/Items?ParentId=%C3%BCn%C3%AFc%C3%B6d%C3%A9e%CC%81&Recursive=true&IncludeItemTypes=%3A&SortBy=SortName&SortOrder=Ascending&StartIndex=2147483647&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=a%F0%9F%98%80b%F0%9F%98%80c"}
+{"fn":"libraryPath","args":["ünïcödé","abΣΊΣΥΦΟΣ","é",2,"src/a/b.ts",true],"ok":"/Users/%C3%BCn%C3%AFc%C3%B6d%C3%A9/Items?ParentId=ab%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3&Recursive=true&IncludeItemTypes=e%CC%81&SortBy=SortName&SortOrder=Ascending&StartIndex=2&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=src%2Fa%2Fb.ts&Filters=IsFavorite"}
+{"fn":"libraryPath","args":["ésrc/a/b.ts","hello","﻿bom",100,":hello world",false],"ok":"/Users/e%CC%81src%2Fa%2Fb.ts/Items?ParentId=hello&Recursive=true&IncludeItemTypes=%EF%BB%BFbom&SortBy=SortName&SortOrder=Ascending&StartIndex=100&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=%3Ahello+world"}
+{"fn":"libraryPath","args":["日本語のテキスト","a\ud83d\ude00b\ud83d\ude00c.leading","a",-1,"a",true],"ok":"/Users/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88/Items?ParentId=a%F0%9F%98%80b%F0%9F%98%80c.leading&Recursive=true&IncludeItemTypes=a&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=a&Filters=IsFavorite"}
+{"fn":"libraryPath","args":["emoji \ud83d\udc4d\ud83c\udffd mix","ΣΊΣΥΦΟΣ","i \ud83d\udc4d\ud83c\udffd ",255,"line1\nline2",false],"ok":"/Users/emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix/Items?ParentId=%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3&Recursive=true&IncludeItemTypes=i+%F0%9F%91%8D%F0%9F%8F%BD+&SortBy=SortName&SortOrder=Ascending&StartIndex=255&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=line1%0Aline2"}
+{"fn":"libraryPath","args":["\ud83d\ude00straße","tab\tseparated","a\ud83d\ude00b\ud83d\ude00c",7,"a..b",true],"ok":"/Users/%F0%9F%98%80stra%C3%9Fe/Items?ParentId=tab%09separated&Recursive=true&IncludeItemTypes=a%F0%9F%98%80b%F0%9F%98%80c&SortBy=SortName&SortOrder=Ascending&StartIndex=7&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=a..b&Filters=IsFavorite"}
+{"fn":"libraryPath","args":["ΣΊΣΥΦΟΣ","a..b","abc",2147483647,"a",false],"ok":"/Users/%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3/Items?ParentId=a..b&Recursive=true&IncludeItemTypes=abc&SortBy=SortName&SortOrder=Ascending&StartIndex=2147483647&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=a"}
+{"fn":"libraryPath","args":["ab","aİstanbul","ΣΊΣΥΦΟΣ日本語のテキスト",42,"a:b:c",true],"ok":"/Users/ab/Items?ParentId=a%C4%B0stanbul&Recursive=true&IncludeItemTypes=%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&SortBy=SortName&SortOrder=Ascending&StartIndex=42&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=a%3Ab%3Ac&Filters=IsFavorite"}
+{"fn":"libraryPath","args":["a.b.c","b:c","a:b:c",255,"  padded  İstanbul",false],"ok":"/Users/a.b.c/Items?ParentId=b%3Ac&Recursive=true&IncludeItemTypes=a%3Ab%3Ac&SortBy=SortName&SortOrder=Ascending&StartIndex=255&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=++padded++%C4%B0stanbul"}
+{"fn":"libraryPath","args":["a","HELLO","ELL",7,"ns:key.path",true],"ok":"/Users/a/Items?ParentId=HELLO&Recursive=true&IncludeItemTypes=ELL&SortBy=SortName&SortOrder=Ascending&StartIndex=7&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=ns%3Akey.path&Filters=IsFavorite"}
+{"fn":"libraryPath","args":["é","  padded  ","hello world",-2147483648,"ab",true],"ok":"/Users/e%CC%81/Items?ParentId=++padded++&Recursive=true&IncludeItemTypes=hello+world&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=ab&Filters=IsFavorite"}
+{"fn":"libraryPath","args":["a","key_name-1",".leading  padded  ",-1,"﻿bom",true],"ok":"/Users/a/Items?ParentId=key_name-1&Recursive=true&IncludeItemTypes=.leading++padded++&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=%EF%BB%BFbom&Filters=IsFavorite"}
+{"fn":"libraryPath","args":["src/a/b.ts","helloa\ud83d\ude00b\ud83d\ude00c","./x/**/*.jsonHello World",7,"**/*.JSONHEL",true],"ok":"/Users/src%2Fa%2Fb.ts/Items?ParentId=helloa%F0%9F%98%80b%F0%9F%98%80c&Recursive=true&IncludeItemTypes=.%2Fx%2F**%2F*.jsonHello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=7&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=**%2F*.JSONHEL&Filters=IsFavorite"}
+{"fn":"libraryPath","args":["src/a/b.ts","li","trailing.",1,"line1\nline2",false],"ok":"/Users/src%2Fa%2Fb.ts/Items?ParentId=li&Recursive=true&IncludeItemTypes=trailing.&SortBy=SortName&SortOrder=Ascending&StartIndex=1&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=line1%0Aline2"}
+{"fn":"libraryPath","args":["HE","aabc","{name} has {count} items",2,"abHELLO",false],"ok":"/Users/HE/Items?ParentId=aabc&Recursive=true&IncludeItemTypes=%7Bname%7D+has+%7Bcount%7D+items&SortBy=SortName&SortOrder=Ascending&StartIndex=2&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=abHELLO"}
+{"fn":"libraryPath","args":["\ud83d\ude00","a:b:c","\ud83d\ude00",2,"a\ud83d\ude00b\ud83d\ude00c",true],"ok":"/Users/%F0%9F%98%80/Items?ParentId=a%3Ab%3Ac&Recursive=true&IncludeItemTypes=%F0%9F%98%80&SortBy=SortName&SortOrder=Ascending&StartIndex=2&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=a%F0%9F%98%80b%F0%9F%98%80c&Filters=IsFavorite"}
+{"fn":"libraryPath","args":["ΣΊΣΥΦΟΣ","Hello World","llo wor",2,"hello world",true],"ok":"/Users/%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3/Items?ParentId=Hello+World&Recursive=true&IncludeItemTypes=llo+wor&SortBy=SortName&SortOrder=Ascending&StartIndex=2&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=hello+world&Filters=IsFavorite"}
+{"fn":"libraryPath","args":["abns:key.path","a","ünïcödéstraße",42,"hello.leading",true],"ok":"/Users/abns%3Akey.path/Items?ParentId=a&Recursive=true&IncludeItemTypes=%C3%BCn%C3%AFc%C3%B6d%C3%A9stra%C3%9Fe&SortBy=SortName&SortOrder=Ascending&StartIndex=42&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=hello.leading&Filters=IsFavorite"}
+{"fn":"libraryPath","args":["hello world","./x/**/*.json","HELLO",2,"emoji \ud83d\udc4d\ud83c\udffd mix",true],"ok":"/Users/hello+world/Items?ParentId=.%2Fx%2F**%2F*.json&Recursive=true&IncludeItemTypes=HELLO&SortBy=SortName&SortOrder=Ascending&StartIndex=2&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix&Filters=IsFavorite"}
+{"fn":"libraryPath","args":[".leadinga","emoji \ud83d\udc4d\ud83c\udffd mix","\ud83d\ude00",-2147483648,"﻿bom",true],"ok":"/Users/.leadinga/Items?ParentId=emoji+%F0%9F%91%8D%F0%9F%8F%BD+mix&Recursive=true&IncludeItemTypes=%F0%9F%98%80&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=%EF%BB%BFbom&Filters=IsFavorite"}
+{"fn":"libraryPath","args":["LLO","日本語のテキスト","Hello World",-1,"ünïcödéHELLO",false],"ok":"/Users/LLO/Items?ParentId=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=%C3%BCn%C3%AFc%C3%B6d%C3%A9HELLO"}
+{"fn":"libraryPath","args":["ab","line1\nline2","abc",0,"日本語のテキスト",false],"ok":"/Users/ab/Items?ParentId=line1%0Aline2&Recursive=true&IncludeItemTypes=abc&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88"}
+{"fn":"libraryPath","args":["ns:key.pathabc","ns:key.path","key_name-1HELLO",2147483647,"a\ud83d\ude00b\ud83d\ude00c",true],"ok":"/Users/ns%3Akey.pathabc/Items?ParentId=ns%3Akey.path&Recursive=true&IncludeItemTypes=key_name-1HELLO&SortBy=SortName&SortOrder=Ascending&StartIndex=2147483647&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=a%F0%9F%98%80b%F0%9F%98%80c&Filters=IsFavorite"}
+{"fn":"libraryPath","args":["HELLO","line1\nline2./x/**/*.json","a:b:c",100,"abc",false],"ok":"/Users/HELLO/Items?ParentId=line1%0Aline2.%2Fx%2F**%2F*.json&Recursive=true&IncludeItemTypes=a%3Ab%3Ac&SortBy=SortName&SortOrder=Ascending&StartIndex=100&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=abc"}
+{"fn":"libraryPath","args":["./x/**/*.json","a\ud83d\ude00b\ud83d\ude00c","",-100,"",false],"ok":"/Users/.%2Fx%2F**%2F*.json/Items?ParentId=a%F0%9F%98%80b%F0%9F%98%80c&Recursive=true&IncludeItemTypes=&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData"}
+{"fn":"libraryPath","args":["key_name-1","abc","日本語のテキスト",42,"hello world",true],"ok":"/Users/key_name-1/Items?ParentId=abc&Recursive=true&IncludeItemTypes=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88&SortBy=SortName&SortOrder=Ascending&StartIndex=42&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=hello+world&Filters=IsFavorite"}
+{"fn":"libraryPath","args":["日本語のテキスト","スト","é",-100,"a.b.c",false],"ok":"/Users/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88/Items?ParentId=%E3%82%B9%E3%83%88&Recursive=true&IncludeItemTypes=e%CC%81&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=a.b.c"}
+{"fn":"libraryPath","args":["./x/**/*.jsona\ud83d\ude00b\ud83d\ude00c","hello world","İstanbul",100,"HELLO",false],"ok":"/Users/.%2Fx%2F**%2F*.jsona%F0%9F%98%80b%F0%9F%98%80c/Items?ParentId=hello+world&Recursive=true&IncludeItemTypes=%C4%B0stanbul&SortBy=SortName&SortOrder=Ascending&StartIndex=100&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=HELLO"}
+{"fn":"libraryPath","args":["héllo wörld",".leading","Hello World",-1,"INE",false],"ok":"/Users/h%C3%A9llo+w%C3%B6rld/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["\ud83d\udc4d\ud83c\udffd thumbs",".leading","Hello World",-1,"INE",false],"ok":"/Users/%F0%9F%91%8D%F0%9F%8F%BD+thumbs/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["日本語",".leading","Hello World",-1,"INE",false],"ok":"/Users/%E6%97%A5%E6%9C%AC%E8%AA%9E/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["",".leading","Hello World",-1,"INE",false],"ok":"/Users//Items?ParentId=.leading&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["é",".leading","Hello World",-1,"INE",false],"ok":"/Users/e%CC%81/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["İstanbul",".leading","Hello World",-1,"INE",false],"ok":"/Users/%C4%B0stanbul/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["straße",".leading","Hello World",-1,"INE",false],"ok":"/Users/stra%C3%9Fe/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["ılık ırmak",".leading","Hello World",-1,"INE",false],"ok":"/Users/%C4%B1l%C4%B1k+%C4%B1rmak/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family",".leading","Hello World",-1,"INE",false],"ok":"/Users/%F0%9F%91%A8%E2%80%8D%F0%9F%91%A9%E2%80%8D%F0%9F%91%A7+family/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["a b",".leading","Hello World",-1,"INE",false],"ok":"/Users/a%C2%A0b/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["ΣΊΣΥΦΟΣ",".leading","Hello World",-1,"INE",false],"ok":"/Users/%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["a\ud83d\ude00b",".leading","Hello World",-1,"INE",false],"ok":"/Users/a%F0%9F%98%80b/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["﻿bom",".leading","Hello World",-1,"INE",false],"ok":"/Users/%EF%BB%BFbom/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["a²b x½ y①",".leading","Hello World",-1,"INE",false],"ok":"/Users/a%C2%B2b+x%C2%BD+y%E2%91%A0/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["aⅠb Ⅻ",".leading","Hello World",-1,"INE",false],"ok":"/Users/a%E2%85%A0b+%E2%85%AB/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["a\ud801\udc00b \ud835\udc00bc",".leading","Hello World",-1,"INE",false],"ok":"/Users/a%F0%90%90%80b+%F0%9D%90%80bc/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["कि ٣٤",".leading","Hello World",-1,"INE",false],"ok":"/Users/%E0%A4%95%E0%A4%BF+%D9%A3%D9%A4/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["line1\nline2","héllo wörld","Hello World",-1,"INE",false],"ok":"/Users/line1%0Aline2/Items?ParentId=h%C3%A9llo+w%C3%B6rld&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["line1\nline2","\ud83d\udc4d\ud83c\udffd thumbs","Hello World",-1,"INE",false],"ok":"/Users/line1%0Aline2/Items?ParentId=%F0%9F%91%8D%F0%9F%8F%BD+thumbs&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["line1\nline2","日本語","Hello World",-1,"INE",false],"ok":"/Users/line1%0Aline2/Items?ParentId=%E6%97%A5%E6%9C%AC%E8%AA%9E&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["line1\nline2","","Hello World",-1,"INE",false],"ok":"/Users/line1%0Aline2/Items?ParentId=&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["line1\nline2","é","Hello World",-1,"INE",false],"ok":"/Users/line1%0Aline2/Items?ParentId=e%CC%81&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["line1\nline2","İstanbul","Hello World",-1,"INE",false],"ok":"/Users/line1%0Aline2/Items?ParentId=%C4%B0stanbul&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["line1\nline2","straße","Hello World",-1,"INE",false],"ok":"/Users/line1%0Aline2/Items?ParentId=stra%C3%9Fe&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["line1\nline2","ılık ırmak","Hello World",-1,"INE",false],"ok":"/Users/line1%0Aline2/Items?ParentId=%C4%B1l%C4%B1k+%C4%B1rmak&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["line1\nline2","\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family","Hello World",-1,"INE",false],"ok":"/Users/line1%0Aline2/Items?ParentId=%F0%9F%91%A8%E2%80%8D%F0%9F%91%A9%E2%80%8D%F0%9F%91%A7+family&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["line1\nline2","a b","Hello World",-1,"INE",false],"ok":"/Users/line1%0Aline2/Items?ParentId=a%C2%A0b&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["line1\nline2","ΣΊΣΥΦΟΣ","Hello World",-1,"INE",false],"ok":"/Users/line1%0Aline2/Items?ParentId=%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["line1\nline2","a\ud83d\ude00b","Hello World",-1,"INE",false],"ok":"/Users/line1%0Aline2/Items?ParentId=a%F0%9F%98%80b&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["line1\nline2","﻿bom","Hello World",-1,"INE",false],"ok":"/Users/line1%0Aline2/Items?ParentId=%EF%BB%BFbom&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["line1\nline2","a²b x½ y①","Hello World",-1,"INE",false],"ok":"/Users/line1%0Aline2/Items?ParentId=a%C2%B2b+x%C2%BD+y%E2%91%A0&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["line1\nline2","aⅠb Ⅻ","Hello World",-1,"INE",false],"ok":"/Users/line1%0Aline2/Items?ParentId=a%E2%85%A0b+%E2%85%AB&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["line1\nline2","a\ud801\udc00b \ud835\udc00bc","Hello World",-1,"INE",false],"ok":"/Users/line1%0Aline2/Items?ParentId=a%F0%90%90%80b+%F0%9D%90%80bc&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["line1\nline2","कि ٣٤","Hello World",-1,"INE",false],"ok":"/Users/line1%0Aline2/Items?ParentId=%E0%A4%95%E0%A4%BF+%D9%A3%D9%A4&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["line1\nline2",".leading","héllo wörld",-1,"INE",false],"ok":"/Users/line1%0Aline2/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=h%C3%A9llo+w%C3%B6rld&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["line1\nline2",".leading","\ud83d\udc4d\ud83c\udffd thumbs",-1,"INE",false],"ok":"/Users/line1%0Aline2/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=%F0%9F%91%8D%F0%9F%8F%BD+thumbs&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["line1\nline2",".leading","日本語",-1,"INE",false],"ok":"/Users/line1%0Aline2/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=%E6%97%A5%E6%9C%AC%E8%AA%9E&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["line1\nline2",".leading","",-1,"INE",false],"ok":"/Users/line1%0Aline2/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["line1\nline2",".leading","é",-1,"INE",false],"ok":"/Users/line1%0Aline2/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=e%CC%81&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["line1\nline2",".leading","İstanbul",-1,"INE",false],"ok":"/Users/line1%0Aline2/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=%C4%B0stanbul&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["line1\nline2",".leading","straße",-1,"INE",false],"ok":"/Users/line1%0Aline2/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=stra%C3%9Fe&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["line1\nline2",".leading","ılık ırmak",-1,"INE",false],"ok":"/Users/line1%0Aline2/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=%C4%B1l%C4%B1k+%C4%B1rmak&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["line1\nline2",".leading","\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family",-1,"INE",false],"ok":"/Users/line1%0Aline2/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=%F0%9F%91%A8%E2%80%8D%F0%9F%91%A9%E2%80%8D%F0%9F%91%A7+family&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["line1\nline2",".leading","a b",-1,"INE",false],"ok":"/Users/line1%0Aline2/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=a%C2%A0b&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["line1\nline2",".leading","ΣΊΣΥΦΟΣ",-1,"INE",false],"ok":"/Users/line1%0Aline2/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["line1\nline2",".leading","a\ud83d\ude00b",-1,"INE",false],"ok":"/Users/line1%0Aline2/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=a%F0%9F%98%80b&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["line1\nline2",".leading","﻿bom",-1,"INE",false],"ok":"/Users/line1%0Aline2/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=%EF%BB%BFbom&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["line1\nline2",".leading","a²b x½ y①",-1,"INE",false],"ok":"/Users/line1%0Aline2/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=a%C2%B2b+x%C2%BD+y%E2%91%A0&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["line1\nline2",".leading","aⅠb Ⅻ",-1,"INE",false],"ok":"/Users/line1%0Aline2/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=a%E2%85%A0b+%E2%85%AB&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["line1\nline2",".leading","a\ud801\udc00b \ud835\udc00bc",-1,"INE",false],"ok":"/Users/line1%0Aline2/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=a%F0%90%90%80b+%F0%9D%90%80bc&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["line1\nline2",".leading","कि ٣٤",-1,"INE",false],"ok":"/Users/line1%0Aline2/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=%E0%A4%95%E0%A4%BF+%D9%A3%D9%A4&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["line1\nline2",".leading","Hello World",-7,"INE",false],"ok":"/Users/line1%0Aline2/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["line1\nline2",".leading","Hello World",0,"INE",false],"ok":"/Users/line1%0Aline2/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=INE"}
+{"fn":"libraryPath","args":["line1\nline2",".leading","Hello World",-1,"héllo wörld",false],"ok":"/Users/line1%0Aline2/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=h%C3%A9llo+w%C3%B6rld"}
+{"fn":"libraryPath","args":["line1\nline2",".leading","Hello World",-1,"\ud83d\udc4d\ud83c\udffd thumbs",false],"ok":"/Users/line1%0Aline2/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=%F0%9F%91%8D%F0%9F%8F%BD+thumbs"}
+{"fn":"libraryPath","args":["line1\nline2",".leading","Hello World",-1,"日本語",false],"ok":"/Users/line1%0Aline2/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=%E6%97%A5%E6%9C%AC%E8%AA%9E"}
+{"fn":"libraryPath","args":["line1\nline2",".leading","Hello World",-1,"",false],"ok":"/Users/line1%0Aline2/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData"}
+{"fn":"libraryPath","args":["line1\nline2",".leading","Hello World",-1,"é",false],"ok":"/Users/line1%0Aline2/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=e%CC%81"}
+{"fn":"libraryPath","args":["line1\nline2",".leading","Hello World",-1,"İstanbul",false],"ok":"/Users/line1%0Aline2/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=%C4%B0stanbul"}
+{"fn":"libraryPath","args":["line1\nline2",".leading","Hello World",-1,"straße",false],"ok":"/Users/line1%0Aline2/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=stra%C3%9Fe"}
+{"fn":"libraryPath","args":["line1\nline2",".leading","Hello World",-1,"ılık ırmak",false],"ok":"/Users/line1%0Aline2/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=%C4%B1l%C4%B1k+%C4%B1rmak"}
+{"fn":"libraryPath","args":["line1\nline2",".leading","Hello World",-1,"\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family",false],"ok":"/Users/line1%0Aline2/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=%F0%9F%91%A8%E2%80%8D%F0%9F%91%A9%E2%80%8D%F0%9F%91%A7+family"}
+{"fn":"libraryPath","args":["line1\nline2",".leading","Hello World",-1,"a b",false],"ok":"/Users/line1%0Aline2/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=a%C2%A0b"}
+{"fn":"libraryPath","args":["line1\nline2",".leading","Hello World",-1,"ΣΊΣΥΦΟΣ",false],"ok":"/Users/line1%0Aline2/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=%CE%A3%CE%8A%CE%A3%CE%A5%CE%A6%CE%9F%CE%A3"}
+{"fn":"libraryPath","args":["line1\nline2",".leading","Hello World",-1,"a\ud83d\ude00b",false],"ok":"/Users/line1%0Aline2/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=a%F0%9F%98%80b"}
+{"fn":"libraryPath","args":["line1\nline2",".leading","Hello World",-1,"﻿bom",false],"ok":"/Users/line1%0Aline2/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=%EF%BB%BFbom"}
+{"fn":"libraryPath","args":["line1\nline2",".leading","Hello World",-1,"a²b x½ y①",false],"ok":"/Users/line1%0Aline2/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=a%C2%B2b+x%C2%BD+y%E2%91%A0"}
+{"fn":"libraryPath","args":["line1\nline2",".leading","Hello World",-1,"aⅠb Ⅻ",false],"ok":"/Users/line1%0Aline2/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=a%E2%85%A0b+%E2%85%AB"}
+{"fn":"libraryPath","args":["line1\nline2",".leading","Hello World",-1,"a\ud801\udc00b \ud835\udc00bc",false],"ok":"/Users/line1%0Aline2/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=a%F0%90%90%80b+%F0%9D%90%80bc"}
+{"fn":"libraryPath","args":["line1\nline2",".leading","Hello World",-1,"कि ٣٤",false],"ok":"/Users/line1%0Aline2/Items?ParentId=.leading&Recursive=true&IncludeItemTypes=Hello+World&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=%E0%A4%95%E0%A4%BF+%D9%A3%D9%A4"}
+{"fn":"skipMode","args":["自动"],"ok":"auto"}
+{"fn":"skipMode","args":["关闭"],"ok":"off"}
+{"fn":"isMarker","args":["introstart"],"ok":true}
+{"fn":"prefer","args":[100,200,300,-1,-1],"ok":[100,200,300]}
+{"fn":"prefer","args":[-1,-1,300,10,50],"ok":[10,50,300]}
+{"fn":"introLeft","args":[-1,1000],"ok":5}
+{"fn":"introCountdown","args":[3],"ok":"3 秒后跳过片头，点击取消"}
+{"fn":"stepSubtitleOffset","args":[4900,1],"ok":5000}
+{"fn":"skipToMs","args":[0,5000,-1,1000,60000,"ask"],"ok":5000}
+{"fn":"skipToMs","args":[-1,-1,50000,51000,60000,"off"],"ok":-1}
+{"fn":"skipText","args":[0,5000,-1,1000,60000],"ok":"跳过片头"}
+{"fn":"playLabel","args":[0],"ok":"播放"}
+{"fn":"playLabel","args":[3661000],"ok":"继续 1:01:01"}
+{"fn":"fileName","args":["/a/b/c.mkv?x=1"],"ok":"c.mkv"}
+{"fn":"mark","args":[500,1000],"ok":0.5}
+{"fn":"episodesPath","args":["u","s","",0,50],"ok":"/Shows/s/Episodes?UserId=u&Fields=Overview,RunTimeTicks,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag&StartIndex=0&Limit=50"}
+{"fn":"libraryPath","args":["u","p","Movie",0,"动作",true],"ok":"/Users/u/Items?ParentId=p&Recursive=true&IncludeItemTypes=Movie&SortBy=SortName&SortOrder=Ascending&StartIndex=0&Limit=100&Fields=Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData&Genres=%E5%8A%A8%E4%BD%9C&Filters=IsFavorite"}
+{"fn":"episodePageDone","args":[0,100,100,250],"ok":false}
+{"fn":"nextDue","args":[true,true,false,90000,100000,-1],"ok":true}
+{"fn":"showSkipButton","args":["ask",false,false,1000],"ok":true}

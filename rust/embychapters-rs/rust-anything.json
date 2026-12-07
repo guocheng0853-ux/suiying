@@ -1,0 +1,96 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\ed",
+  "unit": "portables/emby-chapters/com/guocheng/mediapocket/embychapters/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "embychapters-rs",
+  "exports": [
+    {
+      "name": "isMarker",
+      "file": "portables/emby-chapters/com/guocheng/mediapocket/embychapters/EmbyChaptersRules.java",
+      "line": 11,
+      "params": [
+        {
+          "name": "marker",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.embychapters.EmbyChaptersRules.isMarker(String marker)"
+    },
+    {
+      "name": "keepIndices",
+      "file": "portables/emby-chapters/com/guocheng/mediapocket/embychapters/EmbyChaptersRules.java",
+      "line": 22,
+      "params": [
+        {
+          "name": "markers",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "names",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "imageTags",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int[]",
+      "prototype": "com.guocheng.mediapocket.embychapters.EmbyChaptersRules.keepIndices(String[] markers, String[] names, String[] imageTags)"
+    },
+    {
+      "name": "displayName",
+      "file": "portables/emby-chapters/com/guocheng/mediapocket/embychapters/EmbyChaptersRules.java",
+      "line": 41,
+      "params": [
+        {
+          "name": "name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "outIndex",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embychapters.EmbyChaptersRules.displayName(String name, int outIndex)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

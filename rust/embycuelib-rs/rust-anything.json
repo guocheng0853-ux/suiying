@@ -1,0 +1,117 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\el",
+  "unit": "portables/emby-cue-lib/com/guocheng/mediapocket/embycuelib/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "embycuelib-rs",
+  "exports": [
+    {
+      "name": "hidden",
+      "file": "portables/emby-cue-lib/com/guocheng/mediapocket/embycuelib/EmbyCueLibRules.java",
+      "line": 12,
+      "params": [
+        {
+          "name": "ids",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "libraryId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.embycuelib.EmbyCueLibRules.hidden(String[] ids, String libraryId)"
+    },
+    {
+      "name": "toggleHidden",
+      "file": "portables/emby-cue-lib/com/guocheng/mediapocket/embycuelib/EmbyCueLibRules.java",
+      "line": 20,
+      "params": [
+        {
+          "name": "hidden",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "libraryId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String[]",
+      "prototype": "com.guocheng.mediapocket.embycuelib.EmbyCueLibRules.toggleHidden(String[] hidden, String libraryId)"
+    },
+    {
+      "name": "backupLines",
+      "file": "portables/emby-cue-lib/com/guocheng/mediapocket/embycuelib/EmbyCueLibRules.java",
+      "line": 35,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String[]",
+      "prototype": "com.guocheng.mediapocket.embycuelib.EmbyCueLibRules.backupLines(String text)"
+    },
+    {
+      "name": "retryable",
+      "file": "portables/emby-cue-lib/com/guocheng/mediapocket/embycuelib/EmbyCueLibRules.java",
+      "line": 50,
+      "params": [
+        {
+          "name": "rootClass",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "message",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.embycuelib.EmbyCueLibRules.retryable(String rootClass, String message)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

@@ -1,0 +1,61 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\ej",
+  "unit": "portables/emby-transcode/com/guocheng/mediapocket/embytranscode/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "embytranscode-rs",
+  "exports": [
+    {
+      "name": "transcodeQuery",
+      "file": "portables/emby-transcode/com/guocheng/mediapocket/embytranscode/EmbyTranscodeRules.java",
+      "line": 23,
+      "params": [
+        {
+          "name": "itemId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "mediaSourceId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "playSessionId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "deviceId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "nowMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embytranscode.EmbyTranscodeRules.transcodeQuery(String itemId, String mediaSourceId, String playSessionId, String deviceId, long nowMs)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

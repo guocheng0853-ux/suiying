@@ -1,0 +1,110 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\ey2",
+  "unit": "portables/emby-static-url/com/guocheng/mediapocket/embystaticurl/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "embystaticurl-rs",
+  "exports": [
+    {
+      "name": "pickDirectRaw",
+      "file": "portables/emby-static-url/com/guocheng/mediapocket/embystaticurl/EmbyStaticUrlRules.java",
+      "line": 13,
+      "params": [
+        {
+          "name": "directStreamUrl",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "path",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embystaticurl.EmbyStaticUrlRules.pickDirectRaw(String directStreamUrl, String path)"
+    },
+    {
+      "name": "staticUrl",
+      "file": "portables/emby-static-url/com/guocheng/mediapocket/embystaticurl/EmbyStaticUrlRules.java",
+      "line": 19,
+      "params": [
+        {
+          "name": "url",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.embystaticurl.EmbyStaticUrlRules.staticUrl(String url)"
+    },
+    {
+      "name": "ensureStatic",
+      "file": "portables/emby-static-url/com/guocheng/mediapocket/embystaticurl/EmbyStaticUrlRules.java",
+      "line": 25,
+      "params": [
+        {
+          "name": "url",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embystaticurl.EmbyStaticUrlRules.ensureStatic(String url)"
+    },
+    {
+      "name": "withPlaySession",
+      "file": "portables/emby-static-url/com/guocheng/mediapocket/embystaticurl/EmbyStaticUrlRules.java",
+      "line": 39,
+      "params": [
+        {
+          "name": "url",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "playSessionId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embystaticurl.EmbyStaticUrlRules.withPlaySession(String url, String playSessionId)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

@@ -1,0 +1,54 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\ec2",
+  "unit": "portables/emby-tags/com/guocheng/mediapocket/embytags/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "embytags-rs",
+  "exports": [
+    {
+      "name": "primaryTag",
+      "file": "portables/emby-tags/com/guocheng/mediapocket/embytags/EmbyTagsRules.java",
+      "line": 9,
+      "params": [
+        {
+          "name": "imageTagsPrimary",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embytags.EmbyTagsRules.primaryTag(String imageTagsPrimary)"
+    },
+    {
+      "name": "backdropTag",
+      "file": "portables/emby-tags/com/guocheng/mediapocket/embytags/EmbyTagsRules.java",
+      "line": 14,
+      "params": [
+        {
+          "name": "firstBackdropTag",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embytags.EmbyTagsRules.backdropTag(String firstBackdropTag)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

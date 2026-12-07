@@ -1,0 +1,187 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\es",
+  "unit": "portables/emby-stream/com/guocheng/mediapocket/embystream/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "embystream-rs",
+  "exports": [
+    {
+      "name": "authenticateUrl",
+      "file": "portables/emby-stream/com/guocheng/mediapocket/embystream/EmbyStreamRules.java",
+      "line": 73,
+      "params": [
+        {
+          "name": "base",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embystream.EmbyStreamRules.authenticateUrl(String base)"
+    },
+    {
+      "name": "thumbnailImageUrl",
+      "file": "portables/emby-stream/com/guocheng/mediapocket/embystream/EmbyStreamRules.java",
+      "line": 77,
+      "params": [
+        {
+          "name": "base",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "itemId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "token",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "positionTicks",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "mediaSourceId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "tag",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embystream.EmbyStreamRules.thumbnailImageUrl(String base, String itemId, String token, long positionTicks, String mediaSourceId, String tag)"
+    },
+    {
+      "name": "chapterImage",
+      "file": "portables/emby-stream/com/guocheng/mediapocket/embystream/EmbyStreamRules.java",
+      "line": 96,
+      "params": [
+        {
+          "name": "base",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "itemId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "index",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "token",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "tag",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embystream.EmbyStreamRules.chapterImage(String base, String itemId, int index, String token, String tag)"
+    },
+    {
+      "name": "directUrl",
+      "file": "portables/emby-stream/com/guocheng/mediapocket/embystream/EmbyStreamRules.java",
+      "line": 108,
+      "params": [
+        {
+          "name": "base",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "itemId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "mediaSourceId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "playSessionId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "token",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embystream.EmbyStreamRules.directUrl(String base, String itemId, String mediaSourceId, String playSessionId, String token)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

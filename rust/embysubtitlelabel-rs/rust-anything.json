@@ -1,0 +1,40 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\ea2",
+  "unit": "portables/emby-subtitle-label/com/guocheng/mediapocket/embysubtitlelabel/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "embysubtitlelabel-rs",
+  "exports": [
+    {
+      "name": "subtitleLabel",
+      "file": "portables/emby-subtitle-label/com/guocheng/mediapocket/embysubtitlelabel/EmbySubtitleLabelRules.java",
+      "line": 10,
+      "params": [
+        {
+          "name": "seed",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "external",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embysubtitlelabel.EmbySubtitleLabelRules.subtitleLabel(String seed, boolean external)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

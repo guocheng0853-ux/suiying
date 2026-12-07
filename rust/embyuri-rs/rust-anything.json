@@ -1,0 +1,222 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\eu",
+  "unit": "portables/emby-uri/com/guocheng/mediapocket/embyuri/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "embyuri-rs",
+  "exports": [
+    {
+      "name": "withClient",
+      "file": "portables/emby-uri/com/guocheng/mediapocket/embyuri/EmbyUriRules.java",
+      "line": 48,
+      "params": [
+        {
+          "name": "base",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "url",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "client",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embyuri.EmbyUriRules.withClient(String base, String url, String client)"
+    },
+    {
+      "name": "server",
+      "file": "portables/emby-uri/com/guocheng/mediapocket/embyuri/EmbyUriRules.java",
+      "line": 57,
+      "params": [
+        {
+          "name": "raw",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embyuri.EmbyUriRules.server(String raw)"
+    },
+    {
+      "name": "join",
+      "file": "portables/emby-uri/com/guocheng/mediapocket/embyuri/EmbyUriRules.java",
+      "line": 96,
+      "params": [
+        {
+          "name": "base",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "path",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embyuri.EmbyUriRules.join(String base, String path)"
+    },
+    {
+      "name": "sameServer",
+      "file": "portables/emby-uri/com/guocheng/mediapocket/embyuri/EmbyUriRules.java",
+      "line": 103,
+      "params": [
+        {
+          "name": "base",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "url",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.embyuri.EmbyUriRules.sameServer(String base, String url)"
+    },
+    {
+      "name": "keyed",
+      "file": "portables/emby-uri/com/guocheng/mediapocket/embyuri/EmbyUriRules.java",
+      "line": 114,
+      "params": [
+        {
+          "name": "base",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "url",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "token",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embyuri.EmbyUriRules.keyed(String base, String url, String token)"
+    },
+    {
+      "name": "imageUrl",
+      "file": "portables/emby-uri/com/guocheng/mediapocket/embyuri/EmbyUriRules.java",
+      "line": 119,
+      "params": [
+        {
+          "name": "base",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "itemId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "kind",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "token",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "maxWidth",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "maxHeight",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "tag",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embyuri.EmbyUriRules.imageUrl(String base, String itemId, String kind, String token, int maxWidth, int maxHeight, String tag)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

@@ -1,0 +1,96 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\ek",
+  "unit": "portables/emby-cue-track/com/guocheng/mediapocket/embycuetrack/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "embycuetrack-rs",
+  "exports": [
+    {
+      "name": "containsLang",
+      "file": "portables/emby-cue-track/com/guocheng/mediapocket/embycuetrack/EmbyCueTrackRules.java",
+      "line": 13,
+      "params": [
+        {
+          "name": "name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "lang",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.embycuetrack.EmbyCueTrackRules.containsLang(String name, String lang)"
+    },
+    {
+      "name": "matchTrack",
+      "file": "portables/emby-cue-track/com/guocheng/mediapocket/embycuetrack/EmbyCueTrackRules.java",
+      "line": 26,
+      "params": [
+        {
+          "name": "embyIndex",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "language",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "codec",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "ordinal",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "vlcIds",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "int[]"
+        },
+        {
+          "name": "vlcNames",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.embycuetrack.EmbyCueTrackRules.matchTrack(int embyIndex, String language, String codec, int ordinal, int[] vlcIds, String[] vlcNames)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

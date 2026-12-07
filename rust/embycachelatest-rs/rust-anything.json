@@ -1,0 +1,54 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\el2",
+  "unit": "portables/emby-cache-latest/com/guocheng/mediapocket/embycachelatest/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "embycachelatest-rs",
+  "exports": [
+    {
+      "name": "cachedLatestIndex",
+      "file": "portables/emby-cache-latest/com/guocheng/mediapocket/embycachelatest/EmbyCacheLatestRules.java",
+      "line": 17,
+      "params": [
+        {
+          "name": "converted",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "libId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "libIds",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "latestLens",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "int[]"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.embycachelatest.EmbyCacheLatestRules.cachedLatestIndex(boolean converted, String libId, String[] libIds, int[] latestLens)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

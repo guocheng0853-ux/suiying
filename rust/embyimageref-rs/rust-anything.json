@@ -1,0 +1,180 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\ez",
+  "unit": "portables/emby-image-ref/com/guocheng/mediapocket/embyimageref/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "embyimageref-rs",
+  "exports": [
+    {
+      "name": "fallbackImage",
+      "file": "portables/emby-image-ref/com/guocheng/mediapocket/embyimageref/EmbyImageRefRules.java",
+      "line": 18,
+      "params": [
+        {
+          "name": "id",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "wantKind",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "imageTagsPrimary",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "imageTagsSeriesPrimary",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "imageTagsLogo",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "imageTagsWant",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "seriesId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "seriesPrimaryImageTag",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "primaryImageItemId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "primaryImageTag",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "backdropTag",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "parentBackdropItemId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "parentBackdropImageTags0",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "parentBackdropImageTag",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "parentThumbItemId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "parentThumbImageTag",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "parentLogoItemId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "parentLogoImageTag",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String[]",
+      "prototype": "com.guocheng.mediapocket.embyimageref.EmbyImageRefRules.fallbackImage(String id, String wantKind, String imageTagsPrimary, String imageTagsSeriesPrimary, String imageTagsLogo, String imageTagsWant, String seriesId, String seriesPrimaryImageTag, String primaryImageItemId, String primaryImageTag, String backdropTag, String parentBackdropItemId, String parentBackdropImageTags0, String parentBackdropImageTag, String parentThumbItemId, String parentThumbImageTag, String parentLogoItemId, String parentLogoImageTag)"
+    },
+    {
+      "name": "addImage",
+      "file": "portables/emby-image-ref/com/guocheng/mediapocket/embyimageref/EmbyImageRefRules.java",
+      "line": 78,
+      "params": [
+        {
+          "name": "urls",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "url",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String[]",
+      "prototype": "com.guocheng.mediapocket.embyimageref.EmbyImageRefRules.addImage(String[] urls, String url)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

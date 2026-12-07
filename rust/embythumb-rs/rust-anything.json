@@ -1,0 +1,68 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\em",
+  "unit": "portables/emby-thumb/com/guocheng/mediapocket/embythumb/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "embythumb-rs",
+  "exports": [
+    {
+      "name": "thumbnailTicks",
+      "file": "portables/emby-thumb/com/guocheng/mediapocket/embythumb/EmbyThumbRules.java",
+      "line": 10,
+      "params": [
+        {
+          "name": "hasPosition",
+          "ts_type": "boolean[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean[]"
+        },
+        {
+          "name": "ticks",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "long[]"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "long[]",
+      "prototype": "com.guocheng.mediapocket.embythumb.EmbyThumbRules.thumbnailTicks(boolean[] hasPosition, long[] ticks)"
+    },
+    {
+      "name": "thumbnailTags",
+      "file": "portables/emby-thumb/com/guocheng/mediapocket/embythumb/EmbyThumbRules.java",
+      "line": 21,
+      "params": [
+        {
+          "name": "hasPosition",
+          "ts_type": "boolean[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean[]"
+        },
+        {
+          "name": "tags",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String[]",
+      "prototype": "com.guocheng.mediapocket.embythumb.EmbyThumbRules.thumbnailTags(boolean[] hasPosition, String[] tags)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

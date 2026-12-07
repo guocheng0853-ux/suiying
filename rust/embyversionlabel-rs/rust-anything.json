@@ -1,0 +1,82 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\ez2",
+  "unit": "portables/emby-version-label/com/guocheng/mediapocket/embyversionlabel/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "embyversionlabel-rs",
+  "exports": [
+    {
+      "name": "fileName",
+      "file": "portables/emby-version-label/com/guocheng/mediapocket/embyversionlabel/EmbyVersionLabelRules.java",
+      "line": 13,
+      "params": [
+        {
+          "name": "path",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embyversionlabel.EmbyVersionLabelRules.fileName(String path)"
+    },
+    {
+      "name": "versionLabel",
+      "file": "portables/emby-version-label/com/guocheng/mediapocket/embyversionlabel/EmbyVersionLabelRules.java",
+      "line": 21,
+      "params": [
+        {
+          "name": "name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "path",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "container",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "ordinal",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "dolbyTag",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embyversionlabel.EmbyVersionLabelRules.versionLabel(String name, String path, String container, int ordinal, String dolbyTag)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

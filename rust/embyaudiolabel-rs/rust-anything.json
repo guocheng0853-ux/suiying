@@ -1,0 +1,54 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\eb2",
+  "unit": "portables/emby-audio-label/com/guocheng/mediapocket/embyaudiolabel/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "embyaudiolabel-rs",
+  "exports": [
+    {
+      "name": "audioLabel",
+      "file": "portables/emby-audio-label/com/guocheng/mediapocket/embyaudiolabel/EmbyAudioLabelRules.java",
+      "line": 11,
+      "params": [
+        {
+          "name": "displayTitle",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "language",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "channels",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "codec",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embyaudiolabel.EmbyAudioLabelRules.audioLabel(String displayTitle, String language, int channels, String codec)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

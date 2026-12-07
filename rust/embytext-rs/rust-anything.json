@@ -1,0 +1,417 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../../portables/emby-text",
+  "unit": "com/guocheng/mediapocket/embytext/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "embytext-rs",
+  "exports": [
+    {
+      "name": "clean",
+      "file": "portables/emby-text/com/guocheng/mediapocket/embytext/EmbyTextRules.java",
+      "line": 19,
+      "params": [
+        {
+          "name": "v",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embytext.EmbyTextRules.clean(String v)"
+    },
+    {
+      "name": "clientRejected",
+      "file": "portables/emby-text/com/guocheng/mediapocket/embytext/EmbyTextRules.java",
+      "line": 23,
+      "params": [
+        {
+          "name": "code",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "body",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.embytext.EmbyTextRules.clientRejected(int code, String body)"
+    },
+    {
+      "name": "nextClient",
+      "file": "portables/emby-text/com/guocheng/mediapocket/embytext/EmbyTextRules.java",
+      "line": 30,
+      "params": [
+        {
+          "name": "current",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embytext.EmbyTextRules.nextClient(String current)"
+    },
+    {
+      "name": "clientNotice",
+      "file": "portables/emby-text/com/guocheng/mediapocket/embytext/EmbyTextRules.java",
+      "line": 36,
+      "params": [
+        {
+          "name": "raw",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embytext.EmbyTextRules.clientNotice(String raw)"
+    },
+    {
+      "name": "loginPassword",
+      "file": "portables/emby-text/com/guocheng/mediapocket/embytext/EmbyTextRules.java",
+      "line": 49,
+      "params": [
+        {
+          "name": "editing",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "typed",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "saved",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embytext.EmbyTextRules.loginPassword(boolean editing, String typed, String saved)"
+    },
+    {
+      "name": "passwordHint",
+      "file": "portables/emby-text/com/guocheng/mediapocket/embytext/EmbyTextRules.java",
+      "line": 55,
+      "params": [
+        {
+          "name": "editing",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embytext.EmbyTextRules.passwordHint(boolean editing)"
+    },
+    {
+      "name": "serverHint",
+      "file": "portables/emby-text/com/guocheng/mediapocket/embytext/EmbyTextRules.java",
+      "line": 59,
+      "params": [],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embytext.EmbyTextRules.serverHint()"
+    },
+    {
+      "name": "enc",
+      "file": "portables/emby-text/com/guocheng/mediapocket/embytext/EmbyTextRules.java",
+      "line": 63,
+      "params": [
+        {
+          "name": "s",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embytext.EmbyTextRules.enc(String s)"
+    },
+    {
+      "name": "withKey",
+      "file": "portables/emby-text/com/guocheng/mediapocket/embytext/EmbyTextRules.java",
+      "line": 71,
+      "params": [
+        {
+          "name": "url",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "token",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embytext.EmbyTextRules.withKey(String url, String token)"
+    },
+    {
+      "name": "roundUp100",
+      "file": "portables/emby-text/com/guocheng/mediapocket/embytext/EmbyTextRules.java",
+      "line": 77,
+      "params": [
+        {
+          "name": "px",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.embytext.EmbyTextRules.roundUp100(int px)"
+    },
+    {
+      "name": "msToTicks",
+      "file": "portables/emby-text/com/guocheng/mediapocket/embytext/EmbyTextRules.java",
+      "line": 83,
+      "params": [
+        {
+          "name": "ms",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "long",
+      "prototype": "com.guocheng.mediapocket.embytext.EmbyTextRules.msToTicks(long ms)"
+    },
+    {
+      "name": "ticksToMs",
+      "file": "portables/emby-text/com/guocheng/mediapocket/embytext/EmbyTextRules.java",
+      "line": 89,
+      "params": [
+        {
+          "name": "ticks",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "long",
+      "prototype": "com.guocheng.mediapocket.embytext.EmbyTextRules.ticksToMs(long ticks)"
+    },
+    {
+      "name": "played",
+      "file": "portables/emby-text/com/guocheng/mediapocket/embytext/EmbyTextRules.java",
+      "line": 94,
+      "params": [
+        {
+          "name": "positionTicks",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "runtimeTicks",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.embytext.EmbyTextRules.played(long positionTicks, long runtimeTicks)"
+    },
+    {
+      "name": "progressKey",
+      "file": "portables/emby-text/com/guocheng/mediapocket/embytext/EmbyTextRules.java",
+      "line": 100,
+      "params": [
+        {
+          "name": "session",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "paused",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "positionTicks",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embytext.EmbyTextRules.progressKey(String session, boolean paused, long positionTicks)"
+    },
+    {
+      "name": "sameProgress",
+      "file": "portables/emby-text/com/guocheng/mediapocket/embytext/EmbyTextRules.java",
+      "line": 104,
+      "params": [
+        {
+          "name": "previous",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "next",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.embytext.EmbyTextRules.sameProgress(String previous, String next)"
+    },
+    {
+      "name": "staticUrl",
+      "file": "portables/emby-text/com/guocheng/mediapocket/embytext/EmbyTextRules.java",
+      "line": 108,
+      "params": [
+        {
+          "name": "url",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.embytext.EmbyTextRules.staticUrl(String url)"
+    },
+    {
+      "name": "subtitleExt",
+      "file": "portables/emby-text/com/guocheng/mediapocket/embytext/EmbyTextRules.java",
+      "line": 112,
+      "params": [
+        {
+          "name": "codec",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embytext.EmbyTextRules.subtitleExt(String codec)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}
