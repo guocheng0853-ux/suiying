@@ -1,6 +1,6 @@
 # Handoff — 随影（MediaPocket）整体项目：Rust 迁移 · 交接给 WorkBuddy
 
-更新：2026-12-07 · 当前停在 **`0.1.280` / versionCode `281`**
+更新：2026-12-07 · 当前停在 **`0.1.288` / versionCode `289`**（打包安装见 §2）
 接手后先读本文，再读 `rust/DECISIONS.md`（ADR-001…010）、`rust/MAP.md`（每个单元的状态表）、`rust/GLOSSARY.md`。
 
 ---
@@ -10,7 +10,7 @@
 1. **源码已分批提交到本地分支，但还没有推到 GitHub；`.so` 还没有入库。**
    - 本地 `HEAD` = 在 `e37b4f4`（"Extract LinkProbe.firstUri…"，对应 0.1.261）之上多 3 个提交，覆盖 0.1.262–0.1.280：① `portables/` + `rust/` 的 crate 源码与证据；② `cinema-ui/src/` 的壳、`*RsNative` 和 Facade 改动；③ 版本号与 `rust/*.md`。
    - `origin/cursor/rust-anything-whole-app-26d5` 仍停在 `e37b4f4`，ahead 3 / behind 0。
-   - **仍未提交**：`cinema-ui/runtime-native/` 下 96 个新 `.so`（每个单元 × 3 个 ABI）。入库 / Git LFS / 不入库，待用户决定；仓库此前已经跟踪了 330 个 `.so`。
+   - **仍未提交**：`cinema-ui/runtime-native/` 下 96 个 `.so`（每个单元 × 3 个 ABI），加上 0.1.281 这一轮的全部改动（见 §2）。入库 / Git LFS / 不入库，待用户决定；仓库此前已经跟踪了 330 个 `.so`。
    - 构建**从来没有搬到 GitHub**：打包、编译、安装全部在本机跑，没有 CI。
    - `gh` 没登录（`gh auth login` 或设置 `GH_TOKEN`）。仓库：`https://github.com/guocheng0853-ux/suiying.git`，PR #61。
    - 推送前先定 `.so` 怎么处理；不要在没确认的情况下 `git add -A`。
@@ -30,17 +30,121 @@
 
 | 项 | 值 |
 |---|---|
-| versionName / versionCode | `0.1.280` / `281` |
+| versionName / versionCode | `0.1.288` / `289` |
 | 包名 | `com.guocheng.mediapocket.next` |
-| 最新 APK | `C:\mp\deliverables\MediaPocket-0.1.280-dlna-mime-jni-arm64.apk`（另保留 0.1.278、0.1.279 作回退） |
-| 已安装设备 | `11a279bc`、`cf1de64e`（都是 0.1.280） |
-| Rust crate 数 | 106（`rust/*-rs`） |
-| portables 数 | 155（`portables/*`） |
-| JNI 桥 `*RsNative.java` | 161 |
-| 每个 ABI 的 `.so` | 162（arm64-v8a、armeabi-v7a、x86_64 各一套） |
+| 最新 APK | `C:\mp\deliverables\MediaPocket-0.1.288-magnet-pick-jni-arm64.apk`（另保留 0.1.278–0.1.287 作回退） |
+| 已安装设备 | `cf1de64e`（OPD2401 平板）和 `11a279bc`（PJZ110 手机）都是 0.1.288 |
+| Rust crate 数 | 123（`rust/*-rs`） |
+| portables 数 | 172（`portables/*`） |
+| JNI 桥 `*RsNative.java` | 178 |
+| 每个 ABI 的 `.so` | 179（arm64-v8a、armeabi-v7a、x86_64 各一套） |
 | 分支 | `cursor/rust-anything-whole-app-26d5`（工作树：`C:\Users\李俊飞\Documents\ChatGPT\suiying\.worktrees\rust-anything-whole-app-26d5`） |
 
-### 0.1.280 这一轮（刚完成，已装机）
+### 0.1.288 这一轮
+
+| 改动 | 迁到 | diff |
+|---|---|---|
+| `MagnetFiles.packLikely` 的磁力名判断（`PACK` 正则：`S01` / `S01-S03` / `complete` / `season N` / `全集` / `合集` / `N-M集`；Java 的 `\b`、`\s`、`\d`、`.`、`(?i)` 都改写成显式字符类，`\b` 按 JDK 17 的 `_` 或 `isLetterOrDigit`） | `magnetpack-rs` | 568/568 |
+| `MagnetFiles.choose` 的匹配部分（集号、季号比较，多个命中取最大的；只有一个视频文件返回 -1） | `magnetpick-rs` | 455/455 |
+
+- 留在 Java 的：`packLikely` 里"详情里两集指向同一哈希"那一半（要 JSON 和 `MagnetLinks.parse`）；`choose` 里的路径切分、`VIDEO` 后缀判断、`FusionPlaybackRules.episode` 解析（后者本身已经是 JNI）。
+- `pick` 的 Java 壳只判断 null；数组长度不一致时 Rust 返回和 Java 一样的 `ArrayIndexOutOfBoundsException` 消息（record 会自己生成这类变异用例，28 条）。
+- 两个 diff 过程中的坑：① `(?i)` 只写首字母的 `[Ss]` 不够，`SEASON` / `COMPLETE` 全大写没覆盖，改成逐字母的两case类后 568/568；② record 会从 `.rust-anything/record-part.jsonl` 断点续跑，改了输入后要先删这个文件再 record，否则旧用例会混进来。
+- APK 已签名（`versionCode` 289），三个 ABI 的 `libmagnetpack_rs.so` 和 `libmagnetpick_rs.so` 都在包里；`cf1de64e` 和 `11a279bc` 都已装 0.1.288。
+- 设备端检查：`app_process` 跑 `C:\mp\rscheck\src288\RsCheck288.java`（不在仓库里），18 项在两台设备上全部通过。
+- 没做：`gate`（同上，本机工具链问题）。
+
+### 0.1.287 这一轮
+
+| 改动 | 迁到 | diff |
+|---|---|---|
+| `HomeNavBar.blend`（ARGB 逐通道插值；`t` 夹到 [0,1]，NaN 穿透；`Math.round(float)` 用 NaN/inf/clamp 版本） | `homenavblend-rs` | 211/211 |
+| `SubtitleStyle.index` 接到 `SubtitlePrefsRules.index`（壳里 `v==null` 仍先返回 `def`，避免 null 误匹配空串） | 无新 crate，接线 | — |
+
+- 版本号 `0.1.287` / versionCode `288`；`build_win.py` 和 `build_ui.py` 同步改。
+- APK 已签名，三个 ABI 的 `libhomenavblend_rs.so` 都在包里；`cf1de64e` 和 `11a279bc` 都已装 0.1.287。
+- 设备端检查：`app_process` 跑 `C:\mp\rscheck\src287\RsCheck287.java`（不在仓库里），9 项在两台设备上全部通过（含 NaN、t 越界夹取）。
+- 第一次跑时报 `dlopen failed: library "libhomenavblend_rs.so" not found`：`adb push` 的目标名被截成了 `libhomenavblend_`，补推完整文件名后通过。是推送命令的问题，不是 `.so` 本身。
+- 没做：`gate`（同上，本机工具链问题）。
+
+### 0.1.286 这一轮
+
+| 改动 | 迁到 | diff |
+|---|---|---|
+| `DlnaClient.didl`（DIDL-Lite 拼接和转义；MIME 仍由壳里的 `CastRules.mime` 算，顺序 title → mime → url 不变） | `dlnadidl-rs` | 256/256 |
+| `TorrentProviders.episode`（剧集编号正则，`S01E02` / `1x02`；lookaround 用 `fancy-regex`，`(?i)` 只按 ASCII 处理） | `torrentepisode-rs` | 249/249 |
+| `AggregateHome.allFresh`（分类是否全部拉到最新） | `aggregatefresh-rs` | 21/21 |
+
+- APK 已签名（`versionCode` 287），`cf1de64e` 和 `11a279bc` 都已装 0.1.286。
+- 设备端检查：`app_process` 跑 `C:\mp\rscheck\RsCheck286.java`（不在仓库里），17 项在两台设备上全部通过。
+- null 在壳里抛 NPE（`didl` 的 title/url/mime、`episode` 的 title、`allFresh` 的数组），与原 Java 一致。
+- 没做：`gate`（同上，本机工具链问题）。
+
+### 0.1.285 这一轮
+
+| 改动 | 迁到 | diff |
+|---|---|---|
+| `PlayerOverlay.noiseText`（播放器状态文字要隐藏的判断，十个关键词的 `contains`） | `playernoise-rs` | 231/231 |
+| `PreviewFetch.key`（BIF 缓存和锁的 id；null 在壳里转成 "") | `previewfetchkey-rs` | 260/260 |
+| `PlaybackOrientation.forVideo`（竖屏 / 横屏判断，`h > w*1.05f` 按 float 算） | `playbackorientation-rs` | 144/144 |
+| `SubtitleHttp.credential` 改为委托已迁移的 `RequestHeadersRules.credential`（只改接线，没建新 crate） | — | — |
+
+- APK 已签名（`versionCode` 286），`cf1de64e` 和 `11a279bc` 都已装 0.1.285。
+- 设备端检查：`app_process` 跑 `C:\mp\rscheck\RsCheck285.java`（不在仓库里），三个壳共 16 项在两台设备上全部通过，包括 `noiseText(null)` 仍抛 NPE。
+- 没做：`gate`（同上，本机工具链问题）。
+### 0.1.284 这一轮
+
+| 改动 | 迁到 | diff |
+|---|---|---|
+| `TvSupport.clock`（毫秒 → `m:ss` / `h:mm:ss`） | `tvclock-rs` | 23/23 |
+| `TvSpiderDispatch.emptySearch`（站点搜索结果是否为空；`trim`、`\s`、`"list":[]` 正则都按 Java 语义手写） | `spideremptysearch-rs` | 252/252 |
+| `EmbyHealthCheck.httpReason`、`stateName`（体检文案） | `embyhealthtext-rs` | 47/47 |
+
+- APK 已签名（`versionCode` 285），`cf1de64e` 和 `11a279bc` 都已装 0.1.284。
+- 设备端检查：`app_process` 跑 `C:\mp\rscheck\RsCheck284.java`（不在仓库里），三个壳的 21 项在两台设备上全部通过。
+- `emptySearch` 的 null 在壳里转成 `""`，结果仍是 true，与原来一致。
+- 没做：`gate`（同 0.1.282 的原因，本机工具链问题）。
+
+### 0.1.283 这一轮
+
+| 改动 | 迁到 | diff |
+|---|---|---|
+| `WhisperClient.unreachableFromCloud` 的主机分类（`URI.getHost()` 和解析异常仍留 Java） | `whispercloud-rs` | 249/249 |
+| `TvPosterImages.reason`（异常类型压成 timeout/dns/ssl/other） | `posterreason-rs` | 297/297 |
+| `CacheFiles.isBlob` | `cacheblob-rs` | 221/221 |
+
+- APK 已签名。`cf1de64e` 和 `11a279bc` 都已装 0.1.283（versionCode 284）。
+- `EmbyClient.host` 仍留 Java：取出 host 之后只剩「空则退回原串」，不值得单独一个 JNI。
+- null host 在壳里直接返回 true，不进 Rust。
+
+### 0.1.282（APK 已打出，两台都已装机）
+
+| 改动 | 迁到 | diff |
+|---|---|---|
+| `TvPosterImages.hash`、`CacheFiles.hash`（完整 SHA-256 十六进制，逻辑相同，共用一个 crate） | `sha256hex-rs` | 219/219 |
+| `TorrentBoost.magnet`（给磁力链接补公共 tracker；`enabled` 压平成 `boolean` 参数传入） | `torrentboostmagnet-rs` | 251/251 |
+
+- 启动应用时日志里有 `libsha256hex_rs.so` 的加载记录，说明海报缓存这条路径在真机上走到了新的 Rust 实现，没有链接错误。`TorrentBoost.magnet` 只在磁力下载时调用，没有在真机上触发。
+- `TorrentBoost.augment` 已从 Facade 删除，逻辑只在 Rust 里。
+- **装机后的测试（2026-12-07，两台都是 0.1.282）**：
+  - 设备端直接调用：用 `app_process` 加载包里的 arm64 `.so` 和 Rules 壳，对 5 个新单元各跑了几组输入（含 null、中文、emoji、空串、去重），两台各 23 项全部通过。检查程序源码在 `C:\mp\rscheck\RsCheck.java`（不在仓库里），运行方式是 `CLASSPATH=<check.jar>:<base.apk> app_process -Djava.library.path=<放 .so 的目录> /system/bin RsCheck`，运行前要用 `MSYS_NO_PATHCONV=1` 防止 Git Bash 改写设备路径。
+  - 启动检查：`11a279bc` 上应用在前台、无崩溃无链接错误，启动时加载了 `libsha256hex_rs.so`。`cf1de64e` 上应用进程正常、无错误，但当时前台被另一个应用占着，没能把随影拉到前台。
+  - `gate`（fmt / clippy / cargo test）在这 5 个 crate 上**没有跑成**：`rust-anything gate` 用自己的构建目录，默认落在含中文用户名的路径下，链接器打不开输出文件；把目录指到 D 盘后又缺少 mingw 运行库。这是本机工具链问题，和代码无关，与之前“近几轮没有跑 gate”的原因一致。
+
+### 0.1.281（装到 `cf1de64e`）
+
+| 改动 | 迁到 | diff |
+|---|---|---|
+| `EmbyPlayerUi.safe` | `embysafe-rs` | 239/239 |
+| `WhisperClient.trim / jobUrl / srtUrl / statusLabel` | `whisperclient-rs` | 896/896 |
+| `HeaderRoute.digest`（SHA-256 前 10 字节） | `headerroutedigest-rs` | 219/219 |
+
+- 已做：portable、bridge、`port.rs`、record、主机构建、diff、三个 ABI、壳和 `*RsNative` 拷入、Facade 改成调用壳、版本号升到 `0.1.281` / `282`、同步到 `C:\mp\cinema-ui`、打包（签名校验通过，三个 `.so` × 三个 ABI 和 `*RsNative` 都在包里）、`cf1de64e` 装机并核对 versionName。
+- 没做：`11a279bc` 装机（打包时这台没连电脑）。三个新单元的调用路径（播放器内预览、Whisper 字幕、带请求头的本地代理）启动时不会走到，所以真机上只确认了应用能启动、没有链接错误，没有逐个点过这些功能。
+- null 的处理都留在 Java 壳里：`safe(null)` → `"x"`；`trim(null)` → `""`；`srtUrl(base, null)` 的 id 按 Java 字符串拼接得到 `"null"`；`statusLabel(null)` → `""`。
+- 这轮的改动都还没有提交。
+
+### 0.1.280（已装机）
 
 | 改动 | 迁到 | diff |
 |---|---|---|
@@ -161,17 +265,17 @@ C 盘空间：今天清理后约 14–15GB 空闲。已清理：`C:\ra\*\rust\*\
 
 ## 8. 下一步候选（从易到难）
 
-已确认是纯逻辑、尚未迁移的小函数：
+已确认是纯逻辑、尚未迁移的小函数（0.1.281 迁了 safe / Whisper URL / digest；0.1.282 迁了 SHA-256 / magnet；0.1.283 迁了 unreachable 主机分类 / 海报失败原因 / isBlob；0.1.284 迁了 clock / emptySearch / httpReason + stateName；0.1.285–0.1.286 迁了 noiseText / key / forVideo / didl / episode / allFresh；0.1.287 迁了 HomeNavBar.blend）。
 
-1. `EmbyPlayerUi.safe(String)`：`replaceAll("[^A-Za-z0-9._-]","_")`，null → `"x"`（注意 Java 正则按码点匹配，一个 emoji 变一个 `_`，Rust 按 `chars()` 正好一致）。
-2. `WhisperClient.trim / jobUrl / srtUrl / statusLabel`（去尾部 `/`、拼 URL、状态码 → 中文）。
-3. `WhisperClient.unreachableFromCloud`：内网 / 本机 / 链路本地判定（`java.net.URI.getHost` 的行为要对齐，是难点）。
-4. `HeaderRoute.digest`、`TvPosterImages.hash`、`CacheFiles.hash`：SHA-256 十六进制（Rust 用 `sha2`，注意前者只取前 10 字节）。
-5. `EmbyClient.host(String)`：`URI.getHost` 回退（和 3 有相同难点，可以一起做）。
-6. `TorrentBoost.magnet`。
-7. `EmbyCue` 本地片头表读写：`readIntro` / `writeIntro` / `clearIntro`（需要自己处理 JSON，且 `JSONObject.toString` 的键序是 HashMap 序，比较时要特别小心）。
-8. Backup 的 wrap / AES 部分（`BackupRules.wrap/seal/unseal/cipher`），目前只迁移了 gate / summary / strip / merge。
-9. `cinema-ui/runtime-src/**`（TVBox 运行时）里的纯逻辑。**范围大，开工前先 `analyze` 并和用户确认。**
+0.1.284 那轮扫 Facade 时还看到、可以排下一轮的（都是字符串或整数进出、不碰 Android）：
+- `PlayerOverlay.noiseText`（一组 `contains`）、`PreviewFetch.key`（字符串拼接、null 变空串）、`SubtitleHttp.credential`（注意 `equalsIgnoreCase` 是逐字符大小写折叠，`K` 开尔文符号也算 `k`）、`AggregateHome.allFresh`（布尔数组全真）、`DlnaClient.didl`（依赖 `CastRules.mime`，先确认它是否已在 Rust 里）。
+- （`HomeNavBar.blend` 已在 0.1.287 迁完；`PlaybackOrientation.forVideo` 已在 0.1.285 迁完；`MagnetFiles.packLikely` 名字部分和 `choose` 匹配部分已在 0.1.288 迁完，剩下的是 Java 留着的 JSON / 路径部分。）
+- `EmbyCue.writeIntro` / `clearIntro` / `readIntro` 仍然需要 JSON，比较难证明，放后面。
+
+1. `EmbyClient.host(String)`：`URI.getHost` 仍留 Java，取出之后几乎没有逻辑。
+2. `EmbyCue` 本地片头表读写：`readIntro` / `writeIntro` / `clearIntro`（需要自己处理 JSON，且 `JSONObject.toString` 的键序是 HashMap 序，比较时要特别小心）。
+6. Backup 的 wrap / AES 部分（`BackupRules.wrap/seal/unseal/cipher`），目前只迁移了 gate / summary / strip / merge。
+7. `cinema-ui/runtime-src/**`（TVBox 运行时）里的纯逻辑。**范围大，开工前先 `analyze` 并和用户确认。**
 
 可选的收尾工作：给已落地的 crate 补 `gate`；用 `rust-anything report` 给 PR 出报告和 `card.svg`。
 

@@ -188,6 +188,28 @@ See `DECISIONS.md` (ADR-001 … ADR-007).
 | DlnaCastDialog.stateText (via `portables/dlna-state-text`) | diff 221/221 + JNI in APK (0.1.280) | `DlnastatetextRsNative` + `libdlnastatetext_rs.so` |
 | DlnaClient.escape (via `portables/dlna-xml-escape`) | diff 216/216 + JNI in APK (0.1.280) | `DlnaxmlescapeRsNative` + `libdlnaxmlescape_rs.so` |
 | PlaybackBackend.mime (via `portables/playback-mime`) | diff 223/223 + JNI in APK (0.1.280) | `PlaybackmimeRsNative` + `libplaybackmime_rs.so` |
+| WhisperClient.unreachableFromCloud host class (via `portables/whisper-cloud`) | diff 249/249 + JNI in APK (0.1.283) | `WhispercloudRsNative` + `libwhispercloud_rs.so`; `URI.getHost` stays Java |
+| TvPosterImages.reason (via `portables/poster-reason`) | diff 297/297 + JNI in APK (0.1.283) | `PosterreasonRsNative` + `libposterreason_rs.so` |
+| CacheFiles.isBlob (via `portables/cache-blob`) | diff 221/221 + JNI in APK (0.1.283) | `CacheblobRsNative` + `libcacheblob_rs.so` |
+| TvSupport.clock (via `portables/tv-clock`) | diff 23/23 + JNI in APK (0.1.284) | `TvclockRsNative` + `libtvclock_rs.so`; int ms carried as i64 in the port |
+| TvSpiderDispatch.emptySearch (via `portables/spider-empty-search`) | diff 252/252 + JNI in APK (0.1.284) | `SpideremptysearchRsNative` + `libspideremptysearch_rs.so`; Java `\s`/`trim` semantics hand-coded, `"list"` regex as substring search |
+| EmbyHealthCheck.httpReason / stateName (via `portables/emby-health-text`) | diff 47/47 + JNI in APK (0.1.284) | `EmbyhealthtextRsNative` + `libembyhealthtext_rs.so`; state numbers 0–4 as in EmbyHealthCheck |
+| PlayerOverlay.noiseText (via `portables/player-noise`) | diff 231/231 + JNI in APK (0.1.285) | `PlayernoiseRsNative` + `libplayernoise_rs.so`; null blob still throws NPE in the shell |
+| PreviewFetch.key (via `portables/preview-fetch-key`) | diff 260/260 + JNI in APK (0.1.285) | `PreviewfetchkeyRsNative` + `libpreviewfetchkey_rs.so`; null parts become "" in the shell |
+| PlaybackOrientation.forVideo (via `portables/playback-orientation`) | diff 144/144 + JNI in APK (0.1.285) | `PlaybackorientationRsNative` + `libplaybackorientation_rs.so`; float `h > w*1.05f` done in f32 |
+| SubtitleHttp.credential → RequestHeadersRules.credential | wiring only, no new crate (0.1.285) | same Cookie/Authorization check as `requestheaders-rs`; null still throws NPE here (callers guard) |
+| DlnaClient.didl (via `portables/dlna-didl`) | diff 256/256 + JNI in APK (0.1.286) | `DlnadidlRsNative` + `libdlnadidl_rs.so`; MIME comes from `CastRules.mime` in the shell, escape order title→mime→url |
+| TorrentProviders.episode (via `portables/torrent-episode`) | diff 249/249 + JNI in APK (0.1.286) | `TorrentepisodeRsNative` + `libtorrentepisode_rs.so`; `fancy-regex` for lookaround, ASCII-only `(?i)` written as `[Ss]`/`[Ee]`/`[Xx]` |
+| AggregateHome.allFresh (via `portables/aggregate-fresh`) | diff 21/21 + JNI in APK (0.1.286) | `AggregatefreshRsNative` + `libaggregatefresh_rs.so`; boolean[] crosses JNI as-is |
+| HomeNavBar.blend (via `portables/home-nav-blend`) | diff 211/211 + JNI in APK (0.1.287) | `HomenavblendRsNative` + `libhomenavblend_rs.so`; per-channel ARGB lerp, `t` clamped, Java `Math.round(float)` ported (NaN→0, inf/clamp) |
+| SubtitleStyle.index (wired to `SubtitlePrefsRules.index`) | wiring only, no new crate (0.1.287) | Java keeps `v==null → def` guard so null never matches an empty entry |
+| MagnetFiles.packLikely name check (via `portables/magnet-pack`) | diff 568/568 + JNI in APK (0.1.288) | `MagnetpackRsNative` + `libmagnetpack_rs.so`; Java `\b`/`\s`/`\d`/`.`/`(?i)` written as explicit classes (`\b` = `_` or `\p{L}\p{Nd}`, JDK 17 semantics); the `hash appears twice in detail` half stays Java |
+| MagnetFiles.choose matching (via `portables/magnet-pick`) | diff 455/455 + JNI in APK (0.1.288) | `MagnetpickRsNative` + `libmagnetpick_rs.so`; split path, VIDEO regex and episode parse (`FusionPlaybackRules.episode`) stay in Java; Rust does the number/season match and the largest-size pick, with Java `ArrayIndexOutOfBoundsException` messages for short arrays |
+| EmbyPlayerUi.safe (via `portables/emby-safe`) | diff 239/239 + JNI in APK (0.1.281) | `EmbysafeRsNative` + `libembysafe_rs.so`; null → `"x"` in the shell |
+| WhisperClient.trim / jobUrl / srtUrl / statusLabel (via `portables/whisper-client`) | diff 896/896 + JNI in APK (0.1.281) | `WhisperclientRsNative` + `libwhisperclient_rs.so`; null handling in the shell |
+| HeaderRoute.digest (via `portables/header-route-digest`) | diff 219/219 + JNI in APK (0.1.281) | `HeaderroutedigestRsNative` + `libheaderroutedigest_rs.so`; SHA-256 via `sha2` |
+| TvPosterImages.hash / CacheFiles.hash (via `portables/sha256-hex`) | diff 219/219 + JNI in APK (0.1.282) | `Sha256hexRsNative` + `libsha256hex_rs.so`; both callers share one crate |
+| TorrentBoost.magnet (via `portables/torrent-boost-magnet`) | diff 251/251 + JNI in APK (0.1.282) | `TorrentboostmagnetRsNative` + `libtorrentboostmagnet_rs.so`; `enabled` flattened to a `boolean` argument |
 | `cinema-ui/src/com/guocheng/mediapocket/` hosts | keep | UI / Android / network |
 | `cinema-ui/runtime-src/**` | open | TVBox runtime; after Rules |
 | stubs / tools / scripts | keep | Not product runtime |
@@ -196,7 +218,7 @@ See `DECISIONS.md` (ADR-001 … ADR-007).
 - Whether QuickJS spider host ever moves, or only config/verify stays Rust
 
 ## Next
-1. Signed 0.1.280 (DLNA stateText/escape + playback mime). Source for 0.1.262-0.1.280 is committed locally in three batches; not pushed yet, and the new `runtime-native` `.so` files are still untracked. See `HANDOFF.md`.
+1. 0.1.288 (MagnetFiles.packLikely name check + MagnetFiles.choose matching) is packed, installed on both devices, and on-device checked (18/18). Earlier: 0.1.287 (HomeNavBar.blend + SubtitleStyle.index wiring). Earlier: 0.1.286 (DlnaClient.didl + TorrentProviders.episode + AggregateHome.allFresh). Earlier: 0.1.285 (PlayerOverlay.noiseText + PreviewFetch.key + PlaybackOrientation.forVideo; SubtitleHttp.credential delegates to RequestHeaders). Earlier: 0.1.284 (TvSupport.clock + TvSpiderDispatch.emptySearch + EmbyHealthCheck httpReason/stateName), 0.1.283 (whisper host class + poster reason + cache isBlob). Source through 0.1.280 is committed locally and not pushed; later rounds and the new `.so` files are still uncommitted. See `HANDOFF.md`.
 2. Android NDK linker under SDK `ndk/27.2.12479018/...` (R: drive gone).
 3. Next leftovers: EmbyCue versions/intro JSON, backup wrap/AES, runtime-src helpers…
 3. Optional null `long[]` JNI: invoke with `Object.class` then convert (TypeRef<long[]> mismatches on null)
