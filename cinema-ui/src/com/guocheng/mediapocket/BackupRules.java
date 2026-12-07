@@ -9,11 +9,6 @@ import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.stream.Collectors;
-import javax.crypto.Cipher;
-import javax.crypto.SecretKeyFactory;
-import javax.crypto.spec.GCMParameterSpec;
-import javax.crypto.spec.PBEKeySpec;
-import javax.crypto.spec.SecretKeySpec;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -195,8 +190,8 @@ final class BackupRules {
     r.nextBytes(salt);
     r.nextBytes(iv);
     byte[] ct =
-        cipher(Cipher.ENCRYPT_MODE, password, salt, iv, KDF_ITER)
-            .doFinal(json.getBytes(StandardCharsets.UTF_8));
+        com.guocheng.mediapocket.backupseal.BackupSealRules.encrypt(
+            password, salt, iv, KDF_ITER, json.getBytes(StandardCharsets.UTF_8));
     return new JSONObject()
         .put("app", APP)
         .put("format", FORMAT)
@@ -220,23 +215,13 @@ final class BackupRules {
       String iterFault = com.guocheng.mediapocket.backupencode.BackupEncodeRules.sealIterFault(iter);
       if (!iterFault.isEmpty()) throw new IllegalArgumentException(iterFault);
       return new String(
-          cipher(Cipher.DECRYPT_MODE, password, salt, iv, iter).doFinal(ct),
+          com.guocheng.mediapocket.backupseal.BackupSealRules.decrypt(password, salt, iv, iter, ct),
           StandardCharsets.UTF_8);
     } catch (IllegalArgumentException e) {
       throw e;
     } catch (Exception e) {
       throw new IllegalArgumentException("密码不对，或备份已损坏");
     }
-  }
-
-  static Cipher cipher(int mode, String password, byte[] salt, byte[] iv, int iter)
-      throws Exception {
-    SecretKeyFactory f = SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256");
-    byte[] key =
-        f.generateSecret(new PBEKeySpec(password.toCharArray(), salt, iter, 256)).getEncoded();
-    Cipher c = Cipher.getInstance("AES/GCM/NoPadding");
-    c.init(mode, new SecretKeySpec(key, "AES"), new GCMParameterSpec(128, iv));
-    return c;
   }
 
   static String b64(byte[] b) {
