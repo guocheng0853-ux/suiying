@@ -1,19 +1,18 @@
 # Handoff — 随影（MediaPocket）整体项目：Rust 迁移 · 交接给 WorkBuddy
 
-更新：2026-12-08 · 当前停在 **`0.1.290` / versionCode `291`**（打包安装见 §2）
-接手后先读本文，再读 `rust/DECISIONS.md`（ADR-001…010）、`rust/MAP.md`（每个单元的状态表）、`rust/GLOSSARY.md`。
+更新：2026-12-08 · 当前停在 **`0.1.290` / versionCode `291`**（两台设备已装；打包安装见 §2）
+接手后先读本文，再读 `rust/DECISIONS.md`（ADR-001…010）、`rust/MAP.md`（每个单元的状态表）、`rust/GLOSSARY.md`。技能：`C:\Users\李俊飞\.codex\skills\rust-anything\SKILL.md`；MCP 命名空间 `user-rust-anything`（本机实践里 MCP 的 Android build 不稳，交叉编译一律直接 `cargo`）。
 
 ---
 
 ## 0. 先看这三件事
 
-1. **源码已分批提交到本地分支，但还没有推到 GitHub；`.so` 还没有入库。**
-   - 本地 `HEAD` = 在 `e37b4f4`（"Extract LinkProbe.firstUri…"，对应 0.1.261）之上多 3 个提交，覆盖 0.1.262–0.1.280：① `portables/` + `rust/` 的 crate 源码与证据；② `cinema-ui/src/` 的壳、`*RsNative` 和 Facade 改动；③ 版本号与 `rust/*.md`。
-   - `origin/cursor/rust-anything-whole-app-26d5` 仍停在 `e37b4f4`，ahead 3 / behind 0。
-   - **仍未提交**：`cinema-ui/runtime-native/` 下 96 个 `.so`（每个单元 × 3 个 ABI），加上 0.1.281 这一轮的全部改动（见 §2）。入库 / Git LFS / 不入库，待用户决定；仓库此前已经跟踪了 330 个 `.so`。
-   - 构建**从来没有搬到 GitHub**：打包、编译、安装全部在本机跑，没有 CI。
-   - `gh` 没登录（`gh auth login` 或设置 `GH_TOKEN`）。仓库：`https://github.com/guocheng0853-ux/suiying.git`，PR #61。
-   - 推送前先定 `.so` 怎么处理；不要在没确认的情况下 `git add -A`。
+1. **分支已推到 GitHub，`.so` 走 Git LFS，工作树干净。**
+   - 分支 `cursor/rust-anything-whole-app-26d5`，本地 `HEAD` = `origin` = `27a06d9`（0.1.290 ABI 补齐）。
+   - PR #61：`https://github.com/guocheng0853-ux/suiying/pull/61`（标题还停在 "0.1.192…"，内容已覆盖到 0.1.290；`gh` 已登录为 `guocheng0853-ux`）。
+   - `.gitattributes` 跟踪 `cinema-ui/runtime-native/**/*.so` → LFS；当前约 **547** 个 LFS 指针。三个 ABI 各 **182** 个 `lib*_rs.so`。
+   - 构建**没有搬到 GitHub**：打包、交叉编译、装机都在本机跑，没有 CI。
+   - **不要** `git add -A`：会碰到 `signing.jks`、`fusion-default.json`（已在 `.gitignore`）。提交按组：crates/portables → cinema-ui 壳/版本 → docs → `.so`（LFS）。
 2. **这个项目不是“整个 App 重写成 Rust”**：是把可移植的纯逻辑一块块搬进 Rust，用 JNI 装进现有 APK。UI、VLC、jlibtorrent、`base.apk` 都不动（ADR-001/002/007）。
 3. **最近几轮没有跑完整 `gate`**，只做了 `record → host build → diff`（全部 100% 通过）。原因：`gate` 在 Cursor 沙箱里会因路径失败，而主机构建和 diff 是通的。接手后想补严格证明，可以对已落地的 crate 在本机补跑 `gate`（fmt / clippy -D warnings / cargo test）。
 
@@ -48,7 +47,8 @@
 - 重建了每个单元的三个 ABI（共 87 次）。对已发布的 arm64 `.so` 做 SHA256：27/29 字节完全一致；`episodeactions` / `onlinesubtitlehit` 仅因 `CARGO_HOME` 路径嵌入不同（导出符号一致），源码可信。
 - 旧 `.cargo/config.toml` 里不少指向不存在的 `R:/toolchains`；`C:\ra` 下的本地拷贝已改成 NDK 27 路径，worktree 入库的 6 个没用改文件，而是用 `CARGO_TARGET_*_LINKER` 环境变量覆盖。
 - 版本号 `0.1.290` / versionCode `291`；三个 ABI 现在都是 182 个 `lib*_rs.so`。
-- 没做新单元；设备端检查沿用现有 arm64（两台都是 arm64，本轮对它们的行为不变）。
+- APK：`C:\mp\deliverables\MediaPocket-0.1.290-abi-gap-fill-arm64.apk`；`cf1de64e` 和 `11a279bc` 都已装 0.1.290（两台都是 arm64，本轮对它们的行为不变，补的是 32 位 ARM / x86）。
+- 没做新单元。
 
 ### 0.1.289 这一轮
 
@@ -259,11 +259,14 @@ C 盘空间：今天清理后约 14–15GB 空闲。已清理：`C:\ra\*\rust\*\
 
 ## 6. 提交进度与后续
 
-源码已按 ①②③ 三批提交（见 §0）。剩下的事：
+已推到 `origin/cursor/rust-anything-whole-app-26d5`（`HEAD` = `27a06d9`）。`.so` 走 Git LFS；`signing.jks` / 令牌 / `fusion-default.json` 未入库。
 
-1. 决定 `cinema-ui/runtime-native/*.so` 怎么处理（入库 / LFS / 不入库）；已确认 `signing.jks`、令牌、`fusion-default.json` 都没有被带进来（后两个已被 `.gitignore` 排除，保持）。
-2. `gh auth login` 后 push 到 `cursor/rust-anything-whole-app-26d5`，更新 PR #61 描述（版本范围 0.1.262–0.1.280，单元清单见 `MAP.md`）。
-4. 如果想让 GitHub 也能出包：目前没有 CI，需要单独设计（要 NDK、jadx、base.apk、签名密钥，其中后两个不能进仓库）。**这是一个要和用户商量的决定，不要自作主张。**
+可选后续（先问用户再做）：
+
+1. 改 PR #61 标题/描述（现在标题还是 "0.1.192…"，实际到 0.1.290）。
+2. 把约 90 个只在本机 `C:\ra\<xx>\rust\` 的 crate 源码补进仓库 `rust/`（否则别的机器无法重编对应 `.so`）。
+3. 给已落地的 crate 补 `gate`；用 `rust-anything report` 出 PR 报告 / `card.svg`。
+4. GitHub CI 出包：要 NDK、jadx、`base.apk`、签名密钥；后两个不能进仓库。**不要自作主张。**
 
 ## 7. 已踩过的坑（别再踩）
 
@@ -285,26 +288,33 @@ C 盘空间：今天清理后约 14–15GB 空闲。已清理：`C:\ra\*\rust\*\
   - C 盘曾因 target 太大 `ENOSPC`，所以 target 都放 D 盘。
 - **Shell 超时**：前台命令约 30s 后会被打断，打包、cargo 交叉编译、diff 都放后台（`block_until_ms: 0`）再轮询输出文件。打包 `C:\mp\cinema-ui` 会触发 Cursor 的自动审查，需要在审批卡片上同意。
 - **`build_ui.py` 与 `build_win.py` 必须一起改版本号**；只改一个，`verify_apk.py` 或文件名对不上。
+- **record 断点**：改了 `extra-inputs` 或 portable 后，先删 `<crate>/.rust-anything/record-part*.jsonl`（以及必要时 `cases.jsonl`）再 record，否则旧用例会混进来。
+- **同步到 `C:\mp\cinema-ui`**：不要 `/MIR`；按 `git status -- cinema-ui` 的变更路径逐个拷，以免冲掉本地 `fusion-default.json`。
+- **设备休眠后**：`adb devices` 可能出现 `unauthorized` / 手机消失；让用户点「允许 USB 调试」并重新插线后再装。
 
 ## 8. 下一步候选（从易到难）
 
-已确认是纯逻辑、尚未迁移的小函数（0.1.281 迁了 safe / Whisper URL / digest；0.1.282 迁了 SHA-256 / magnet；0.1.283 迁了 unreachable 主机分类 / 海报失败原因 / isBlob；0.1.284 迁了 clock / emptySearch / httpReason + stateName；0.1.285–0.1.286 迁了 noiseText / key / forVideo / didl / episode / allFresh；0.1.287 迁了 HomeNavBar.blend；0.1.289 迁了 BackupRules.seal/unseal 的加解密核心）。
+候选已经偏薄。0.1.281–0.1.289 迁完了一大批纯逻辑；0.1.290 补齐了 ABI。下面这些还在：
 
-0.1.284 那轮扫 Facade 时还看到、可以排下一轮的（都是字符串或整数进出、不碰 Android）：
-- `PlayerOverlay.noiseText`（一组 `contains`）、`PreviewFetch.key`（字符串拼接、null 变空串）、`SubtitleHttp.credential`（注意 `equalsIgnoreCase` 是逐字符大小写折叠，`K` 开尔文符号也算 `k`）、`AggregateHome.allFresh`（布尔数组全真）、`DlnaClient.didl`（依赖 `CastRules.mime`，先确认它是否已在 Rust 里）。
-- （`HomeNavBar.blend` 已在 0.1.287 迁完；`PlaybackOrientation.forVideo` 已在 0.1.285 迁完；`MagnetFiles.packLikely` 名字部分和 `choose` 匹配部分已在 0.1.288 迁完，剩下的是 Java 留着的 JSON / 路径部分。）
-- `EmbyCue.writeIntro` / `clearIntro` / `readIntro` 仍然需要 JSON，比较难证明，放后面。
+1. **`EmbyClient.host(String)`**：`URI.getHost` 仍留 Java，取出之后几乎没有逻辑——收益很小，可跳过。
+2. **`EmbyCue` 本地片头表**：`readIntro` / `writeIntro` / `clearIntro`（要自己处理 JSON；`JSONObject.toString` 的键序是 HashMap 序，难证明）。
+3. **`MagnetFiles.packLikely` 的"同哈希两集"半边**、`choose` 的路径/`VIDEO` 半边：要 JSON / 路径 / 已迁的 episode 解析，留在 Java。
+4. **Backup 的 `wrap`**，以及 `seal/unseal` 里的 JSON 与口令检查（仍在 Java）。加解密核心已在 0.1.289 → `backupseal-rs`。
+5. **`cinema-ui/runtime-src/**`（TVBox 运行时）**里的纯逻辑。**范围大，开工前先 `analyze` 并和用户确认。**（用户曾选 skip。）
+6. **仓库外 crate 源码**：约 90 个已发布的 `lib*_rs.so` 对应 crate 只在本机 `C:\ra\<xx>\rust\`，不在 `rust/`。别的机器要重编必须先拷进仓库或从 `C:\ra` 恢复。
+7. **入库的若干 `.cargo/config.toml` 仍写着失效的 `R:/toolchains/...`**。本机交叉编译可用环境变量覆盖：
+   ```
+   $env:CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER='…\aarch64-linux-android26-clang.cmd'
+   $env:CARGO_TARGET_ARMV7_LINUX_ANDROIDEABI_LINKER='…\armv7a-linux-androideabi26-clang.cmd'
+   $env:CARGO_TARGET_X86_64_LINUX_ANDROID_LINKER='…\x86_64-linux-android26-clang.cmd'
+   ```
+   （完整 NDK 路径见 §5。）改仓库里的 config 要先问用户。
 
-1. `EmbyClient.host(String)`：`URI.getHost` 仍留 Java，取出之后几乎没有逻辑。
-2. `EmbyCue` 本地片头表读写：`readIntro` / `writeIntro` / `clearIntro`（需要自己处理 JSON，且 `JSONObject.toString` 的键序是 HashMap 序，比较时要特别小心）。
-6. Backup 的 wrap 部分（`BackupRules.wrap`），以及 `seal/unseal` 里的 JSON 和口令检查（仍在 Java）。`seal/unseal` 的加解密核心已在 0.1.289 迁到 `backupseal-rs`。
-7. `cinema-ui/runtime-src/**`（TVBox 运行时）里的纯逻辑。**范围大，开工前先 `analyze` 并和用户确认。**
-8. ~~已知缺口：29 个单元只有 arm64 `.so`~~ —— **已在 0.1.290 补齐**（三个 ABI 各 182）。另：约 90 个已发布的 `lib*_rs.so` 对应的 crate 源码只在本机 `C:\ra\` 下，不在仓库 `rust/` 里；若要在别的机器重编，需要先把这些 crate 拷进仓库或从 `C:\ra` 恢复。
-
-可选的收尾工作：给已落地的 crate 补 `gate`；用 `rust-anything report` 给 PR 出报告和 `card.svg`。
+可选收尾：补 `gate`；`rust-anything report`；修 PR #61 标题。
 
 ## 9. 约定
 
-- 一轮约 3 个单元，每轮都装机验证（两台都装，看 versionName），每轮更新 `MAP.md` 与本文件。
-- 不放宽 diff，不把 `cases.jsonl` 里不一致的用例删掉；真有有意的差异，写新的 ADR 和 `known-diffs.jsonl`。
+- 一轮约 1–3 个单元（候选薄时可只做 1 个，或做 ABI / 源码入库这类收尾），每轮都装机验证（两台都装，看 versionName），每轮更新 `MAP.md` 与本文件。
+- 不放宽 diff，不把 `cases.jsonl` 里不一致的用例删掉；真有有意的差异，写新的 ADR 和 `known-diffs.jsonl`。宿主错误映射只能还原 **RuntimeException 子类**（`Type: msg`）；受检异常（如 `AEADBadTagException`）要在 portable 里改成 RuntimeException，并写进注释。
+- `byte[]` 跨 JNI 是 `Vec<i64>` 签数字节（-128..127）；部分桥只有 `invoke(name, Type, args…)`（如 `BackupsealRsNative`），没有 typed `call_*`——壳里用 `invoke` + `byte[].class` 即可，`cinema-ui` 里共用的 `RustAnythingJson` **不要**被 crate 生成的旧拷贝覆盖。
 - 不提交密钥、`signing.jks`、`fusion-default.json`；不推送、不提交、不改远端，除非用户明确同意。
