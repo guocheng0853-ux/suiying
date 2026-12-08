@@ -10,10 +10,25 @@
 use md5::{Digest, Md5};
 
 /// Port of `digest` (`portables/auth-digest/com/guocheng/mediapocket/authdigest/AuthDigestRules.java:11`).
-pub fn digest(username: String, password: String, method: String, uri: String, nonce: String, nc: String, cnonce: String, qop: String, realm: String, opaque: String, algorithm: String) -> Result<String, String> {
+pub fn digest(
+    username: String,
+    password: String,
+    method: String,
+    uri: String,
+    nonce: String,
+    nc: String,
+    cnonce: String,
+    qop: String,
+    realm: String,
+    opaque: String,
+    algorithm: String,
+) -> Result<String, String> {
     let ha1 = md5_hex(&format!("{}:{}:{}", username, realm, password));
     let ha2 = md5_hex(&format!("{}:{}", method, uri));
-    let response = md5_hex(&format!("{}:{}:{}:{}:{}:{}", ha1, nonce, nc, cnonce, qop, ha2));
+    let response = md5_hex(&format!(
+        "{}:{}:{}:{}:{}:{}",
+        ha1, nonce, nc, cnonce, qop, ha2
+    ));
     Ok(response)
 }
 

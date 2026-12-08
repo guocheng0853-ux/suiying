@@ -54,7 +54,10 @@ fn parse_java_uri(s: &str) -> Result<JavaUri, ()> {
 
     let (scheme, rest) = if let Some(i) = s.find("://") {
         let scheme = &s[..i];
-        if scheme.is_empty() || !scheme.chars().all(|c| c.is_ascii_alphanumeric() || c == '+' || c == '-' || c == '.')
+        if scheme.is_empty()
+            || !scheme
+                .chars()
+                .all(|c| c.is_ascii_alphanumeric() || c == '+' || c == '-' || c == '.')
         {
             return Err(());
         }
@@ -252,7 +255,10 @@ pub fn candidate_urls(url: String) -> Result<Vec<String>, String> {
     if let Ok(u) = parse_java_uri(&url) {
         if let Some(query) = u.raw_query.as_ref() {
             if query.contains("tag=")
-                && u.raw_path.as_ref().map(|p| p.contains("/Images/")).unwrap_or(false)
+                && u.raw_path
+                    .as_ref()
+                    .map(|p| p.contains("/Images/"))
+                    .unwrap_or(false)
             {
                 let no_tag = ends_amp()
                     .replace_all(&tag_re().replace_all(query, ""), "")

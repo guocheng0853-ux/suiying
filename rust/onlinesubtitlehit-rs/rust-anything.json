@@ -1,0 +1,110 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\oh",
+  "unit": "portables/online-subtitle-hit/com/guocheng/mediapocket/onlinesubtitlehit/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "onlinesubtitlehit-rs",
+  "exports": [
+    {
+      "name": "hitLabel",
+      "file": "portables/online-subtitle-hit/com/guocheng/mediapocket/onlinesubtitlehit/OnlineSubtitleHitRules.java",
+      "line": 9,
+      "params": [
+        {
+          "name": "source",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.onlinesubtitlehit.OnlineSubtitleHitRules.hitLabel(String source, String name)"
+    },
+    {
+      "name": "httpUrlOrEmpty",
+      "file": "portables/online-subtitle-hit/com/guocheng/mediapocket/onlinesubtitlehit/OnlineSubtitleHitRules.java",
+      "line": 17,
+      "params": [
+        {
+          "name": "url",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.onlinesubtitlehit.OnlineSubtitleHitRules.httpUrlOrEmpty(String url)"
+    },
+    {
+      "name": "assrtStatusFault",
+      "file": "portables/online-subtitle-hit/com/guocheng/mediapocket/onlinesubtitlehit/OnlineSubtitleHitRules.java",
+      "line": 26,
+      "params": [
+        {
+          "name": "status",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "msg",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.onlinesubtitlehit.OnlineSubtitleHitRules.assrtStatusFault(int status, String msg)"
+    },
+    {
+      "name": "shouldThrowOsMessage",
+      "file": "portables/online-subtitle-hit/com/guocheng/mediapocket/onlinesubtitlehit/OnlineSubtitleHitRules.java",
+      "line": 33,
+      "params": [
+        {
+          "name": "message",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.onlinesubtitlehit.OnlineSubtitleHitRules.shouldThrowOsMessage(String message)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

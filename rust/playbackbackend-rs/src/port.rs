@@ -92,7 +92,8 @@ pub fn device_supports(label: String, hint: String, types: Vec<String>) -> Resul
     if label == "Atmos" {
         let u = hint.to_uppercase();
         let truehd = u.contains("TRUEHD");
-        let eac3 = u.contains("EAC3") || u.contains("E-AC") || u.contains("DDP") || u.contains("DD+");
+        let eac3 =
+            u.contains("EAC3") || u.contains("E-AC") || u.contains("DDP") || u.contains("DD+");
         if truehd && !eac3 {
             return Ok(contains(&types, "audio/true-hd"));
         }

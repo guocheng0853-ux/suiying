@@ -90,6 +90,18 @@ fn dispatch(name: &str, args: &[Value]) -> Result<Value, String> {
             let out = port::to_map(arg(args, 0)?)?;
             Ok(serde_json::to_value(out).map_err(|e| e.to_string())?)
         }
+        "safeListElement" => {
+            let out = port::safe_list_element(arg(args, 0)?, arg(args, 1)?, arg(args, 2)?)?;
+            Ok(serde_json::to_value(out).map_err(|e| e.to_string())?)
+        }
+        "safeObject" => {
+            let out = port::safe_object(arg(args, 0)?, arg(args, 1)?)?;
+            Ok(serde_json::to_value(out).map_err(|e| e.to_string())?)
+        }
+        "parseJson" => {
+            let out = port::parse_json(arg(args, 0)?)?;
+            Ok(serde_json::to_value(out).map_err(|e| e.to_string())?)
+        }
         _ => Err(format!("no function `{name}`")),
     }
 }
@@ -155,7 +167,8 @@ fn split_error(message: &str) -> (&str, &str) {
         .split_once(": ")
         .filter(|(k, _)| {
             k.starts_with(|c: char| c.is_ascii_alphabetic())
-                && k.chars().all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '_' | '$'))
+                && k.chars()
+                    .all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '_' | '$'))
         })
         .unwrap_or(("RuntimeException", message))
 }
@@ -266,7 +279,12 @@ fn java_string(env: &mut jni::JNIEnv, text: &str) -> jni::sys::jstring {
 /// `com.guocheng.mediapocket.jsonquery.JsonQueryRules.isObj(String json)`: typed, no JSON.
 // SAFETY: the JNI symbol of `rustanything.JsonqueryRsNative.n_isObj`; nothing else defines it.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_rustanything_JsonqueryRsNative_n_1isObj<'local>(mut env: jni::JNIEnv<'local>, _class: jni::objects::JClass<'local>, json: jni::objects::JString<'local>, slot: jni::objects::JObjectArray<'local>) -> jni::sys::jboolean {
+pub extern "system" fn Java_rustanything_JsonqueryRsNative_n_1isObj<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    json: jni::objects::JString<'local>,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jboolean {
     let Some(json) = string_arg(&mut env, &json) else {
         return 0;
     };
@@ -282,7 +300,12 @@ pub extern "system" fn Java_rustanything_JsonqueryRsNative_n_1isObj<'local>(mut 
 /// `com.guocheng.mediapocket.jsonquery.JsonQueryRules.isArray(String json)`: typed, no JSON.
 // SAFETY: the JNI symbol of `rustanything.JsonqueryRsNative.n_isArray`; nothing else defines it.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_rustanything_JsonqueryRsNative_n_1isArray<'local>(mut env: jni::JNIEnv<'local>, _class: jni::objects::JClass<'local>, json: jni::objects::JString<'local>, slot: jni::objects::JObjectArray<'local>) -> jni::sys::jboolean {
+pub extern "system" fn Java_rustanything_JsonqueryRsNative_n_1isArray<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    json: jni::objects::JString<'local>,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jboolean {
     let Some(json) = string_arg(&mut env, &json) else {
         return 0;
     };
@@ -298,7 +321,13 @@ pub extern "system" fn Java_rustanything_JsonqueryRsNative_n_1isArray<'local>(mu
 /// `com.guocheng.mediapocket.jsonquery.JsonQueryRules.isEmpty(String json, String key)`: typed, no JSON.
 // SAFETY: the JNI symbol of `rustanything.JsonqueryRsNative.n_isEmpty`; nothing else defines it.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_rustanything_JsonqueryRsNative_n_1isEmpty<'local>(mut env: jni::JNIEnv<'local>, _class: jni::objects::JClass<'local>, json: jni::objects::JString<'local>, key: jni::objects::JString<'local>, slot: jni::objects::JObjectArray<'local>) -> jni::sys::jboolean {
+pub extern "system" fn Java_rustanything_JsonqueryRsNative_n_1isEmpty<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    json: jni::objects::JString<'local>,
+    key: jni::objects::JString<'local>,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jboolean {
     let Some(json) = string_arg(&mut env, &json) else {
         return 0;
     };
@@ -317,7 +346,13 @@ pub extern "system" fn Java_rustanything_JsonqueryRsNative_n_1isEmpty<'local>(mu
 /// `com.guocheng.mediapocket.jsonquery.JsonQueryRules.safeString(String json, String key)`: typed, no JSON.
 // SAFETY: the JNI symbol of `rustanything.JsonqueryRsNative.n_safeString`; nothing else defines it.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_rustanything_JsonqueryRsNative_n_1safeString<'local>(mut env: jni::JNIEnv<'local>, _class: jni::objects::JClass<'local>, json: jni::objects::JString<'local>, key: jni::objects::JString<'local>, slot: jni::objects::JObjectArray<'local>) -> jni::sys::jstring {
+pub extern "system" fn Java_rustanything_JsonqueryRsNative_n_1safeString<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    json: jni::objects::JString<'local>,
+    key: jni::objects::JString<'local>,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jstring {
     let Some(json) = string_arg(&mut env, &json) else {
         return std::ptr::null_mut();
     };
@@ -336,7 +371,13 @@ pub extern "system" fn Java_rustanything_JsonqueryRsNative_n_1safeString<'local>
 /// `com.guocheng.mediapocket.jsonquery.JsonQueryRules.safeListString(String json, String key)`: typed, no JSON.
 // SAFETY: the JNI symbol of `rustanything.JsonqueryRsNative.n_safeListString`; nothing else defines it.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_rustanything_JsonqueryRsNative_n_1safeListString<'local>(mut env: jni::JNIEnv<'local>, _class: jni::objects::JClass<'local>, json: jni::objects::JString<'local>, key: jni::objects::JString<'local>, slot: jni::objects::JObjectArray<'local>) -> jni::sys::jstring {
+pub extern "system" fn Java_rustanything_JsonqueryRsNative_n_1safeListString<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    json: jni::objects::JString<'local>,
+    key: jni::objects::JString<'local>,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jstring {
     let Some(json) = string_arg(&mut env, &json) else {
         return std::ptr::null_mut();
     };
@@ -355,11 +396,88 @@ pub extern "system" fn Java_rustanything_JsonqueryRsNative_n_1safeListString<'lo
 /// `com.guocheng.mediapocket.jsonquery.JsonQueryRules.toMap(String json)`: typed, no JSON.
 // SAFETY: the JNI symbol of `rustanything.JsonqueryRsNative.n_toMap`; nothing else defines it.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_rustanything_JsonqueryRsNative_n_1toMap<'local>(mut env: jni::JNIEnv<'local>, _class: jni::objects::JClass<'local>, json: jni::objects::JString<'local>, slot: jni::objects::JObjectArray<'local>) -> jni::sys::jstring {
+pub extern "system" fn Java_rustanything_JsonqueryRsNative_n_1toMap<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    json: jni::objects::JString<'local>,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jstring {
     let Some(json) = string_arg(&mut env, &json) else {
         return std::ptr::null_mut();
     };
     match run(|| port::to_map(json)) {
+        Ok(out) => java_string(&mut env, &out),
+        Err(message) => {
+            report(&mut env, &slot, &message);
+            std::ptr::null_mut()
+        }
+    }
+}
+
+/// `com.guocheng.mediapocket.jsonquery.JsonQueryRules.safeListElement(String json, String key, int index)`: typed, no JSON.
+// SAFETY: the JNI symbol of `rustanything.JsonqueryRsNative.n_safeListElement`; nothing else defines it.
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_rustanything_JsonqueryRsNative_n_1safeListElement<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    json: jni::objects::JString<'local>,
+    key: jni::objects::JString<'local>,
+    index: jni::sys::jint,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jstring {
+    let Some(json) = string_arg(&mut env, &json) else {
+        return std::ptr::null_mut();
+    };
+    let Some(key) = string_arg(&mut env, &key) else {
+        return std::ptr::null_mut();
+    };
+    match run(|| port::safe_list_element(json, key, i64::from(index))) {
+        Ok(out) => java_string(&mut env, &out),
+        Err(message) => {
+            report(&mut env, &slot, &message);
+            std::ptr::null_mut()
+        }
+    }
+}
+
+/// `com.guocheng.mediapocket.jsonquery.JsonQueryRules.safeObject(String json, String key)`: typed, no JSON.
+// SAFETY: the JNI symbol of `rustanything.JsonqueryRsNative.n_safeObject`; nothing else defines it.
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_rustanything_JsonqueryRsNative_n_1safeObject<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    json: jni::objects::JString<'local>,
+    key: jni::objects::JString<'local>,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jstring {
+    let Some(json) = string_arg(&mut env, &json) else {
+        return std::ptr::null_mut();
+    };
+    let Some(key) = string_arg(&mut env, &key) else {
+        return std::ptr::null_mut();
+    };
+    match run(|| port::safe_object(json, key)) {
+        Ok(out) => java_string(&mut env, &out),
+        Err(message) => {
+            report(&mut env, &slot, &message);
+            std::ptr::null_mut()
+        }
+    }
+}
+
+/// `com.guocheng.mediapocket.jsonquery.JsonQueryRules.parseJson(String json)`: typed, no JSON.
+// SAFETY: the JNI symbol of `rustanything.JsonqueryRsNative.n_parseJson`; nothing else defines it.
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_rustanything_JsonqueryRsNative_n_1parseJson<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    json: jni::objects::JString<'local>,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jstring {
+    let Some(json) = string_arg(&mut env, &json) else {
+        return std::ptr::null_mut();
+    };
+    match run(|| port::parse_json(json)) {
         Ok(out) => java_string(&mut env, &out),
         Err(message) => {
             report(&mut env, &slot, &message);

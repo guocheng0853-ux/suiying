@@ -13,9 +13,7 @@ fn quality_re() -> &'static Regex {
 fn buffer_re() -> &'static Regex {
     static RE: OnceLock<Regex> = OnceLock::new();
     // Java Pattern \d → ASCII [0-9]
-    RE.get_or_init(|| {
-        Regex::new(r"(?i)(?:缓冲|buffer)[^0-9]{0,8}([0-9]{1,3})%").expect("buffer")
-    })
+    RE.get_or_init(|| Regex::new(r"(?i)(?:缓冲|buffer)[^0-9]{0,8}([0-9]{1,3})%").expect("buffer"))
 }
 
 /// Port of `series`.
@@ -38,7 +36,11 @@ pub fn list_title(series: bool) -> Result<String, String> {
 /// Port of `count`.
 pub fn count(series: bool, n: i64) -> Result<String, String> {
     let n = n as i32;
-    Ok(format!("共 {}{}", n, if series { " 集" } else { " 个版本" }))
+    Ok(format!(
+        "共 {}{}",
+        n,
+        if series { " 集" } else { " 个版本" }
+    ))
 }
 
 /// Port of `version`.
@@ -101,8 +103,7 @@ pub fn feedback_visible(
     terminal: bool,
     raw: String,
 ) -> Result<bool, String> {
-    Ok(!covered
-        && (failure || (!rendered && !terminal && !raw.trim().is_empty())))
+    Ok(!covered && (failure || (!rendered && !terminal && !raw.trim().is_empty())))
 }
 
 /// Port of `failureMessage`.

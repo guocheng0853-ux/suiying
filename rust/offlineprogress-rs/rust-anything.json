@@ -1,0 +1,40 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\op",
+  "unit": "portables/offline-progress/com/guocheng/mediapocket/offlineprogress/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "offlineprogress-rs",
+  "exports": [
+    {
+      "name": "due",
+      "file": "portables/offline-progress/com/guocheng/mediapocket/offlineprogress/OfflineProgressRules.java",
+      "line": 9,
+      "params": [
+        {
+          "name": "lastFlushMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "nowMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.offlineprogress.OfflineProgressRules.due(long lastFlushMs, long nowMs)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

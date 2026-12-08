@@ -1,0 +1,172 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\pd",
+  "unit": "portables/piece-deadlines/com/guocheng/mediapocket/piecedeadlines/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "piecedeadlines-rs",
+  "exports": [
+    {
+      "name": "dueAt",
+      "file": "portables/piece-deadlines/com/guocheng/mediapocket/piecedeadlines/PieceDeadlinesRules.java",
+      "line": 15,
+      "params": [
+        {
+          "name": "now",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "delay",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "long",
+      "prototype": "com.guocheng.mediapocket.piecedeadlines.PieceDeadlinesRules.dueAt(long now, int delay)"
+    },
+    {
+      "name": "keepOld",
+      "file": "portables/piece-deadlines/com/guocheng/mediapocket/piecedeadlines/PieceDeadlinesRules.java",
+      "line": 20,
+      "params": [
+        {
+          "name": "oldDue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "now",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "due",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.piecedeadlines.PieceDeadlinesRules.keepOld(long oldDue, long now, long due)"
+    },
+    {
+      "name": "advance",
+      "file": "portables/piece-deadlines/com/guocheng/mediapocket/piecedeadlines/PieceDeadlinesRules.java",
+      "line": 24,
+      "params": [
+        {
+          "name": "pieces",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "int[]"
+        },
+        {
+          "name": "dues",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "long[]"
+        },
+        {
+          "name": "piece",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "delay",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "now",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "long[]",
+      "prototype": "com.guocheng.mediapocket.piecedeadlines.PieceDeadlinesRules.advance(int[] pieces, long[] dues, int piece, int delay, long now)"
+    },
+    {
+      "name": "clear",
+      "file": "portables/piece-deadlines/com/guocheng/mediapocket/piecedeadlines/PieceDeadlinesRules.java",
+      "line": 68,
+      "params": [
+        {
+          "name": "pieces",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "int[]"
+        },
+        {
+          "name": "dues",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "long[]"
+        },
+        {
+          "name": "piece",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "long[]",
+      "prototype": "com.guocheng.mediapocket.piecedeadlines.PieceDeadlinesRules.clear(int[] pieces, long[] dues, int piece)"
+    },
+    {
+      "name": "reset",
+      "file": "portables/piece-deadlines/com/guocheng/mediapocket/piecedeadlines/PieceDeadlinesRules.java",
+      "line": 88,
+      "params": [],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "long[]",
+      "prototype": "com.guocheng.mediapocket.piecedeadlines.PieceDeadlinesRules.reset()"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

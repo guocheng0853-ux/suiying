@@ -26,10 +26,7 @@ fn multi_re() -> &'static Regex {
 
 /// Port of `speaks`.
 pub fn speaks(text: String, pref: String) -> Result<bool, String> {
-    let n = format!(
-        " {} ",
-        punct_re().replace_all(&text.to_lowercase(), " ")
-    );
+    let n = format!(" {} ", punct_re().replace_all(&text.to_lowercase(), " "));
     Ok(match pref.as_str() {
         "zh" => {
             n.contains("国语")
@@ -41,10 +38,7 @@ pub fn speaks(text: String, pref: String) -> Result<bool, String> {
         }
         "yue" => n.contains("粤") || n.contains("cantonese") || n.contains("🇭🇰"),
         "en" => {
-            n.contains("english")
-                || n.contains(" eng ")
-                || n.contains("🇬🇧")
-                || n.contains("🇺🇸")
+            n.contains("english") || n.contains(" eng ") || n.contains("🇬🇧") || n.contains("🇺🇸")
         }
         _ => false,
     })
@@ -224,10 +218,7 @@ pub fn subtitle_line(
     } else {
         stream_text.to_lowercase()
     };
-    if t.contains("中字")
-        || t.contains("中文字幕")
-        || t.contains("简中")
-        || t.contains("繁中")
+    if t.contains("中字") || t.contains("中文字幕") || t.contains("简中") || t.contains("繁中")
     {
         return Ok(format!("{pref_label} · 片源含中文字幕"));
     }

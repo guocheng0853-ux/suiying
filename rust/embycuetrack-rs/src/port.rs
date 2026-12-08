@@ -47,10 +47,7 @@ pub fn match_track(
         if vid < 0 {
             continue;
         }
-        let n = vlc_names
-            .get(i)
-            .map(|s| lower_root(s))
-            .unwrap_or_default();
+        let n = vlc_names.get(i).map(|s| lower_root(s)).unwrap_or_default();
         let mut s: i32 = 0;
         if !lang.is_empty() && contains_lang(n.clone(), lang.clone())? {
             s += 3;

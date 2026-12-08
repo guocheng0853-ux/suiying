@@ -1,0 +1,40 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\ci",
+  "unit": "portables/track-contains/com/guocheng/mediapocket/trackcontains/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "trackcontains-rs",
+  "exports": [
+    {
+      "name": "contains",
+      "file": "portables/track-contains/com/guocheng/mediapocket/trackcontains/TrackContainsRules.java",
+      "line": 9,
+      "params": [
+        {
+          "name": "ids",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "int[]"
+        },
+        {
+          "name": "target",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.trackcontains.TrackContainsRules.contains(int[] ids, int target)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

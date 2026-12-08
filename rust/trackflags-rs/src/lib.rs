@@ -103,7 +103,13 @@ fn dispatch(name: &str, args: &[Value]) -> Result<Value, String> {
             Ok(serde_json::to_value(out).map_err(|e| e.to_string())?)
         }
         "pick" => {
-            let out = port::pick(arg(args, 0)?, arg(args, 1)?, arg(args, 2)?, arg(args, 3)?, arg(args, 4)?)?;
+            let out = port::pick(
+                arg(args, 0)?,
+                arg(args, 1)?,
+                arg(args, 2)?,
+                arg(args, 3)?,
+                arg(args, 4)?,
+            )?;
             Ok(serde_json::to_value(out).map_err(|e| e.to_string())?)
         }
         _ => Err(format!("no function `{name}`")),
@@ -171,7 +177,8 @@ fn split_error(message: &str) -> (&str, &str) {
         .split_once(": ")
         .filter(|(k, _)| {
             k.starts_with(|c: char| c.is_ascii_alphabetic())
-                && k.chars().all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '_' | '$'))
+                && k.chars()
+                    .all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '_' | '$'))
         })
         .unwrap_or(("RuntimeException", message))
 }
@@ -282,7 +289,12 @@ fn java_string(env: &mut jni::JNIEnv, text: &str) -> jni::sys::jstring {
 /// `com.guocheng.mediapocket.trackflags.TrackFlagsRules.isOff(String n)`: typed, no JSON.
 // SAFETY: the JNI symbol of `rustanything.TrackflagsRsNative.n_isOff`; nothing else defines it.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_rustanything_TrackflagsRsNative_n_1isOff<'local>(mut env: jni::JNIEnv<'local>, _class: jni::objects::JClass<'local>, n: jni::objects::JString<'local>, slot: jni::objects::JObjectArray<'local>) -> jni::sys::jboolean {
+pub extern "system" fn Java_rustanything_TrackflagsRsNative_n_1isOff<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    n: jni::objects::JString<'local>,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jboolean {
     let Some(n) = string_arg(&mut env, &n) else {
         return 0;
     };
@@ -298,7 +310,12 @@ pub extern "system" fn Java_rustanything_TrackflagsRsNative_n_1isOff<'local>(mut
 /// `com.guocheng.mediapocket.trackflags.TrackFlagsRules.script(String n)`: typed, no JSON.
 // SAFETY: the JNI symbol of `rustanything.TrackflagsRsNative.n_script`; nothing else defines it.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_rustanything_TrackflagsRsNative_n_1script<'local>(mut env: jni::JNIEnv<'local>, _class: jni::objects::JClass<'local>, n: jni::objects::JString<'local>, slot: jni::objects::JObjectArray<'local>) -> jni::sys::jstring {
+pub extern "system" fn Java_rustanything_TrackflagsRsNative_n_1script<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    n: jni::objects::JString<'local>,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jstring {
     let Some(n) = string_arg(&mut env, &n) else {
         return std::ptr::null_mut();
     };
@@ -314,7 +331,13 @@ pub extern "system" fn Java_rustanything_TrackflagsRsNative_n_1script<'local>(mu
 /// `com.guocheng.mediapocket.trackflags.TrackFlagsRules.score(String label, String pref)`: typed, no JSON.
 // SAFETY: the JNI symbol of `rustanything.TrackflagsRsNative.n_score`; nothing else defines it.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_rustanything_TrackflagsRsNative_n_1score<'local>(mut env: jni::JNIEnv<'local>, _class: jni::objects::JClass<'local>, label: jni::objects::JString<'local>, pref: jni::objects::JString<'local>, slot: jni::objects::JObjectArray<'local>) -> jni::sys::jint {
+pub extern "system" fn Java_rustanything_TrackflagsRsNative_n_1score<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    label: jni::objects::JString<'local>,
+    pref: jni::objects::JString<'local>,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jint {
     let Some(label) = string_arg(&mut env, &label) else {
         return 0;
     };
@@ -333,7 +356,13 @@ pub extern "system" fn Java_rustanything_TrackflagsRsNative_n_1score<'local>(mut
 /// `com.guocheng.mediapocket.trackflags.TrackFlagsRules.rank(String language, String preferred)`: typed, no JSON.
 // SAFETY: the JNI symbol of `rustanything.TrackflagsRsNative.n_rank`; nothing else defines it.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_rustanything_TrackflagsRsNative_n_1rank<'local>(mut env: jni::JNIEnv<'local>, _class: jni::objects::JClass<'local>, language: jni::objects::JString<'local>, preferred: jni::objects::JString<'local>, slot: jni::objects::JObjectArray<'local>) -> jni::sys::jint {
+pub extern "system" fn Java_rustanything_TrackflagsRsNative_n_1rank<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    language: jni::objects::JString<'local>,
+    preferred: jni::objects::JString<'local>,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jint {
     let Some(language) = string_arg(&mut env, &language) else {
         return 0;
     };
@@ -352,7 +381,12 @@ pub extern "system" fn Java_rustanything_TrackflagsRsNative_n_1rank<'local>(mut 
 /// `com.guocheng.mediapocket.trackflags.TrackFlagsRules.commentary(String n)`: typed, no JSON.
 // SAFETY: the JNI symbol of `rustanything.TrackflagsRsNative.n_commentary`; nothing else defines it.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_rustanything_TrackflagsRsNative_n_1commentary<'local>(mut env: jni::JNIEnv<'local>, _class: jni::objects::JClass<'local>, n: jni::objects::JString<'local>, slot: jni::objects::JObjectArray<'local>) -> jni::sys::jboolean {
+pub extern "system" fn Java_rustanything_TrackflagsRsNative_n_1commentary<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    n: jni::objects::JString<'local>,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jboolean {
     let Some(n) = string_arg(&mut env, &n) else {
         return 0;
     };
@@ -368,7 +402,12 @@ pub extern "system" fn Java_rustanything_TrackflagsRsNative_n_1commentary<'local
 /// `com.guocheng.mediapocket.trackflags.TrackFlagsRules.sparse(String n)`: typed, no JSON.
 // SAFETY: the JNI symbol of `rustanything.TrackflagsRsNative.n_sparse`; nothing else defines it.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_rustanything_TrackflagsRsNative_n_1sparse<'local>(mut env: jni::JNIEnv<'local>, _class: jni::objects::JClass<'local>, n: jni::objects::JString<'local>, slot: jni::objects::JObjectArray<'local>) -> jni::sys::jboolean {
+pub extern "system" fn Java_rustanything_TrackflagsRsNative_n_1sparse<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    n: jni::objects::JString<'local>,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jboolean {
     let Some(n) = string_arg(&mut env, &n) else {
         return 0;
     };
@@ -381,11 +420,15 @@ pub extern "system" fn Java_rustanything_TrackflagsRsNative_n_1sparse<'local>(mu
     }
 }
 
-
 /// `com.guocheng.mediapocket.trackflags.TrackFlagsRules.mapIndexes(String[] labels, int titleCount)`: binary wire.
 // SAFETY: the JNI symbol of `rustanything.TrackflagsRsNative.w_mapIndexes`; nothing else defines it.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_rustanything_TrackflagsRsNative_w_1mapIndexes<'local>(mut env: jni::JNIEnv<'local>, _class: jni::objects::JClass<'local>, args: jni::objects::JByteArray<'local>, slot: jni::objects::JObjectArray<'local>) -> jni::sys::jbyteArray {
+pub extern "system" fn Java_rustanything_TrackflagsRsNative_w_1mapIndexes<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    args: jni::objects::JByteArray<'local>,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jbyteArray {
     let Ok(input) = env.convert_byte_array(&args) else {
         return std::ptr::null_mut();
     };
@@ -395,11 +438,17 @@ pub extern "system" fn Java_rustanything_TrackflagsRsNative_w_1mapIndexes<'local
         let title_count: i64 = r.i64()?;
         let w = &mut wire::Writer::default();
         let out = &port::map_indexes(labels, title_count)?;
-        w.tag(1); w.count(out.len()); for x0 in out.iter() { w.i64(*x0); }
+        w.tag(1);
+        w.count(out.len());
+        for x0 in out.iter() {
+            w.i64(*x0);
+        }
         Ok(std::mem::take(&mut w.0))
     });
     match result {
-        Ok(bytes) => env.byte_array_from_slice(&bytes).map_or(std::ptr::null_mut(), jni::objects::JByteArray::into_raw),
+        Ok(bytes) => env
+            .byte_array_from_slice(&bytes)
+            .map_or(std::ptr::null_mut(), jni::objects::JByteArray::into_raw),
         Err(message) => {
             report(&mut env, &slot, &message);
             std::ptr::null_mut()

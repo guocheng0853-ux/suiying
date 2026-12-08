@@ -1,0 +1,333 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\hg",
+  "unit": "portables/http-range/com/guocheng/mediapocket/httprange/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "httprange-rs",
+  "exports": [
+    {
+      "name": "rejectIgnoredRange",
+      "file": "portables/http-range/com/guocheng/mediapocket/httprange/HttpRangeRules.java",
+      "line": 22,
+      "params": [
+        {
+          "name": "skip",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "userSeek",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.httprange.HttpRangeRules.rejectIgnoredRange(long skip, boolean userSeek)"
+    },
+    {
+      "name": "emptySeek",
+      "file": "portables/http-range/com/guocheng/mediapocket/httprange/HttpRangeRules.java",
+      "line": 26,
+      "params": [],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "long[]",
+      "prototype": "com.guocheng.mediapocket.httprange.HttpRangeRules.emptySeek()"
+    },
+    {
+      "name": "seekArm",
+      "file": "portables/http-range/com/guocheng/mediapocket/httprange/HttpRangeRules.java",
+      "line": 30,
+      "params": [
+        {
+          "name": "state",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "long[]"
+        },
+        {
+          "name": "targetMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "nowMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "long[]",
+      "prototype": "com.guocheng.mediapocket.httprange.HttpRangeRules.seekArm(long[] state, long targetMs, long nowMs)"
+    },
+    {
+      "name": "seekDisarm",
+      "file": "portables/http-range/com/guocheng/mediapocket/httprange/HttpRangeRules.java",
+      "line": 41,
+      "params": [
+        {
+          "name": "state",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "long[]"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "long[]",
+      "prototype": "com.guocheng.mediapocket.httprange.HttpRangeRules.seekDisarm(long[] state)"
+    },
+    {
+      "name": "seekLanded",
+      "file": "portables/http-range/com/guocheng/mediapocket/httprange/HttpRangeRules.java",
+      "line": 47,
+      "params": [
+        {
+          "name": "state",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "long[]"
+        },
+        {
+          "name": "positionMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "long[]",
+      "prototype": "com.guocheng.mediapocket.httprange.HttpRangeRules.seekLanded(long[] state, long positionMs)"
+    },
+    {
+      "name": "seekDiscontinuity",
+      "file": "portables/http-range/com/guocheng/mediapocket/httprange/HttpRangeRules.java",
+      "line": 53,
+      "params": [
+        {
+          "name": "state",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "long[]"
+        },
+        {
+          "name": "reason",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "positionMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "ready",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "long[]",
+      "prototype": "com.guocheng.mediapocket.httprange.HttpRangeRules.seekDiscontinuity(long[] state, int reason, long positionMs, boolean ready)"
+    },
+    {
+      "name": "seekOpened",
+      "file": "portables/http-range/com/guocheng/mediapocket/httprange/HttpRangeRules.java",
+      "line": 65,
+      "params": [
+        {
+          "name": "state",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "long[]"
+        },
+        {
+          "name": "position",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "skip",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "long[]",
+      "prototype": "com.guocheng.mediapocket.httprange.HttpRangeRules.seekOpened(long[] state, long position, long skip)"
+    },
+    {
+      "name": "seekExpire",
+      "file": "portables/http-range/com/guocheng/mediapocket/httprange/HttpRangeRules.java",
+      "line": 76,
+      "params": [
+        {
+          "name": "state",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "long[]"
+        },
+        {
+          "name": "nowMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "long[]",
+      "prototype": "com.guocheng.mediapocket.httprange.HttpRangeRules.seekExpire(long[] state, long nowMs)"
+    },
+    {
+      "name": "seekRejects",
+      "file": "portables/http-range/com/guocheng/mediapocket/httprange/HttpRangeRules.java",
+      "line": 83,
+      "params": [
+        {
+          "name": "state",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "long[]"
+        },
+        {
+          "name": "requestPosition",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "skip",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "nowMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "long[]",
+      "prototype": "com.guocheng.mediapocket.httprange.HttpRangeRules.seekRejects(long[] state, long requestPosition, long skip, long nowMs)"
+    },
+    {
+      "name": "plan",
+      "file": "portables/http-range/com/guocheng/mediapocket/httprange/HttpRangeRules.java",
+      "line": 100,
+      "params": [
+        {
+          "name": "code",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "position",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "requested",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "contentLength",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "documentSize",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "long[]",
+      "prototype": "com.guocheng.mediapocket.httprange.HttpRangeRules.plan(int code, long position, long requested, long contentLength, long documentSize)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

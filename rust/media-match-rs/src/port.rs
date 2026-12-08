@@ -17,8 +17,7 @@ static RE_DOT_UNDERSCORE: Lazy<Regex> = Lazy::new(|| Regex::new(r"[._]").unwrap(
 // Java Pattern `\s` without UNICODE_CHARACTER_CLASS is ASCII-only whitespace.
 static RE_SPACES: Lazy<Regex> = Lazy::new(|| Regex::new(r"[ \t\n\x0B\f\r]+").unwrap());
 // Java `\p{Punct}` is Unicode punctuation; `\s` stays ASCII-only.
-static RE_KEY_STRIP: Lazy<Regex> =
-    Lazy::new(|| Regex::new(r"[\p{Punct} \t\n\x0B\f\r]").unwrap());
+static RE_KEY_STRIP: Lazy<Regex> = Lazy::new(|| Regex::new(r"[\p{Punct} \t\n\x0B\f\r]").unwrap());
 static RE_IMDB: Lazy<Regex> = Lazy::new(|| Regex::new(r"tt\d{5,12}").unwrap());
 static RE_EPISODE: Lazy<Regex> = Lazy::new(|| Regex::new(r"(?i)S(\d{1,2})E(\d{1,3})").unwrap());
 

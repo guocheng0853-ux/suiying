@@ -1,0 +1,110 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\oa",
+  "unit": "portables/track-audio/com/guocheng/mediapocket/trackaudio/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "trackaudio-rs",
+  "exports": [
+    {
+      "name": "audioLanguage",
+      "file": "portables/track-audio/com/guocheng/mediapocket/trackaudio/TrackAudioRules.java",
+      "line": 16,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "audioPref",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.trackaudio.TrackAudioRules.audioLanguage(String text, String audioPref)"
+    },
+    {
+      "name": "observedAudio",
+      "file": "portables/track-audio/com/guocheng/mediapocket/trackaudio/TrackAudioRules.java",
+      "line": 101,
+      "params": [
+        {
+          "name": "name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.trackaudio.TrackAudioRules.observedAudio(String name)"
+    },
+    {
+      "name": "resolveAudio",
+      "file": "portables/track-audio/com/guocheng/mediapocket/trackaudio/TrackAudioRules.java",
+      "line": 123,
+      "params": [
+        {
+          "name": "hinted",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "audioPref",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "names",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "ids",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "int[]"
+        },
+        {
+          "name": "current",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.trackaudio.TrackAudioRules.resolveAudio(String hinted, String audioPref, String[] names, int[] ids, int current)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

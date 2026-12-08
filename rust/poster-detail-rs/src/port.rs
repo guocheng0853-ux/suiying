@@ -48,11 +48,7 @@ pub fn info_column(width_px: i64, density: f64) -> Result<i64, String> {
     if width_px <= 0 {
         return Ok(0);
     }
-    let d = if density <= 0.0 {
-        1f32
-    } else {
-        density as f32
-    };
+    let d = if density <= 0.0 { 1f32 } else { density as f32 };
     let width_dp = java_round_f(width_px as f32 / d);
     if width_dp < WIDE_DP {
         return Ok(width_px as i64);
@@ -68,11 +64,7 @@ pub fn spacer_fraction(width_dp: i64, height_dp: i64) -> Result<f64, String> {
     let width_dp = ji(width_dp);
     let height_dp = ji(height_dp);
     Ok(if width_dp >= WIDE_DP {
-        if height_dp >= 640 {
-            0.30
-        } else {
-            0.22
-        }
+        if height_dp >= 640 { 0.30 } else { 0.22 }
     } else {
         0.16
     })
@@ -80,11 +72,7 @@ pub fn spacer_fraction(width_dp: i64, height_dp: i64) -> Result<f64, String> {
 
 /// Port of `spacer` (`portables/poster-detail/com/guocheng/mediapocket/posterdetail/PosterDetailRules.java:35`).
 pub fn spacer(screen_px: i64, header_px: i64, width_px: i64, density: f64) -> Result<i64, String> {
-    let d = if density <= 0.0 {
-        1f32
-    } else {
-        density as f32
-    };
+    let d = if density <= 0.0 { 1f32 } else { density as f32 };
     let width_px = ji(width_px);
     let screen_px = ji(screen_px);
     let width_dp = if width_px <= 0 {
@@ -97,7 +85,9 @@ pub fn spacer(screen_px: i64, header_px: i64, width_px: i64, density: f64) -> Re
     } else {
         java_round_f(screen_px as f32 / d)
     };
-    let want = java_round_f((screen_px.max(0) as f32) * spacer_fraction(width_dp as i64, height_dp as i64)? as f32);
+    let want = java_round_f(
+        (screen_px.max(0) as f32) * spacer_fraction(width_dp as i64, height_dp as i64)? as f32,
+    );
     let min = java_max_i(0, ji(header_px)) + java_round_f((screen_px.max(0) as f32) * 0.02f32);
     Ok(java_max_i(min, want) as i64)
 }
@@ -112,8 +102,8 @@ pub fn fusion_spacer(
     let scale = if density > 0.0 { density as f32 } else { 1f32 };
     let width_px = ji(width_px);
     let height_px = ji(height_px);
-    let wide_landscape = wide(java_round_f(width_px as f32 / scale) as i64)?
-        && width_px > height_px;
+    let wide_landscape =
+        wide(java_round_f(width_px as f32 / scale) as i64)? && width_px > height_px;
     // Java: heightPx < 480*scale  (float compare, no Math.round)
     let fraction = if (height_px as f32) < 480f32 * scale {
         0.26f32
@@ -231,10 +221,7 @@ pub fn duration(ticks: i64) -> Result<String, String> {
 /// Port of `day` (`portables/poster-detail/com/guocheng/mediapocket/posterdetail/PosterDetailRules.java:104`).
 pub fn day(raw: String) -> Result<String, String> {
     let s = raw.trim();
-    if s.len() >= 10
-        && s.as_bytes().get(4) == Some(&b'-')
-        && s.as_bytes().get(7) == Some(&b'-')
-    {
+    if s.len() >= 10 && s.as_bytes().get(4) == Some(&b'-') && s.as_bytes().get(7) == Some(&b'-') {
         return Ok(s[..10].replace('-', "/"));
     }
     Ok(String::new())
@@ -327,9 +314,8 @@ pub fn fusion_episode_number(name: String) -> Result<i64, String> {
     if DIGITS_FULL.is_match(s) {
         return positive(s.to_string());
     }
-    static PREFIX: LazyLock<Regex> = LazyLock::new(|| {
-        Regex::new(r"^([0-9]{1,5})\s*[.、:：\-].*").unwrap()
-    });
+    static PREFIX: LazyLock<Regex> =
+        LazyLock::new(|| Regex::new(r"^([0-9]{1,5})\s*[.、:：\-].*").unwrap());
     if let Some(caps) = PREFIX.captures(s) {
         if let Some(m) = caps.get(1) {
             return positive(m.as_str().into());
@@ -406,7 +392,7 @@ pub fn tile_label(index: i64, name: String) -> Result<String, String> {
     if index > 0 {
         return Ok(format!("{index}. \u{7b2c} {index} \u{96c6}"));
     }
-  let trimmed = name.trim();
+    let trimmed = name.trim();
     if trimmed.is_empty() {
         Ok("剧集".into())
     } else {
@@ -442,11 +428,7 @@ pub fn file_name(name: String) -> Result<String, String> {
     let slash = t.rfind('/').map(|i| i as i32).unwrap_or(-1);
     let back = t.rfind('\\').map(|i| i as i32).unwrap_or(-1);
     let s = slash.max(back);
-    let out = if s >= 0 {
-        &t[(s as usize + 1)..]
-    } else {
-        t
-    };
+    let out = if s >= 0 { &t[(s as usize + 1)..] } else { t };
     Ok(out.trim().to_string())
 }
 
@@ -488,9 +470,7 @@ pub fn usable_fusion_title(title: String) -> Result<bool, String> {
         return Ok(false);
     }
     let lower = value.to_lowercase();
-    let blocked = [
-        "影片", "电影", "剧集", "影片详情", "未知", "无", "null",
-    ];
+    let blocked = ["影片", "电影", "剧集", "影片详情", "未知", "无", "null"];
     Ok(!blocked.iter().any(|b| b.to_lowercase() == lower))
 }
 
@@ -507,9 +487,31 @@ pub fn fusion_title(detail: String, summary: String) -> Result<String, String> {
 
 fn credit_placeholders() -> HashSet<String> {
     [
-        "暂无", "未知", "未知演员", "未知导演", "未填写", "无", "null", "n/a", "美国", "中国",
-        "中国大陆", "中国香港", "中国台湾", "大陆", "香港", "台湾", "日本", "韩国", "英国",
-        "法国", "德国", "印度", "泰国", "欧美", "内地",
+        "暂无",
+        "未知",
+        "未知演员",
+        "未知导演",
+        "未填写",
+        "无",
+        "null",
+        "n/a",
+        "美国",
+        "中国",
+        "中国大陆",
+        "中国香港",
+        "中国台湾",
+        "大陆",
+        "香港",
+        "台湾",
+        "日本",
+        "韩国",
+        "英国",
+        "法国",
+        "德国",
+        "印度",
+        "泰国",
+        "欧美",
+        "内地",
     ]
     .into_iter()
     .map(|s| s.to_lowercase())
@@ -518,8 +520,7 @@ fn credit_placeholders() -> HashSet<String> {
 
 fn has_unicode_letter(s: &str) -> bool {
     // Java String.matches = whole string; `.` does not match `\n`.
-    static LETTER: LazyLock<Regex> =
-        LazyLock::new(|| Regex::new(r"\A.*[\p{L}].*\z").unwrap());
+    static LETTER: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\A.*[\p{L}].*\z").unwrap());
     LETTER.is_match(s)
 }
 

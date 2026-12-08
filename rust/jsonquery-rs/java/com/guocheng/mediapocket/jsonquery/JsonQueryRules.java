@@ -39,4 +39,22 @@ public final class JsonQueryRules {
     public static String toMap(String json) {
         return rustanything.JsonqueryRsNative.call_toMap(json);
     }
+
+    /** The Rust port of `com.guocheng.mediapocket.jsonquery.JsonQueryRules.safeListElement(String json, String key, int index)` (`portables/json-query/com/guocheng/mediapocket/jsonquery/JsonQueryRules.java:65`). */
+    @SuppressWarnings("unchecked")
+    public static String safeListElement(String json, String key, int index) {
+        return rustanything.JsonqueryRsNative.call_safeListElement(json, key, index);
+    }
+
+    /** The Rust port of `com.guocheng.mediapocket.jsonquery.JsonQueryRules.safeObject(String json, String key)` (`portables/json-query/com/guocheng/mediapocket/jsonquery/JsonQueryRules.java:75`). */
+    @SuppressWarnings("unchecked")
+    public static String safeObject(String json, String key) {
+        return rustanything.JsonqueryRsNative.call_safeObject(json, key);
+    }
+
+    /** The Rust port of `com.guocheng.mediapocket.jsonquery.JsonQueryRules.parseJson(String json)` (`portables/json-query/com/guocheng/mediapocket/jsonquery/JsonQueryRules.java:85`). */
+    @SuppressWarnings("unchecked")
+    public static String parseJson(String json) {
+        return rustanything.JsonqueryRsNative.call_parseJson(json);
+    }
 }

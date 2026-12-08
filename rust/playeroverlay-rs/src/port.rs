@@ -304,11 +304,7 @@ pub fn step_speed(current: f64, direction: i64) -> Result<f64, String> {
     let dir: i32 = if direction < 0 { -1 } else { 1 };
     let milli = java_round_f32(v * 1000f32);
     let step = if dir > 0 {
-        if milli < 1000 {
-            100
-        } else {
-            250
-        }
+        if milli < 1000 { 100 } else { 250 }
     } else if milli <= 1000 {
         100
     } else {
@@ -501,4 +497,3 @@ pub fn retired_bottom(
         || starts(text, "影视仓源".into())?
         || starts(description, "影视仓源".into())?)
 }
-

@@ -28,11 +28,13 @@ pub fn window_x(screen_w: i64, panel_w: i64, edge: i64) -> Result<i64, String> {
         return Ok(edge as i64);
     }
     let side = edge.wrapping_add(panel_w).wrapping_add(edge);
-    Ok(if screen_w.wrapping_sub(side).wrapping_sub(panel_w) >= edge {
-        side as i64
-    } else {
-        edge as i64
-    })
+    Ok(
+        if screen_w.wrapping_sub(side).wrapping_sub(panel_w) >= edge {
+            side as i64
+        } else {
+            edge as i64
+        },
+    )
 }
 
 /// Port of `detail`.

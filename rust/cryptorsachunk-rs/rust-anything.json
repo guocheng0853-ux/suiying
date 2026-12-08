@@ -1,0 +1,138 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\rc",
+  "unit": "portables/crypto-rsa-chunk/com/guocheng/mediapocket/cryptorsachunk/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "cryptorsachunk-rs",
+  "exports": [
+    {
+      "name": "blockBytes",
+      "file": "portables/crypto-rsa-chunk/com/guocheng/mediapocket/cryptorsachunk/CryptoRsaChunkRules.java",
+      "line": 11,
+      "params": [
+        {
+          "name": "modulusBits",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.cryptorsachunk.CryptoRsaChunkRules.blockBytes(int modulusBits)"
+    },
+    {
+      "name": "inputBlockSize",
+      "file": "portables/crypto-rsa-chunk/com/guocheng/mediapocket/cryptorsachunk/CryptoRsaChunkRules.java",
+      "line": 16,
+      "params": [
+        {
+          "name": "encrypt",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "blockBytes",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "paddingOverhead",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.cryptorsachunk.CryptoRsaChunkRules.inputBlockSize(boolean encrypt, int blockBytes, int paddingOverhead)"
+    },
+    {
+      "name": "noPaddingBlock",
+      "file": "portables/crypto-rsa-chunk/com/guocheng/mediapocket/cryptorsachunk/CryptoRsaChunkRules.java",
+      "line": 24,
+      "params": [
+        {
+          "name": "input",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "byte[]"
+        },
+        {
+          "name": "offset",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "length",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "blockSize",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "byte[]",
+      "prototype": "com.guocheng.mediapocket.cryptorsachunk.CryptoRsaChunkRules.noPaddingBlock(byte[] input, int offset, int length, int blockSize)"
+    },
+    {
+      "name": "chunkCount",
+      "file": "portables/crypto-rsa-chunk/com/guocheng/mediapocket/cryptorsachunk/CryptoRsaChunkRules.java",
+      "line": 37,
+      "params": [
+        {
+          "name": "inputLen",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "chunkSize",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.cryptorsachunk.CryptoRsaChunkRules.chunkCount(int inputLen, int chunkSize)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

@@ -1,0 +1,215 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\sc",
+  "unit": "portables/subtitle-cue/com/guocheng/mediapocket/subtitlecue/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "subtitlecue-rs",
+  "exports": [
+    {
+      "name": "scheduleShowAt",
+      "file": "portables/subtitle-cue/com/guocheng/mediapocket/subtitlecue/SubtitleCueClockRules.java",
+      "line": 14,
+      "params": [
+        {
+          "name": "arrivedAtMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "offsetMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "long",
+      "prototype": "com.guocheng.mediapocket.subtitlecue.SubtitleCueClockRules.scheduleShowAt(long arrivedAtMs, int offsetMs)"
+    },
+    {
+      "name": "scheduleText",
+      "file": "portables/subtitle-cue/com/guocheng/mediapocket/subtitlecue/SubtitleCueClockRules.java",
+      "line": 18,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.subtitlecue.SubtitleCueClockRules.scheduleText(String text)"
+    },
+    {
+      "name": "showing",
+      "file": "portables/subtitle-cue/com/guocheng/mediapocket/subtitlecue/SubtitleCueClockRules.java",
+      "line": 23,
+      "params": [
+        {
+          "name": "showAts",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "long[]"
+        },
+        {
+          "name": "texts",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "nowMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.subtitlecue.SubtitleCueClockRules.showing(long[] showAts, String[] texts, long nowMs)"
+    },
+    {
+      "name": "trimShowAts",
+      "file": "portables/subtitle-cue/com/guocheng/mediapocket/subtitlecue/SubtitleCueClockRules.java",
+      "line": 46,
+      "params": [
+        {
+          "name": "showAts",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "long[]"
+        },
+        {
+          "name": "texts",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "nowMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "long[]",
+      "prototype": "com.guocheng.mediapocket.subtitlecue.SubtitleCueClockRules.trimShowAts(long[] showAts, String[] texts, long nowMs)"
+    },
+    {
+      "name": "trimTexts",
+      "file": "portables/subtitle-cue/com/guocheng/mediapocket/subtitlecue/SubtitleCueClockRules.java",
+      "line": 67,
+      "params": [
+        {
+          "name": "showAts",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "long[]"
+        },
+        {
+          "name": "texts",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "nowMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String[]",
+      "prototype": "com.guocheng.mediapocket.subtitlecue.SubtitleCueClockRules.trimTexts(long[] showAts, String[] texts, long nowMs)"
+    },
+    {
+      "name": "textAt",
+      "file": "portables/subtitle-cue/com/guocheng/mediapocket/subtitlecue/SubtitleCueClockRules.java",
+      "line": 90,
+      "params": [
+        {
+          "name": "starts",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "int[]"
+        },
+        {
+          "name": "ends",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "int[]"
+        },
+        {
+          "name": "texts",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "positionMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "offsetMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.subtitlecue.SubtitleCueClockRules.textAt(int[] starts, int[] ends, String[] texts, int positionMs, int offsetMs)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

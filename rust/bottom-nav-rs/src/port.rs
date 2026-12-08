@@ -66,11 +66,7 @@ fn java_max_f32(a: f32, b: f32) -> f32 {
     if a != a {
         return a;
     }
-    if a >= b {
-        a
-    } else {
-        b
-    }
+    if a >= b { a } else { b }
 }
 
 fn java_max_i(a: i32, b: i32) -> i32 {
@@ -148,7 +144,7 @@ pub fn lerp(
     let by = by as f32;
     let bw = bw as f32;
     let bh = bh as f32;
-  Ok(vec![
+    Ok(vec![
         f64::from(ax + (bx - ax) * u),
         f64::from(ay + (by - ay) * u),
         f64::from(aw + (bw - aw) * u),
@@ -473,9 +469,11 @@ pub fn motion_enabled(
     transition_scale: f64,
     window_scale: f64,
 ) -> Result<bool, String> {
-    Ok(animator_scale as f32 > 0f32
-        && transition_scale as f32 > 0f32
-        && window_scale as f32 > 0f32)
+    Ok(
+        animator_scale as f32 > 0f32
+            && transition_scale as f32 > 0f32
+            && window_scale as f32 > 0f32,
+    )
 }
 
 /// Port of `slideMs` (`portables/bottom-nav/com/guocheng/mediapocket/bottomnav/BottomNavRules.java:252`).

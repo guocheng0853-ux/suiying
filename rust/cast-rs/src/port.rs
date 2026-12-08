@@ -3,8 +3,9 @@
 #![forbid(unsafe_code)]
 
 fn uri_illegal_chars(raw: &str) -> bool {
-    raw.chars()
-        .any(|c| c.is_whitespace() || matches!(c, '{' | '}' | '|' | '\\' | '^' | '`' | '<' | '>' | '"'))
+    raw.chars().any(|c| {
+        c.is_whitespace() || matches!(c, '{' | '}' | '|' | '\\' | '^' | '`' | '<' | '>' | '"')
+    })
 }
 
 fn scheme_ok(scheme: &str) -> bool {

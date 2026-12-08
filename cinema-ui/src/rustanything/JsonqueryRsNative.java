@@ -25,6 +25,9 @@ public final class JsonqueryRsNative {
     public static native String n_safeString(String json, String key, String[] slot);
     public static native String n_safeListString(String json, String key, String[] slot);
     public static native String n_toMap(String json, String[] slot);
+    public static native String n_safeListElement(String json, String key, int index, String[] slot);
+    public static native String n_safeObject(String json, String key, String[] slot);
+    public static native String n_parseJson(String json, String[] slot);
 
     public static boolean call_isObj(String json) {
         try {
@@ -85,6 +88,39 @@ public final class JsonqueryRsNative {
         try {
             String[] slot = RustAnythingError.slot();
             String out = n_toMap(json, slot);
+            RustAnythingError.check(slot);
+            return out;
+        } catch (RustAnythingError e) {
+            throw e.real();
+        }
+    }
+
+    public static String call_safeListElement(String json, String key, int index) {
+        try {
+            String[] slot = RustAnythingError.slot();
+            String out = n_safeListElement(json, key, index, slot);
+            RustAnythingError.check(slot);
+            return out;
+        } catch (RustAnythingError e) {
+            throw e.real();
+        }
+    }
+
+    public static String call_safeObject(String json, String key) {
+        try {
+            String[] slot = RustAnythingError.slot();
+            String out = n_safeObject(json, key, slot);
+            RustAnythingError.check(slot);
+            return out;
+        } catch (RustAnythingError e) {
+            throw e.real();
+        }
+    }
+
+    public static String call_parseJson(String json) {
+        try {
+            String[] slot = RustAnythingError.slot();
+            String out = n_parseJson(json, slot);
             RustAnythingError.check(slot);
             return out;
         } catch (RustAnythingError e) {

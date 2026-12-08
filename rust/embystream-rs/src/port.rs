@@ -61,10 +61,7 @@ pub fn direct_url(
     play_session_id: String,
     token: String,
 ) -> Result<String, String> {
-    let mut q = format!(
-        "/Videos/{}/stream?static=true",
-        java_url_encode(&item_id)
-    );
+    let mut q = format!("/Videos/{}/stream?static=true", java_url_encode(&item_id));
     if !media_source_id.is_empty() {
         q.push_str("&MediaSourceId=");
         q.push_str(&java_url_encode(&media_source_id));
@@ -115,7 +112,12 @@ fn server(raw: String) -> Result<String, String> {
     if path == "/" {
         path.clear();
     }
-    rebuild_server(&scheme, &host, u.port, if path.is_empty() { None } else { Some(&path) })
+    rebuild_server(
+        &scheme,
+        &host,
+        u.port,
+        if path.is_empty() { None } else { Some(&path) },
+    )
 }
 
 fn join(base: String, path: String) -> Result<String, String> {

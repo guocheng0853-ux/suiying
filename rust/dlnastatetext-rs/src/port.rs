@@ -12,7 +12,11 @@ pub fn state_text(state: String) -> Result<String, String> {
         "NO_MEDIA_PRESENT" => "电视报告：未载入媒体".to_string(),
         _ => format!(
             "电视返回状态：{}",
-            if state.is_empty() { "未知" } else { state.as_str() }
+            if state.is_empty() {
+                "未知"
+            } else {
+                state.as_str()
+            }
         ),
     })
 }

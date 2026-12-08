@@ -1,0 +1,138 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\ml",
+  "unit": "portables/magnet-links/com/guocheng/mediapocket/magnetlinks/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "magnetlinks-rs",
+  "exports": [
+    {
+      "name": "normalize",
+      "file": "portables/magnet-links/com/guocheng/mediapocket/magnetlinks/MagnetLinksRules.java",
+      "line": 24,
+      "params": [
+        {
+          "name": "raw",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.magnetlinks.MagnetLinksRules.normalize(String raw)"
+    },
+    {
+      "name": "isMagnet",
+      "file": "portables/magnet-links/com/guocheng/mediapocket/magnetlinks/MagnetLinksRules.java",
+      "line": 43,
+      "params": [
+        {
+          "name": "raw",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.magnetlinks.MagnetLinksRules.isMagnet(String raw)"
+    },
+    {
+      "name": "parseFields",
+      "file": "portables/magnet-links/com/guocheng/mediapocket/magnetlinks/MagnetLinksRules.java",
+      "line": 47,
+      "params": [
+        {
+          "name": "raw",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String[]",
+      "prototype": "com.guocheng.mediapocket.magnetlinks.MagnetLinksRules.parseFields(String raw)"
+    },
+    {
+      "name": "hash",
+      "file": "portables/magnet-links/com/guocheng/mediapocket/magnetlinks/MagnetLinksRules.java",
+      "line": 81,
+      "params": [
+        {
+          "name": "magnet",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.magnetlinks.MagnetLinksRules.hash(String magnet)"
+    },
+    {
+      "name": "base32Hex",
+      "file": "portables/magnet-links/com/guocheng/mediapocket/magnetlinks/MagnetLinksRules.java",
+      "line": 92,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.magnetlinks.MagnetLinksRules.base32Hex(String text)"
+    },
+    {
+      "name": "thunder",
+      "file": "portables/magnet-links/com/guocheng/mediapocket/magnetlinks/MagnetLinksRules.java",
+      "line": 114,
+      "params": [
+        {
+          "name": "url",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.magnetlinks.MagnetLinksRules.thunder(String url)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

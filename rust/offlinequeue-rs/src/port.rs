@@ -60,16 +60,33 @@ fn url_trail_u16(c: u16) -> bool {
 }
 
 fn url_stop_u16(c: u16) -> bool {
-  let ch = char::from_u32(c as u32).unwrap_or('\u{fffd}');
-  if ch.is_whitespace() {
-    return true;
-  }
-  matches!(
-    ch,
-    '"' | '\'' | '<' | '>' | '(' | ')' | '[' | ']' | '{'
-      | '}' | '（' | '）' | '【' | '】' | '「' | '」' | '，' | '。'
-      | '、' | '；' | '：'
-  )
+    let ch = char::from_u32(c as u32).unwrap_or('\u{fffd}');
+    if ch.is_whitespace() {
+        return true;
+    }
+    matches!(
+        ch,
+        '"' | '\''
+            | '<'
+            | '>'
+            | '('
+            | ')'
+            | '['
+            | ']'
+            | '{'
+            | '}'
+            | '（'
+            | '）'
+            | '【'
+            | '】'
+            | '「'
+            | '」'
+            | '，'
+            | '。'
+            | '、'
+            | '；'
+            | '：'
+    )
 }
 
 fn region_units(text: &str, units: &[u16], i: i32, p: &str) -> Result<bool, String> {
@@ -369,11 +386,7 @@ pub fn player_block(
         return Ok(if refetch { None } else { refuse(None) });
     }
     if loopback(url.clone())? {
-        return Ok(if refetch {
-            None
-        } else {
-            Some(LOOPBACK.into())
-        });
+        return Ok(if refetch { None } else { Some(LOOPBACK.into()) });
     }
     Ok(refuse(Some(url.trim())))
 }
@@ -525,7 +538,7 @@ pub fn scan_url(text: String, at: i64) -> Result<i64, String> {
 /// Port of `indexOfIgnore`.
 pub fn index_of_ignore(text: String, key: String, from: i64) -> Result<i64, String> {
     let units = encode_units(&text);
-  Ok(i64::from(index_of_ignore_units(&units, &key, from as i32)))
+    Ok(i64::from(index_of_ignore_units(&units, &key, from as i32)))
 }
 
 /// Port of `region`.
@@ -681,7 +694,9 @@ pub fn tail(current: i64, size: i64) -> Result<Vec<i64>, String> {
     // Match Java new int[count]: huge lengths throw OutOfMemoryError (Error, not Exception).
     // rust-anything host parses `Type: message` into error_type + error.
     if count > 2_147_483_645 {
-        return Err("java.lang.OutOfMemoryError: Requested array size exceeds VM limit".to_string());
+        return Err(
+            "java.lang.OutOfMemoryError: Requested array size exceeds VM limit".to_string(),
+        );
     }
     if count >= 2_147_483_645 || count > 10_000_000 {
         return Err("java.lang.OutOfMemoryError: Java heap space".to_string());

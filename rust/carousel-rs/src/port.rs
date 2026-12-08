@@ -28,22 +28,16 @@ pub fn target(
     let offset = offset as f32;
     let velocity = velocity as f32;
     let minimum_velocity = as_i32(minimum_velocity) as f32;
-    let flick = velocity.abs() >= minimum_velocity
-        && offset.abs() >= 24f32.min(width as f32 * 0.06);
+    let flick =
+        velocity.abs() >= minimum_velocity && offset.abs() >= 24f32.min(width as f32 * 0.06);
     if flick {
         return Ok(if velocity < 0.0 { 1 } else { -1 });
     }
-    Ok(
-        if offset.abs() >= width as f32 * 0.24 {
-            if offset < 0.0 {
-                1
-            } else {
-                -1
-            }
-        } else {
-            0
-        },
-    )
+    Ok(if offset.abs() >= width as f32 * 0.24 {
+        if offset < 0.0 { 1 } else { -1 }
+    } else {
+        0
+    })
 }
 
 /// Port of `index`.

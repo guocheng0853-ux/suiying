@@ -82,11 +82,7 @@ pub fn auth_attempt(
         }
     }
     if client_rejected(code, &body) {
-        return Ok(result(
-            name,
-            false,
-            Some(format!("{CLIENT_ERROR}{body}")),
-        ));
+        return Ok(result(name, false, Some(format!("{CLIENT_ERROR}{body}"))));
     }
     Ok(result(name, false, Some(format!("HTTP {code}"))))
 }

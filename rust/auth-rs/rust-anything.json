@@ -1,0 +1,187 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\au",
+  "unit": "portables/auth/com/guocheng/mediapocket/auth/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "auth-rs",
+  "exports": [
+    {
+      "name": "basic",
+      "file": "portables/auth/com/guocheng/mediapocket/auth/AuthRules.java",
+      "line": 15,
+      "params": [
+        {
+          "name": "userInfo",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.auth.AuthRules.basic(String userInfo)"
+    },
+    {
+      "name": "selectQop",
+      "file": "portables/auth/com/guocheng/mediapocket/auth/AuthRules.java",
+      "line": 22,
+      "params": [
+        {
+          "name": "qop",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.auth.AuthRules.selectQop(String qop)"
+    },
+    {
+      "name": "digestResponse",
+      "file": "portables/auth/com/guocheng/mediapocket/auth/AuthRules.java",
+      "line": 30,
+      "params": [
+        {
+          "name": "ha1",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "ha2",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "nonce",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "nc",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "cnonce",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "qop",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.auth.AuthRules.digestResponse(String ha1, String ha2, String nonce, String nc, String cnonce, String qop)"
+    },
+    {
+      "name": "buildHeader",
+      "file": "portables/auth/com/guocheng/mediapocket/auth/AuthRules.java",
+      "line": 43,
+      "params": [
+        {
+          "name": "username",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "realm",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "nonce",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "uri",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "nc",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "cnonce",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "qop",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "response",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "opaque",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.auth.AuthRules.buildHeader(String username, String realm, String nonce, String uri, String nc, String cnonce, String qop, String response, String opaque)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

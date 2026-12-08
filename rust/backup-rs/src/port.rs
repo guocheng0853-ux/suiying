@@ -33,9 +33,7 @@ const SECRET_FIELDS: &[&str] = &[
 fn url_in_text() -> &'static Regex {
     static RE: OnceLock<Regex> = OnceLock::new();
     // Java Pattern \s is ASCII-only.
-    RE.get_or_init(|| {
-        Regex::new(r#"https?://[^ \t\n\x0B\x0C\r"'<>\\)]+"#).expect("URL_IN_TEXT")
-    })
+    RE.get_or_init(|| Regex::new(r#"https?://[^ \t\n\x0B\x0C\r"'<>\\)]+"#).expect("URL_IN_TEXT"))
 }
 
 fn userinfo() -> &'static Regex {

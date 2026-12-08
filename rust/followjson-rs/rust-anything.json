@@ -1,0 +1,208 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\bj",
+  "unit": "portables/follow-json/com/guocheng/mediapocket/followjson/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "followjson-rs",
+  "exports": [
+    {
+      "name": "contains",
+      "file": "portables/follow-json/com/guocheng/mediapocket/followjson/FollowJsonRules.java",
+      "line": 10,
+      "params": [
+        {
+          "name": "ids",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "id",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.followjson.FollowJsonRules.contains(String[] ids, String id)"
+    },
+    {
+      "name": "trackable",
+      "file": "portables/follow-json/com/guocheng/mediapocket/followjson/FollowJsonRules.java",
+      "line": 17,
+      "params": [
+        {
+          "name": "hasEmbyServer",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "embyType",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "hasFusionSite",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.followjson.FollowJsonRules.trackable(boolean hasEmbyServer, String embyType, boolean hasFusionSite)"
+    },
+    {
+      "name": "hasNew",
+      "file": "portables/follow-json/com/guocheng/mediapocket/followjson/FollowJsonRules.java",
+      "line": 22,
+      "params": [
+        {
+          "name": "count",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "seen",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.followjson.FollowJsonRules.hasNew(int count, int seen)"
+    },
+    {
+      "name": "newCount",
+      "file": "portables/follow-json/com/guocheng/mediapocket/followjson/FollowJsonRules.java",
+      "line": 26,
+      "params": [
+        {
+          "name": "count",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "seen",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.followjson.FollowJsonRules.newCount(int count, int seen)"
+    },
+    {
+      "name": "recordNotify",
+      "file": "portables/follow-json/com/guocheng/mediapocket/followjson/FollowJsonRules.java",
+      "line": 34,
+      "params": [
+        {
+          "name": "beforeCount",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "seen",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "count",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.followjson.FollowJsonRules.recordNotify(int beforeCount, int seen, int count)"
+    },
+    {
+      "name": "seenUpdate",
+      "file": "portables/follow-json/com/guocheng/mediapocket/followjson/FollowJsonRules.java",
+      "line": 42,
+      "params": [
+        {
+          "name": "missing",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "curCount",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "curSeen",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "opened",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int[]",
+      "prototype": "com.guocheng.mediapocket.followjson.FollowJsonRules.seenUpdate(boolean missing, int curCount, int curSeen, int opened)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

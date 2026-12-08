@@ -61,6 +61,36 @@ public final class JsonQueryRules {
     }
   }
 
+  /** 安全取数组元素，返回 JSON 字符串，缺失返回 "null" */
+  public static String safeListElement(String json, String key, int index) {
+    if (json == null || key == null) return "null";
+    try {
+      return JsonQueryInternal.safeListElement(json, key, index);
+    } catch (Exception e) {
+      return "null";
+    }
+  }
+
+  /** 安全取嵌套对象，返回 JSON 对象字符串，缺失返回 "{}" */
+  public static String safeObject(String json, String key) {
+    if (json == null || key == null) return "{}";
+    try {
+      return JsonQueryInternal.safeObject(json, key);
+    } catch (Exception e) {
+      return "{}";
+    }
+  }
+
+  /** 解析 JSON 字符串，返回 JsonElement 等价的 JSON 字符串（规范化），失败返回原串 */
+  public static String parseJson(String json) {
+    if (json == null) return "null";
+    try {
+      return JsonQueryInternal.parseJson(json);
+    } catch (Exception e) {
+      return json;
+    }
+  }
+
   /** 内部实现：手写极简 JSON 解析（只支持对象/数组/字符串/数字/布尔/null，不依赖外部库） */
   private static final class JsonQueryInternal {
     static boolean isEmpty(String json, String key) {
@@ -113,6 +143,34 @@ public final class JsonQueryRules {
       }
       sb.append("}");
       return sb.toString();
+    }
+
+    static String safeListElement(String json, String key, int index) {
+      Object o = parse(json);
+      if (!(o instanceof Map)) return "null";
+      @SuppressWarnings("unchecked")
+      Map<String, Object> map = (Map<String, Object>) o;
+      Object v = map.get(key);
+      if (!(v instanceof List)) return "null";
+      @SuppressWarnings("unchecked")
+      List<Object> list = (List<Object>) v;
+      if (index < 0 || index >= list.size()) return "null";
+      return stringify(list.get(index));
+    }
+
+    static String safeObject(String json, String key) {
+      Object o = parse(json);
+      if (!(o instanceof Map)) return "{}";
+      @SuppressWarnings("unchecked")
+      Map<String, Object> map = (Map<String, Object>) o;
+      Object v = map.get(key);
+      if (!(v instanceof Map)) return "{}";
+      return stringify(v);
+    }
+
+    static String parseJson(String json) {
+      Object o = parse(json);
+      return stringify(o);
     }
 
     // 极简 JSON 解析器（同 backup-json 逻辑）

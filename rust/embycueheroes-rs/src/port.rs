@@ -8,20 +8,8 @@ pub fn pick_hero_ids(
 ) -> Result<Vec<String>, String> {
     let mut out: Vec<String> = Vec::new();
     let mut seen = std::collections::HashSet::new();
-    take(
-        &mut out,
-        &mut seen,
-        &resume_ids,
-        &resume_has_backdrop,
-        true,
-    );
-    take(
-        &mut out,
-        &mut seen,
-        &latest_ids,
-        &latest_has_backdrop,
-        true,
-    );
+    take(&mut out, &mut seen, &resume_ids, &resume_has_backdrop, true);
+    take(&mut out, &mut seen, &latest_ids, &latest_has_backdrop, true);
     if out.len() < 3 {
         take(
             &mut out,

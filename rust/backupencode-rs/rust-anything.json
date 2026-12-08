@@ -1,0 +1,110 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\be",
+  "unit": "portables/backup-encode/com/guocheng/mediapocket/backupencode/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "backupencode-rs",
+  "exports": [
+    {
+      "name": "includeKey",
+      "file": "portables/backup-encode/com/guocheng/mediapocket/backupencode/BackupEncodeRules.java",
+      "line": 14,
+      "params": [
+        {
+          "name": "withSecrets",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "secretKey",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "keyDirty",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.backupencode.BackupEncodeRules.includeKey(boolean withSecrets, boolean secretKey, boolean keyDirty)"
+    },
+    {
+      "name": "sealPasswordFault",
+      "file": "portables/backup-encode/com/guocheng/mediapocket/backupencode/BackupEncodeRules.java",
+      "line": 20,
+      "params": [
+        {
+          "name": "password",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.backupencode.BackupEncodeRules.sealPasswordFault(String password)"
+    },
+    {
+      "name": "unsealPasswordFault",
+      "file": "portables/backup-encode/com/guocheng/mediapocket/backupencode/BackupEncodeRules.java",
+      "line": 26,
+      "params": [
+        {
+          "name": "password",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.backupencode.BackupEncodeRules.unsealPasswordFault(String password)"
+    },
+    {
+      "name": "sealIterFault",
+      "file": "portables/backup-encode/com/guocheng/mediapocket/backupencode/BackupEncodeRules.java",
+      "line": 32,
+      "params": [
+        {
+          "name": "iter",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.backupencode.BackupEncodeRules.sealIterFault(int iter)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

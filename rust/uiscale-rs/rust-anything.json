@@ -1,0 +1,96 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\ui",
+  "unit": "portables/ui-scale/com/guocheng/mediapocket/uiscale/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "uiscale-rs",
+  "exports": [
+    {
+      "name": "sp",
+      "file": "portables/ui-scale/com/guocheng/mediapocket/uiscale/UiScaleRules.java",
+      "line": 15,
+      "params": [
+        {
+          "name": "legacy",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.uiscale.UiScaleRules.sp(int legacy)"
+    },
+    {
+      "name": "radius",
+      "file": "portables/ui-scale/com/guocheng/mediapocket/uiscale/UiScaleRules.java",
+      "line": 24,
+      "params": [
+        {
+          "name": "legacy",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.uiscale.UiScaleRules.radius(int legacy)"
+    },
+    {
+      "name": "plain",
+      "file": "portables/ui-scale/com/guocheng/mediapocket/uiscale/UiScaleRules.java",
+      "line": 33,
+      "params": [
+        {
+          "name": "label",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.uiscale.UiScaleRules.plain(String label)"
+    },
+    {
+      "name": "hadArrow",
+      "file": "portables/ui-scale/com/guocheng/mediapocket/uiscale/UiScaleRules.java",
+      "line": 38,
+      "params": [
+        {
+          "name": "label",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.uiscale.UiScaleRules.hadArrow(String label)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

@@ -1,0 +1,54 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\rg",
+  "unit": "portables/range-span/com/guocheng/mediapocket/rangespan/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "rangespan-rs",
+  "exports": [
+    {
+      "name": "span",
+      "file": "portables/range-span/com/guocheng/mediapocket/rangespan/RangeSpanRules.java",
+      "line": 21,
+      "params": [
+        {
+          "name": "code",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "length",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "contentRange",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "acceptRanges",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "long[]",
+      "prototype": "com.guocheng.mediapocket.rangespan.RangeSpanRules.span(int code, long length, String contentRange, String acceptRanges)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

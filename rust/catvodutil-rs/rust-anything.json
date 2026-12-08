@@ -1,0 +1,89 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\ut",
+  "unit": "portables/catvod-util/com/guocheng/mediapocket/catvodutil/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "catvodutil-rs",
+  "exports": [
+    {
+      "name": "containOrMatch",
+      "file": "portables/catvod-util/com/guocheng/mediapocket/catvodutil/CatvodUtilRules.java",
+      "line": 10,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "regex",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.catvodutil.CatvodUtilRules.containOrMatch(String text, String regex)"
+    },
+    {
+      "name": "chop",
+      "file": "portables/catvod-util/com/guocheng/mediapocket/catvodutil/CatvodUtilRules.java",
+      "line": 20,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "num",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.catvodutil.CatvodUtilRules.chop(String text, int num)"
+    },
+    {
+      "name": "hex2byte",
+      "file": "portables/catvod-util/com/guocheng/mediapocket/catvodutil/CatvodUtilRules.java",
+      "line": 25,
+      "params": [
+        {
+          "name": "s",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "byte[]",
+      "prototype": "com.guocheng.mediapocket.catvodutil.CatvodUtilRules.hex2byte(String s)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

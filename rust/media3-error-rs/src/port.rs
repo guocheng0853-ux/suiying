@@ -30,7 +30,9 @@ pub fn message(code: i64, status: i64) -> Result<String, String> {
             ));
         }
         if status == 416 {
-            return Ok(format!("服务器不接受当前续播位置{http}。请从头播放后再试。"));
+            return Ok(format!(
+                "服务器不接受当前续播位置{http}。请从头播放后再试。"
+            ));
         }
         return Ok(format!(
             "服务器返回了异常响应{http}。视频尚未正常读取，请重试或换个片源。"

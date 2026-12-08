@@ -1,0 +1,152 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\hr",
+  "unit": "portables/header-route/com/guocheng/mediapocket/headerroute/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "headerroute-rs",
+  "exports": [
+    {
+      "name": "isLoopback",
+      "file": "portables/header-route/com/guocheng/mediapocket/headerroute/HeaderRouteRules.java",
+      "line": 16,
+      "params": [
+        {
+          "name": "host",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.headerroute.HeaderRouteRules.isLoopback(String host)"
+    },
+    {
+      "name": "needsProxy",
+      "file": "portables/header-route/com/guocheng/mediapocket/headerroute/HeaderRouteRules.java",
+      "line": 26,
+      "params": [
+        {
+          "name": "keys",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.headerroute.HeaderRouteRules.needsProxy(String[] keys)"
+    },
+    {
+      "name": "canonical",
+      "file": "portables/header-route/com/guocheng/mediapocket/headerroute/HeaderRouteRules.java",
+      "line": 39,
+      "params": [
+        {
+          "name": "keys",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "values",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String[]",
+      "prototype": "com.guocheng.mediapocket.headerroute.HeaderRouteRules.canonical(String[] keys, String[] values)"
+    },
+    {
+      "name": "vlcHeaders",
+      "file": "portables/header-route/com/guocheng/mediapocket/headerroute/HeaderRouteRules.java",
+      "line": 78,
+      "params": [
+        {
+          "name": "canonicalFlat",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String[]",
+      "prototype": "com.guocheng.mediapocket.headerroute.HeaderRouteRules.vlcHeaders(String[] canonicalFlat)"
+    },
+    {
+      "name": "isPlaylist",
+      "file": "portables/header-route/com/guocheng/mediapocket/headerroute/HeaderRouteRules.java",
+      "line": 91,
+      "params": [
+        {
+          "name": "b",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "byte[]"
+        },
+        {
+          "name": "n",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.headerroute.HeaderRouteRules.isPlaylist(byte[] b, int n)"
+    },
+    {
+      "name": "tail",
+      "file": "portables/header-route/com/guocheng/mediapocket/headerroute/HeaderRouteRules.java",
+      "line": 101,
+      "params": [
+        {
+          "name": "target",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.headerroute.HeaderRouteRules.tail(String target)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

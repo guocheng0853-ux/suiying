@@ -229,7 +229,12 @@ pub fn file_name(path: String) -> Result<String, String> {
 }
 
 /// Port of `episodePageDone`.
-pub fn episode_page_done(start: i64, page_count: i64, limit: i64, total: i64) -> Result<bool, String> {
+pub fn episode_page_done(
+    start: i64,
+    page_count: i64,
+    limit: i64,
+    total: i64,
+) -> Result<bool, String> {
     let start = start as i32;
     let page_count = page_count as i32;
     let limit = limit as i32;

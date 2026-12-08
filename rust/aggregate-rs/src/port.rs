@@ -439,11 +439,7 @@ fn days_in_month_g(y: i32, mo: i32) -> i32 {
         4 | 6 | 9 | 11 => 30,
         2 => {
             let leap = y % 4 == 0 && (y % 100 != 0 || y % 400 == 0);
-            if leap {
-                29
-            } else {
-                28
-            }
+            if leap { 29 } else { 28 }
         }
         _ => 30,
     }
@@ -517,10 +513,7 @@ fn gregorian_to_millis(y: i32, mo: i32, d: i32, h: i32, mi: i32, s: i32) -> i64 
     let a = (14 - mo) / 12;
     let y2 = y + 4800 - a;
     let m2 = mo + 12 * a - 3;
-    let jdn = d as i64
-        + (153 * m2 + 2) as i64 / 5
-        + 365_i64 * y2 as i64
-        + y2 as i64 / 4
+    let jdn = d as i64 + (153 * m2 + 2) as i64 / 5 + 365_i64 * y2 as i64 + y2 as i64 / 4
         - y2 as i64 / 100
         + y2 as i64 / 400
         - 32045;
@@ -538,12 +531,7 @@ pub fn utc(y: i64, mo: i64, d: i64, h: i64, mi: i64, se: i64) -> Result<i64, Str
     let mut s = se;
     normalize_lenient_calendar(&mut y, &mut m, &mut day, &mut h, &mut mi, &mut s);
     Ok(gregorian_to_millis(
-        y as i32,
-        m as i32,
-        day as i32,
-        h as i32,
-        mi as i32,
-        s as i32,
+        y as i32, m as i32, day as i32, h as i32, mi as i32, s as i32,
     ))
 }
 

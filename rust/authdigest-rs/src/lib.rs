@@ -67,7 +67,19 @@ fn out_num(x: f64) -> Value {
 fn dispatch(name: &str, args: &[Value]) -> Result<Value, String> {
     match name {
         "digest" => {
-            let out = port::digest(arg(args, 0)?, arg(args, 1)?, arg(args, 2)?, arg(args, 3)?, arg(args, 4)?, arg(args, 5)?, arg(args, 6)?, arg(args, 7)?, arg(args, 8)?, arg(args, 9)?, arg(args, 10)?)?;
+            let out = port::digest(
+                arg(args, 0)?,
+                arg(args, 1)?,
+                arg(args, 2)?,
+                arg(args, 3)?,
+                arg(args, 4)?,
+                arg(args, 5)?,
+                arg(args, 6)?,
+                arg(args, 7)?,
+                arg(args, 8)?,
+                arg(args, 9)?,
+                arg(args, 10)?,
+            )?;
             Ok(serde_json::to_value(out).map_err(|e| e.to_string())?)
         }
         _ => Err(format!("no function `{name}`")),
@@ -135,7 +147,8 @@ fn split_error(message: &str) -> (&str, &str) {
         .split_once(": ")
         .filter(|(k, _)| {
             k.starts_with(|c: char| c.is_ascii_alphabetic())
-                && k.chars().all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '_' | '$'))
+                && k.chars()
+                    .all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '_' | '$'))
         })
         .unwrap_or(("RuntimeException", message))
 }
@@ -246,7 +259,22 @@ fn java_string(env: &mut jni::JNIEnv, text: &str) -> jni::sys::jstring {
 /// `com.guocheng.mediapocket.authdigest.AuthDigestRules.digest(String username, String password, String method, String uri, String nonce, String nc, String cnonce, String qop, String realm, String opaque, String algorithm)`: typed, no JSON.
 // SAFETY: the JNI symbol of `rustanything.AuthdigestRsNative.n_digest`; nothing else defines it.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_rustanything_AuthdigestRsNative_n_1digest<'local>(mut env: jni::JNIEnv<'local>, _class: jni::objects::JClass<'local>, username: jni::objects::JString<'local>, password: jni::objects::JString<'local>, method: jni::objects::JString<'local>, uri: jni::objects::JString<'local>, nonce: jni::objects::JString<'local>, nc: jni::objects::JString<'local>, cnonce: jni::objects::JString<'local>, qop: jni::objects::JString<'local>, realm: jni::objects::JString<'local>, opaque: jni::objects::JString<'local>, algorithm: jni::objects::JString<'local>, slot: jni::objects::JObjectArray<'local>) -> jni::sys::jstring {
+pub extern "system" fn Java_rustanything_AuthdigestRsNative_n_1digest<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    username: jni::objects::JString<'local>,
+    password: jni::objects::JString<'local>,
+    method: jni::objects::JString<'local>,
+    uri: jni::objects::JString<'local>,
+    nonce: jni::objects::JString<'local>,
+    nc: jni::objects::JString<'local>,
+    cnonce: jni::objects::JString<'local>,
+    qop: jni::objects::JString<'local>,
+    realm: jni::objects::JString<'local>,
+    opaque: jni::objects::JString<'local>,
+    algorithm: jni::objects::JString<'local>,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jstring {
     let Some(username) = string_arg(&mut env, &username) else {
         return std::ptr::null_mut();
     };
@@ -280,7 +308,11 @@ pub extern "system" fn Java_rustanything_AuthdigestRsNative_n_1digest<'local>(mu
     let Some(algorithm) = string_arg(&mut env, &algorithm) else {
         return std::ptr::null_mut();
     };
-    match run(|| port::digest(username, password, method, uri, nonce, nc, cnonce, qop, realm, opaque, algorithm)) {
+    match run(|| {
+        port::digest(
+            username, password, method, uri, nonce, nc, cnonce, qop, realm, opaque, algorithm,
+        )
+    }) {
         Ok(out) => java_string(&mut env, &out),
         Err(message) => {
             report(&mut env, &slot, &message);

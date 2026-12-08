@@ -60,7 +60,9 @@ fn form_encode(s: &str) -> String {
     let mut out = String::with_capacity(s.len());
     for b in s.bytes() {
         match b {
-            b'a'..=b'z' | b'A'..=b'Z' | b'0'..=b'9' | b'.' | b'-' | b'*' | b'_' => out.push(b as char),
+            b'a'..=b'z' | b'A'..=b'Z' | b'0'..=b'9' | b'.' | b'-' | b'*' | b'_' => {
+                out.push(b as char)
+            }
             b' ' => out.push('+'),
             _ => {
                 use std::fmt::Write as _;
@@ -76,7 +78,11 @@ fn augment(uri: &str) -> Option<String> {
     let mut have: HashSet<String> = HashSet::new();
     for part in uri[8..].split('&') {
         if let Some(value) = part.strip_prefix("tr=") {
-            have.insert(url_decode(value)?.trim_matches(|c: char| c <= '\u{20}').to_lowercase());
+            have.insert(
+                url_decode(value)?
+                    .trim_matches(|c: char| c <= '\u{20}')
+                    .to_lowercase(),
+            );
         }
     }
     let mut b = String::from(uri);

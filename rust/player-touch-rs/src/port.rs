@@ -62,7 +62,11 @@ pub fn exclusion_flat(
         return Ok(Vec::new());
     }
     let edge = 0.max(edge_px.min(width / 4));
-    let band = if max_band_px <= 0 { height } else { max_band_px };
+    let band = if max_band_px <= 0 {
+        height
+    } else {
+        max_band_px
+    };
     let mid = width / 2;
     let left0 = edge;
     let left1 = (left0 + 1).max(mid);

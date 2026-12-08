@@ -1,0 +1,157 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\cm",
+  "unit": "portables/crypto-mode/com/guocheng/mediapocket/cryptomode/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "cryptomode-rs",
+  "exports": [
+    {
+      "name": "aesTransformation",
+      "file": "portables/crypto-mode/com/guocheng/mediapocket/cryptomode/CryptoModeRules.java",
+      "line": 15,
+      "params": [
+        {
+          "name": "mode",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.cryptomode.CryptoModeRules.aesTransformation(String mode)"
+    },
+    {
+      "name": "desTransformation",
+      "file": "portables/crypto-mode/com/guocheng/mediapocket/cryptomode/CryptoModeRules.java",
+      "line": 22,
+      "params": [
+        {
+          "name": "mode",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.cryptomode.CryptoModeRules.desTransformation(String mode)"
+    },
+    {
+      "name": "stripPem",
+      "file": "portables/crypto-mode/com/guocheng/mediapocket/cryptomode/CryptoModeRules.java",
+      "line": 28,
+      "params": [
+        {
+          "name": "publicKey",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "value",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.cryptomode.CryptoModeRules.stripPem(boolean publicKey, String value)"
+    },
+    {
+      "name": "padUtf8",
+      "file": "portables/crypto-mode/com/guocheng/mediapocket/cryptomode/CryptoModeRules.java",
+      "line": 36,
+      "params": [
+        {
+          "name": "key",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "minLength",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "byte[]",
+      "prototype": "com.guocheng.mediapocket.cryptomode.CryptoModeRules.padUtf8(String key, int minLength)"
+    },
+    {
+      "name": "desEdeKey",
+      "file": "portables/crypto-mode/com/guocheng/mediapocket/cryptomode/CryptoModeRules.java",
+      "line": 43,
+      "params": [
+        {
+          "name": "key",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "byte[]",
+      "prototype": "com.guocheng.mediapocket.cryptomode.CryptoModeRules.desEdeKey(String key)"
+    },
+    {
+      "name": "aesBlock",
+      "file": "portables/crypto-mode/com/guocheng/mediapocket/cryptomode/CryptoModeRules.java",
+      "line": 52,
+      "params": [],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.cryptomode.CryptoModeRules.aesBlock()"
+    },
+    {
+      "name": "desBlock",
+      "file": "portables/crypto-mode/com/guocheng/mediapocket/cryptomode/CryptoModeRules.java",
+      "line": 56,
+      "params": [],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.cryptomode.CryptoModeRules.desBlock()"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

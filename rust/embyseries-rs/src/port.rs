@@ -8,11 +8,7 @@ fn clean(v: &str) -> String {
 
 pub fn client_of(saved_client: String) -> Result<String, String> {
     let name = clean(&saved_client);
-    Ok(if name.is_empty() {
-        CLIENT.into()
-    } else {
-        name
-    })
+    Ok(if name.is_empty() { CLIENT.into() } else { name })
 }
 
 pub fn series_key(

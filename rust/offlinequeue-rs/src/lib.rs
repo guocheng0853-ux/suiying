@@ -83,7 +83,16 @@ fn dispatch(name: &str, args: &[Value]) -> Result<Value, String> {
             Ok(serde_json::to_value(out).map_err(|e| e.to_string())?)
         }
         "keyOf" => {
-            let out = port::key_of(arg(args, 0)?, arg(args, 1)?, arg(args, 2)?, arg(args, 3)?, arg(args, 4)?, arg(args, 5)?, arg(args, 6)?, arg(args, 7)?)?;
+            let out = port::key_of(
+                arg(args, 0)?,
+                arg(args, 1)?,
+                arg(args, 2)?,
+                arg(args, 3)?,
+                arg(args, 4)?,
+                arg(args, 5)?,
+                arg(args, 6)?,
+                arg(args, 7)?,
+            )?;
             Ok(serde_json::to_value(out).map_err(|e| e.to_string())?)
         }
         "rank" => {
@@ -91,7 +100,14 @@ fn dispatch(name: &str, args: &[Value]) -> Result<Value, String> {
             Ok(serde_json::to_value(out).map_err(|e| e.to_string())?)
         }
         "plan" => {
-            let out = port::plan(arg(args, 0)?, arg(args, 1)?, arg(args, 2)?, arg(args, 3)?, arg(args, 4)?, arg(args, 5)?)?;
+            let out = port::plan(
+                arg(args, 0)?,
+                arg(args, 1)?,
+                arg(args, 2)?,
+                arg(args, 3)?,
+                arg(args, 4)?,
+                arg(args, 5)?,
+            )?;
             Ok(serde_json::to_value(out).map_err(|e| e.to_string())?)
         }
         "earlyRefuse" => {
@@ -99,7 +115,14 @@ fn dispatch(name: &str, args: &[Value]) -> Result<Value, String> {
             Ok(serde_json::to_value(out).map_err(|e| e.to_string())?)
         }
         "playerBlock" => {
-            let out = port::player_block(arg(args, 0)?, arg(args, 1)?, arg(args, 2)?, arg(args, 3)?, arg(args, 4)?, arg(args, 5)?)?;
+            let out = port::player_block(
+                arg(args, 0)?,
+                arg(args, 1)?,
+                arg(args, 2)?,
+                arg(args, 3)?,
+                arg(args, 4)?,
+                arg(args, 5)?,
+            )?;
             Ok(serde_json::to_value(out).map_err(|e| e.to_string())?)
         }
         "loopback" => {
@@ -139,7 +162,12 @@ fn dispatch(name: &str, args: &[Value]) -> Result<Value, String> {
             Ok(serde_json::to_value(out).map_err(|e| e.to_string())?)
         }
         "requestNotifyOnResume" => {
-            let out = port::request_notify_on_resume(arg(args, 0)?, arg(args, 1)?, arg(args, 2)?, arg(args, 3)?)?;
+            let out = port::request_notify_on_resume(
+                arg(args, 0)?,
+                arg(args, 1)?,
+                arg(args, 2)?,
+                arg(args, 3)?,
+            )?;
             Ok(serde_json::to_value(out).map_err(|e| e.to_string())?)
         }
         "findProtocol" => {
@@ -179,7 +207,8 @@ fn dispatch(name: &str, args: &[Value]) -> Result<Value, String> {
             Ok(serde_json::to_value(out).map_err(|e| e.to_string())?)
         }
         "resumeIndex" => {
-            let out = port::resume_index(arg(args, 0)?, arg(args, 1)?, arg(args, 2)?, arg(args, 3)?)?;
+            let out =
+                port::resume_index(arg(args, 0)?, arg(args, 1)?, arg(args, 2)?, arg(args, 3)?)?;
             Ok(serde_json::to_value(out).map_err(|e| e.to_string())?)
         }
         "lastTrue" => {
@@ -255,7 +284,8 @@ fn split_error(message: &str) -> (&str, &str) {
         .split_once(": ")
         .filter(|(k, _)| {
             k.starts_with(|c: char| c.is_ascii_alphabetic())
-                && k.chars().all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '_' | '$'))
+                && k.chars()
+                    .all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '_' | '$'))
         })
         .unwrap_or(("RuntimeException", message))
 }
@@ -366,7 +396,13 @@ fn java_string(env: &mut jni::JNIEnv, text: &str) -> jni::sys::jstring {
 /// `com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.embyKey(String server, String item)`: typed, no JSON.
 // SAFETY: the JNI symbol of `rustanything.OfflinequeueRsNative.n_embyKey`; nothing else defines it.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1embyKey<'local>(mut env: jni::JNIEnv<'local>, _class: jni::objects::JClass<'local>, server: jni::objects::JString<'local>, item: jni::objects::JString<'local>, slot: jni::objects::JObjectArray<'local>) -> jni::sys::jstring {
+pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1embyKey<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    server: jni::objects::JString<'local>,
+    item: jni::objects::JString<'local>,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jstring {
     let Some(server) = string_arg(&mut env, &server) else {
         return std::ptr::null_mut();
     };
@@ -385,7 +421,15 @@ pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1embyKey<'local>
 /// `com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.fusionKey(String config, String site, String flag, String value)`: typed, no JSON.
 // SAFETY: the JNI symbol of `rustanything.OfflinequeueRsNative.n_fusionKey`; nothing else defines it.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1fusionKey<'local>(mut env: jni::JNIEnv<'local>, _class: jni::objects::JClass<'local>, config: jni::objects::JString<'local>, site: jni::objects::JString<'local>, flag: jni::objects::JString<'local>, value: jni::objects::JString<'local>, slot: jni::objects::JObjectArray<'local>) -> jni::sys::jstring {
+pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1fusionKey<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    config: jni::objects::JString<'local>,
+    site: jni::objects::JString<'local>,
+    flag: jni::objects::JString<'local>,
+    value: jni::objects::JString<'local>,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jstring {
     let Some(config) = string_arg(&mut env, &config) else {
         return std::ptr::null_mut();
     };
@@ -410,7 +454,12 @@ pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1fusionKey<'loca
 /// `com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.urlKey(String url)`: typed, no JSON.
 // SAFETY: the JNI symbol of `rustanything.OfflinequeueRsNative.n_urlKey`; nothing else defines it.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1urlKey<'local>(mut env: jni::JNIEnv<'local>, _class: jni::objects::JClass<'local>, url: jni::objects::JString<'local>, slot: jni::objects::JObjectArray<'local>) -> jni::sys::jstring {
+pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1urlKey<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    url: jni::objects::JString<'local>,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jstring {
     let Some(url) = string_arg(&mut env, &url) else {
         return std::ptr::null_mut();
     };
@@ -426,7 +475,19 @@ pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1urlKey<'local>(
 /// `com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.keyOf(String kind, String server, String item, String config, String site, String flag, String value, String url)`: typed, no JSON.
 // SAFETY: the JNI symbol of `rustanything.OfflinequeueRsNative.n_keyOf`; nothing else defines it.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1keyOf<'local>(mut env: jni::JNIEnv<'local>, _class: jni::objects::JClass<'local>, kind: jni::objects::JString<'local>, server: jni::objects::JString<'local>, item: jni::objects::JString<'local>, config: jni::objects::JString<'local>, site: jni::objects::JString<'local>, flag: jni::objects::JString<'local>, value: jni::objects::JString<'local>, url: jni::objects::JString<'local>, slot: jni::objects::JObjectArray<'local>) -> jni::sys::jstring {
+pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1keyOf<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    kind: jni::objects::JString<'local>,
+    server: jni::objects::JString<'local>,
+    item: jni::objects::JString<'local>,
+    config: jni::objects::JString<'local>,
+    site: jni::objects::JString<'local>,
+    flag: jni::objects::JString<'local>,
+    value: jni::objects::JString<'local>,
+    url: jni::objects::JString<'local>,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jstring {
     let Some(kind) = string_arg(&mut env, &kind) else {
         return std::ptr::null_mut();
     };
@@ -463,7 +524,12 @@ pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1keyOf<'local>(m
 /// `com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.rank(String status)`: typed, no JSON.
 // SAFETY: the JNI symbol of `rustanything.OfflinequeueRsNative.n_rank`; nothing else defines it.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1rank<'local>(mut env: jni::JNIEnv<'local>, _class: jni::objects::JClass<'local>, status: jni::objects::JString<'local>, slot: jni::objects::JObjectArray<'local>) -> jni::sys::jint {
+pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1rank<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    status: jni::objects::JString<'local>,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jint {
     let Some(status) = string_arg(&mut env, &status) else {
         return 0;
     };
@@ -479,7 +545,12 @@ pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1rank<'local>(mu
 /// `com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.loopback(String url)`: typed, no JSON.
 // SAFETY: the JNI symbol of `rustanything.OfflinequeueRsNative.n_loopback`; nothing else defines it.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1loopback<'local>(mut env: jni::JNIEnv<'local>, _class: jni::objects::JClass<'local>, url: jni::objects::JString<'local>, slot: jni::objects::JObjectArray<'local>) -> jni::sys::jboolean {
+pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1loopback<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    url: jni::objects::JString<'local>,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jboolean {
     let Some(url) = string_arg(&mut env, &url) else {
         return 0;
     };
@@ -495,7 +566,13 @@ pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1loopback<'local
 /// `com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.accept(boolean cancelled, String skip)`: typed, no JSON.
 // SAFETY: the JNI symbol of `rustanything.OfflinequeueRsNative.n_accept`; nothing else defines it.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1accept<'local>(mut env: jni::JNIEnv<'local>, _class: jni::objects::JClass<'local>, cancelled: jni::sys::jboolean, skip: jni::objects::JString<'local>, slot: jni::objects::JObjectArray<'local>) -> jni::sys::jint {
+pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1accept<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    cancelled: jni::sys::jboolean,
+    skip: jni::objects::JString<'local>,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jint {
     let Some(skip) = string_arg(&mut env, &skip) else {
         return 0;
     };
@@ -511,7 +588,12 @@ pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1accept<'local>(
 /// `com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.requestNotifyNow(boolean player)`: typed, no JSON.
 // SAFETY: the JNI symbol of `rustanything.OfflinequeueRsNative.n_requestNotifyNow`; nothing else defines it.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1requestNotifyNow<'local>(mut env: jni::JNIEnv<'local>, _class: jni::objects::JClass<'local>, player: jni::sys::jboolean, slot: jni::objects::JObjectArray<'local>) -> jni::sys::jboolean {
+pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1requestNotifyNow<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    player: jni::sys::jboolean,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jboolean {
     match run(|| port::request_notify_now(player != 0)) {
         Ok(out) => jni::sys::jboolean::from(out),
         Err(message) => {
@@ -524,7 +606,14 @@ pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1requestNotifyNo
 /// `com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.deferNotify(boolean player, boolean asked, boolean granted)`: typed, no JSON.
 // SAFETY: the JNI symbol of `rustanything.OfflinequeueRsNative.n_deferNotify`; nothing else defines it.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1deferNotify<'local>(mut env: jni::JNIEnv<'local>, _class: jni::objects::JClass<'local>, player: jni::sys::jboolean, asked: jni::sys::jboolean, granted: jni::sys::jboolean, slot: jni::objects::JObjectArray<'local>) -> jni::sys::jboolean {
+pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1deferNotify<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    player: jni::sys::jboolean,
+    asked: jni::sys::jboolean,
+    granted: jni::sys::jboolean,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jboolean {
     match run(|| port::defer_notify(player != 0, asked != 0, granted != 0)) {
         Ok(out) => jni::sys::jboolean::from(out),
         Err(message) => {
@@ -537,8 +626,18 @@ pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1deferNotify<'lo
 /// `com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.requestNotifyOnResume(boolean player, boolean deferred, boolean asked, boolean granted)`: typed, no JSON.
 // SAFETY: the JNI symbol of `rustanything.OfflinequeueRsNative.n_requestNotifyOnResume`; nothing else defines it.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1requestNotifyOnResume<'local>(mut env: jni::JNIEnv<'local>, _class: jni::objects::JClass<'local>, player: jni::sys::jboolean, deferred: jni::sys::jboolean, asked: jni::sys::jboolean, granted: jni::sys::jboolean, slot: jni::objects::JObjectArray<'local>) -> jni::sys::jboolean {
-    match run(|| port::request_notify_on_resume(player != 0, deferred != 0, asked != 0, granted != 0)) {
+pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1requestNotifyOnResume<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    player: jni::sys::jboolean,
+    deferred: jni::sys::jboolean,
+    asked: jni::sys::jboolean,
+    granted: jni::sys::jboolean,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jboolean {
+    match run(|| {
+        port::request_notify_on_resume(player != 0, deferred != 0, asked != 0, granted != 0)
+    }) {
         Ok(out) => jni::sys::jboolean::from(out),
         Err(message) => {
             report(&mut env, &slot, &message);
@@ -550,7 +649,13 @@ pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1requestNotifyOn
 /// `com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.findProtocol(String text, int from)`: typed, no JSON.
 // SAFETY: the JNI symbol of `rustanything.OfflinequeueRsNative.n_findProtocol`; nothing else defines it.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1findProtocol<'local>(mut env: jni::JNIEnv<'local>, _class: jni::objects::JClass<'local>, text: jni::objects::JString<'local>, from: jni::sys::jint, slot: jni::objects::JObjectArray<'local>) -> jni::sys::jint {
+pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1findProtocol<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    text: jni::objects::JString<'local>,
+    from: jni::sys::jint,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jint {
     let Some(text) = string_arg(&mut env, &text) else {
         return 0;
     };
@@ -566,7 +671,13 @@ pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1findProtocol<'l
 /// `com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.scanUrl(String text, int at)`: typed, no JSON.
 // SAFETY: the JNI symbol of `rustanything.OfflinequeueRsNative.n_scanUrl`; nothing else defines it.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1scanUrl<'local>(mut env: jni::JNIEnv<'local>, _class: jni::objects::JClass<'local>, text: jni::objects::JString<'local>, at: jni::sys::jint, slot: jni::objects::JObjectArray<'local>) -> jni::sys::jint {
+pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1scanUrl<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    text: jni::objects::JString<'local>,
+    at: jni::sys::jint,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jint {
     let Some(text) = string_arg(&mut env, &text) else {
         return 0;
     };
@@ -582,7 +693,14 @@ pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1scanUrl<'local>
 /// `com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.indexOfIgnore(String text, String key, int from)`: typed, no JSON.
 // SAFETY: the JNI symbol of `rustanything.OfflinequeueRsNative.n_indexOfIgnore`; nothing else defines it.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1indexOfIgnore<'local>(mut env: jni::JNIEnv<'local>, _class: jni::objects::JClass<'local>, text: jni::objects::JString<'local>, key: jni::objects::JString<'local>, from: jni::sys::jint, slot: jni::objects::JObjectArray<'local>) -> jni::sys::jint {
+pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1indexOfIgnore<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    text: jni::objects::JString<'local>,
+    key: jni::objects::JString<'local>,
+    from: jni::sys::jint,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jint {
     let Some(text) = string_arg(&mut env, &text) else {
         return 0;
     };
@@ -601,7 +719,14 @@ pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1indexOfIgnore<'
 /// `com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.region(String text, int i, String p)`: typed, no JSON.
 // SAFETY: the JNI symbol of `rustanything.OfflinequeueRsNative.n_region`; nothing else defines it.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1region<'local>(mut env: jni::JNIEnv<'local>, _class: jni::objects::JClass<'local>, text: jni::objects::JString<'local>, i: jni::sys::jint, p: jni::objects::JString<'local>, slot: jni::objects::JObjectArray<'local>) -> jni::sys::jboolean {
+pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1region<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    text: jni::objects::JString<'local>,
+    i: jni::sys::jint,
+    p: jni::objects::JString<'local>,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jboolean {
     let Some(text) = string_arg(&mut env, &text) else {
         return 0;
     };
@@ -620,7 +745,12 @@ pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1region<'local>(
 /// `com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.hostOf(String url)`: typed, no JSON.
 // SAFETY: the JNI symbol of `rustanything.OfflinequeueRsNative.n_hostOf`; nothing else defines it.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1hostOf<'local>(mut env: jni::JNIEnv<'local>, _class: jni::objects::JClass<'local>, url: jni::objects::JString<'local>, slot: jni::objects::JObjectArray<'local>) -> jni::sys::jstring {
+pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1hostOf<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    url: jni::objects::JString<'local>,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jstring {
     let Some(url) = string_arg(&mut env, &url) else {
         return std::ptr::null_mut();
     };
@@ -636,7 +766,12 @@ pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1hostOf<'local>(
 /// `com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.redactMagnets(String text)`: typed, no JSON.
 // SAFETY: the JNI symbol of `rustanything.OfflinequeueRsNative.n_redactMagnets`; nothing else defines it.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1redactMagnets<'local>(mut env: jni::JNIEnv<'local>, _class: jni::objects::JClass<'local>, text: jni::objects::JString<'local>, slot: jni::objects::JObjectArray<'local>) -> jni::sys::jstring {
+pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1redactMagnets<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    text: jni::objects::JString<'local>,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jstring {
     let Some(text) = string_arg(&mut env, &text) else {
         return std::ptr::null_mut();
     };
@@ -652,7 +787,12 @@ pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1redactMagnets<'
 /// `com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.redact(String text)`: typed, no JSON.
 // SAFETY: the JNI symbol of `rustanything.OfflinequeueRsNative.n_redact`; nothing else defines it.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1redact<'local>(mut env: jni::JNIEnv<'local>, _class: jni::objects::JClass<'local>, text: jni::objects::JString<'local>, slot: jni::objects::JObjectArray<'local>) -> jni::sys::jstring {
+pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1redact<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    text: jni::objects::JString<'local>,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jstring {
     let Some(text) = string_arg(&mut env, &text) else {
         return std::ptr::null_mut();
     };
@@ -668,7 +808,12 @@ pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1redact<'local>(
 /// `com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.nz(String s)`: typed, no JSON.
 // SAFETY: the JNI symbol of `rustanything.OfflinequeueRsNative.n_nz`; nothing else defines it.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1nz<'local>(mut env: jni::JNIEnv<'local>, _class: jni::objects::JClass<'local>, s: jni::objects::JString<'local>, slot: jni::objects::JObjectArray<'local>) -> jni::sys::jstring {
+pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1nz<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    s: jni::objects::JString<'local>,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jstring {
     let Some(s) = string_arg(&mut env, &s) else {
         return std::ptr::null_mut();
     };
@@ -681,11 +826,15 @@ pub extern "system" fn Java_rustanything_OfflinequeueRsNative_n_1nz<'local>(mut 
     }
 }
 
-
 /// `com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.plan(String[] keys, String[] names, String[] urls, boolean[] transcodeOnly, String[] existingKeys, String[] existingStatus)`: binary wire.
 // SAFETY: the JNI symbol of `rustanything.OfflinequeueRsNative.w_plan`; nothing else defines it.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_rustanything_OfflinequeueRsNative_w_1plan<'local>(mut env: jni::JNIEnv<'local>, _class: jni::objects::JClass<'local>, args: jni::objects::JByteArray<'local>, slot: jni::objects::JObjectArray<'local>) -> jni::sys::jbyteArray {
+pub extern "system" fn Java_rustanything_OfflinequeueRsNative_w_1plan<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    args: jni::objects::JByteArray<'local>,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jbyteArray {
     let Ok(input) = env.convert_byte_array(&args) else {
         return std::ptr::null_mut();
     };
@@ -698,12 +847,25 @@ pub extern "system" fn Java_rustanything_OfflinequeueRsNative_w_1plan<'local>(mu
         let existing_keys: Vec<String> = r.list(|r| r.string())?;
         let existing_status: Vec<String> = r.list(|r| r.string())?;
         let w = &mut wire::Writer::default();
-        let out = &port::plan(keys, names, urls, transcode_only, existing_keys, existing_status)?;
-        w.tag(1); w.count(out.len()); for x0 in out.iter() { w.string(x0); }
+        let out = &port::plan(
+            keys,
+            names,
+            urls,
+            transcode_only,
+            existing_keys,
+            existing_status,
+        )?;
+        w.tag(1);
+        w.count(out.len());
+        for x0 in out.iter() {
+            w.string(x0);
+        }
         Ok(std::mem::take(&mut w.0))
     });
     match result {
-        Ok(bytes) => env.byte_array_from_slice(&bytes).map_or(std::ptr::null_mut(), jni::objects::JByteArray::into_raw),
+        Ok(bytes) => env
+            .byte_array_from_slice(&bytes)
+            .map_or(std::ptr::null_mut(), jni::objects::JByteArray::into_raw),
         Err(message) => {
             report(&mut env, &slot, &message);
             std::ptr::null_mut()
@@ -714,7 +876,12 @@ pub extern "system" fn Java_rustanything_OfflinequeueRsNative_w_1plan<'local>(mu
 /// `com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.allowed(String[] block, int[] indexes)`: binary wire.
 // SAFETY: the JNI symbol of `rustanything.OfflinequeueRsNative.w_allowed`; nothing else defines it.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_rustanything_OfflinequeueRsNative_w_1allowed<'local>(mut env: jni::JNIEnv<'local>, _class: jni::objects::JClass<'local>, args: jni::objects::JByteArray<'local>, slot: jni::objects::JObjectArray<'local>) -> jni::sys::jbyteArray {
+pub extern "system" fn Java_rustanything_OfflinequeueRsNative_w_1allowed<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    args: jni::objects::JByteArray<'local>,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jbyteArray {
     let Ok(input) = env.convert_byte_array(&args) else {
         return std::ptr::null_mut();
     };
@@ -724,11 +891,17 @@ pub extern "system" fn Java_rustanything_OfflinequeueRsNative_w_1allowed<'local>
         let indexes: Vec<i64> = r.list(|r| r.i64())?;
         let w = &mut wire::Writer::default();
         let out = &port::allowed(block, indexes)?;
-        w.tag(1); w.count(out.len()); for x0 in out.iter() { w.i64(*x0); }
+        w.tag(1);
+        w.count(out.len());
+        for x0 in out.iter() {
+            w.i64(*x0);
+        }
         Ok(std::mem::take(&mut w.0))
     });
     match result {
-        Ok(bytes) => env.byte_array_from_slice(&bytes).map_or(std::ptr::null_mut(), jni::objects::JByteArray::into_raw),
+        Ok(bytes) => env
+            .byte_array_from_slice(&bytes)
+            .map_or(std::ptr::null_mut(), jni::objects::JByteArray::into_raw),
         Err(message) => {
             report(&mut env, &slot, &message);
             std::ptr::null_mut()
@@ -739,7 +912,12 @@ pub extern "system" fn Java_rustanything_OfflinequeueRsNative_w_1allowed<'local>
 /// `com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.selectable(String[] block, int i)`: binary wire.
 // SAFETY: the JNI symbol of `rustanything.OfflinequeueRsNative.w_selectable`; nothing else defines it.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_rustanything_OfflinequeueRsNative_w_1selectable<'local>(mut env: jni::JNIEnv<'local>, _class: jni::objects::JClass<'local>, args: jni::objects::JByteArray<'local>, slot: jni::objects::JObjectArray<'local>) -> jni::sys::jbyteArray {
+pub extern "system" fn Java_rustanything_OfflinequeueRsNative_w_1selectable<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    args: jni::objects::JByteArray<'local>,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jbyteArray {
     let Ok(input) = env.convert_byte_array(&args) else {
         return std::ptr::null_mut();
     };
@@ -753,7 +931,9 @@ pub extern "system" fn Java_rustanything_OfflinequeueRsNative_w_1selectable<'loc
         Ok(std::mem::take(&mut w.0))
     });
     match result {
-        Ok(bytes) => env.byte_array_from_slice(&bytes).map_or(std::ptr::null_mut(), jni::objects::JByteArray::into_raw),
+        Ok(bytes) => env
+            .byte_array_from_slice(&bytes)
+            .map_or(std::ptr::null_mut(), jni::objects::JByteArray::into_raw),
         Err(message) => {
             report(&mut env, &slot, &message);
             std::ptr::null_mut()
@@ -764,7 +944,12 @@ pub extern "system" fn Java_rustanything_OfflinequeueRsNative_w_1selectable<'loc
 /// `com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.scopeEnqueue(String[] block, int[] indexes)`: binary wire.
 // SAFETY: the JNI symbol of `rustanything.OfflinequeueRsNative.w_scopeEnqueue`; nothing else defines it.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_rustanything_OfflinequeueRsNative_w_1scopeEnqueue<'local>(mut env: jni::JNIEnv<'local>, _class: jni::objects::JClass<'local>, args: jni::objects::JByteArray<'local>, slot: jni::objects::JObjectArray<'local>) -> jni::sys::jbyteArray {
+pub extern "system" fn Java_rustanything_OfflinequeueRsNative_w_1scopeEnqueue<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    args: jni::objects::JByteArray<'local>,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jbyteArray {
     let Ok(input) = env.convert_byte_array(&args) else {
         return std::ptr::null_mut();
     };
@@ -774,11 +959,17 @@ pub extern "system" fn Java_rustanything_OfflinequeueRsNative_w_1scopeEnqueue<'l
         let indexes: Vec<i64> = r.list(|r| r.i64())?;
         let w = &mut wire::Writer::default();
         let out = &port::scope_enqueue(block, indexes)?;
-        w.tag(1); w.count(out.len()); for x0 in out.iter() { w.i64(*x0); }
+        w.tag(1);
+        w.count(out.len());
+        for x0 in out.iter() {
+            w.i64(*x0);
+        }
         Ok(std::mem::take(&mut w.0))
     });
     match result {
-        Ok(bytes) => env.byte_array_from_slice(&bytes).map_or(std::ptr::null_mut(), jni::objects::JByteArray::into_raw),
+        Ok(bytes) => env
+            .byte_array_from_slice(&bytes)
+            .map_or(std::ptr::null_mut(), jni::objects::JByteArray::into_raw),
         Err(message) => {
             report(&mut env, &slot, &message);
             std::ptr::null_mut()
@@ -789,7 +980,12 @@ pub extern "system" fn Java_rustanything_OfflinequeueRsNative_w_1scopeEnqueue<'l
 /// `com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.scopeSkips(String[] block, int[] indexes)`: binary wire.
 // SAFETY: the JNI symbol of `rustanything.OfflinequeueRsNative.w_scopeSkips`; nothing else defines it.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_rustanything_OfflinequeueRsNative_w_1scopeSkips<'local>(mut env: jni::JNIEnv<'local>, _class: jni::objects::JClass<'local>, args: jni::objects::JByteArray<'local>, slot: jni::objects::JObjectArray<'local>) -> jni::sys::jbyteArray {
+pub extern "system" fn Java_rustanything_OfflinequeueRsNative_w_1scopeSkips<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    args: jni::objects::JByteArray<'local>,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jbyteArray {
     let Ok(input) = env.convert_byte_array(&args) else {
         return std::ptr::null_mut();
     };
@@ -799,11 +995,17 @@ pub extern "system" fn Java_rustanything_OfflinequeueRsNative_w_1scopeSkips<'loc
         let indexes: Vec<i64> = r.list(|r| r.i64())?;
         let w = &mut wire::Writer::default();
         let out = &port::scope_skips(block, indexes)?;
-        w.tag(1); w.count(out.len()); for x0 in out.iter() { w.string(x0); }
+        w.tag(1);
+        w.count(out.len());
+        for x0 in out.iter() {
+            w.string(x0);
+        }
         Ok(std::mem::take(&mut w.0))
     });
     match result {
-        Ok(bytes) => env.byte_array_from_slice(&bytes).map_or(std::ptr::null_mut(), jni::objects::JByteArray::into_raw),
+        Ok(bytes) => env
+            .byte_array_from_slice(&bytes)
+            .map_or(std::ptr::null_mut(), jni::objects::JByteArray::into_raw),
         Err(message) => {
             report(&mut env, &slot, &message);
             std::ptr::null_mut()
@@ -814,7 +1016,12 @@ pub extern "system" fn Java_rustanything_OfflinequeueRsNative_w_1scopeSkips<'loc
 /// `com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.summary(int enqueued, String[] skipReasons)`: binary wire.
 // SAFETY: the JNI symbol of `rustanything.OfflinequeueRsNative.w_summary`; nothing else defines it.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_rustanything_OfflinequeueRsNative_w_1summary<'local>(mut env: jni::JNIEnv<'local>, _class: jni::objects::JClass<'local>, args: jni::objects::JByteArray<'local>, slot: jni::objects::JObjectArray<'local>) -> jni::sys::jbyteArray {
+pub extern "system" fn Java_rustanything_OfflinequeueRsNative_w_1summary<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    args: jni::objects::JByteArray<'local>,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jbyteArray {
     let Ok(input) = env.convert_byte_array(&args) else {
         return std::ptr::null_mut();
     };
@@ -828,7 +1035,9 @@ pub extern "system" fn Java_rustanything_OfflinequeueRsNative_w_1summary<'local>
         Ok(std::mem::take(&mut w.0))
     });
     match result {
-        Ok(bytes) => env.byte_array_from_slice(&bytes).map_or(std::ptr::null_mut(), jni::objects::JByteArray::into_raw),
+        Ok(bytes) => env
+            .byte_array_from_slice(&bytes)
+            .map_or(std::ptr::null_mut(), jni::objects::JByteArray::into_raw),
         Err(message) => {
             report(&mut env, &slot, &message);
             std::ptr::null_mut()
@@ -839,7 +1048,12 @@ pub extern "system" fn Java_rustanything_OfflinequeueRsNative_w_1summary<'local>
 /// `com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.tail(int current, int size)`: binary wire.
 // SAFETY: the JNI symbol of `rustanything.OfflinequeueRsNative.w_tail`; nothing else defines it.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_rustanything_OfflinequeueRsNative_w_1tail<'local>(mut env: jni::JNIEnv<'local>, _class: jni::objects::JClass<'local>, args: jni::objects::JByteArray<'local>, slot: jni::objects::JObjectArray<'local>) -> jni::sys::jbyteArray {
+pub extern "system" fn Java_rustanything_OfflinequeueRsNative_w_1tail<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    args: jni::objects::JByteArray<'local>,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jbyteArray {
     let Ok(input) = env.convert_byte_array(&args) else {
         return std::ptr::null_mut();
     };
@@ -849,11 +1063,17 @@ pub extern "system" fn Java_rustanything_OfflinequeueRsNative_w_1tail<'local>(mu
         let size: i64 = r.i64()?;
         let w = &mut wire::Writer::default();
         let out = &port::tail(current, size)?;
-        w.tag(1); w.count(out.len()); for x0 in out.iter() { w.i64(*x0); }
+        w.tag(1);
+        w.count(out.len());
+        for x0 in out.iter() {
+            w.i64(*x0);
+        }
         Ok(std::mem::take(&mut w.0))
     });
     match result {
-        Ok(bytes) => env.byte_array_from_slice(&bytes).map_or(std::ptr::null_mut(), jni::objects::JByteArray::into_raw),
+        Ok(bytes) => env
+            .byte_array_from_slice(&bytes)
+            .map_or(std::ptr::null_mut(), jni::objects::JByteArray::into_raw),
         Err(message) => {
             report(&mut env, &slot, &message);
             std::ptr::null_mut()
@@ -864,7 +1084,12 @@ pub extern "system" fn Java_rustanything_OfflinequeueRsNative_w_1tail<'local>(mu
 /// `com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.resumeIndex(String[] ids, boolean[] played, boolean[] started, String preferred)`: binary wire.
 // SAFETY: the JNI symbol of `rustanything.OfflinequeueRsNative.w_resumeIndex`; nothing else defines it.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_rustanything_OfflinequeueRsNative_w_1resumeIndex<'local>(mut env: jni::JNIEnv<'local>, _class: jni::objects::JClass<'local>, args: jni::objects::JByteArray<'local>, slot: jni::objects::JObjectArray<'local>) -> jni::sys::jbyteArray {
+pub extern "system" fn Java_rustanything_OfflinequeueRsNative_w_1resumeIndex<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    args: jni::objects::JByteArray<'local>,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jbyteArray {
     let Ok(input) = env.convert_byte_array(&args) else {
         return std::ptr::null_mut();
     };
@@ -880,7 +1105,9 @@ pub extern "system" fn Java_rustanything_OfflinequeueRsNative_w_1resumeIndex<'lo
         Ok(std::mem::take(&mut w.0))
     });
     match result {
-        Ok(bytes) => env.byte_array_from_slice(&bytes).map_or(std::ptr::null_mut(), jni::objects::JByteArray::into_raw),
+        Ok(bytes) => env
+            .byte_array_from_slice(&bytes)
+            .map_or(std::ptr::null_mut(), jni::objects::JByteArray::into_raw),
         Err(message) => {
             report(&mut env, &slot, &message);
             std::ptr::null_mut()
@@ -891,7 +1118,12 @@ pub extern "system" fn Java_rustanything_OfflinequeueRsNative_w_1resumeIndex<'lo
 /// `com.guocheng.mediapocket.offlinequeue.OfflineQueueRules.lastTrue(boolean[] flags)`: binary wire.
 // SAFETY: the JNI symbol of `rustanything.OfflinequeueRsNative.w_lastTrue`; nothing else defines it.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_rustanything_OfflinequeueRsNative_w_1lastTrue<'local>(mut env: jni::JNIEnv<'local>, _class: jni::objects::JClass<'local>, args: jni::objects::JByteArray<'local>, slot: jni::objects::JObjectArray<'local>) -> jni::sys::jbyteArray {
+pub extern "system" fn Java_rustanything_OfflinequeueRsNative_w_1lastTrue<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    args: jni::objects::JByteArray<'local>,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jbyteArray {
     let Ok(input) = env.convert_byte_array(&args) else {
         return std::ptr::null_mut();
     };
@@ -904,7 +1136,9 @@ pub extern "system" fn Java_rustanything_OfflinequeueRsNative_w_1lastTrue<'local
         Ok(std::mem::take(&mut w.0))
     });
     match result {
-        Ok(bytes) => env.byte_array_from_slice(&bytes).map_or(std::ptr::null_mut(), jni::objects::JByteArray::into_raw),
+        Ok(bytes) => env
+            .byte_array_from_slice(&bytes)
+            .map_or(std::ptr::null_mut(), jni::objects::JByteArray::into_raw),
         Err(message) => {
             report(&mut env, &slot, &message);
             std::ptr::null_mut()

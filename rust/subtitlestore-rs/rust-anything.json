@@ -1,0 +1,117 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\sm",
+  "unit": "portables/subtitle-store/com/guocheng/mediapocket/subtitlestore/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "subtitlestore-rs",
+  "exports": [
+    {
+      "name": "isLocal",
+      "file": "portables/subtitle-store/com/guocheng/mediapocket/subtitlestore/SubtitleStoreRules.java",
+      "line": 7,
+      "params": [
+        {
+          "name": "path",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.subtitlestore.SubtitleStoreRules.isLocal(String path)"
+    },
+    {
+      "name": "choiceKey",
+      "file": "portables/subtitle-store/com/guocheng/mediapocket/subtitlestore/SubtitleStoreRules.java",
+      "line": 11,
+      "params": [
+        {
+          "name": "id",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.subtitlestore.SubtitleStoreRules.choiceKey(String id)"
+    },
+    {
+      "name": "filePath",
+      "file": "portables/subtitle-store/com/guocheng/mediapocket/subtitlestore/SubtitleStoreRules.java",
+      "line": 16,
+      "params": [
+        {
+          "name": "path",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.subtitlestore.SubtitleStoreRules.filePath(String path)"
+    },
+    {
+      "name": "stripFileUri",
+      "file": "portables/subtitle-store/com/guocheng/mediapocket/subtitlestore/SubtitleStoreRules.java",
+      "line": 24,
+      "params": [
+        {
+          "name": "path",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.subtitlestore.SubtitleStoreRules.stripFileUri(String path)"
+    },
+    {
+      "name": "stripFileSlash",
+      "file": "portables/subtitle-store/com/guocheng/mediapocket/subtitlestore/SubtitleStoreRules.java",
+      "line": 30,
+      "params": [
+        {
+          "name": "path",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.subtitlestore.SubtitleStoreRules.stripFileSlash(String path)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

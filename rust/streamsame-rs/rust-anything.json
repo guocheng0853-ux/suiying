@@ -1,0 +1,68 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\ix",
+  "unit": "portables/stream-same/com/guocheng/mediapocket/streamsame/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "streamsame-rs",
+  "exports": [
+    {
+      "name": "sameSource",
+      "file": "portables/stream-same/com/guocheng/mediapocket/streamsame/StreamSameRules.java",
+      "line": 10,
+      "params": [
+        {
+          "name": "urlA",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "hashA",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "fileIdxA",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "urlB",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "hashB",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "fileIdxB",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.streamsame.StreamSameRules.sameSource(String urlA, String hashA, int fileIdxA, String urlB, String hashB, int fileIdxB)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

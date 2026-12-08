@@ -71,10 +71,7 @@ pub fn thumbnail_set_path(
 
 /// Port of `bifPath`.
 pub fn bif_path(item_id: String, media_source_id: String) -> Result<String, String> {
-    let mut q = format!(
-        "/Videos/{}/index.bif?width=320",
-        java_url_encode(&item_id)
-    );
+    let mut q = format!("/Videos/{}/index.bif?width=320", java_url_encode(&item_id));
     if !media_source_id.is_empty() {
         q.push_str("&mediaSourceId=");
         q.push_str(&java_url_encode(&media_source_id));
@@ -132,11 +129,7 @@ fn clean(v: &str) -> String {
 }
 
 fn ticks_to_ms(ticks: i64) -> i64 {
-    if ticks <= 0 {
-        0
-    } else {
-        ticks / TICKS_PER_MS
-    }
+    if ticks <= 0 { 0 } else { ticks / TICKS_PER_MS }
 }
 
 fn round_up100(px: i32) -> i32 {
@@ -144,11 +137,7 @@ fn round_up100(px: i32) -> i32 {
         return 100;
     }
     let m = px % 100;
-    if m == 0 {
-        px
-    } else {
-        px + (100 - m)
-    }
+    if m == 0 { px } else { px + (100 - m) }
 }
 
 fn java_url_encode(s: &str) -> String {

@@ -1,0 +1,145 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\sj",
+  "unit": "portables/sniff-json/com/guocheng/mediapocket/sniffjson/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "sniffjson-rs",
+  "exports": [
+    {
+      "name": "httpUrl",
+      "file": "portables/sniff-json/com/guocheng/mediapocket/sniffjson/SniffJsonRules.java",
+      "line": 10,
+      "params": [
+        {
+          "name": "url",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.sniffjson.SniffJsonRules.httpUrl(String url)"
+    },
+    {
+      "name": "pickUrl",
+      "file": "portables/sniff-json/com/guocheng/mediapocket/sniffjson/SniffJsonRules.java",
+      "line": 15,
+      "params": [
+        {
+          "name": "top",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "data",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.sniffjson.SniffJsonRules.pickUrl(String top, String data)"
+    },
+    {
+      "name": "parserIndices",
+      "file": "portables/sniff-json/com/guocheng/mediapocket/sniffjson/SniffJsonRules.java",
+      "line": 24,
+      "params": [
+        {
+          "name": "urls",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "max",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int[]",
+      "prototype": "com.guocheng.mediapocket.sniffjson.SniffJsonRules.parserIndices(String[] urls, int max)"
+    },
+    {
+      "name": "needUserAgent",
+      "file": "portables/sniff-json/com/guocheng/mediapocket/sniffjson/SniffJsonRules.java",
+      "line": 39,
+      "params": [
+        {
+          "name": "ua",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "headerHasUa",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.sniffjson.SniffJsonRules.needUserAgent(String ua, boolean headerHasUa)"
+    },
+    {
+      "name": "needReferer",
+      "file": "portables/sniff-json/com/guocheng/mediapocket/sniffjson/SniffJsonRules.java",
+      "line": 43,
+      "params": [
+        {
+          "name": "referer",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "headerHasReferer",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.sniffjson.SniffJsonRules.needReferer(String referer, boolean headerHasReferer)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

@@ -71,15 +71,39 @@ fn dispatch(name: &str, args: &[Value]) -> Result<Value, String> {
             Ok(serde_json::to_value(out).map_err(|e| e.to_string())?)
         }
         "aes" => {
-            let out = port::aes(arg(args, 0)?, arg(args, 1)?, arg(args, 2)?, arg(args, 3)?, arg(args, 4)?, arg(args, 5)?, arg(args, 6)?)?;
+            let out = port::aes(
+                arg(args, 0)?,
+                arg(args, 1)?,
+                arg(args, 2)?,
+                arg(args, 3)?,
+                arg(args, 4)?,
+                arg(args, 5)?,
+                arg(args, 6)?,
+            )?;
             Ok(serde_json::to_value(out).map_err(|e| e.to_string())?)
         }
         "des" => {
-            let out = port::des(arg(args, 0)?, arg(args, 1)?, arg(args, 2)?, arg(args, 3)?, arg(args, 4)?, arg(args, 5)?, arg(args, 6)?)?;
+            let out = port::des(
+                arg(args, 0)?,
+                arg(args, 1)?,
+                arg(args, 2)?,
+                arg(args, 3)?,
+                arg(args, 4)?,
+                arg(args, 5)?,
+                arg(args, 6)?,
+            )?;
             Ok(serde_json::to_value(out).map_err(|e| e.to_string())?)
         }
         "rsa" => {
-            let out = port::rsa(arg(args, 0)?, arg(args, 1)?, arg(args, 2)?, arg(args, 3)?, arg(args, 4)?, arg(args, 5)?, arg(args, 6)?)?;
+            let out = port::rsa(
+                arg(args, 0)?,
+                arg(args, 1)?,
+                arg(args, 2)?,
+                arg(args, 3)?,
+                arg(args, 4)?,
+                arg(args, 5)?,
+                arg(args, 6)?,
+            )?;
             Ok(serde_json::to_value(out).map_err(|e| e.to_string())?)
         }
         _ => Err(format!("no function `{name}`")),
@@ -147,7 +171,8 @@ fn split_error(message: &str) -> (&str, &str) {
         .split_once(": ")
         .filter(|(k, _)| {
             k.starts_with(|c: char| c.is_ascii_alphabetic())
-                && k.chars().all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '_' | '$'))
+                && k.chars()
+                    .all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '_' | '$'))
         })
         .unwrap_or(("RuntimeException", message))
 }
@@ -258,7 +283,12 @@ fn java_string(env: &mut jni::JNIEnv, text: &str) -> jni::sys::jstring {
 /// `com.guocheng.mediapocket.cryptocodec.CryptoCodecRules.md5(String value)`: typed, no JSON.
 // SAFETY: the JNI symbol of `rustanything.CryptocodecRsNative.n_md5`; nothing else defines it.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_rustanything_CryptocodecRsNative_n_1md5<'local>(mut env: jni::JNIEnv<'local>, _class: jni::objects::JClass<'local>, value: jni::objects::JString<'local>, slot: jni::objects::JObjectArray<'local>) -> jni::sys::jstring {
+pub extern "system" fn Java_rustanything_CryptocodecRsNative_n_1md5<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    value: jni::objects::JString<'local>,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jstring {
     let Some(value) = string_arg(&mut env, &value) else {
         return std::ptr::null_mut();
     };
@@ -274,7 +304,18 @@ pub extern "system" fn Java_rustanything_CryptocodecRsNative_n_1md5<'local>(mut 
 /// `com.guocheng.mediapocket.cryptocodec.CryptoCodecRules.aes(String mode, boolean encrypt, String input, boolean inputBase64, String key, String iv, boolean outputBase64)`: typed, no JSON.
 // SAFETY: the JNI symbol of `rustanything.CryptocodecRsNative.n_aes`; nothing else defines it.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_rustanything_CryptocodecRsNative_n_1aes<'local>(mut env: jni::JNIEnv<'local>, _class: jni::objects::JClass<'local>, mode: jni::objects::JString<'local>, encrypt: jni::sys::jboolean, input: jni::objects::JString<'local>, input_base64: jni::sys::jboolean, key: jni::objects::JString<'local>, iv: jni::objects::JString<'local>, output_base64: jni::sys::jboolean, slot: jni::objects::JObjectArray<'local>) -> jni::sys::jstring {
+pub extern "system" fn Java_rustanything_CryptocodecRsNative_n_1aes<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    mode: jni::objects::JString<'local>,
+    encrypt: jni::sys::jboolean,
+    input: jni::objects::JString<'local>,
+    input_base64: jni::sys::jboolean,
+    key: jni::objects::JString<'local>,
+    iv: jni::objects::JString<'local>,
+    output_base64: jni::sys::jboolean,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jstring {
     let Some(mode) = string_arg(&mut env, &mode) else {
         return std::ptr::null_mut();
     };
@@ -287,7 +328,17 @@ pub extern "system" fn Java_rustanything_CryptocodecRsNative_n_1aes<'local>(mut 
     let Some(iv) = string_arg(&mut env, &iv) else {
         return std::ptr::null_mut();
     };
-    match run(|| port::aes(mode, encrypt != 0, input, input_base64 != 0, key, iv, output_base64 != 0)) {
+    match run(|| {
+        port::aes(
+            mode,
+            encrypt != 0,
+            input,
+            input_base64 != 0,
+            key,
+            iv,
+            output_base64 != 0,
+        )
+    }) {
         Ok(out) => java_string(&mut env, &out),
         Err(message) => {
             report(&mut env, &slot, &message);
@@ -299,7 +350,18 @@ pub extern "system" fn Java_rustanything_CryptocodecRsNative_n_1aes<'local>(mut 
 /// `com.guocheng.mediapocket.cryptocodec.CryptoCodecRules.des(String mode, boolean encrypt, String input, boolean inputBase64, String key, String iv, boolean outputBase64)`: typed, no JSON.
 // SAFETY: the JNI symbol of `rustanything.CryptocodecRsNative.n_des`; nothing else defines it.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_rustanything_CryptocodecRsNative_n_1des<'local>(mut env: jni::JNIEnv<'local>, _class: jni::objects::JClass<'local>, mode: jni::objects::JString<'local>, encrypt: jni::sys::jboolean, input: jni::objects::JString<'local>, input_base64: jni::sys::jboolean, key: jni::objects::JString<'local>, iv: jni::objects::JString<'local>, output_base64: jni::sys::jboolean, slot: jni::objects::JObjectArray<'local>) -> jni::sys::jstring {
+pub extern "system" fn Java_rustanything_CryptocodecRsNative_n_1des<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    mode: jni::objects::JString<'local>,
+    encrypt: jni::sys::jboolean,
+    input: jni::objects::JString<'local>,
+    input_base64: jni::sys::jboolean,
+    key: jni::objects::JString<'local>,
+    iv: jni::objects::JString<'local>,
+    output_base64: jni::sys::jboolean,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jstring {
     let Some(mode) = string_arg(&mut env, &mode) else {
         return std::ptr::null_mut();
     };
@@ -312,7 +374,17 @@ pub extern "system" fn Java_rustanything_CryptocodecRsNative_n_1des<'local>(mut 
     let Some(iv) = string_arg(&mut env, &iv) else {
         return std::ptr::null_mut();
     };
-    match run(|| port::des(mode, encrypt != 0, input, input_base64 != 0, key, iv, output_base64 != 0)) {
+    match run(|| {
+        port::des(
+            mode,
+            encrypt != 0,
+            input,
+            input_base64 != 0,
+            key,
+            iv,
+            output_base64 != 0,
+        )
+    }) {
         Ok(out) => java_string(&mut env, &out),
         Err(message) => {
             report(&mut env, &slot, &message);
@@ -324,7 +396,18 @@ pub extern "system" fn Java_rustanything_CryptocodecRsNative_n_1des<'local>(mut 
 /// `com.guocheng.mediapocket.cryptocodec.CryptoCodecRules.rsa(String mode, boolean publicKey, boolean encrypt, String input, boolean inputBase64, String key, boolean outputBase64)`: typed, no JSON.
 // SAFETY: the JNI symbol of `rustanything.CryptocodecRsNative.n_rsa`; nothing else defines it.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_rustanything_CryptocodecRsNative_n_1rsa<'local>(mut env: jni::JNIEnv<'local>, _class: jni::objects::JClass<'local>, mode: jni::objects::JString<'local>, public_key: jni::sys::jboolean, encrypt: jni::sys::jboolean, input: jni::objects::JString<'local>, input_base64: jni::sys::jboolean, key: jni::objects::JString<'local>, output_base64: jni::sys::jboolean, slot: jni::objects::JObjectArray<'local>) -> jni::sys::jstring {
+pub extern "system" fn Java_rustanything_CryptocodecRsNative_n_1rsa<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    mode: jni::objects::JString<'local>,
+    public_key: jni::sys::jboolean,
+    encrypt: jni::sys::jboolean,
+    input: jni::objects::JString<'local>,
+    input_base64: jni::sys::jboolean,
+    key: jni::objects::JString<'local>,
+    output_base64: jni::sys::jboolean,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jstring {
     let Some(mode) = string_arg(&mut env, &mode) else {
         return std::ptr::null_mut();
     };
@@ -334,7 +417,17 @@ pub extern "system" fn Java_rustanything_CryptocodecRsNative_n_1rsa<'local>(mut 
     let Some(key) = string_arg(&mut env, &key) else {
         return std::ptr::null_mut();
     };
-    match run(|| port::rsa(mode, public_key != 0, encrypt != 0, input, input_base64 != 0, key, output_base64 != 0)) {
+    match run(|| {
+        port::rsa(
+            mode,
+            public_key != 0,
+            encrypt != 0,
+            input,
+            input_base64 != 0,
+            key,
+            output_base64 != 0,
+        )
+    }) {
         Ok(out) => java_string(&mut env, &out),
         Err(message) => {
             report(&mut env, &slot, &message);

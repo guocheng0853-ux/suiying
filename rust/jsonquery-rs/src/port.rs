@@ -88,3 +88,48 @@ pub fn to_map(json: String) -> Result<String, String> {
     }
     Ok(Value::Object(map).to_string())
 }
+
+/// Port of `safeListElement` (`portables/json-query/com/guocheng/mediapocket/jsonquery/JsonQueryRules.java:65`).
+pub fn safe_list_element(json: String, key: String, index: i64) -> Result<String, String> {
+    let v: Value = serde_json::from_str(&json).map_err(|e| e.to_string())?;
+    let obj = match v.as_object() {
+        Some(o) => o,
+        None => return Ok("null".to_string()),
+    };
+    let val = match obj.get(&key) {
+        Some(v) => v,
+        None => return Ok("null".to_string()),
+    };
+    let arr = match val.as_array() {
+        Some(a) => a,
+        None => return Ok("null".to_string()),
+    };
+    let idx = index as usize;
+    if idx >= arr.len() {
+        return Ok("null".to_string());
+    }
+    Ok(arr[idx].to_string())
+}
+
+/// Port of `safeObject` (`portables/json-query/com/guocheng/mediapocket/jsonquery/JsonQueryRules.java:75`).
+pub fn safe_object(json: String, key: String) -> Result<String, String> {
+    let v: Value = serde_json::from_str(&json).map_err(|e| e.to_string())?;
+    let obj = match v.as_object() {
+        Some(o) => o,
+        None => return Ok("{}".to_string()),
+    };
+    let val = match obj.get(&key) {
+        Some(v) => v,
+        None => return Ok("{}".to_string()),
+    };
+    Ok(match val {
+        Value::Object(_) => val.to_string(),
+        _ => "{}".to_string(),
+    })
+}
+
+/// Port of `parseJson` (`portables/json-query/com/guocheng/mediapocket/jsonquery/JsonQueryRules.java:85`).
+pub fn parse_json(json: String) -> Result<String, String> {
+    let v: Value = serde_json::from_str(&json).map_err(|e| e.to_string())?;
+    Ok(v.to_string())
+}

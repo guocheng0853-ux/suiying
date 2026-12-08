@@ -65,7 +65,12 @@ pub fn server(raw: String) -> Result<String, String> {
     if path == "/" {
         path.clear();
     }
-    rebuild_server(&scheme, &host, u.port, if path.is_empty() { None } else { Some(&path) })
+    rebuild_server(
+        &scheme,
+        &host,
+        u.port,
+        if path.is_empty() { None } else { Some(&path) },
+    )
 }
 
 /// Port of `join`.
@@ -174,11 +179,7 @@ fn round_up100(px: i32) -> i32 {
         return 100;
     }
     let m = px % 100;
-    if m == 0 {
-        px
-    } else {
-        px + (100 - m)
-    }
+    if m == 0 { px } else { px + (100 - m) }
 }
 
 fn ascii_lower(s: &str) -> String {
@@ -297,9 +298,7 @@ fn parse_uri(s: &str) -> Result<UriParts, ()> {
 
 fn split_authority_path(rest: &str) -> (&str, &str) {
     // Authority ends at first /, ?, or #.
-    let end = rest
-        .find(['/', '?', '#'])
-        .unwrap_or(rest.len());
+    let end = rest.find(['/', '?', '#']).unwrap_or(rest.len());
     (&rest[..end], &rest[end..])
 }
 

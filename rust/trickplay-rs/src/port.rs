@@ -2,7 +2,7 @@
 
 #![forbid(unsafe_code)]
 
-use percent_encoding::{utf8_percent_encode, AsciiSet, CONTROLS};
+use percent_encoding::{AsciiSet, CONTROLS, utf8_percent_encode};
 
 const FORM: &AsciiSet = &CONTROLS
     .add(b' ')
@@ -30,9 +30,7 @@ const FORM: &AsciiSet = &CONTROLS
     .add(b'}');
 
 fn enc(s: &str) -> String {
-    utf8_percent_encode(s, FORM)
-        .to_string()
-        .replace("%20", "+")
+    utf8_percent_encode(s, FORM).to_string().replace("%20", "+")
 }
 
 fn div0() -> String {

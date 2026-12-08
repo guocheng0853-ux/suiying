@@ -70,8 +70,7 @@ pub fn timeline(text: String) -> Result<String, String> {
     }
     let mut events = false;
     let mut format: Vec<String> = [
-        "Layer", "Start", "End", "Style", "Name", "MarginL", "MarginR", "MarginV", "Effect",
-        "Text",
+        "Layer", "Start", "End", "Style", "Name", "MarginL", "MarginR", "MarginV", "Effect", "Text",
     ]
     .into_iter()
     .map(str::to_string)
@@ -88,7 +87,11 @@ pub fn timeline(text: String) -> Result<String, String> {
             continue;
         }
         if let Some(rest) = line.strip_prefix("Format:") {
-            format = rest.trim().split(',').map(|s| s.trim().to_string()).collect();
+            format = rest
+                .trim()
+                .split(',')
+                .map(|s| s.trim().to_string())
+                .collect();
             continue;
         }
         if !line.starts_with("Dialogue:") {

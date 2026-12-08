@@ -1,0 +1,194 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\an",
+  "unit": "portables/auto-next-ids/com/guocheng/mediapocket/autonextids/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "autonextids-rs",
+  "exports": [
+    {
+      "name": "indexOf",
+      "file": "portables/auto-next-ids/com/guocheng/mediapocket/autonextids/AutoNextIdsRules.java",
+      "line": 16,
+      "params": [
+        {
+          "name": "ids",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "current",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.autonextids.AutoNextIdsRules.indexOf(String[] ids, String current)"
+    },
+    {
+      "name": "nextInList",
+      "file": "portables/auto-next-ids/com/guocheng/mediapocket/autonextids/AutoNextIdsRules.java",
+      "line": 26,
+      "params": [
+        {
+          "name": "ids",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "current",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.autonextids.AutoNextIdsRules.nextInList(String[] ids, String current)"
+    },
+    {
+      "name": "nextBySeasonEpisode",
+      "file": "portables/auto-next-ids/com/guocheng/mediapocket/autonextids/AutoNextIdsRules.java",
+      "line": 37,
+      "params": [
+        {
+          "name": "ids",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "seasons",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "int[]"
+        },
+        {
+          "name": "episodes",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "int[]"
+        },
+        {
+          "name": "current",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.autonextids.AutoNextIdsRules.nextBySeasonEpisode(String[] ids, int[] seasons, int[] episodes, String current)"
+    },
+    {
+      "name": "next",
+      "file": "portables/auto-next-ids/com/guocheng/mediapocket/autonextids/AutoNextIdsRules.java",
+      "line": 55,
+      "params": [
+        {
+          "name": "ids",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "seasons",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "int[]"
+        },
+        {
+          "name": "episodes",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "int[]"
+        },
+        {
+          "name": "current",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.autonextids.AutoNextIdsRules.next(String[] ids, int[] seasons, int[] episodes, String current)"
+    },
+    {
+      "name": "label",
+      "file": "portables/auto-next-ids/com/guocheng/mediapocket/autonextids/AutoNextIdsRules.java",
+      "line": 63,
+      "params": [
+        {
+          "name": "ids",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "labels",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "id",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "fallback",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.autonextids.AutoNextIdsRules.label(String[] ids, String[] labels, String id, String fallback)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

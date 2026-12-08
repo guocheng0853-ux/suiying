@@ -47,9 +47,5 @@ pub fn offer(
 /// Port of `secondsLeft`.
 pub fn seconds_left(elapsed_ms: i64) -> Result<i64, String> {
     let left = COUNTDOWN_MS - elapsed_ms.max(0);
-    Ok(if left <= 0 {
-        0
-    } else {
-        (left + 999) / 1000
-    })
+    Ok(if left <= 0 { 0 } else { (left + 999) / 1000 })
 }

@@ -1,0 +1,54 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\al",
+  "unit": "portables/track-langs/com/guocheng/mediapocket/tracklangs/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "tracklangs-rs",
+  "exports": [
+    {
+      "name": "script",
+      "file": "portables/track-langs/com/guocheng/mediapocket/tracklangs/TrackLangsRules.java",
+      "line": 25,
+      "params": [
+        {
+          "name": "n",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.tracklangs.TrackLangsRules.script(String n)"
+    },
+    {
+      "name": "languages",
+      "file": "portables/track-langs/com/guocheng/mediapocket/tracklangs/TrackLangsRules.java",
+      "line": 66,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String[]",
+      "prototype": "com.guocheng.mediapocket.tracklangs.TrackLangsRules.languages(String text)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

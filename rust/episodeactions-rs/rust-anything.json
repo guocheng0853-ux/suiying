@@ -1,0 +1,369 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\ea",
+  "unit": "portables/episode-actions/com/guocheng/mediapocket/episodeactions/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "episodeactions-rs",
+  "exports": [
+    {
+      "name": "segmentsFlat",
+      "file": "portables/episode-actions/com/guocheng/mediapocket/episodeactions/EpisodeActionsRules.java",
+      "line": 15,
+      "params": [
+        {
+          "name": "count",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int[]",
+      "prototype": "com.guocheng.mediapocket.episodeactions.EpisodeActionsRules.segmentsFlat(int count)"
+    },
+    {
+      "name": "segmentLabel",
+      "file": "portables/episode-actions/com/guocheng/mediapocket/episodeactions/EpisodeActionsRules.java",
+      "line": 26,
+      "params": [
+        {
+          "name": "from",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "to",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.episodeactions.EpisodeActionsRules.segmentLabel(int from, int to)"
+    },
+    {
+      "name": "segmentAt",
+      "file": "portables/episode-actions/com/guocheng/mediapocket/episodeactions/EpisodeActionsRules.java",
+      "line": 30,
+      "params": [
+        {
+          "name": "count",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "position",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.episodeactions.EpisodeActionsRules.segmentAt(int count, int position)"
+    },
+    {
+      "name": "inSeason",
+      "file": "portables/episode-actions/com/guocheng/mediapocket/episodeactions/EpisodeActionsRules.java",
+      "line": 36,
+      "params": [
+        {
+          "name": "hasSeason",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "videoSeason",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "season",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.episodeactions.EpisodeActionsRules.inSeason(boolean hasSeason, int videoSeason, int season)"
+    },
+    {
+      "name": "key",
+      "file": "portables/episode-actions/com/guocheng/mediapocket/episodeactions/EpisodeActionsRules.java",
+      "line": 41,
+      "params": [
+        {
+          "name": "type",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "parent",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.episodeactions.EpisodeActionsRules.key(String type, String parent)"
+    },
+    {
+      "name": "belongs",
+      "file": "portables/episode-actions/com/guocheng/mediapocket/episodeactions/EpisodeActionsRules.java",
+      "line": 49,
+      "params": [
+        {
+          "name": "videoIds",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "parent",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "episode",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.episodeactions.EpisodeActionsRules.belongs(String[] videoIds, String parent, String episode)"
+    },
+    {
+      "name": "indexOf",
+      "file": "portables/episode-actions/com/guocheng/mediapocket/episodeactions/EpisodeActionsRules.java",
+      "line": 61,
+      "params": [
+        {
+          "name": "ids",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "id",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.episodeactions.EpisodeActionsRules.indexOf(String[] ids, String id)"
+    },
+    {
+      "name": "repeatsEpisode",
+      "file": "portables/episode-actions/com/guocheng/mediapocket/episodeactions/EpisodeActionsRules.java",
+      "line": 67,
+      "params": [
+        {
+          "name": "title",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "prefix",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "episode",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "hasSeason",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "season",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.episodeactions.EpisodeActionsRules.repeatsEpisode(String title, String prefix, int episode, boolean hasSeason, int season)"
+    },
+    {
+      "name": "labelPrefix",
+      "file": "portables/episode-actions/com/guocheng/mediapocket/episodeactions/EpisodeActionsRules.java",
+      "line": 86,
+      "params": [
+        {
+          "name": "hasSeason",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "hasEpisodeField",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "season",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "episode",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "stremioFallback",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.episodeactions.EpisodeActionsRules.labelPrefix(boolean hasSeason, boolean hasEpisodeField, int season, int episode, String stremioFallback)"
+    },
+    {
+      "name": "label",
+      "file": "portables/episode-actions/com/guocheng/mediapocket/episodeactions/EpisodeActionsRules.java",
+      "line": 94,
+      "params": [
+        {
+          "name": "title",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "hasSeason",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "hasEpisodeField",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "season",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "episode",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "stremioFallback",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.episodeactions.EpisodeActionsRules.label(String title, boolean hasSeason, boolean hasEpisodeField, int season, int episode, String stremioFallback)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

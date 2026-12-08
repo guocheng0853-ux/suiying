@@ -10,6 +10,9 @@ Rust port of `portables/json-query/com/guocheng/mediapocket/jsonquery/`, bridged
 - `safeString` (`portables/json-query/com/guocheng/mediapocket/jsonquery/JsonQueryRules.java:35`)
 - `safeListString` (`portables/json-query/com/guocheng/mediapocket/jsonquery/JsonQueryRules.java:45`)
 - `toMap` (`portables/json-query/com/guocheng/mediapocket/jsonquery/JsonQueryRules.java:55`)
+- `safeListElement` (`portables/json-query/com/guocheng/mediapocket/jsonquery/JsonQueryRules.java:65`)
+- `safeObject` (`portables/json-query/com/guocheng/mediapocket/jsonquery/JsonQueryRules.java:75`)
+- `parseJson` (`portables/json-query/com/guocheng/mediapocket/jsonquery/JsonQueryRules.java:85`)
 
 ## Loop
 

@@ -14,8 +14,9 @@ pub fn episode(title: String, season: i64, episode: i64) -> Result<bool, String>
         r"(?<![A-Za-z0-9])(?:[Ss]([0-9]{1,2})[Ee]([0-9]{1,3})|([0-9]{1,2})[Xx]([0-9]{1,3}))(?![A-Za-z0-9])",
     )
     .map_err(|e| e.to_string())?;
-    let rest_blocks = Regex::new(r"^(?:[ ._-]*(?:[Ee][0-9]|[Ss][0-9]|[0-9]{1,2}[Xx][0-9])|[-+][0-9])")
-        .map_err(|e| e.to_string())?;
+    let rest_blocks =
+        Regex::new(r"^(?:[ ._-]*(?:[Ee][0-9]|[Ss][0-9]|[0-9]{1,2}[Xx][0-9])|[-+][0-9])")
+            .map_err(|e| e.to_string())?;
 
     let mut found = main.captures_iter(&title);
     let first = match found.next() {

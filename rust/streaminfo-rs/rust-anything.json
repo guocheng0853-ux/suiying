@@ -1,0 +1,432 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\si",
+  "unit": "portables/stream-info/com/guocheng/mediapocket/streaminfo/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "streaminfo-rs",
+  "exports": [
+    {
+      "name": "has",
+      "file": "portables/stream-info/com/guocheng/mediapocket/streaminfo/StreamInfoRules.java",
+      "line": 30,
+      "params": [
+        {
+          "name": "u",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "re",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.streaminfo.StreamInfoRules.has(String u, String re)"
+    },
+    {
+      "name": "dvToken",
+      "file": "portables/stream-info/com/guocheng/mediapocket/streaminfo/StreamInfoRules.java",
+      "line": 34,
+      "params": [
+        {
+          "name": "raw",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "mentionsDv",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.streaminfo.StreamInfoRules.dvToken(String raw, boolean mentionsDv)"
+    },
+    {
+      "name": "classifyHdr",
+      "file": "portables/stream-info/com/guocheng/mediapocket/streaminfo/StreamInfoRules.java",
+      "line": 39,
+      "params": [
+        {
+          "name": "raw",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "mentionsDv",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.streaminfo.StreamInfoRules.classifyHdr(String raw, boolean mentionsDv)"
+    },
+    {
+      "name": "dvProfile",
+      "file": "portables/stream-info/com/guocheng/mediapocket/streaminfo/StreamInfoRules.java",
+      "line": 51,
+      "params": [
+        {
+          "name": "raw",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "mentionsDv",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "profileIn",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.streaminfo.StreamInfoRules.dvProfile(String raw, boolean mentionsDv, int profileIn)"
+    },
+    {
+      "name": "fromTextFields",
+      "file": "portables/stream-info/com/guocheng/mediapocket/streaminfo/StreamInfoRules.java",
+      "line": 59,
+      "params": [
+        {
+          "name": "t",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "release",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "mentionsDv",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "profileIn",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String[]",
+      "prototype": "com.guocheng.mediapocket.streaminfo.StreamInfoRules.fromTextFields(String t, String release, boolean mentionsDv, int profileIn)"
+    },
+    {
+      "name": "resolution",
+      "file": "portables/stream-info/com/guocheng/mediapocket/streaminfo/StreamInfoRules.java",
+      "line": 129,
+      "params": [
+        {
+          "name": "height",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.streaminfo.StreamInfoRules.resolution(int height)"
+    },
+    {
+      "name": "minutes",
+      "file": "portables/stream-info/com/guocheng/mediapocket/streaminfo/StreamInfoRules.java",
+      "line": 133,
+      "params": [
+        {
+          "name": "runtime",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.streaminfo.StreamInfoRules.minutes(String runtime)"
+    },
+    {
+      "name": "size",
+      "file": "portables/stream-info/com/guocheng/mediapocket/streaminfo/StreamInfoRules.java",
+      "line": 154,
+      "params": [
+        {
+          "name": "b",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.streaminfo.StreamInfoRules.size(long b)"
+    },
+    {
+      "name": "effectiveCap",
+      "file": "portables/stream-info/com/guocheng/mediapocket/streaminfo/StreamInfoRules.java",
+      "line": 161,
+      "params": [
+        {
+          "name": "seeds",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "heavy",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.streaminfo.StreamInfoRules.effectiveCap(int seeds, boolean heavy)"
+    },
+    {
+      "name": "p2pScore",
+      "file": "portables/stream-info/com/guocheng/mediapocket/streaminfo/StreamInfoRules.java",
+      "line": 167,
+      "params": [
+        {
+          "name": "height",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "hdr",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "seeds",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "bytes",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.streaminfo.StreamInfoRules.p2pScore(int height, String hdr, int seeds, long bytes)"
+    },
+    {
+      "name": "score",
+      "file": "portables/stream-info/com/guocheng/mediapocket/streaminfo/StreamInfoRules.java",
+      "line": 181,
+      "params": [
+        {
+          "name": "playable",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "p2p",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "height",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "hdr",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "seeds",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "bytes",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.streaminfo.StreamInfoRules.score(boolean playable, boolean p2p, int height, String hdr, int seeds, long bytes)"
+    },
+    {
+      "name": "matches",
+      "file": "portables/stream-info/com/guocheng/mediapocket/streaminfo/StreamInfoRules.java",
+      "line": 193,
+      "params": [
+        {
+          "name": "height",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "hdr",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "fps",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "p2p",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "quality",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "hdrFilter",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "fpsFilter",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "kind",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.streaminfo.StreamInfoRules.matches(int height, String hdr, String fps, boolean p2p, String quality, String hdrFilter, String fpsFilter, String kind)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

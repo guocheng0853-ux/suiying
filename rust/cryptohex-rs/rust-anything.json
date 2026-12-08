@@ -1,0 +1,54 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\ch",
+  "unit": "portables/crypto-hex/com/guocheng/mediapocket/cryptohex/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "cryptohex-rs",
+  "exports": [
+    {
+      "name": "toHex",
+      "file": "portables/crypto-hex/com/guocheng/mediapocket/cryptohex/CryptoHexRules.java",
+      "line": 12,
+      "params": [
+        {
+          "name": "bytes",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "byte[]"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.cryptohex.CryptoHexRules.toHex(byte[] bytes)"
+    },
+    {
+      "name": "normalizeUrlSafeBase64",
+      "file": "portables/crypto-hex/com/guocheng/mediapocket/cryptohex/CryptoHexRules.java",
+      "line": 27,
+      "params": [
+        {
+          "name": "input",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.cryptohex.CryptoHexRules.normalizeUrlSafeBase64(String input)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

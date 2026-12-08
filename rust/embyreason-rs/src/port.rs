@@ -5,9 +5,8 @@
 use fancy_regex::Regex;
 use std::sync::LazyLock;
 
-static SCRIPT_STYLE: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"(?is)<(script|style)[^>]*>.*?</\1>").expect("script/style")
-});
+static SCRIPT_STYLE: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?is)<(script|style)[^>]*>.*?</\1>").expect("script/style"));
 static TAGS: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"<[^>]+>").expect("tags"));
 /// Java default `\S` is ASCII non-whitespace.
 static URLS: LazyLock<Regex> =
@@ -15,8 +14,7 @@ static URLS: LazyLock<Regex> =
 static LONG_TOKEN: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"[A-Za-z0-9_\-]{24,}").expect("token"));
 /// Java default `\s` is ASCII whitespace.
-static SPACES: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"[ \t\n\x0B\f\r]+").expect("spaces"));
+static SPACES: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"[ \t\n\x0B\f\r]+").expect("spaces"));
 
 const JSON_KEYS: &[&str] = &["Message", "message", "error", "Error", "detail", "title"];
 

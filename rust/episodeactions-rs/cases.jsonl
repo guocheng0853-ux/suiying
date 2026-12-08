@@ -1,0 +1,1802 @@
+{"fn": "segmentsFlat", "args": [7], "ok": []}
+{"fn": "segmentsFlat", "args": [-1], "ok": []}
+{"fn": "segmentsFlat", "args": [2147483647], "error": "-143165574", "error_type": "NegativeArraySizeException"}
+{"fn": "segmentsFlat", "args": [255], "ok": [0, 30, 30, 60, 60, 90, 90, 120, 120, 150, 150, 180, 180, 210, 210, 240, 240, 255]}
+{"fn": "segmentsFlat", "args": [1], "ok": []}
+{"fn": "segmentsFlat", "args": [-100], "ok": []}
+{"fn": "segmentsFlat", "args": [2], "ok": []}
+{"fn": "segmentsFlat", "args": [100], "ok": [0, 30, 30, 60, 60, 90, 90, 100]}
+{"fn": "segmentsFlat", "args": [0], "ok": []}
+{"fn": "segmentsFlat", "args": [-2147483648], "ok": []}
+{"fn": "segmentsFlat", "args": [42], "ok": [0, 30, 30, 42]}
+{"fn": "segmentsFlat", "args": [-7], "ok": []}
+{"fn": "segmentLabel", "args": [2147483647, 100], "ok": "-2147483648-100"}
+{"fn": "segmentLabel", "args": [0, -2147483648], "ok": "1--2147483648"}
+{"fn": "segmentLabel", "args": [0, 1], "ok": "1-1"}
+{"fn": "segmentLabel", "args": [1, 2], "ok": "2-2"}
+{"fn": "segmentLabel", "args": [-2147483648, 1], "ok": "-2147483647-1"}
+{"fn": "segmentLabel", "args": [0, 2], "ok": "1-2"}
+{"fn": "segmentLabel", "args": [1, 42], "ok": "2-42"}
+{"fn": "segmentLabel", "args": [255, 100], "ok": "256-100"}
+{"fn": "segmentLabel", "args": [2, 1], "ok": "3-1"}
+{"fn": "segmentLabel", "args": [7, 1], "ok": "8-1"}
+{"fn": "segmentLabel", "args": [1, -100], "ok": "2--100"}
+{"fn": "segmentLabel", "args": [255, 0], "ok": "256-0"}
+{"fn": "segmentLabel", "args": [-100, -2147483648], "ok": "-99--2147483648"}
+{"fn": "segmentLabel", "args": [255, 2147483647], "ok": "256-2147483647"}
+{"fn": "segmentLabel", "args": [42, -2147483648], "ok": "43--2147483648"}
+{"fn": "segmentLabel", "args": [0, 100], "ok": "1-100"}
+{"fn": "segmentLabel", "args": [-2147483648, 42], "ok": "-2147483647-42"}
+{"fn": "segmentLabel", "args": [-100, 255], "ok": "-99-255"}
+{"fn": "segmentLabel", "args": [-2147483648, -100], "ok": "-2147483647--100"}
+{"fn": "segmentLabel", "args": [0, -1], "ok": "1--1"}
+{"fn": "segmentLabel", "args": [-2147483648, 2], "ok": "-2147483647-2"}
+{"fn": "segmentLabel", "args": [42, 0], "ok": "43-0"}
+{"fn": "segmentLabel", "args": [-2147483648, 0], "ok": "-2147483647-0"}
+{"fn": "segmentLabel", "args": [7, -1], "ok": "8--1"}
+{"fn": "segmentLabel", "args": [100, -100], "ok": "101--100"}
+{"fn": "segmentLabel", "args": [42, 100], "ok": "43-100"}
+{"fn": "segmentLabel", "args": [7, 255], "ok": "8-255"}
+{"fn": "segmentLabel", "args": [100, -1], "ok": "101--1"}
+{"fn": "segmentLabel", "args": [-100, 2147483647], "ok": "-99-2147483647"}
+{"fn": "segmentLabel", "args": [7, 100], "ok": "8-100"}
+{"fn": "segmentLabel", "args": [1, -2147483648], "ok": "2--2147483648"}
+{"fn": "segmentLabel", "args": [255, 255], "ok": "256-255"}
+{"fn": "segmentLabel", "args": [0, 255], "ok": "1-255"}
+{"fn": "segmentLabel", "args": [-100, 42], "ok": "-99-42"}
+{"fn": "segmentLabel", "args": [7, 2], "ok": "8-2"}
+{"fn": "segmentLabel", "args": [2, 7], "ok": "3-7"}
+{"fn": "segmentLabel", "args": [255, 1], "ok": "256-1"}
+{"fn": "segmentLabel", "args": [255, -2147483648], "ok": "256--2147483648"}
+{"fn": "segmentLabel", "args": [100, 100], "ok": "101-100"}
+{"fn": "segmentLabel", "args": [2147483647, 2147483647], "ok": "-2147483648-2147483647"}
+{"fn": "segmentLabel", "args": [-100, 100], "ok": "-99-100"}
+{"fn": "segmentLabel", "args": [7, 0], "ok": "8-0"}
+{"fn": "segmentLabel", "args": [42, 255], "ok": "43-255"}
+{"fn": "segmentLabel", "args": [42, 7], "ok": "43-7"}
+{"fn": "segmentLabel", "args": [-2147483648, 255], "ok": "-2147483647-255"}
+{"fn": "segmentLabel", "args": [1, 2147483647], "ok": "2-2147483647"}
+{"fn": "segmentLabel", "args": [42, 42], "ok": "43-42"}
+{"fn": "segmentLabel", "args": [42, -1], "ok": "43--1"}
+{"fn": "segmentLabel", "args": [-2147483648, 2147483647], "ok": "-2147483647-2147483647"}
+{"fn": "segmentLabel", "args": [2, 2147483647], "ok": "3-2147483647"}
+{"fn": "segmentLabel", "args": [0, 42], "ok": "1-42"}
+{"fn": "segmentLabel", "args": [2147483647, -100], "ok": "-2147483648--100"}
+{"fn": "segmentLabel", "args": [-1, 255], "ok": "0-255"}
+{"fn": "segmentLabel", "args": [-100, -100], "ok": "-99--100"}
+{"fn": "segmentLabel", "args": [-1, -2147483648], "ok": "0--2147483648"}
+{"fn": "segmentLabel", "args": [2147483647, 1], "ok": "-2147483648-1"}
+{"fn": "segmentLabel", "args": [1, 1], "ok": "2-1"}
+{"fn": "segmentLabel", "args": [-2147483648, -2147483648], "ok": "-2147483647--2147483648"}
+{"fn": "segmentLabel", "args": [255, 7], "ok": "256-7"}
+{"fn": "segmentLabel", "args": [-1, 42], "ok": "0-42"}
+{"fn": "segmentLabel", "args": [-2147483648, 100], "ok": "-2147483647-100"}
+{"fn": "segmentLabel", "args": [-100, 2], "ok": "-99-2"}
+{"fn": "segmentLabel", "args": [100, 7], "ok": "101-7"}
+{"fn": "segmentLabel", "args": [2147483647, 0], "ok": "-2147483648-0"}
+{"fn": "segmentLabel", "args": [2147483647, 2], "ok": "-2147483648-2"}
+{"fn": "segmentLabel", "args": [0, 7], "ok": "1-7"}
+{"fn": "segmentLabel", "args": [2147483647, 42], "ok": "-2147483648-42"}
+{"fn": "segmentLabel", "args": [7, -100], "ok": "8--100"}
+{"fn": "segmentLabel", "args": [2147483647, 7], "ok": "-2147483648-7"}
+{"fn": "segmentLabel", "args": [1, 255], "ok": "2-255"}
+{"fn": "segmentLabel", "args": [2147483647, 255], "ok": "-2147483648-255"}
+{"fn": "segmentLabel", "args": [2, -2147483648], "ok": "3--2147483648"}
+{"fn": "segmentLabel", "args": [255, 2], "ok": "256-2"}
+{"fn": "segmentLabel", "args": [-100, -1], "ok": "-99--1"}
+{"fn": "segmentLabel", "args": [7, 2147483647], "ok": "8-2147483647"}
+{"fn": "segmentLabel", "args": [-1, 2147483647], "ok": "0-2147483647"}
+{"fn": "segmentLabel", "args": [-1, 2], "ok": "0-2"}
+{"fn": "segmentLabel", "args": [0, -100], "ok": "1--100"}
+{"fn": "segmentLabel", "args": [42, 2], "ok": "43-2"}
+{"fn": "segmentLabel", "args": [42, -100], "ok": "43--100"}
+{"fn": "segmentLabel", "args": [-1, 100], "ok": "0-100"}
+{"fn": "segmentLabel", "args": [42, 2147483647], "ok": "43-2147483647"}
+{"fn": "segmentLabel", "args": [7, 7], "ok": "8-7"}
+{"fn": "segmentLabel", "args": [-100, 0], "ok": "-99-0"}
+{"fn": "segmentLabel", "args": [-100, 1], "ok": "-99-1"}
+{"fn": "segmentLabel", "args": [2, 42], "ok": "3-42"}
+{"fn": "segmentLabel", "args": [2, 2], "ok": "3-2"}
+{"fn": "segmentLabel", "args": [100, 255], "ok": "101-255"}
+{"fn": "segmentLabel", "args": [1, 0], "ok": "2-0"}
+{"fn": "segmentLabel", "args": [100, 42], "ok": "101-42"}
+{"fn": "segmentLabel", "args": [7, -2147483648], "ok": "8--2147483648"}
+{"fn": "segmentLabel", "args": [2147483647, -1], "ok": "-2147483648--1"}
+{"fn": "segmentLabel", "args": [2, 100], "ok": "3-100"}
+{"fn": "segmentLabel", "args": [-1, 1], "ok": "0-1"}
+{"fn": "segmentLabel", "args": [100, 2147483647], "ok": "101-2147483647"}
+{"fn": "segmentLabel", "args": [100, 1], "ok": "101-1"}
+{"fn": "segmentLabel", "args": [42, 1], "ok": "43-1"}
+{"fn": "segmentLabel", "args": [100, 2], "ok": "101-2"}
+{"fn": "segmentLabel", "args": [2, 255], "ok": "3-255"}
+{"fn": "segmentLabel", "args": [255, -100], "ok": "256--100"}
+{"fn": "segmentLabel", "args": [255, 42], "ok": "256-42"}
+{"fn": "segmentLabel", "args": [-2147483648, 7], "ok": "-2147483647-7"}
+{"fn": "segmentLabel", "args": [2, -1], "ok": "3--1"}
+{"fn": "segmentLabel", "args": [2, 0], "ok": "3-0"}
+{"fn": "segmentLabel", "args": [-2147483648, -1], "ok": "-2147483647--1"}
+{"fn": "segmentLabel", "args": [1, 100], "ok": "2-100"}
+{"fn": "segmentLabel", "args": [-100, 7], "ok": "-99-7"}
+{"fn": "segmentLabel", "args": [1, 7], "ok": "2-7"}
+{"fn": "segmentLabel", "args": [7, 42], "ok": "8-42"}
+{"fn": "segmentLabel", "args": [-1, 7], "ok": "0-7"}
+{"fn": "segmentLabel", "args": [0, 0], "ok": "1-0"}
+{"fn": "segmentLabel", "args": [-1, -1], "ok": "0--1"}
+{"fn": "segmentLabel", "args": [100, 0], "ok": "101-0"}
+{"fn": "segmentLabel", "args": [-1, 0], "ok": "0-0"}
+{"fn": "segmentLabel", "args": [255, -1], "ok": "256--1"}
+{"fn": "segmentLabel", "args": [-1, -100], "ok": "0--100"}
+{"fn": "segmentLabel", "args": [100, -2147483648], "ok": "101--2147483648"}
+{"fn": "segmentLabel", "args": [2, -100], "ok": "3--100"}
+{"fn": "segmentLabel", "args": [2147483647, -2147483648], "ok": "-2147483648--2147483648"}
+{"fn": "segmentLabel", "args": [1, -1], "ok": "2--1"}
+{"fn": "segmentLabel", "args": [0, 2147483647], "ok": "1-2147483647"}
+{"fn": "segmentLabel", "args": [-7, 100], "ok": "-6-100"}
+{"fn": "segmentLabel", "args": [2147483647, -7], "ok": "-2147483648--7"}
+{"fn": "segmentAt", "args": [0, 42], "ok": -1}
+{"fn": "segmentAt", "args": [255, 2147483647], "ok": 8}
+{"fn": "segmentAt", "args": [255, -100], "ok": -1}
+{"fn": "segmentAt", "args": [-2147483648, -2147483648], "ok": -1}
+{"fn": "segmentAt", "args": [255, 100], "ok": 3}
+{"fn": "segmentAt", "args": [2, -100], "ok": -1}
+{"fn": "segmentAt", "args": [2147483647, -1], "ok": -1}
+{"fn": "segmentAt", "args": [0, -100], "ok": -1}
+{"fn": "segmentAt", "args": [2, 7], "ok": -1}
+{"fn": "segmentAt", "args": [100, 255], "ok": 3}
+{"fn": "segmentAt", "args": [1, -1], "ok": -1}
+{"fn": "segmentAt", "args": [1, 2147483647], "ok": -1}
+{"fn": "segmentAt", "args": [42, 2147483647], "ok": 1}
+{"fn": "segmentAt", "args": [-1, 7], "ok": -1}
+{"fn": "segmentAt", "args": [2147483647, 2], "ok": 0}
+{"fn": "segmentAt", "args": [0, 0], "ok": -1}
+{"fn": "segmentAt", "args": [7, 2147483647], "ok": -1}
+{"fn": "segmentAt", "args": [42, 42], "ok": 1}
+{"fn": "segmentAt", "args": [-1, 2], "ok": -1}
+{"fn": "segmentAt", "args": [-1, -2147483648], "ok": -1}
+{"fn": "segmentAt", "args": [2, 2147483647], "ok": -1}
+{"fn": "segmentAt", "args": [-100, 2147483647], "ok": -1}
+{"fn": "segmentAt", "args": [255, -2147483648], "ok": -1}
+{"fn": "segmentAt", "args": [0, 2], "ok": -1}
+{"fn": "segmentAt", "args": [-1, 42], "ok": -1}
+{"fn": "segmentAt", "args": [-1, 0], "ok": -1}
+{"fn": "segmentAt", "args": [1, 255], "ok": -1}
+{"fn": "segmentAt", "args": [2147483647, -100], "ok": -1}
+{"fn": "segmentAt", "args": [2, 255], "ok": -1}
+{"fn": "segmentAt", "args": [-100, 1], "ok": -1}
+{"fn": "segmentAt", "args": [-2147483648, 42], "ok": -1}
+{"fn": "segmentAt", "args": [-1, 255], "ok": -1}
+{"fn": "segmentAt", "args": [1, 0], "ok": -1}
+{"fn": "segmentAt", "args": [7, -2147483648], "ok": -1}
+{"fn": "segmentAt", "args": [2, 100], "ok": -1}
+{"fn": "segmentAt", "args": [255, 42], "ok": 1}
+{"fn": "segmentAt", "args": [-100, 42], "ok": -1}
+{"fn": "segmentAt", "args": [-100, -1], "ok": -1}
+{"fn": "segmentAt", "args": [-100, -2147483648], "ok": -1}
+{"fn": "segmentAt", "args": [42, 1], "ok": 0}
+{"fn": "segmentAt", "args": [2, 42], "ok": -1}
+{"fn": "segmentAt", "args": [100, 0], "ok": 0}
+{"fn": "segmentAt", "args": [2147483647, 1], "ok": 0}
+{"fn": "segmentAt", "args": [7, 1], "ok": -1}
+{"fn": "segmentAt", "args": [1, 7], "ok": -1}
+{"fn": "segmentAt", "args": [-100, 2], "ok": -1}
+{"fn": "segmentAt", "args": [100, 100], "ok": 3}
+{"fn": "segmentAt", "args": [2147483647, 42], "ok": 1}
+{"fn": "segmentAt", "args": [42, 100], "ok": 1}
+{"fn": "segmentAt", "args": [7, 7], "ok": -1}
+{"fn": "segmentAt", "args": [0, 255], "ok": -1}
+{"fn": "segmentAt", "args": [1, -2147483648], "ok": -1}
+{"fn": "segmentAt", "args": [255, 0], "ok": 0}
+{"fn": "segmentAt", "args": [42, 7], "ok": 0}
+{"fn": "segmentAt", "args": [2, 0], "ok": -1}
+{"fn": "segmentAt", "args": [100, 1], "ok": 0}
+{"fn": "segmentAt", "args": [42, -2147483648], "ok": -1}
+{"fn": "segmentAt", "args": [-2147483648, 1], "ok": -1}
+{"fn": "segmentAt", "args": [-2147483648, 255], "ok": -1}
+{"fn": "segmentAt", "args": [1, 1], "ok": -1}
+{"fn": "segmentAt", "args": [42, -1], "ok": -1}
+{"fn": "segmentAt", "args": [2, -1], "ok": -1}
+{"fn": "segmentAt", "args": [-100, 0], "ok": -1}
+{"fn": "segmentAt", "args": [100, -100], "ok": -1}
+{"fn": "segmentAt", "args": [42, 255], "ok": 1}
+{"fn": "segmentAt", "args": [100, 2147483647], "ok": 3}
+{"fn": "segmentAt", "args": [42, 0], "ok": 0}
+{"fn": "segmentAt", "args": [-100, 255], "ok": -1}
+{"fn": "segmentAt", "args": [42, 2], "ok": 0}
+{"fn": "segmentAt", "args": [2147483647, 7], "ok": 0}
+{"fn": "segmentAt", "args": [7, 42], "ok": -1}
+{"fn": "segmentAt", "args": [-2147483648, 2], "ok": -1}
+{"fn": "segmentAt", "args": [-1, -1], "ok": -1}
+{"fn": "segmentAt", "args": [100, 7], "ok": 0}
+{"fn": "segmentAt", "args": [0, -1], "ok": -1}
+{"fn": "segmentAt", "args": [-100, 100], "ok": -1}
+{"fn": "segmentAt", "args": [-100, -100], "ok": -1}
+{"fn": "segmentAt", "args": [2147483647, 2147483647], "ok": 71582788}
+{"fn": "segmentAt", "args": [100, -2147483648], "ok": -1}
+{"fn": "segmentAt", "args": [0, 1], "ok": -1}
+{"fn": "segmentAt", "args": [2147483647, 255], "ok": 8}
+{"fn": "segmentAt", "args": [255, 7], "ok": 0}
+{"fn": "segmentAt", "args": [255, 1], "ok": 0}
+{"fn": "segmentAt", "args": [-2147483648, -100], "ok": -1}
+{"fn": "segmentAt", "args": [0, 7], "ok": -1}
+{"fn": "segmentAt", "args": [100, -1], "ok": -1}
+{"fn": "segmentAt", "args": [-2147483648, 0], "ok": -1}
+{"fn": "segmentAt", "args": [-1, 1], "ok": -1}
+{"fn": "segmentAt", "args": [-1, -100], "ok": -1}
+{"fn": "segmentAt", "args": [0, -2147483648], "ok": -1}
+{"fn": "segmentAt", "args": [42, -100], "ok": -1}
+{"fn": "segmentAt", "args": [7, -100], "ok": -1}
+{"fn": "segmentAt", "args": [100, 2], "ok": 0}
+{"fn": "segmentAt", "args": [7, 100], "ok": -1}
+{"fn": "segmentAt", "args": [0, 2147483647], "ok": -1}
+{"fn": "segmentAt", "args": [2147483647, 0], "ok": 0}
+{"fn": "segmentAt", "args": [-1, 2147483647], "ok": -1}
+{"fn": "segmentAt", "args": [2, 2], "ok": -1}
+{"fn": "segmentAt", "args": [0, 100], "ok": -1}
+{"fn": "segmentAt", "args": [2, -2147483648], "ok": -1}
+{"fn": "segmentAt", "args": [255, -1], "ok": -1}
+{"fn": "segmentAt", "args": [-2147483648, 2147483647], "ok": -1}
+{"fn": "segmentAt", "args": [1, 100], "ok": -1}
+{"fn": "segmentAt", "args": [1, 2], "ok": -1}
+{"fn": "segmentAt", "args": [2147483647, 100], "ok": 3}
+{"fn": "segmentAt", "args": [1, -100], "ok": -1}
+{"fn": "segmentAt", "args": [-2147483648, 7], "ok": -1}
+{"fn": "segmentAt", "args": [100, 42], "ok": 1}
+{"fn": "segmentAt", "args": [2147483647, -2147483648], "ok": -1}
+{"fn": "segmentAt", "args": [255, 255], "ok": 8}
+{"fn": "segmentAt", "args": [7, 0], "ok": -1}
+{"fn": "segmentAt", "args": [-2147483648, -1], "ok": -1}
+{"fn": "segmentAt", "args": [7, -1], "ok": -1}
+{"fn": "segmentAt", "args": [7, 2], "ok": -1}
+{"fn": "segmentAt", "args": [255, 2], "ok": 0}
+{"fn": "segmentAt", "args": [-2147483648, 100], "ok": -1}
+{"fn": "segmentAt", "args": [-100, 7], "ok": -1}
+{"fn": "segmentAt", "args": [2, 1], "ok": -1}
+{"fn": "segmentAt", "args": [7, 255], "ok": -1}
+{"fn": "segmentAt", "args": [-1, 100], "ok": -1}
+{"fn": "segmentAt", "args": [1, 42], "ok": -1}
+{"fn": "segmentAt", "args": [2, -7], "ok": -1}
+{"fn": "inSeason", "args": [true, -1, 100], "ok": false}
+{"fn": "inSeason", "args": [true, -1, 42], "ok": false}
+{"fn": "inSeason", "args": [true, 2, 42], "ok": false}
+{"fn": "inSeason", "args": [false, 100, 100], "ok": false}
+{"fn": "inSeason", "args": [false, -100, 0], "ok": false}
+{"fn": "inSeason", "args": [false, 100, -2147483648], "ok": true}
+{"fn": "inSeason", "args": [true, 2147483647, 2147483647], "ok": true}
+{"fn": "inSeason", "args": [true, -100, 0], "ok": false}
+{"fn": "inSeason", "args": [false, 2147483647, -1], "ok": true}
+{"fn": "inSeason", "args": [false, 1, 1], "ok": false}
+{"fn": "inSeason", "args": [false, 7, -1], "ok": true}
+{"fn": "inSeason", "args": [false, 7, -2147483648], "ok": true}
+{"fn": "inSeason", "args": [false, 2, 7], "ok": false}
+{"fn": "inSeason", "args": [true, 7, -100], "ok": true}
+{"fn": "inSeason", "args": [false, 100, 42], "ok": false}
+{"fn": "inSeason", "args": [true, 255, -2147483648], "ok": true}
+{"fn": "inSeason", "args": [false, 42, -1], "ok": true}
+{"fn": "inSeason", "args": [true, -100, -2147483648], "ok": true}
+{"fn": "inSeason", "args": [false, 2147483647, 100], "ok": false}
+{"fn": "inSeason", "args": [false, 2147483647, 0], "ok": false}
+{"fn": "inSeason", "args": [true, -2147483648, -100], "ok": true}
+{"fn": "inSeason", "args": [false, -2147483648, -100], "ok": true}
+{"fn": "inSeason", "args": [true, 42, 2147483647], "ok": false}
+{"fn": "inSeason", "args": [false, -1, 255], "ok": false}
+{"fn": "inSeason", "args": [false, 0, 42], "ok": false}
+{"fn": "inSeason", "args": [true, 42, 1], "ok": false}
+{"fn": "inSeason", "args": [false, 100, 7], "ok": false}
+{"fn": "inSeason", "args": [false, -1, -1], "ok": true}
+{"fn": "inSeason", "args": [true, -1, 1], "ok": false}
+{"fn": "inSeason", "args": [true, 255, 100], "ok": false}
+{"fn": "inSeason", "args": [false, -1, 0], "ok": false}
+{"fn": "inSeason", "args": [true, 100, 1], "ok": false}
+{"fn": "inSeason", "args": [true, -100, 2], "ok": false}
+{"fn": "inSeason", "args": [false, 7, 0], "ok": false}
+{"fn": "inSeason", "args": [false, 255, -2147483648], "ok": true}
+{"fn": "inSeason", "args": [true, 0, 1], "ok": false}
+{"fn": "inSeason", "args": [false, 2, -100], "ok": true}
+{"fn": "inSeason", "args": [false, -1, -2147483648], "ok": true}
+{"fn": "inSeason", "args": [false, -100, 2147483647], "ok": false}
+{"fn": "inSeason", "args": [false, 2, 0], "ok": false}
+{"fn": "inSeason", "args": [false, -1, 1], "ok": false}
+{"fn": "inSeason", "args": [false, -2147483648, 255], "ok": false}
+{"fn": "inSeason", "args": [false, -1, 42], "ok": false}
+{"fn": "inSeason", "args": [true, -1, 255], "ok": false}
+{"fn": "inSeason", "args": [true, 7, 7], "ok": true}
+{"fn": "inSeason", "args": [true, -100, 1], "ok": false}
+{"fn": "inSeason", "args": [true, 2, 2147483647], "ok": false}
+{"fn": "inSeason", "args": [false, 1, 7], "ok": false}
+{"fn": "inSeason", "args": [false, 7, 255], "ok": false}
+{"fn": "inSeason", "args": [true, 2147483647, -2147483648], "ok": true}
+{"fn": "inSeason", "args": [true, -100, 42], "ok": false}
+{"fn": "inSeason", "args": [true, 42, 42], "ok": true}
+{"fn": "inSeason", "args": [true, 1, 42], "ok": false}
+{"fn": "inSeason", "args": [false, 2, 42], "ok": false}
+{"fn": "inSeason", "args": [true, 1, -100], "ok": true}
+{"fn": "inSeason", "args": [true, -1, 2147483647], "ok": false}
+{"fn": "inSeason", "args": [false, -2147483648, 0], "ok": false}
+{"fn": "inSeason", "args": [false, 0, 2147483647], "ok": false}
+{"fn": "inSeason", "args": [false, -100, 1], "ok": false}
+{"fn": "inSeason", "args": [true, 2147483647, 1], "ok": false}
+{"fn": "inSeason", "args": [true, -2147483648, 255], "ok": false}
+{"fn": "inSeason", "args": [false, -100, -1], "ok": true}
+{"fn": "inSeason", "args": [true, 1, 7], "ok": false}
+{"fn": "inSeason", "args": [true, 42, 100], "ok": false}
+{"fn": "inSeason", "args": [false, 2147483647, 42], "ok": false}
+{"fn": "inSeason", "args": [true, 100, 7], "ok": false}
+{"fn": "inSeason", "args": [true, -2147483648, 2], "ok": false}
+{"fn": "inSeason", "args": [true, 255, 2], "ok": false}
+{"fn": "inSeason", "args": [true, 2, 0], "ok": false}
+{"fn": "inSeason", "args": [true, 7, 1], "ok": false}
+{"fn": "inSeason", "args": [false, -100, 7], "ok": false}
+{"fn": "inSeason", "args": [false, 0, 2], "ok": false}
+{"fn": "inSeason", "args": [true, 0, 100], "ok": false}
+{"fn": "inSeason", "args": [true, -2147483648, 7], "ok": false}
+{"fn": "inSeason", "args": [true, 2, 1], "ok": false}
+{"fn": "inSeason", "args": [false, 2, 255], "ok": false}
+{"fn": "inSeason", "args": [true, -100, -1], "ok": true}
+{"fn": "inSeason", "args": [true, 2147483647, -100], "ok": true}
+{"fn": "inSeason", "args": [false, 1, -100], "ok": true}
+{"fn": "inSeason", "args": [true, 0, 2147483647], "ok": false}
+{"fn": "inSeason", "args": [false, 42, -2147483648], "ok": true}
+{"fn": "inSeason", "args": [true, 100, 100], "ok": true}
+{"fn": "inSeason", "args": [true, 255, -100], "ok": true}
+{"fn": "inSeason", "args": [false, 255, -100], "ok": true}
+{"fn": "inSeason", "args": [true, 2, -1], "ok": true}
+{"fn": "inSeason", "args": [false, 255, 1], "ok": false}
+{"fn": "inSeason", "args": [false, -2147483648, 2147483647], "ok": false}
+{"fn": "inSeason", "args": [false, 42, 42], "ok": false}
+{"fn": "inSeason", "args": [false, -100, 255], "ok": false}
+{"fn": "inSeason", "args": [true, 7, 2], "ok": false}
+{"fn": "inSeason", "args": [true, 0, -1], "ok": true}
+{"fn": "inSeason", "args": [true, 2147483647, -1], "ok": true}
+{"fn": "inSeason", "args": [false, 100, 2147483647], "ok": false}
+{"fn": "inSeason", "args": [false, 1, 2147483647], "ok": false}
+{"fn": "inSeason", "args": [false, 255, 42], "ok": false}
+{"fn": "inSeason", "args": [true, 42, -2147483648], "ok": true}
+{"fn": "inSeason", "args": [true, 1, 0], "ok": false}
+{"fn": "inSeason", "args": [true, 2, -100], "ok": true}
+{"fn": "inSeason", "args": [true, 7, 0], "ok": false}
+{"fn": "inSeason", "args": [false, 1, 0], "ok": false}
+{"fn": "inSeason", "args": [false, 1, 42], "ok": false}
+{"fn": "inSeason", "args": [true, -2147483648, 42], "ok": false}
+{"fn": "inSeason", "args": [false, 0, 255], "ok": false}
+{"fn": "inSeason", "args": [true, 255, 2147483647], "ok": false}
+{"fn": "inSeason", "args": [true, 7, -2147483648], "ok": true}
+{"fn": "inSeason", "args": [true, 0, 42], "ok": false}
+{"fn": "inSeason", "args": [true, -2147483648, 1], "ok": false}
+{"fn": "inSeason", "args": [false, -100, -2147483648], "ok": true}
+{"fn": "inSeason", "args": [false, 7, 7], "ok": false}
+{"fn": "inSeason", "args": [false, 0, 1], "ok": false}
+{"fn": "inSeason", "args": [false, 0, -2147483648], "ok": true}
+{"fn": "inSeason", "args": [false, 0, 7], "ok": false}
+{"fn": "inSeason", "args": [true, 1, 2147483647], "ok": false}
+{"fn": "inSeason", "args": [false, 2, 2147483647], "ok": false}
+{"fn": "inSeason", "args": [false, 100, 0], "ok": false}
+{"fn": "inSeason", "args": [true, 255, 0], "ok": false}
+{"fn": "inSeason", "args": [true, 2, 255], "ok": false}
+{"fn": "inSeason", "args": [false, 0, -100], "ok": true}
+{"fn": "inSeason", "args": [false, 255, 2147483647], "ok": false}
+{"fn": "inSeason", "args": [false, 42, 0], "ok": false}
+{"fn": "inSeason", "args": [false, 255, 100], "ok": false}
+{"fn": "inSeason", "args": [true, -1, -2147483648], "ok": true}
+{"fn": "inSeason", "args": [true, 42, 0], "ok": false}
+{"fn": "inSeason", "args": [false, -1, -100], "ok": true}
+{"fn": "inSeason", "args": [true, 1, 1], "ok": true}
+{"fn": "inSeason", "args": [true, 7, 255], "ok": false}
+{"fn": "inSeason", "args": [true, 2147483647, 100], "ok": false}
+{"fn": "inSeason", "args": [true, 100, 255], "ok": false}
+{"fn": "inSeason", "args": [false, 7, -100], "ok": true}
+{"fn": "inSeason", "args": [true, -100, 255], "ok": false}
+{"fn": "inSeason", "args": [false, -100, 100], "ok": false}
+{"fn": "inSeason", "args": [true, 2, 100], "ok": false}
+{"fn": "inSeason", "args": [false, 42, 2147483647], "ok": false}
+{"fn": "inSeason", "args": [false, 100, 2], "ok": false}
+{"fn": "inSeason", "args": [false, 1, -2147483648], "ok": true}
+{"fn": "inSeason", "args": [true, 100, 0], "ok": false}
+{"fn": "inSeason", "args": [true, 0, 255], "ok": false}
+{"fn": "inSeason", "args": [false, 1, 255], "ok": false}
+{"fn": "inSeason", "args": [false, 2147483647, 2], "ok": false}
+{"fn": "inSeason", "args": [false, -2147483648, 2], "ok": false}
+{"fn": "inSeason", "args": [true, 100, 2147483647], "ok": false}
+{"fn": "inSeason", "args": [true, -1, 0], "ok": false}
+{"fn": "inSeason", "args": [true, -100, 2147483647], "ok": false}
+{"fn": "inSeason", "args": [true, 2, 7], "ok": false}
+{"fn": "inSeason", "args": [false, -100, 42], "ok": false}
+{"fn": "inSeason", "args": [false, 255, 2], "ok": false}
+{"fn": "inSeason", "args": [false, 100, -100], "ok": true}
+{"fn": "inSeason", "args": [true, -2147483648, 0], "ok": false}
+{"fn": "inSeason", "args": [false, 42, -100], "ok": true}
+{"fn": "inSeason", "args": [true, -1, 7], "ok": false}
+{"fn": "inSeason", "args": [true, 42, -100], "ok": true}
+{"fn": "inSeason", "args": [false, -2147483648, -2147483648], "ok": true}
+{"fn": "inSeason", "args": [false, -2147483648, 100], "ok": false}
+{"fn": "inSeason", "args": [false, 1, -1], "ok": true}
+{"fn": "inSeason", "args": [false, 7, 2147483647], "ok": false}
+{"fn": "inSeason", "args": [true, -2147483648, 100], "ok": false}
+{"fn": "inSeason", "args": [true, 2, 2], "ok": true}
+{"fn": "inSeason", "args": [true, 0, -2147483648], "ok": true}
+{"fn": "inSeason", "args": [false, -1, 100], "ok": false}
+{"fn": "inSeason", "args": [true, 100, -1], "ok": true}
+{"fn": "inSeason", "args": [true, -1, 2], "ok": false}
+{"fn": "inSeason", "args": [false, -1, 7], "ok": false}
+{"fn": "inSeason", "args": [true, 0, 2], "ok": false}
+{"fn": "inSeason", "args": [true, 42, 7], "ok": false}
+{"fn": "inSeason", "args": [true, 7, 100], "ok": false}
+{"fn": "inSeason", "args": [true, 100, -2147483648], "ok": true}
+{"fn": "inSeason", "args": [true, -7, -2147483648], "ok": true}
+{"fn": "key", "args": ["ab", "  padded  "], "ok": "ab|  padded  "}
+{"fn": "key", "args": ["trailing.", "a"], "ok": "trailing.|a"}
+{"fn": "key", "args": ["HELLO", "./x/**/*.json"], "ok": "HELLO|./x/**/*.json"}
+{"fn": "key", "args": ["src/a/b.ts", "key_name-1abc"], "ok": "src/a/b.ts|key_name-1abc"}
+{"fn": "key", "args": ["src/a/b.tsHELLO", "a..b"], "ok": "src/a/b.tsHELLO|a..b"}
+{"fn": "key", "args": ["ns:key.path", "﻿bom"], "ok": "ns:key.path|﻿bom"}
+{"fn": "key", "args": ["emoji 👍🏽 mix", "key_name-1"], "ok": "emoji 👍🏽 mix|key_name-1"}
+{"fn": "key", "args": ["trailing.", "Hello World"], "ok": "trailing.|Hello World"}
+{"fn": "key", "args": ["./x/**/*.json", "o"], "ok": "./x/**/*.json|o"}
+{"fn": "key", "args": [":c", "a:b:c"], "ok": ":c|a:b:c"}
+{"fn": "key", "args": ["", "emoji 👍🏽 mix"], "ok": "|emoji 👍🏽 mix"}
+{"fn": "key", "args": ["😀", "﻿bom"], "ok": "😀|﻿bom"}
+{"fn": "key", "args": ["./x/**/*.json.leading", "aé"], "ok": "./x/**/*.json.leading|aé"}
+{"fn": "key", "args": ["S", "straße"], "ok": "S|straße"}
+{"fn": "key", "args": ["a", "HELLO"], "ok": "a|HELLO"}
+{"fn": "key", "args": ["a😀b😀c", "emoji 👍🏽 mix"], "ok": "a😀b😀c|emoji 👍🏽 mix"}
+{"fn": "key", "args": ["ns:key.path", "trailing."], "ok": "ns:key.path|trailing."}
+{"fn": "key", "args": ["Hello World", "ns:key.path"], "ok": "Hello World|ns:key.path"}
+{"fn": "key", "args": ["ΣΊΣΥΦΟΣ", ""], "ok": "ΣΊΣΥΦΟΣ|"}
+{"fn": "key", "args": ["a", "a.b.c"], "ok": "a|a.b.c"}
+{"fn": "key", "args": ["hello worldline1\nline2", "ne1\nline2"], "ok": "hello worldline1\nline2|ne1\nline2"}
+{"fn": "key", "args": ["ΣΊΣΥΦΟΣhello", "hello world"], "ok": "ΣΊΣΥΦΟΣhello|hello world"}
+{"fn": "key", "args": ["{name} has {count} items", "ΣΊΣΥΦΟΣ"], "ok": "{name} has {count} items|ΣΊΣΥΦΟΣ"}
+{"fn": "key", "args": ["trailing.", "ili"], "ok": "trailing.|ili"}
+{"fn": "key", "args": ["ns:key.path", "İstanbul"], "ok": "ns:key.path|İstanbul"}
+{"fn": "key", "args": ["é", "line1\nline2"], "ok": "é|line1\nline2"}
+{"fn": "key", "args": ["ns:key.path", "a😀b😀c"], "ok": "ns:key.path|a😀b😀c"}
+{"fn": "key", "args": ["a:b:c", "Hello World"], "ok": "a:b:c|Hello World"}
+{"fn": "key", "args": ["İstanbul", "İ"], "ok": "İstanbul|İ"}
+{"fn": "key", "args": ["a..b", "a😀b😀c"], "ok": "a..b|a😀b😀c"}
+{"fn": "key", "args": ["key_name-1key_name-1", "hello world"], "ok": "key_name-1key_name-1|hello world"}
+{"fn": "key", "args": ["{name} has {count} items日本語のテキスト", "a.b.c"], "ok": "{name} has {count} items日本語のテキスト|a.b.c"}
+{"fn": "key", "args": ["İstanbul", "  padded  hello world"], "ok": "İstanbul|  padded  hello world"}
+{"fn": "key", "args": ["hello", "hello world"], "ok": "hello|hello world"}
+{"fn": "key", "args": ["éline1\nline2", "straße"], "ok": "éline1\nline2|straße"}
+{"fn": "key", "args": ["B:C", "a:b:c"], "ok": "B:C|a:b:c"}
+{"fn": "key", "args": ["-", "key_name-1"], "ok": "-|key_name-1"}
+{"fn": "key", "args": ["hello", "./x/**/*.json"], "ok": "hello|./x/**/*.json"}
+{"fn": "key", "args": ["key_name-1", "e-"], "ok": "key_name-1|e-"}
+{"fn": "key", "args": ["{name} has {count} items", " {COUNT} ITEMS"], "ok": "{name} has {count} items| {COUNT} ITEMS"}
+{"fn": "key", "args": ["﻿bom", ":"], "ok": "﻿bom|:"}
+{"fn": "key", "args": ["日本語のテキスト", "trailing.a:b:c"], "ok": "日本語のテキスト|trailing.a:b:c"}
+{"fn": "key", "args": ["abc", "a.b.c"], "ok": "abc|a.b.c"}
+{"fn": "key", "args": ["İstanbul", ":"], "ok": "İstanbul|:"}
+{"fn": "key", "args": ["emoji 👍🏽 mix.leading", "日本語のテキスト"], "ok": "emoji 👍🏽 mix.leading|日本語のテキスト"}
+{"fn": "key", "args": ["a:b:c", ":C"], "ok": "a:b:c|:C"}
+{"fn": "key", "args": ["line1\nline2", ":"], "ok": "line1\nline2|:"}
+{"fn": "key", "args": ["straßea", "İstanbulline1\nline2"], "ok": "straßea|İstanbulline1\nline2"}
+{"fn": "key", "args": ["trailing.", "RAILING."], "ok": "trailing.|RAILING."}
+{"fn": "key", "args": ["日本語のテキスト", "  padded  "], "ok": "日本語のテキスト|  padded  "}
+{"fn": "key", "args": ["  padded  ", "straße"], "ok": "  padded  |straße"}
+{"fn": "key", "args": ["Hello World", "ΣΊΣΥΦΟΣ"], "ok": "Hello World|ΣΊΣΥΦΟΣ"}
+{"fn": "key", "args": ["hello world", "ΣΊΣΥΦΟΣ"], "ok": "hello world|ΣΊΣΥΦΟΣ"}
+{"fn": "key", "args": ["  padded  ", "a😀b😀c"], "ok": "  padded  |a😀b😀c"}
+{"fn": "key", "args": ["trailing.", "trailing."], "ok": "trailing.|trailing."}
+{"fn": "key", "args": ["ünïcödé", "./x/**/*.json.leading"], "ok": "ünïcödé|./x/**/*.json.leading"}
+{"fn": "key", "args": ["key_name-1", "hello"], "ok": "key_name-1|hello"}
+{"fn": "key", "args": ["oji 👍🏽 mix", "emoji 👍🏽 mix"], "ok": "oji 👍🏽 mix|emoji 👍🏽 mix"}
+{"fn": "key", "args": [":B:C", "a:b:c"], "ok": ":B:C|a:b:c"}
+{"fn": "key", "args": ["./x/**/*.json", "straße"], "ok": "./x/**/*.json|straße"}
+{"fn": "key", "args": ["ab", "tab\tseparated"], "ok": "ab|tab\tseparated"}
+{"fn": "key", "args": ["ab", "a:b:c"], "ok": "ab|a:b:c"}
+{"fn": "key", "args": ["ΣΊΣΥΦΟΣ", "HELLO﻿bom"], "ok": "ΣΊΣΥΦΟΣ|HELLO﻿bom"}
+{"fn": "key", "args": ["ns:key.path", "ey.pat"], "ok": "ns:key.path|ey.pat"}
+{"fn": "key", "args": ["ms", "{name} has {count} items"], "ok": "ms|{name} has {count} items"}
+{"fn": "key", "args": ["é", "ns:key.path"], "ok": "é|ns:key.path"}
+{"fn": "key", "args": ["a.b.c", "line1\nline2"], "ok": "a.b.c|line1\nline2"}
+{"fn": "key", "args": ["a..ba:b:c", "ΣΊΣΥΦΟΣtab\tseparated"], "ok": "a..ba:b:c|ΣΊΣΥΦΟΣtab\tseparated"}
+{"fn": "key", "args": ["ΣΊΣΥΦΟΣstraße", "Hello World"], "ok": "ΣΊΣΥΦΟΣstraße|Hello World"}
+{"fn": "key", "args": ["ΣΊΣΥΦΟΣ﻿bom", "src/a/b.ts"], "ok": "ΣΊΣΥΦΟΣ﻿bom|src/a/b.ts"}
+{"fn": "key", "args": ["nb", "straßeİstanbul"], "ok": "nb|straßeİstanbul"}
+{"fn": "key", "args": ["src/a/b.ts", "Hello World"], "ok": "src/a/b.ts|Hello World"}
+{"fn": "key", "args": ["  padded  ", "abcünïcödé"], "ok": "  padded  |abcünïcödé"}
+{"fn": "key", "args": ["key_name-1", "😀"], "ok": "key_name-1|😀"}
+{"fn": "key", "args": ["ünïcödé", ":"], "ok": "ünïcödé|:"}
+{"fn": "key", "args": ["a😀b😀c", "﻿bom"], "ok": "a😀b😀c|﻿bom"}
+{"fn": "key", "args": ["line1\nline2", "abc"], "ok": "line1\nline2|abc"}
+{"fn": "key", "args": ["aba", "﻿bom"], "ok": "aba|﻿bom"}
+{"fn": "key", "args": ["😀", "a:b:c"], "ok": "😀|a:b:c"}
+{"fn": "key", "args": ["HELLO", "İstanbul"], "ok": "HELLO|İstanbul"}
+{"fn": "key", "args": [":", "Hello World"], "ok": ":|Hello World"}
+{"fn": "key", "args": ["  padded  ", ":"], "ok": "  padded  |:"}
+{"fn": "key", "args": ["a.b.c", ""], "ok": "a.b.c|"}
+{"fn": "key", "args": ["t", "straße"], "ok": "t|straße"}
+{"fn": "key", "args": ["abc", "tab\tseparatedab"], "ok": "abc|tab\tseparatedab"}
+{"fn": "key", "args": ["﻿bomé", "src/a/b.ts"], "ok": "﻿bomé|src/a/b.ts"}
+{"fn": "key", "args": ["", "a:b:c"], "ok": "|a:b:c"}
+{"fn": "key", "args": ["abc", "./x/**/*.json"], "ok": "abc|./x/**/*.json"}
+{"fn": "key", "args": ["emoji 👍🏽 mixstraße", "é"], "ok": "emoji 👍🏽 mixstraße|é"}
+{"fn": "key", "args": ["a.b.c.leading", "hello world"], "ok": "a.b.c.leading|hello world"}
+{"fn": "key", "args": ["ello", "Hello World"], "ok": "ello|Hello World"}
+{"fn": "key", "args": ["ünïcödé", "./x/**/*.json"], "ok": "ünïcödé|./x/**/*.json"}
+{"fn": "key", "args": ["straßeΣΊΣΥΦΟΣ", "a😀b😀c"], "ok": "straßeΣΊΣΥΦΟΣ|a😀b😀c"}
+{"fn": "key", "args": ["a😀b😀c", "a..b"], "ok": "a😀b😀c|a..b"}
+{"fn": "key", "args": ["日本語のテキスト", "ト"], "ok": "日本語のテキスト|ト"}
+{"fn": "key", "args": ["a:b:c", ".leading"], "ok": "a:b:c|.leading"}
+{"fn": "key", "args": ["in", "line1\nline2"], "ok": "in|line1\nline2"}
+{"fn": "key", "args": ["a..b", ".leading"], "ok": "a..b|.leading"}
+{"fn": "key", "args": ["﻿bom", "straße"], "ok": "﻿bom|straße"}
+{"fn": "key", "args": ["﻿bom", "é{name} has {count} items"], "ok": "﻿bom|é{name} has {count} items"}
+{"fn": "key", "args": ["o", "﻿bom"], "ok": "o|﻿bom"}
+{"fn": "key", "args": ["tab\tseparated", "a"], "ok": "tab\tseparated|a"}
+{"fn": "key", "args": ["trailing.", "ILIN"], "ok": "trailing.|ILIN"}
+{"fn": "key", "args": ["./x/**/*.json日本語のテキスト", "line1\nline2trailing."], "ok": "./x/**/*.json日本語のテキスト|line1\nline2trailing."}
+{"fn": "key", "args": ["tab\tseparated", "  padded  hello"], "ok": "tab\tseparated|  padded  hello"}
+{"fn": "key", "args": ["r", "hello worldünïcödé"], "ok": "r|hello worldünïcödé"}
+{"fn": "key", "args": ["b", "a😀b😀c"], "ok": "b|a😀b😀c"}
+{"fn": "key", "args": ["a😀b😀c", "ünïcödé"], "ok": "a😀b😀c|ünïcödé"}
+{"fn": "key", "args": ["", "HELLO"], "ok": "|HELLO"}
+{"fn": "key", "args": ["ab", "a.b.ca.b.c"], "ok": "ab|a.b.ca.b.c"}
+{"fn": "key", "args": ["İstanbul", "日本語のテキスト"], "ok": "İstanbul|日本語のテキスト"}
+{"fn": "key", "args": ["日本語のテキスト", "key_name-1hello"], "ok": "日本語のテキスト|key_name-1hello"}
+{"fn": "key", "args": [":", ":"], "ok": ":|:"}
+{"fn": "key", "args": ["straße", ".leading"], "ok": "straße|.leading"}
+{"fn": "key", "args": [".leading", "Hello World"], "ok": ".leading|Hello World"}
+{"fn": "key", "args": ["ns:key.path", "a.b.cHello World"], "ok": "ns:key.path|a.b.cHello World"}
+{"fn": "key", "args": ["{name} has {count} items", "😀"], "ok": "{name} has {count} items|😀"}
+{"fn": "key", "args": ["  padded  ", "ns:key.pathsrc/a/b.ts"], "ok": "  padded  |ns:key.pathsrc/a/b.ts"}
+{"fn": "key", "args": ["ΣΊΣΥΦΟΣ", "src/a/b.ts"], "ok": "ΣΊΣΥΦΟΣ|src/a/b.ts"}
+{"fn": "key", "args": ["tab\tseparated", "TAB\tSEPARATED"], "ok": "tab\tseparated|TAB\tSEPARATED"}
+{"fn": "key", "args": ["a", "./x/**/*.json"], "ok": "a|./x/**/*.json"}
+{"fn": "key", "args": ["lo", "hello"], "ok": "lo|hello"}
+{"fn": "key", "args": ["a:b:c", "hellohello"], "ok": "a:b:c|hellohello"}
+{"fn": "key", "args": ["raße", "straße:"], "ok": "raße|straße:"}
+{"fn": "key", "args": ["hello world", "a.b.c"], "ok": "hello world|a.b.c"}
+{"fn": "key", "args": ["é", "éünïcödé"], "ok": "é|éünïcödé"}
+{"fn": "key", "args": ["ab", "key_name-1"], "ok": "ab|key_name-1"}
+{"fn": "key", "args": ["キ", "日本語のテキスト"], "ok": "キ|日本語のテキスト"}
+{"fn": "key", "args": ["tab\tseparatedabc", "ΣΊΣΥΦΟΣ"], "ok": "tab\tseparatedabc|ΣΊΣΥΦΟΣ"}
+{"fn": "key", "args": [".b", "a..b"], "ok": ".b|a..b"}
+{"fn": "key", "args": ["é", "src/a/b.ts"], "ok": "é|src/a/b.ts"}
+{"fn": "key", "args": ["日本語のテキスト", "{name} has {count} items"], "ok": "日本語のテキスト|{name} has {count} items"}
+{"fn": "key", "args": ["straße", ":"], "ok": "straße|:"}
+{"fn": "key", "args": ["line1\nline2a..b", "abkey_name-1"], "ok": "line1\nline2a..b|abkey_name-1"}
+{"fn": "key", "args": [".", "./x/**/*.json"], "ok": ".|./x/**/*.json"}
+{"fn": "key", "args": ["hello", "trailing.hello"], "ok": "hello|trailing.hello"}
+{"fn": "key", "args": ["", "  padded  "], "ok": "|  padded  "}
+{"fn": "key", "args": ["ΊΣΥΦΟ", "a😀b😀cΣΊΣΥΦΟΣ"], "ok": "ΊΣΥΦΟ|a😀b😀cΣΊΣΥΦΟΣ"}
+{"fn": "key", "args": ["😀C", "a😀b😀c"], "ok": "😀C|a😀b😀c"}
+{"fn": "key", "args": ["a..b", "src/a/b.ts"], "ok": "a..b|src/a/b.ts"}
+{"fn": "key", "args": ["-1", "key_name-1"], "ok": "-1|key_name-1"}
+{"fn": "key", "args": ["ey_n", "key_name-1"], "ok": "ey_n|key_name-1"}
+{"fn": "key", "args": ["HELLO", "a:b:ca..b"], "ok": "HELLO|a:b:ca..b"}
+{"fn": "key", "args": ["ns:key.path", "a.b.c"], "ok": "ns:key.path|a.b.c"}
+{"fn": "key", "args": ["key_name-1./x/**/*.json", "é"], "ok": "key_name-1./x/**/*.json|é"}
+{"fn": "key", "args": ["abc", ":"], "ok": "abc|:"}
+{"fn": "key", "args": ["tab\tseparated", "trailing."], "ok": "tab\tseparated|trailing."}
+{"fn": "key", "args": ["hello world", "日本語のテキスト"], "ok": "hello world|日本語のテキスト"}
+{"fn": "key", "args": ["ns:key.path", "key_name-1"], "ok": "ns:key.path|key_name-1"}
+{"fn": "key", "args": ["abca", "日本語のテキスト"], "ok": "abca|日本語のテキスト"}
+{"fn": "key", "args": ["tab\tseparated", "pa"], "ok": "tab\tseparated|pa"}
+{"fn": "key", "args": ["/X/**/*", "./x/**/*.json"], "ok": "/X/**/*|./x/**/*.json"}
+{"fn": "key", "args": ["Hello World", "trailing."], "ok": "Hello World|trailing."}
+{"fn": "key", "args": ["a😀b😀c", "😀B"], "ok": "a😀b😀c|😀B"}
+{"fn": "key", "args": ["ab", "src/a/b.ts"], "ok": "ab|src/a/b.ts"}
+{"fn": "key", "args": ["日本語のテキストsrc/a/b.ts", "  padded  "], "ok": "日本語のテキストsrc/a/b.ts|  padded  "}
+{"fn": "key", "args": ["emoji 👍🏽 mixa:b:c", "﻿bom"], "ok": "emoji 👍🏽 mixa:b:c|﻿bom"}
+{"fn": "key", "args": ["hello worldünïcödé", "HELLO"], "ok": "hello worldünïcödé|HELLO"}
+{"fn": "key", "args": ["a", "abc"], "ok": "a|abc"}
+{"fn": "key", "args": ["hello world", "a:b:cab"], "ok": "hello world|a:b:cab"}
+{"fn": "key", "args": ["./x/**/*.json", "日本語のテキスト"], "ok": "./x/**/*.json|日本語のテキスト"}
+{"fn": "key", "args": ["straße", "line1\nline2"], "ok": "straße|line1\nline2"}
+{"fn": "key", "args": ["Σ", "a:b:cΣΊΣΥΦΟΣ"], "ok": "Σ|a:b:cΣΊΣΥΦΟΣ"}
+{"fn": "key", "args": ["hello", "a:b:c"], "ok": "hello|a:b:c"}
+{"fn": "key", "args": ["hello world", "straßetrailing."], "ok": "hello world|straßetrailing."}
+{"fn": "key", "args": ["c", "abc"], "ok": "c|abc"}
+{"fn": "key", "args": [".leading", "emoji 👍🏽 mix"], "ok": ".leading|emoji 👍🏽 mix"}
+{"fn": "key", "args": ["helloa", "hello"], "ok": "helloa|hello"}
+{"fn": "key", "args": ["{name} has {count} itemsns:key.path", "tab\tseparatedtab\tseparated"], "ok": "{name} has {count} itemsns:key.path|tab\tseparatedtab\tseparated"}
+{"fn": "key", "args": ["emoji 👍🏽 mix", "a.b.cline1\nline2"], "ok": "emoji 👍🏽 mix|a.b.cline1\nline2"}
+{"fn": "key", "args": ["line1\nline2", "{name} has {count} items"], "ok": "line1\nline2|{name} has {count} items"}
+{"fn": "key", "args": ["-", "abkey_name-1"], "ok": "-|abkey_name-1"}
+{"fn": "key", "args": ["b", "a..b"], "ok": "b|a..b"}
+{"fn": "key", "args": ["Hello World", "hello world"], "ok": "Hello World|hello world"}
+{"fn": "key", "args": ["abc", "line1\nline2a😀b😀c"], "ok": "abc|line1\nline2a😀b😀c"}
+{"fn": "key", "args": ["ab", "b"], "ok": "ab|b"}
+{"fn": "key", "args": ["😀", "😀"], "ok": "😀|😀"}
+{"fn": "key", "args": ["emoji 👍🏽 mix", "emoji 👍🏽 mix"], "ok": "emoji 👍🏽 mix|emoji 👍🏽 mix"}
+{"fn": "key", "args": ["a😀b😀c", "  padded  "], "ok": "a😀b😀c|  padded  "}
+{"fn": "key", "args": ["key_name-1", "_n"], "ok": "key_name-1|_n"}
+{"fn": "key", "args": ["a😀b😀c:", "a:b:ca😀b😀c"], "ok": "a😀b😀c:|a:b:ca😀b😀c"}
+{"fn": "key", "args": ["OM", "﻿bom"], "ok": "OM|﻿bom"}
+{"fn": "key", "args": ["straße.leading", ".leading"], "ok": "straße.leading|.leading"}
+{"fn": "key", "args": [".P", "ns:key.path"], "ok": ".P|ns:key.path"}
+{"fn": "key", "args": ["﻿bom", "﻿"], "ok": "﻿bom|﻿"}
+{"fn": "key", "args": ["l", "İstanbul"], "ok": "l|İstanbul"}
+{"fn": "key", "args": ["ΣΊΣΥΦΟΣ", "Φ"], "ok": "ΣΊΣΥΦΟΣ|Φ"}
+{"fn": "key", "args": ["Hello World", "lo World"], "ok": "Hello World|lo World"}
+{"fn": "key", "args": ["ns:key.path", "Hello Worldsrc/a/b.ts"], "ok": "ns:key.path|Hello Worldsrc/a/b.ts"}
+{"fn": "key", "args": [".json", "./x/**/*.json"], "ok": ".json|./x/**/*.json"}
+{"fn": "key", "args": ["key_name-1", "tab\tseparated"], "ok": "key_name-1|tab\tseparated"}
+{"fn": "key", "args": ["emoji 👍🏽 mix", "hello"], "ok": "emoji 👍🏽 mix|hello"}
+{"fn": "key", "args": ["Hello World", "emoji 👍🏽 mix"], "ok": "Hello World|emoji 👍🏽 mix"}
+{"fn": "key", "args": ["straße", "ünïcödé日本語のテキスト"], "ok": "straße|ünïcödé日本語のテキスト"}
+{"fn": "key", "args": ["trailing.", "a..b"], "ok": "trailing.|a..b"}
+{"fn": "key", "args": ["e2", "line1\nline2"], "ok": "e2|line1\nline2"}
+{"fn": "key", "args": ["pa", "ns:key.path"], "ok": "pa|ns:key.path"}
+{"fn": "key", "args": ["a", "src/a/b.ts./x/**/*.json"], "ok": "a|src/a/b.ts./x/**/*.json"}
+{"fn": "key", "args": ["abc  padded  ", "straße"], "ok": "abc  padded  |straße"}
+{"fn": "key", "args": [".leading", "a"], "ok": ".leading|a"}
+{"fn": "key", "args": ["héllo wörld", "  padded  "], "ok": "héllo wörld|  padded  "}
+{"fn": "key", "args": ["👍🏽 thumbs", "  padded  "], "ok": "👍🏽 thumbs|  padded  "}
+{"fn": "key", "args": ["日本語", "  padded  "], "ok": "日本語|  padded  "}
+{"fn": "key", "args": ["é", "  padded  "], "ok": "é|  padded  "}
+{"fn": "key", "args": ["İstanbul", "  padded  "], "ok": "İstanbul|  padded  "}
+{"fn": "key", "args": ["straße", "  padded  "], "ok": "straße|  padded  "}
+{"fn": "key", "args": ["ılık ırmak", "  padded  "], "ok": "ılık ırmak|  padded  "}
+{"fn": "key", "args": ["👨‍👩‍👧 family", "  padded  "], "ok": "👨‍👩‍👧 family|  padded  "}
+{"fn": "key", "args": ["a b", "  padded  "], "ok": "a b|  padded  "}
+{"fn": "key", "args": ["ΣΊΣΥΦΟΣ", "  padded  "], "ok": "ΣΊΣΥΦΟΣ|  padded  "}
+{"fn": "key", "args": ["a😀b", "  padded  "], "ok": "a😀b|  padded  "}
+{"fn": "key", "args": ["﻿bom", "  padded  "], "ok": "﻿bom|  padded  "}
+{"fn": "key", "args": ["a²b x½ y①", "  padded  "], "ok": "a²b x½ y①|  padded  "}
+{"fn": "key", "args": ["aⅠb Ⅻ", "  padded  "], "ok": "aⅠb Ⅻ|  padded  "}
+{"fn": "key", "args": ["a𐐀b 𝐀bc", "  padded  "], "ok": "a𐐀b 𝐀bc|  padded  "}
+{"fn": "key", "args": ["कि ٣٤", "  padded  "], "ok": "कि ٣٤|  padded  "}
+{"fn": "key", "args": ["Iı İi", "  padded  "], "ok": "Iı İi|  padded  "}
+{"fn": "key", "args": ["K K k", "  padded  "], "ok": "K K k|  padded  "}
+{"fn": "key", "args": ["ſ s S", "  padded  "], "ok": "ſ s S|  padded  "}
+{"fn": "key", "args": ["x‍y 👨‍👩‍👧", "  padded  "], "ok": "x‍y 👨‍👩‍👧|  padded  "}
+{"fn": "key", "args": ["a b c　d", "  padded  "], "ok": "a b c　d|  padded  "}
+{"fn": "key", "args": ["١٢٣ ٤٥", "  padded  "], "ok": "١٢٣ ٤٥|  padded  "}
+{"fn": "key", "args": ["𝟘𝟙 ²³", "  padded  "], "ok": "𝟘𝟙 ²³|  padded  "}
+{"fn": "key", "args": ["snake_case foo-bar o'neil", "  padded  "], "ok": "snake_case foo-bar o'neil|  padded  "}
+{"fn": "key", "args": ["ǅungla Ǆ", "  padded  "], "ok": "ǅungla Ǆ|  padded  "}
+{"fn": "key", "args": ["one\r\ntwo threefour", "  padded  "], "ok": "one\r\ntwo threefour|  padded  "}
+{"fn": "key", "args": ["café café", "  padded  "], "ok": "café café|  padded  "}
+{"fn": "key", "args": ["ΣΑΣ σας ς", "  padded  "], "ok": "ΣΑΣ σας ς|  padded  "}
+{"fn": "key", "args": ["ab", "héllo wörld"], "ok": "ab|héllo wörld"}
+{"fn": "key", "args": ["ab", "👍🏽 thumbs"], "ok": "ab|👍🏽 thumbs"}
+{"fn": "key", "args": ["ab", "日本語"], "ok": "ab|日本語"}
+{"fn": "key", "args": ["ab", ""], "ok": "ab|"}
+{"fn": "key", "args": ["ab", "é"], "ok": "ab|é"}
+{"fn": "key", "args": ["ab", "İstanbul"], "ok": "ab|İstanbul"}
+{"fn": "key", "args": ["ab", "straße"], "ok": "ab|straße"}
+{"fn": "key", "args": ["ab", "ılık ırmak"], "ok": "ab|ılık ırmak"}
+{"fn": "key", "args": ["ab", "👨‍👩‍👧 family"], "ok": "ab|👨‍👩‍👧 family"}
+{"fn": "key", "args": ["ab", "a b"], "ok": "ab|a b"}
+{"fn": "key", "args": ["ab", "ΣΊΣΥΦΟΣ"], "ok": "ab|ΣΊΣΥΦΟΣ"}
+{"fn": "key", "args": ["ab", "a😀b"], "ok": "ab|a😀b"}
+{"fn": "key", "args": ["ab", "﻿bom"], "ok": "ab|﻿bom"}
+{"fn": "key", "args": ["ab", "a²b x½ y①"], "ok": "ab|a²b x½ y①"}
+{"fn": "key", "args": ["ab", "aⅠb Ⅻ"], "ok": "ab|aⅠb Ⅻ"}
+{"fn": "key", "args": ["ab", "a𐐀b 𝐀bc"], "ok": "ab|a𐐀b 𝐀bc"}
+{"fn": "key", "args": ["ab", "कि ٣٤"], "ok": "ab|कि ٣٤"}
+{"fn": "key", "args": ["ab", "Iı İi"], "ok": "ab|Iı İi"}
+{"fn": "key", "args": ["ab", "K K k"], "ok": "ab|K K k"}
+{"fn": "key", "args": ["ab", "ſ s S"], "ok": "ab|ſ s S"}
+{"fn": "key", "args": ["ab", "x‍y 👨‍👩‍👧"], "ok": "ab|x‍y 👨‍👩‍👧"}
+{"fn": "key", "args": ["ab", "a b c　d"], "ok": "ab|a b c　d"}
+{"fn": "key", "args": ["ab", "١٢٣ ٤٥"], "ok": "ab|١٢٣ ٤٥"}
+{"fn": "key", "args": ["ab", "𝟘𝟙 ²³"], "ok": "ab|𝟘𝟙 ²³"}
+{"fn": "key", "args": ["ab", "snake_case foo-bar o'neil"], "ok": "ab|snake_case foo-bar o'neil"}
+{"fn": "key", "args": ["ab", "ǅungla Ǆ"], "ok": "ab|ǅungla Ǆ"}
+{"fn": "key", "args": ["ab", "one\r\ntwo threefour"], "ok": "ab|one\r\ntwo threefour"}
+{"fn": "key", "args": ["ab", "café café"], "ok": "ab|café café"}
+{"fn": "key", "args": ["ab", "ΣΑΣ σας ς"], "ok": "ab|ΣΑΣ σας ς"}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "b", "ab"], "ok": false}
+{"fn": "belongs", "args": [[], "a.b.c", "HELLO"], "ok": false}
+{"fn": "belongs", "args": [["line1\nline2", "straße"], "é", ""], "ok": false}
+{"fn": "belongs", "args": [[], "straße", "aß"], "ok": false}
+{"fn": "belongs", "args": [["trailing.", "﻿bom", ":"], "ΣΊΣΥΦΟΣ", "abcünïcödé"], "ok": false}
+{"fn": "belongs", "args": [["key_name-1", "a:b:c"], ".", "trailing."], "ok": false}
+{"fn": "belongs", "args": [["  padded  "], "a.b.c", "src/a/b.ts"], "ok": false}
+{"fn": "belongs", "args": [["src/a/b.ts"], "hello", "straße"], "ok": false}
+{"fn": "belongs", "args": [[], "emoji 👍🏽 mixtrailing.", "abtrailing."], "ok": false}
+{"fn": "belongs", "args": [["straßeabc"], "hello world", "Hello World"], "ok": false}
+{"fn": "belongs", "args": [["HELLO"], "ab😀", "hello world"], "ok": false}
+{"fn": "belongs", "args": [[".leading"], "  padded  ", "src/a/b.ts"], "ok": false}
+{"fn": "belongs", "args": [["Hello World"], "ΣΊΣΥΦΟΣ", "line1\nline2"], "ok": false}
+{"fn": "belongs", "args": [["hello worldHello World", "hello", "straße"], "./x/**/*.jsonünïcödé", "./x/**/*.json"], "ok": false}
+{"fn": "belongs", "args": [["é", ""], "a😀b😀cΣΊΣΥΦΟΣ", "ns:key.path"], "ok": false}
+{"fn": "belongs", "args": [["HELLO", "a:b:c", "trailing."], "t", "src/a/b.ts"], "ok": false}
+{"fn": "belongs", "args": [["日本語のテキスト"], "Hello World", "a😀b😀c"], "ok": false}
+{"fn": "belongs", "args": [[], "日本語のテキストkey_name-1", "Hello World"], "ok": false}
+{"fn": "belongs", "args": [["hello world", "  padded  ", "tab\tseparated"], "é", "a:b:c"], "ok": false}
+{"fn": "belongs", "args": [["İstanbul", "", "ab"], "Hello World", "o W"], "ok": false}
+{"fn": "belongs", "args": [["ünïcödé"], "a😀b😀c", "İstanbul"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items"], "straße", "ünïcödé"], "ok": false}
+{"fn": "belongs", "args": [["a", ""], "emoji 👍🏽 mix", "moji 👍"], "ok": false}
+{"fn": "belongs", "args": [["Hello Worldab", ".leadingab"], "abc", "﻿bom"], "ok": false}
+{"fn": "belongs", "args": [[], "﻿bom", "{name} has {count} items"], "ok": false}
+{"fn": "belongs", "args": [["key_name-1", "abc", "hello world"], "a..b", "{name} has {count} items"], "ok": false}
+{"fn": "belongs", "args": [[], "ΣΊΣΥΦΟΣ", "  padded  "], "ok": false}
+{"fn": "belongs", "args": [["a..b", "straße"], "a😀b😀c", "b😀c"], "ok": false}
+{"fn": "belongs", "args": [[], "hello world", "a😀b😀cns:key.path"], "ok": false}
+{"fn": "belongs", "args": [["a..ba.b.c", ":"], "Hello Worlda..b", "a..b"], "ok": false}
+{"fn": "belongs", "args": [["emoji 👍🏽 mixa.b.c", "ns:key.path"], "emoji 👍🏽 mix", "emoji 👍🏽 m"], "ok": false}
+{"fn": "belongs", "args": [["ΣΊΣΥΦΟΣline1\nline2"], "./x/**/*.json", "a.b.c"], "ok": false}
+{"fn": "belongs", "args": [[], "a", "a..b"], "ok": false}
+{"fn": "belongs", "args": [[], "  padded  ", "straße"], "ok": false}
+{"fn": "belongs", "args": [["a.b.c"], "日本語のテキストns:key.path", "tab\tseparated"], "ok": false}
+{"fn": "belongs", "args": [[], ":tab\tseparated", "hellokey_name-1"], "ok": false}
+{"fn": "belongs", "args": [["hello world", "./x/**/*.json", "key_name-1trailing."], "Hello World", ".leading"], "ok": false}
+{"fn": "belongs", "args": [["a", "日本語のテキストtab\tseparated"], "hellosrc/a/b.ts", "S"], "ok": false}
+{"fn": "belongs", "args": [["a.b.c"], "emoji 👍🏽 mixtrailing.", "i 👍🏽 mix"], "ok": false}
+{"fn": "belongs", "args": [["ab"], "hello world", "  padded  "], "ok": false}
+{"fn": "belongs", "args": [["tab\tseparated", "Hello World", "  padded  "], "llo World", "Hello World"], "ok": true}
+{"fn": "belongs", "args": [["./x/**/*.json", "a.b.c"], "ΣΊΣΥΦΟΣ:", "Σ"], "ok": false}
+{"fn": "belongs", "args": [["ns:key.path"], "é", "HELLOa:b:c"], "ok": false}
+{"fn": "belongs", "args": [["a", "😀", "é"], "a😀b😀c", "ab"], "ok": false}
+{"fn": "belongs", "args": [[".leading"], "  padded  ", "ns:key.path"], "ok": false}
+{"fn": "belongs", "args": [[], "é", "tab\tseparated"], "ok": false}
+{"fn": "belongs", "args": [[], ".c", "İstanbula.b.c"], "ok": false}
+{"fn": "belongs", "args": [["Hello World", "trailing."], "a..b", "a..b"], "ok": false}
+{"fn": "belongs", "args": [[], ":c", "ünïcödéa:b:c"], "ok": false}
+{"fn": "belongs", "args": [[], "a:b:c", "aba"], "ok": false}
+{"fn": "belongs", "args": [[], "Hello World", "key_name-1"], "ok": false}
+{"fn": "belongs", "args": [[], "abc", "emoji 👍🏽 mix"], "ok": false}
+{"fn": "belongs", "args": [["é", "hello world:", "İstanbul.leading"], "😀", "ab"], "ok": false}
+{"fn": "belongs", "args": [["src/a/b.ts", "src/a/b.ts"], "a", "straße"], "ok": false}
+{"fn": "belongs", "args": [[], "key_name-1", "./x/**/*.json"], "ok": false}
+{"fn": "belongs", "args": [["tab\tseparated"], "ns:key.path", ".leading"], "ok": false}
+{"fn": "belongs", "args": [["a😀b😀c", "﻿bom", "abünïcödé"], "ab", "{name} has {count} items"], "ok": false}
+{"fn": "belongs", "args": [["abc", "emoji 👍🏽 mix:", "a😀b😀c"], "hello world", "{name} has {count} items"], "ok": false}
+{"fn": "belongs", "args": [["ΣΊΣΥΦΟΣ", "a"], "{name} has {count} items", "ünïcödé{name} has {count} items"], "ok": false}
+{"fn": "belongs", "args": [["trailing."], "ab\ts", "tab\tseparated"], "ok": false}
+{"fn": "belongs", "args": [["line1\nline2.leading"], "ns:key.patha", ".leadingline1\nline2"], "ok": false}
+{"fn": "belongs", "args": [["a..b", "hello worldabc", "ΣΊΣΥΦΟΣ"], "a.b.c", "日本語のテキストhello world"], "ok": false}
+{"fn": "belongs", "args": [[".leading", "a😀b😀c", "emoji 👍🏽 mix"], "ab", "b"], "ok": false}
+{"fn": "belongs", "args": [["a:b:c", "ΣΊΣΥΦΟΣ"], "hello world", "aİstanbul"], "ok": false}
+{"fn": "belongs", "args": [[], "B😀", "a😀b😀c"], "ok": false}
+{"fn": "belongs", "args": [["ΣΊΣΥΦΟΣ", "Hello Worldünïcödé", "a😀b😀c  padded  "], "./x/**/*.json", "é"], "ok": false}
+{"fn": "belongs", "args": [["a"], "src/a/b.tsns:key.path", "tab\tseparated"], "ok": false}
+{"fn": "belongs", "args": [["ΣΊΣΥΦΟΣ", "hello world"], "👍🏽", "emoji 👍🏽 mix"], "ok": false}
+{"fn": "belongs", "args": [[":", "{name} has {count} itemsΣΊΣΥΦΟΣ", "ünïcödé"], "﻿bomHELLO", "key_name-1  padded  "], "ok": false}
+{"fn": "belongs", "args": [["İstanbul"], "hello", "  padded  "], "ok": false}
+{"fn": "belongs", "args": [["tab\tseparated", "{name} has {count} items"], "﻿bom", "./x/**/*.json"], "ok": false}
+{"fn": "belongs", "args": [["日本語のテキスト", "src/a/b.ts﻿bom"], "line1\nline2", "a:b:c"], "ok": false}
+{"fn": "belongs", "args": [["trailing."], "😀", "😀"], "ok": false}
+{"fn": "belongs", "args": [[], "a:b:c", "./x/**/*.json"], "ok": false}
+{"fn": "belongs", "args": [["a.b.c"], "İstanbula.b.c", "hello"], "ok": false}
+{"fn": "belongs", "args": [["é", "a", "ab:"], "abc", "abc"], "ok": false}
+{"fn": "belongs", "args": [["é", "😀", "tab\tseparatedemoji 👍🏽 mix"], "ΣΊΣΥΦΟΣ", "emoji 👍🏽 mix"], "ok": false}
+{"fn": "belongs", "args": [["a..b", "hello"], "./x/**/*.jsona😀b😀c", "日本語のテキスト"], "ok": false}
+{"fn": "belongs", "args": [[], "a.b.cline1\nline2", "./x/**/*.json"], "ok": false}
+{"fn": "belongs", "args": [[], "emoji 👍🏽 mix", "a😀b😀c"], "ok": false}
+{"fn": "belongs", "args": [["İstanbul", "straße"], "ΣΊΣΥΦΟΣ", "ΣΊΣΥΦΟΣ"], "ok": false}
+{"fn": "belongs", "args": [["ab", "straße", "ünïcödéa:b:c"], ":", "./x/**/*.jsonns:key.path"], "ok": false}
+{"fn": "belongs", "args": [[], "日本語のテキストΣΊΣΥΦΟΣ", "emoji 👍🏽 mix"], "ok": false}
+{"fn": "belongs", "args": [["ab", "﻿bom", "ns:key.path"], "line1\nline2", "hello world"], "ok": false}
+{"fn": "belongs", "args": [["emoji 👍🏽 mix:", "Hello World", "HELLOHELLO"], "{name} has {count} items", "has {count"], "ok": false}
+{"fn": "belongs", "args": [[], "😀", "Hello World"], "ok": false}
+{"fn": "belongs", "args": [[], "abc", "src/a/b.ts"], "ok": false}
+{"fn": "belongs", "args": [["😀﻿bom", "hello world"], "日本語のテキスト", "emoji 👍🏽 mix"], "ok": false}
+{"fn": "belongs", "args": [["﻿bom", "src/a/b.ts", "a.b.c"], "hello worlde", "hello worldé"], "ok": false}
+{"fn": "belongs", "args": [["é", "emoji 👍🏽 mix  padded  "], "abc", "abc"], "ok": false}
+{"fn": "belongs", "args": [["  padded  ", "straße", "ns:key.path"], "ns:key.patha.b.c", "a..b"], "ok": false}
+{"fn": "belongs", "args": [[], "ns:key.path", "hello"], "ok": false}
+{"fn": "belongs", "args": [[], "İstanbul", "key_name-1ab"], "ok": false}
+{"fn": "belongs", "args": [[], "key_name-1", "_name"], "ok": false}
+{"fn": "belongs", "args": [["./x/**/*.json"], "tab\tseparatedΣΊΣΥΦΟΣ", "a..bé"], "ok": false}
+{"fn": "belongs", "args": [[], "é", "﻿bom"], "ok": false}
+{"fn": "belongs", "args": [["a.b.c", "emoji 👍🏽 mix"], "tanbu", "İstanbul"], "ok": false}
+{"fn": "belongs", "args": [["a..b", "a.b.c", ".leading"], "ΣΊΣΥΦΟΣ", "a.leading"], "ok": false}
+{"fn": "belongs", "args": [[], "  padded  ", "é"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "a.b.c", "a:b:c"], "tab\tseparated", "\tseparate"], "ok": false}
+{"fn": "belongs", "args": [["😀"], "key_name-1", "hello worlda:b:c"], "ok": false}
+{"fn": "belongs", "args": [["ab", "😀", "a"], "😀b😀c", "a😀b😀c"], "ok": false}
+{"fn": "belongs", "args": [["a.b.ca:b:c", "key_name-1a.b.c"], "a.b.c", "é"], "ok": false}
+{"fn": "belongs", "args": [["😀", ".leadingünïcödé", "﻿bom"], "straße", "ns:key.path"], "ok": false}
+{"fn": "belongs", "args": [["  padded  ", "trailing.a😀b😀c", "straße"], ":", "ab"], "ok": false}
+{"fn": "belongs", "args": [["é", "ns:key.path", "ünïcödé"], "a😀b😀c", "a😀b😀c"], "ok": false}
+{"fn": "belongs", "args": [["日本語のテキスト", "abca😀b😀c", "﻿bom"], "é", "a"], "ok": false}
+{"fn": "belongs", "args": [["key_name-1"], "b", "abc"], "ok": false}
+{"fn": "belongs", "args": [["  padded  ", ""], "ns:key.path", "line1\nline2"], "ok": false}
+{"fn": "belongs", "args": [["./x/**/*.json", "日本語のテキストΣΊΣΥΦΟΣ"], "  padded  ", " PADDE"], "ok": false}
+{"fn": "belongs", "args": [[], "İstanbul", "  padded  "], "ok": false}
+{"fn": "belongs", "args": [["tab\tseparated", "{name} has {count} items", "ab./x/**/*.json"], ".leading", "i"], "ok": false}
+{"fn": "belongs", "args": [["a.b.c", "ns:key.path"], ":", "a:b:c"], "ok": false}
+{"fn": "belongs", "args": [["trailing.", "./x/**/*.json"], "ns:key.path", "key.pat"], "ok": false}
+{"fn": "belongs", "args": [[], "ünïcödéİstanbul", "a😀b😀c"], "ok": false}
+{"fn": "belongs", "args": [[], "ab", "{name} has {count} items"], "ok": false}
+{"fn": "belongs", "args": [["abc", "a", "hello world"], "helloline1\nline2", "İstanbul"], "ok": false}
+{"fn": "belongs", "args": [[], "emoji 👍🏽 mix./x/**/*.json", "/**/*.JS"], "ok": false}
+{"fn": "belongs", "args": [["./x/**/*.json", "é"], ":ünïcödé", "cö"], "ok": false}
+{"fn": "belongs", "args": [[], "src/a/b.ts", "﻿boma..b"], "ok": false}
+{"fn": "belongs", "args": [[":", "HELLO", "é"], "a😀b😀c", "a.b.c"], "ok": false}
+{"fn": "belongs", "args": [["src/a/b.tssrc/a/b.ts"], ".", "a.b.c"], "ok": false}
+{"fn": "belongs", "args": [["日本語のテキスト"], "ed", "tab\tseparated"], "ok": false}
+{"fn": "belongs", "args": [["abc"], "ΣΊΣΥΦΟΣ", ".leading"], "ok": false}
+{"fn": "belongs", "args": [["src/a/b.ts"], "hello world", "hello"], "ok": false}
+{"fn": "belongs", "args": [["a😀b😀c", "HELLO", ".leading"], "hello", "helloa😀b😀c"], "ok": false}
+{"fn": "belongs", "args": [["日本語のテキストa:b:c"], "😀", ":"], "ok": false}
+{"fn": "belongs", "args": [["a.b.c", "﻿bom", "é./x/**/*.json"], ".B", "a..b"], "ok": false}
+{"fn": "belongs", "args": [["é"], "ns:key.path", "ünïcödé"], "ok": false}
+{"fn": "belongs", "args": [[".leading", "abc"], "a😀b😀c", "a..b"], "ok": false}
+{"fn": "belongs", "args": [["emoji 👍🏽 mix", "a:b:c"], "ello", "helloİstanbul"], "ok": false}
+{"fn": "belongs", "args": [[], "tab\tseparated", "﻿bom日本語のテキスト"], "ok": false}
+{"fn": "belongs", "args": [["a.b.c"], "hello", "line1\nline2"], "ok": false}
+{"fn": "belongs", "args": [["HELLO", "İstanbul", "日本語のテキスト"], "NS", "ns:key.path"], "ok": false}
+{"fn": "belongs", "args": [["trailing."], "a", "a:b:c./x/**/*.json"], "ok": false}
+{"fn": "belongs", "args": [["é"], "src/a/b.ts", "a:b:c"], "ok": false}
+{"fn": "belongs", "args": [["é"], "日本語のテキスト", "日本語のテキスト"], "ok": false}
+{"fn": "belongs", "args": [[], "tab\tseparated", "HELLO"], "ok": false}
+{"fn": "belongs", "args": [["Hello World", "İstanbul"], "ns:key.path", "y"], "ok": false}
+{"fn": "belongs", "args": [["😀", "ünïcödé"], "a😀b😀c  padded  ", ""], "ok": false}
+{"fn": "belongs", "args": [["straße", "a..bHELLO", "emoji 👍🏽 mix"], "b", "a:b:c"], "ok": false}
+{"fn": "belongs", "args": [[], "İstanbul", "tab\tseparated"], "ok": false}
+{"fn": "belongs", "args": [[""], "a:b:c", "key_name-1"], "ok": false}
+{"fn": "belongs", "args": [["a😀b😀c", "﻿bom"], "﻿bom", "{name} has {count} items"], "ok": false}
+{"fn": "belongs", "args": [["hello worldstraße", "emoji 👍🏽 mix"], "line1\nline2", "tab\tseparated"], "ok": false}
+{"fn": "belongs", "args": [["hello world", "日本語のテキスト", "trailing."], "HELLOa.b.c", "a😀b😀c"], "ok": false}
+{"fn": "belongs", "args": [[], "tan", "line1\nline2İstanbul"], "ok": false}
+{"fn": "belongs", "args": [[], "ΣΊΣΥΦΟΣ", "😀Hello World"], "ok": false}
+{"fn": "belongs", "args": [["a.b.c", "key_name-1"], "abc", "é"], "ok": false}
+{"fn": "belongs", "args": [["emoji 👍🏽 mixns:key.path", "HELLO", "ünïcödéünïcödé"], "straße", "ab"], "ok": false}
+{"fn": "belongs", "args": [["HELLO"], "İstanbul", "日本語のテキスト"], "ok": false}
+{"fn": "belongs", "args": [["a:b:cemoji 👍🏽 mix", "abc"], "e", "hello"], "ok": false}
+{"fn": "belongs", "args": [["key_name-1", "HELLOabc"], "emoji 👍🏽 mix", "😀line1\nline2"], "ok": false}
+{"fn": "belongs", "args": [["é", "ΣΊΣΥΦΟΣ", "a😀b😀c"], "日本語のテキスト", "ns:key.path"], "ok": false}
+{"fn": "belongs", "args": [[".leading"], "a😀b😀c", "key_name-1a.b.c"], "ok": false}
+{"fn": "belongs", "args": [["src/a/b.ts", "a:b:c", "ΣΊΣΥΦΟΣ"], "line1\nline2", "ab"], "ok": false}
+{"fn": "belongs", "args": [["Hello World", "src/a/b.ts"], "ab", "ab"], "ok": false}
+{"fn": "belongs", "args": [[], "{name} has {count} items", "hello worldab"], "ok": false}
+{"fn": "belongs", "args": [[], "ab", ":"], "ok": false}
+{"fn": "belongs", "args": [[], "key_name-1src/a/b.ts", "ΣΊΣΥΦΟΣ"], "ok": false}
+{"fn": "belongs", "args": [[], "aba😀b😀c", "a.b.c"], "ok": false}
+{"fn": "belongs", "args": [["日本語のテキスト", "HELLO", "a😀b😀cemoji 👍🏽 mix"], "a.b.c", "hellohello world"], "ok": false}
+{"fn": "belongs", "args": [["tab\tseparated", ":", "日本語のテキスト😀"], "D", "tab\tseparated"], "ok": true}
+{"fn": "belongs", "args": [["hello world", "日本語のテキストtab\tseparated", ""], "./x/**/*.json", "key_name-1"], "ok": false}
+{"fn": "belongs", "args": [["Hello World", "a"], "a.b.c", "key_name-1straße"], "ok": false}
+{"fn": "belongs", "args": [[".leading", "straße"], "  padded  ", "é"], "ok": false}
+{"fn": "belongs", "args": [[], "a..b", ""], "ok": false}
+{"fn": "belongs", "args": [[], "{name} has {count} itemsa.b.c", "emoji 👍🏽 mix"], "ok": false}
+{"fn": "belongs", "args": [["a..b"], "﻿bom.leading", "ns:key.path"], "ok": false}
+{"fn": "belongs", "args": [["key_name-1", "a😀b😀c./x/**/*.json", "﻿bomstraße"], "src/a/b.ts", "./x/**/*.json"], "ok": false}
+{"fn": "belongs", "args": [["a😀b😀ctab\tseparated", "helloa", "İstanbul"], "hello world", "Hello World"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items"], "ünïcödé", "ünï"], "ok": false}
+{"fn": "belongs", "args": [["日本語のテキスト", "a😀b😀c"], "key_name-1", "a:b:c.leading"], "ok": false}
+{"fn": "belongs", "args": [[], "  padded  ", " PAD"], "ok": false}
+{"fn": "belongs", "args": [["hello", "a.b.c", "😀"], "日本語のテキスト", "ΣΊΣΥΦΟΣ"], "ok": false}
+{"fn": "belongs", "args": [[], "emoji 👍🏽 mix", "hello"], "ok": false}
+{"fn": "belongs", "args": [[], "tab\tseparatedİstanbul", "ab"], "ok": false}
+{"fn": "belongs", "args": [["﻿bom"], "Hello Worldabc", ":"], "ok": false}
+{"fn": "belongs", "args": [[".leadingHello World"], "rai", "trailing."], "ok": false}
+{"fn": "belongs", "args": [["key_name-1"], "日本語のテキスト", "hello world"], "ok": false}
+{"fn": "belongs", "args": [["ünïcödé", "./x/**/*.jsonHello World"], "hello.leading", "./x/**/*.json"], "ok": false}
+{"fn": "belongs", "args": [["ab", "straßens:key.path"], "straße", "abc"], "ok": false}
+{"fn": "belongs", "args": [["é", "﻿bom", "😀"], "a😀b😀c", "b"], "ok": false}
+{"fn": "belongs", "args": [[], "", "hello world"], "ok": false}
+{"fn": "belongs", "args": [["a.b.chello world", "tab\tseparated", "ünïcödé"], "{name} has {count} items", "abc  padded  "], "ok": false}
+{"fn": "belongs", "args": [["ns:key.path", "a😀"], ":", ":"], "ok": false}
+{"fn": "belongs", "args": [[], "İstanbul", "a😀b😀c"], "ok": false}
+{"fn": "belongs", "args": [["é"], "emoji 👍🏽 mix", "straße"], "ok": false}
+{"fn": "belongs", "args": [[".leading"], "😀", "HELLO"], "ok": false}
+{"fn": "belongs", "args": [[":./x/**/*.json"], "ΣΊΣΥΦΟΣ", "src/a/b.ts"], "ok": false}
+{"fn": "belongs", "args": [["", "﻿bom", "ns:key.path"], ":", "a:b:c"], "ok": false}
+{"fn": "belongs", "args": [["trailing."], "a😀b😀ca..b", ""], "ok": false}
+{"fn": "belongs", "args": [["ns:key.path"], "aba😀b😀c", "straßeab"], "ok": false}
+{"fn": "belongs", "args": [[], "2", "line1\nline2"], "ok": false}
+{"fn": "belongs", "args": [[".leading"], "{name} has {count} items", "emoji 👍🏽 mix"], "ok": false}
+{"fn": "belongs", "args": [["HELLO"], "Hello World", "é"], "ok": false}
+{"fn": "belongs", "args": [["ns:key.path", "{name} has {count} items"], "😀", "a😀b😀c"], "ok": false}
+{"fn": "belongs", "args": [[], "aab", "a.b.c"], "ok": false}
+{"fn": "belongs", "args": [["é"], "a", "İstanbul./x/**/*.json"], "ok": false}
+{"fn": "belongs", "args": [[":"], "tab\tseparated", ":"], "ok": true}
+{"fn": "belongs", "args": [[], "b", "ab"], "ok": false}
+{"fn": "belongs", "args": [["b", "a", "B", "é", "10", "9", "a"], "b", "ab"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "héllo wörld", "ab"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "👍🏽 thumbs", "ab"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "日本語", "ab"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "", "ab"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "é", "ab"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "İstanbul", "ab"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "straße", "ab"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "ılık ırmak", "ab"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "👨‍👩‍👧 family", "ab"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "a b", "ab"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "ΣΊΣΥΦΟΣ", "ab"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "a😀b", "ab"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "﻿bom", "ab"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "a²b x½ y①", "ab"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "aⅠb Ⅻ", "ab"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "a𐐀b 𝐀bc", "ab"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "कि ٣٤", "ab"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "Iı İi", "ab"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "K K k", "ab"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "ſ s S", "ab"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "x‍y 👨‍👩‍👧", "ab"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "a b c　d", "ab"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "١٢٣ ٤٥", "ab"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "𝟘𝟙 ²³", "ab"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "snake_case foo-bar o'neil", "ab"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "ǅungla Ǆ", "ab"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "one\r\ntwo threefour", "ab"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "café café", "ab"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "ΣΑΣ σας ς", "ab"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "b", "héllo wörld"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "b", "👍🏽 thumbs"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "b", "日本語"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "b", ""], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "b", "é"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "b", "İstanbul"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "b", "straße"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "b", "ılık ırmak"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "b", "👨‍👩‍👧 family"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "b", "a b"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "b", "ΣΊΣΥΦΟΣ"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "b", "a😀b"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "b", "﻿bom"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "b", "a²b x½ y①"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "b", "aⅠb Ⅻ"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "b", "a𐐀b 𝐀bc"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "b", "कि ٣٤"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "b", "Iı İi"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "b", "K K k"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "b", "ſ s S"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "b", "x‍y 👨‍👩‍👧"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "b", "a b c　d"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "b", "١٢٣ ٤٥"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "b", "𝟘𝟙 ²³"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "b", "snake_case foo-bar o'neil"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "b", "ǅungla Ǆ"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "b", "one\r\ntwo threefour"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "b", "café café"], "ok": false}
+{"fn": "belongs", "args": [["{name} has {count} items", "HELLO", "a..b"], "b", "ΣΑΣ σας ς"], "ok": false}
+{"fn": "indexOf", "args": [["key_name-1", "key_name-1"], "a😀b😀c"], "ok": -1}
+{"fn": "indexOf", "args": [["./x/**/*.json", "hello", "hello world"], "😀"], "ok": -1}
+{"fn": "indexOf", "args": [["tab\tseparatedstraße", "src/a/b.ts"], "a:b:c"], "ok": -1}
+{"fn": "indexOf", "args": [["{name} has {count} items", "ΣΊΣΥΦΟΣ", "a😀b😀c"], "Hello World"], "ok": -1}
+{"fn": "indexOf", "args": [["a.b.c"], ""], "ok": -1}
+{"fn": "indexOf", "args": [[], "a:b:c"], "ok": -1}
+{"fn": "indexOf", "args": [[], "key_name-1hello"], "ok": -1}
+{"fn": "indexOf", "args": [["a..b", "tab\tseparated"], "hello world:"], "ok": -1}
+{"fn": "indexOf", "args": [["a.b.c", "  padded  "], "Hello World"], "ok": -1}
+{"fn": "indexOf", "args": [["ünïcödé", "HELLO"], ":"], "ok": -1}
+{"fn": "indexOf", "args": [["trailing.", "ΣΊΣΥΦΟΣ"], "  padded  "], "ok": -1}
+{"fn": "indexOf", "args": [["./x/**/*.json", "", "HELLO"], "😀"], "ok": -1}
+{"fn": "indexOf", "args": [[], "Hello World"], "ok": -1}
+{"fn": "indexOf", "args": [["hello world", "  padded  ünïcödé", "trailing."], "line1\nline2"], "ok": -1}
+{"fn": "indexOf", "args": [["ΣΊΣΥΦΟΣ./x/**/*.json", "./x/**/*.json"], "﻿bom"], "ok": -1}
+{"fn": "indexOf", "args": [["a😀b😀c", "HELLO", "a.b.c"], "İstanbul"], "ok": -1}
+{"fn": "indexOf", "args": [["a:b:c", "a.b.c"], "HELLO"], "ok": -1}
+{"fn": "indexOf", "args": [[], "😀"], "ok": -1}
+{"fn": "indexOf", "args": [[], "ns:key.pathstraße"], "ok": -1}
+{"fn": "indexOf", "args": [["src/a/b.ts", "a..b", "﻿bom"], "HELLO"], "ok": -1}
+{"fn": "indexOf", "args": [[""], "a"], "ok": -1}
+{"fn": "indexOf", "args": [["a", "a😀b😀c", "a😀b😀c"], "ab"], "ok": -1}
+{"fn": "indexOf", "args": [[], "src/a/b.ts"], "ok": -1}
+{"fn": "indexOf", "args": [["Hello World.leading"], "hello world{name} has {count} items"], "ok": -1}
+{"fn": "indexOf", "args": [["{name} has {count} items", "straße", "straße"], "a:b:c"], "ok": -1}
+{"fn": "indexOf", "args": [["key_name-1", ":"], "HELLO"], "ok": -1}
+{"fn": "indexOf", "args": [["a..b", "Hello World", "😀emoji 👍🏽 mix"], "./x/**/*.json"], "ok": -1}
+{"fn": "indexOf", "args": [["a:b:c", "ab", "src/a/b.tsé"], "hello"], "ok": -1}
+{"fn": "indexOf", "args": [[], "ab"], "ok": -1}
+{"fn": "indexOf", "args": [["ns:key.path", "tab\tseparatedstraße", "key_name-1ab"], "ΣΊΣΥΦΟΣ"], "ok": -1}
+{"fn": "indexOf", "args": [["abc", "hellotab\tseparated", "trailing."], "ab"], "ok": -1}
+{"fn": "indexOf", "args": [["src/a/b.ts"], "﻿bom"], "ok": -1}
+{"fn": "indexOf", "args": [["  padded  ", "HELLO"], "hello world"], "ok": -1}
+{"fn": "indexOf", "args": [["HELLO", "é"], "HELLO"], "ok": 0}
+{"fn": "indexOf", "args": [["a.b.c", "src/a/b.tsa😀b😀c"], "a😀b😀c"], "ok": -1}
+{"fn": "indexOf", "args": [["İstanbul"], "日本語のテキスト"], "ok": -1}
+{"fn": "indexOf", "args": [["ab", "ab"], "éhello"], "ok": -1}
+{"fn": "indexOf", "args": [["日本語のテキスト", "a"], "emoji 👍🏽 mix"], "ok": -1}
+{"fn": "indexOf", "args": [["straße", "😀", "ΣΊΣΥΦΟΣ"], ":"], "ok": -1}
+{"fn": "indexOf", "args": [[], "a..b"], "ok": -1}
+{"fn": "indexOf", "args": [[], "a"], "ok": -1}
+{"fn": "indexOf", "args": [["a..b", "Hello World", "ns:key.path"], "﻿bom"], "ok": -1}
+{"fn": "indexOf", "args": [["a:b:c", "  padded  ", "ab"], "a"], "ok": -1}
+{"fn": "indexOf", "args": [[], "ünïcödé"], "ok": -1}
+{"fn": "indexOf", "args": [["ns:key.path"], "./x/**/*.json"], "ok": -1}
+{"fn": "indexOf", "args": [["hello", "日本語のテキスト", "ns:key.path"], "hello world"], "ok": -1}
+{"fn": "indexOf", "args": [["😀", "key_name-1"], "trailing.abc"], "ok": -1}
+{"fn": "indexOf", "args": [["hello", "ΣΊΣΥΦΟΣ", ""], "hello world"], "ok": -1}
+{"fn": "indexOf", "args": [["Hello Worlda", "Hello World", "straße"], "emoji 👍🏽 mix"], "ok": -1}
+{"fn": "indexOf", "args": [[], "trailing."], "ok": -1}
+{"fn": "indexOf", "args": [[], "a😀b😀c"], "ok": -1}
+{"fn": "indexOf", "args": [[], "ünïcödéHello World"], "ok": -1}
+{"fn": "indexOf", "args": [["İstanbul"], "src/a/b.ts"], "ok": -1}
+{"fn": "indexOf", "args": [["a😀b😀c"], "a"], "ok": -1}
+{"fn": "indexOf", "args": [[], "key_name-1"], "ok": -1}
+{"fn": "indexOf", "args": [["ab", "日本語のテキスト"], "HELLO"], "ok": -1}
+{"fn": "indexOf", "args": [[], "line1\nline2ab"], "ok": -1}
+{"fn": "indexOf", "args": [[], "ns:key.path"], "ok": -1}
+{"fn": "indexOf", "args": [["  padded  😀", "Hello World", "key_name-1a..b"], "a..ba.b.c"], "ok": -1}
+{"fn": "indexOf", "args": [["line1\nline2"], "a..babc"], "ok": -1}
+{"fn": "indexOf", "args": [["😀a..b"], "key_name-1"], "ok": -1}
+{"fn": "indexOf", "args": [["日本語のテキスト", "abc"], "  padded  "], "ok": -1}
+{"fn": "indexOf", "args": [["a:b:c", "./x/**/*.jsonline1\nline2"], "İstanbul"], "ok": -1}
+{"fn": "indexOf", "args": [["Hello World", "{name} has {count} items", "src/a/b.ts"], "emoji 👍🏽 mix  padded  "], "ok": -1}
+{"fn": "indexOf", "args": [["trailing.", "﻿bom"], "tab\tseparated  padded  "], "ok": -1}
+{"fn": "indexOf", "args": [["ab", ":"], "emoji 👍🏽 mix"], "ok": -1}
+{"fn": "indexOf", "args": [["trailing.", "tab\tseparated"], "abc"], "ok": -1}
+{"fn": "indexOf", "args": [["emoji 👍🏽 mix", "emoji 👍🏽 mix", "emoji 👍🏽 mix"], "a:b:c"], "ok": -1}
+{"fn": "indexOf", "args": [["a.b.c"], "  padded  "], "ok": -1}
+{"fn": "indexOf", "args": [["  padded  ", "ΣΊΣΥΦΟΣ"], "line1\nline2emoji 👍🏽 mix"], "ok": -1}
+{"fn": "indexOf", "args": [[], "a.b.c"], "ok": -1}
+{"fn": "indexOf", "args": [[], "straße"], "ok": -1}
+{"fn": "indexOf", "args": [["HELLO", "hello world", "./x/**/*.json"], "  padded  tab\tseparated"], "ok": -1}
+{"fn": "indexOf", "args": [[""], "ns:key.path{name} has {count} items"], "ok": -1}
+{"fn": "indexOf", "args": [["a.b.ctrailing.", "straße"], ""], "ok": -1}
+{"fn": "indexOf", "args": [["日本語のテキスト", "ab", "HELLOemoji 👍🏽 mix"], "😀"], "ok": -1}
+{"fn": "indexOf", "args": [["a.b.c"], "tab\tseparated"], "ok": -1}
+{"fn": "indexOf", "args": [[], "abc"], "ok": -1}
+{"fn": "indexOf", "args": [["trailing.ΣΊΣΥΦΟΣ", "ns:key.path"], "./x/**/*.json"], "ok": -1}
+{"fn": "indexOf", "args": [["absrc/a/b.ts", "hello"], "trailing."], "ok": -1}
+{"fn": "indexOf", "args": [["{name} has {count} itemsHELLO", "key_name-1", "日本語のテキスト.leading"], "key_name-1a:b:c"], "ok": -1}
+{"fn": "indexOf", "args": [["﻿bom:", "a.b.cünïcödé"], "trailing."], "ok": -1}
+{"fn": "indexOf", "args": [["a:b:c", "a:b:c", "./x/**/*.jsona..b"], "src/a/b.tsHELLO"], "ok": -1}
+{"fn": "indexOf", "args": [["{name} has {count} items", ".leading", "straße"], "abc"], "ok": -1}
+{"fn": "indexOf", "args": [["key_name-1", "ünïcödétrailing."], "ns:key.path"], "ok": -1}
+{"fn": "indexOf", "args": [["a😀b😀c", "é", "é"], "ab"], "ok": -1}
+{"fn": "indexOf", "args": [["﻿bom", "abc"], "﻿bom"], "ok": 0}
+{"fn": "indexOf", "args": [[], "HELLO"], "ok": -1}
+{"fn": "indexOf", "args": [["straße", "😀"], "a😀b😀c"], "ok": -1}
+{"fn": "indexOf", "args": [["hellons:key.path"], "key_name-1"], "ok": -1}
+{"fn": "indexOf", "args": [["hello world", "emoji 👍🏽 mix", "日本語のテキスト"], "a.b.c"], "ok": -1}
+{"fn": "indexOf", "args": [["key_name-1", "src/a/b.tstrailing."], "line1\nline2"], "ok": -1}
+{"fn": "indexOf", "args": [["ns:key.path", "abHello World"], ":"], "ok": -1}
+{"fn": "indexOf", "args": [["﻿bom", "emoji 👍🏽 mix", "straße"], "src/a/b.ts"], "ok": -1}
+{"fn": "indexOf", "args": [["src/a/b.ts"], "İstanbul"], "ok": -1}
+{"fn": "indexOf", "args": [["ΣΊΣΥΦΟΣ", "ab"], "trailing."], "ok": -1}
+{"fn": "indexOf", "args": [["é"], "./x/**/*.json"], "ok": -1}
+{"fn": "indexOf", "args": [[], "straße:"], "ok": -1}
+{"fn": "indexOf", "args": [["ünïcödé", "trailing."], "a"], "ok": -1}
+{"fn": "indexOf", "args": [["trailing.", "line1\nline2", "Hello World"], "a:b:c"], "ok": -1}
+{"fn": "indexOf", "args": [["{name} has {count} items", "hello", "line1\nline2  padded  "], "a"], "ok": -1}
+{"fn": "indexOf", "args": [[".leadingline1\nline2", "a.b.c", "HELLO"], "HELLO"], "ok": 2}
+{"fn": "indexOf", "args": [["{name} has {count} items", "a"], "hello"], "ok": -1}
+{"fn": "indexOf", "args": [[], "﻿bom"], "ok": -1}
+{"fn": "indexOf", "args": [["😀", "key_name-1"], "﻿bom"], "ok": -1}
+{"fn": "indexOf", "args": [[".leading", "trailing.", "Hello World"], "emoji 👍🏽 mix"], "ok": -1}
+{"fn": "indexOf", "args": [[], "tab\tseparatedé"], "ok": -1}
+{"fn": "indexOf", "args": [["ns:key.pathé", "key_name-1", "abkey_name-1"], "﻿bomΣΊΣΥΦΟΣ"], "ok": -1}
+{"fn": "indexOf", "args": [[], "line1\nline2"], "ok": -1}
+{"fn": "indexOf", "args": [["key_name-1{name} has {count} items"], "trailing."], "ok": -1}
+{"fn": "indexOf", "args": [["tab\tseparated", "abc", "HELLO"], "😀trailing."], "ok": -1}
+{"fn": "indexOf", "args": [["tab\tseparated", "straße", "😀"], ""], "ok": -1}
+{"fn": "indexOf", "args": [["hello worldab", ":", "日本語のテキスト"], "straße"], "ok": -1}
+{"fn": "indexOf", "args": [["tab\tseparatedns:key.path", "ns:key.path"], ":"], "ok": -1}
+{"fn": "indexOf", "args": [[], "HELLO.leading"], "ok": -1}
+{"fn": "indexOf", "args": [[], ""], "ok": -1}
+{"fn": "indexOf", "args": [[".leading", "ΣΊΣΥΦΟΣ", "a:b:c"], "ns:key.path"], "ok": -1}
+{"fn": "indexOf", "args": [["é"], "ab"], "ok": -1}
+{"fn": "indexOf", "args": [["a😀b😀c"], "  padded  "], "ok": -1}
+{"fn": "indexOf", "args": [[], "helloab"], "ok": -1}
+{"fn": "indexOf", "args": [["tab\tseparateda.b.c"], ":"], "ok": -1}
+{"fn": "indexOf", "args": [["a.b.c"], "hello world"], "ok": -1}
+{"fn": "indexOf", "args": [["", "{name} has {count} items"], "a..b"], "ok": -1}
+{"fn": "indexOf", "args": [["straße"], "日本語のテキスト"], "ok": -1}
+{"fn": "indexOf", "args": [["hello world", "日本語のテキスト"], "src/a/b.ts./x/**/*.json"], "ok": -1}
+{"fn": "indexOf", "args": [["hello world", "a", "😀"], ".leading"], "ok": -1}
+{"fn": "indexOf", "args": [["hello", "ab", "é"], "abc"], "ok": -1}
+{"fn": "indexOf", "args": [["a:b:cünïcödé", "ΣΊΣΥΦΟΣ"], "ab"], "ok": -1}
+{"fn": "indexOf", "args": [["ns:key.path", "HELLO"], "straße"], "ok": -1}
+{"fn": "indexOf", "args": [[":", "a.b.c", "tab\tseparated"], "hello"], "ok": -1}
+{"fn": "indexOf", "args": [["src/a/b.ts"], "hello"], "ok": -1}
+{"fn": "indexOf", "args": [["ns:key.path", "ns:key.path", "a..b"], "  padded  "], "ok": -1}
+{"fn": "indexOf", "args": [[], ".leading"], "ok": -1}
+{"fn": "indexOf", "args": [["{name} has {count} items{name} has {count} items", "HELLOHello World"], "key_name-1Hello World"], "ok": -1}
+{"fn": "indexOf", "args": [["é", ":"], "  padded  ./x/**/*.json"], "ok": -1}
+{"fn": "indexOf", "args": [[".leading", "ns:key.path"], "hello world"], "ok": -1}
+{"fn": "indexOf", "args": [["hello world", "line1\nline2hello"], "a.b.c"], "ok": -1}
+{"fn": "indexOf", "args": [[], "İstanbul"], "ok": -1}
+{"fn": "indexOf", "args": [["ns:key.path", "straße", "hello world"], "src/a/b.ts"], "ok": -1}
+{"fn": "indexOf", "args": [[], "tab\tseparated"], "ok": -1}
+{"fn": "indexOf", "args": [["tab\tseparated", "😀"], "a😀b😀c"], "ok": -1}
+{"fn": "indexOf", "args": [["ab"], "a"], "ok": -1}
+{"fn": "indexOf", "args": [["line1\nline2", "é", "ΣΊΣΥΦΟΣ"], "a"], "ok": -1}
+{"fn": "indexOf", "args": [["  padded  ", "{name} has {count} items", "tab\tseparated"], "abcünïcödé"], "ok": -1}
+{"fn": "indexOf", "args": [["Hello World", "😀"], "tab\tseparated"], "ok": -1}
+{"fn": "indexOf", "args": [["", "日本語のテキスト", "日本語のテキスト"], "a.b.ctrailing."], "ok": -1}
+{"fn": "indexOf", "args": [["hello"], "src/a/b.ts"], "ok": -1}
+{"fn": "indexOf", "args": [[], "{name} has {count} items"], "ok": -1}
+{"fn": "indexOf", "args": [["tab\tseparatedtab\tseparated", "ünïcödé"], "İstanbul"], "ok": -1}
+{"fn": "indexOf", "args": [["ünïcödé"], "﻿bom"], "ok": -1}
+{"fn": "indexOf", "args": [["key_name-1", "日本語のテキスト", "abcHello World"], "line1\nline2  padded  "], "ok": -1}
+{"fn": "indexOf", "args": [["line1\nline2"], "{name} has {count} items"], "ok": -1}
+{"fn": "indexOf", "args": [["hello world", "hello world"], ":"], "ok": -1}
+{"fn": "indexOf", "args": [[], "emoji 👍🏽 mixHELLO"], "ok": -1}
+{"fn": "indexOf", "args": [["  padded  İstanbul"], "ΣΊΣΥΦΟΣ"], "ok": -1}
+{"fn": "indexOf", "args": [[".leading", "  padded  ", "trailing."], ":"], "ok": -1}
+{"fn": "indexOf", "args": [["emoji 👍🏽 mix", "日本語のテキスト"], "a😀b😀c"], "ok": -1}
+{"fn": "indexOf", "args": [["trailing.", "straße", "a"], "  padded  "], "ok": -1}
+{"fn": "indexOf", "args": [["emoji 👍🏽 mix", "hello world"], "abc"], "ok": -1}
+{"fn": "indexOf", "args": [["HELLO", "a..b"], "İstanbul"], "ok": -1}
+{"fn": "indexOf", "args": [["{name} has {count} itemsa:b:c"], "key_name-1"], "ok": -1}
+{"fn": "indexOf", "args": [["tab\tseparated", "emoji 👍🏽 mix", "trailing."], ".leadingemoji 👍🏽 mix"], "ok": -1}
+{"fn": "indexOf", "args": [["﻿bom./x/**/*.json", "a:b:c"], "﻿bom"], "ok": -1}
+{"fn": "indexOf", "args": [["﻿bom", "﻿bom", "HELLO"], "ΣΊΣΥΦΟΣa"], "ok": -1}
+{"fn": "indexOf", "args": [["a.b.c", "hello"], "日本語のテキスト"], "ok": -1}
+{"fn": "indexOf", "args": [["İstanbultrailing."], "trailing."], "ok": -1}
+{"fn": "indexOf", "args": [["hello world"], "a"], "ok": -1}
+{"fn": "indexOf", "args": [["﻿bom", "line1\nline2"], ".leading./x/**/*.json"], "ok": -1}
+{"fn": "indexOf", "args": [["ab", "", "hello worlda😀b😀c"], "akey_name-1"], "ok": -1}
+{"fn": "indexOf", "args": [["Hello World", "a"], "  padded  "], "ok": -1}
+{"fn": "indexOf", "args": [["{name} has {count} items", "emoji 👍🏽 mix", ".leading"], "trailing..leading"], "ok": -1}
+{"fn": "indexOf", "args": [["😀"], "İstanbul"], "ok": -1}
+{"fn": "indexOf", "args": [[], "İstanbul  padded  "], "ok": -1}
+{"fn": "indexOf", "args": [["a:b:c"], "ünïcödé"], "ok": -1}
+{"fn": "indexOf", "args": [["tab\tseparatedabc"], "a..bsrc/a/b.ts"], "ok": -1}
+{"fn": "indexOf", "args": [[], "日本語のテキスト"], "ok": -1}
+{"fn": "indexOf", "args": [["😀", "line1\nline2", "ünïcödé"], "abé"], "ok": -1}
+{"fn": "indexOf", "args": [["😀", "a..b", "a"], "a..b"], "ok": 1}
+{"fn": "indexOf", "args": [["src/a/b.ts", "a", "﻿bom"], "é"], "ok": -1}
+{"fn": "indexOf", "args": [[], "a:"], "ok": -1}
+{"fn": "indexOf", "args": [["ünïcödé"], "a.b.c"], "ok": -1}
+{"fn": "indexOf", "args": [[":", "é"], "ΣΊΣΥΦΟΣab"], "ok": -1}
+{"fn": "indexOf", "args": [["日本語のテキスト"], "ünïcödé"], "ok": -1}
+{"fn": "indexOf", "args": [[], "a:b:c:"], "ok": -1}
+{"fn": "indexOf", "args": [["a.b.chello", "é", "HELLO"], "hello"], "ok": -1}
+{"fn": "indexOf", "args": [["İstanbul", "HELLOab", ""], "日本語のテキスト"], "ok": -1}
+{"fn": "indexOf", "args": [["a..b", "straße", ":"], "ΣΊΣΥΦΟΣ"], "ok": -1}
+{"fn": "indexOf", "args": [[":"], "src/a/b.ts"], "ok": -1}
+{"fn": "indexOf", "args": [["ab", "line1\nline2src/a/b.ts", "{name} has {count} items"], "a😀b😀ckey_name-1"], "ok": -1}
+{"fn": "indexOf", "args": [["emoji 👍🏽 mixa:b:c", "hello"], "straße"], "ok": -1}
+{"fn": "indexOf", "args": [["key_name-1line1\nline2", "Hello World"], "﻿bomtab\tseparated"], "ok": -1}
+{"fn": "indexOf", "args": [["😀", "ünïcödéline1\nline2", "ΣΊΣΥΦΟΣ"], "./x/**/*.json"], "ok": -1}
+{"fn": "indexOf", "args": [["abc", "  padded  ", "line1\nline2"], "line1\nline2"], "ok": 2}
+{"fn": "indexOf", "args": [["hello worldhello", "ünïcödé"], "line1\nline2"], "ok": -1}
+{"fn": "indexOf", "args": [[""], ""], "ok": 0}
+{"fn": "indexOf", "args": [["  padded  İstanbul", "", ":"], "﻿bom"], "ok": -1}
+{"fn": "indexOf", "args": [["./x/**/*.json", "hello"], "İstanbul"], "ok": -1}
+{"fn": "indexOf", "args": [[], "ΣΊΣΥΦΟΣ"], "ok": -1}
+{"fn": "indexOf", "args": [[], "a.b.cünïcödé"], "ok": -1}
+{"fn": "indexOf", "args": [[], "a😀b😀ca😀b😀c"], "ok": -1}
+{"fn": "indexOf", "args": [["b", "a", "B", "é", "10", "9", "a"], "a😀b😀c"], "ok": -1}
+{"fn": "indexOf", "args": [["key_name-1", "key_name-1"], "héllo wörld"], "ok": -1}
+{"fn": "indexOf", "args": [["key_name-1", "key_name-1"], "👍🏽 thumbs"], "ok": -1}
+{"fn": "indexOf", "args": [["key_name-1", "key_name-1"], "日本語"], "ok": -1}
+{"fn": "indexOf", "args": [["key_name-1", "key_name-1"], ""], "ok": -1}
+{"fn": "indexOf", "args": [["key_name-1", "key_name-1"], "é"], "ok": -1}
+{"fn": "indexOf", "args": [["key_name-1", "key_name-1"], "İstanbul"], "ok": -1}
+{"fn": "indexOf", "args": [["key_name-1", "key_name-1"], "straße"], "ok": -1}
+{"fn": "indexOf", "args": [["key_name-1", "key_name-1"], "ılık ırmak"], "ok": -1}
+{"fn": "indexOf", "args": [["key_name-1", "key_name-1"], "👨‍👩‍👧 family"], "ok": -1}
+{"fn": "indexOf", "args": [["key_name-1", "key_name-1"], "a b"], "ok": -1}
+{"fn": "indexOf", "args": [["key_name-1", "key_name-1"], "ΣΊΣΥΦΟΣ"], "ok": -1}
+{"fn": "indexOf", "args": [["key_name-1", "key_name-1"], "a😀b"], "ok": -1}
+{"fn": "indexOf", "args": [["key_name-1", "key_name-1"], "﻿bom"], "ok": -1}
+{"fn": "indexOf", "args": [["key_name-1", "key_name-1"], "a²b x½ y①"], "ok": -1}
+{"fn": "indexOf", "args": [["key_name-1", "key_name-1"], "aⅠb Ⅻ"], "ok": -1}
+{"fn": "indexOf", "args": [["key_name-1", "key_name-1"], "a𐐀b 𝐀bc"], "ok": -1}
+{"fn": "indexOf", "args": [["key_name-1", "key_name-1"], "कि ٣٤"], "ok": -1}
+{"fn": "indexOf", "args": [["key_name-1", "key_name-1"], "Iı İi"], "ok": -1}
+{"fn": "indexOf", "args": [["key_name-1", "key_name-1"], "K K k"], "ok": -1}
+{"fn": "indexOf", "args": [["key_name-1", "key_name-1"], "ſ s S"], "ok": -1}
+{"fn": "indexOf", "args": [["key_name-1", "key_name-1"], "x‍y 👨‍👩‍👧"], "ok": -1}
+{"fn": "indexOf", "args": [["key_name-1", "key_name-1"], "a b c　d"], "ok": -1}
+{"fn": "indexOf", "args": [["key_name-1", "key_name-1"], "١٢٣ ٤٥"], "ok": -1}
+{"fn": "indexOf", "args": [["key_name-1", "key_name-1"], "𝟘𝟙 ²³"], "ok": -1}
+{"fn": "indexOf", "args": [["key_name-1", "key_name-1"], "snake_case foo-bar o'neil"], "ok": -1}
+{"fn": "indexOf", "args": [["key_name-1", "key_name-1"], "ǅungla Ǆ"], "ok": -1}
+{"fn": "indexOf", "args": [["key_name-1", "key_name-1"], "one\r\ntwo threefour"], "ok": -1}
+{"fn": "indexOf", "args": [["key_name-1", "key_name-1"], "café café"], "ok": -1}
+{"fn": "indexOf", "args": [["key_name-1", "key_name-1"], "ΣΑΣ σας ς"], "ok": -1}
+{"fn": "repeatsEpisode", "args": ["a.b.c", "HELLO", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["ab", "", 2, true, -1], "ok": false}
+{"fn": "repeatsEpisode", "args": ["b", "emoji 👍🏽 mixa..b", 255, false, 100], "ok": false}
+{"fn": "repeatsEpisode", "args": ["tab\tseparated", "./x/**/*.json", -1, true, -1], "ok": false}
+{"fn": "repeatsEpisode", "args": ["İstanbul", "ns:key.path{name} has {count} items", 0, true, 2147483647], "ok": false}
+{"fn": "repeatsEpisode", "args": ["trailing.tab\tseparated", "tr", 7, true, 2147483647], "ok": false}
+{"fn": "repeatsEpisode", "args": ["ΣΊΣΥ", "ΣΊΣΥΦΟΣ", 0, true, -2147483648], "ok": false}
+{"fn": "repeatsEpisode", "args": ["/x/*", "./x/**/*.json", 100, false, 2], "ok": false}
+{"fn": "repeatsEpisode", "args": ["Hello World", "a..b", -1, true, -1], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a.b.c", "hello world", 100, false, 255], "ok": false}
+{"fn": "repeatsEpisode", "args": ["😀", "😀", 2147483647, false, 100], "ok": true}
+{"fn": "repeatsEpisode", "args": ["hello world{name} has {count} items", "tab\tseparatedabc", 2147483647, true, -1], "ok": false}
+{"fn": "repeatsEpisode", "args": ["x/*", "./x/**/*.json", 2147483647, false, 100], "ok": false}
+{"fn": "repeatsEpisode", "args": [":KEY", "ns:key.path", 100, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["{name} has {count} items", "ünïcödé", -100, true, 42], "ok": false}
+{"fn": "repeatsEpisode", "args": ["😀", "😀", -1, true, 0], "ok": true}
+{"fn": "repeatsEpisode", "args": ["ünïcödé", "nï", -2147483648, false, -100], "ok": false}
+{"fn": "repeatsEpisode", "args": ["src/a/b.ts", "key_name-1", 42, true, -100], "ok": false}
+{"fn": "repeatsEpisode", "args": ["öd", "ünïcödé", -1, true, 1], "ok": false}
+{"fn": "repeatsEpisode", "args": ["  padded  ", "./x/**/*.json", 2147483647, true, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["", "é", 100, false, -2147483648], "ok": false}
+{"fn": "repeatsEpisode", "args": ["ünïcödéstraße", "a😀b😀c", -100, true, 2147483647], "ok": false}
+{"fn": "repeatsEpisode", "args": ["{name} has {count} items", ".leadingİstanbul", 100, false, 255], "ok": false}
+{"fn": "repeatsEpisode", "args": ["é", "hello world", 7, false, 1], "ok": false}
+{"fn": "repeatsEpisode", "args": ["tab\tseparated", "a😀", -2147483648, true, 255], "ok": false}
+{"fn": "repeatsEpisode", "args": ["ab", "İstanbul", 2147483647, false, -1], "ok": false}
+{"fn": "repeatsEpisode", "args": ["tab\tseparated", "tab\tseparated", -2147483648, false, -2147483648], "ok": true}
+{"fn": "repeatsEpisode", "args": ["ünïcödé", "﻿bom", -2147483648, false, 1], "ok": false}
+{"fn": "repeatsEpisode", "args": ["emoji 👍🏽 mix", "hello  padded  ", 100, false, 1], "ok": false}
+{"fn": "repeatsEpisode", "args": ["Hello World", "é", 100, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["Hello World", "O ", 1, true, 2147483647], "ok": false}
+{"fn": "repeatsEpisode", "args": ["hello", "{name} has {count} items", 7, true, 255], "ok": false}
+{"fn": "repeatsEpisode", "args": ["İstanbul", "an", 255, false, -1], "ok": false}
+{"fn": "repeatsEpisode", "args": ["ab", "straßea..b", -100, false, 2147483647], "ok": false}
+{"fn": "repeatsEpisode", "args": ["ns:key.path{name} has {count} items", "ünïcödé", -2147483648, false, 255], "ok": false}
+{"fn": "repeatsEpisode", "args": ["ns:key.path", "tab\tseparatedns:key.path", 2147483647, true, 2], "ok": false}
+{"fn": "repeatsEpisode", "args": ["src/a/b.ts", "hello", -100, false, -2147483648], "ok": false}
+{"fn": "repeatsEpisode", "args": ["ΣΊΣΥΦΟΣünïcödé", "ünïcödé", 1, false, 0], "ok": false}
+{"fn": "repeatsEpisode", "args": ["emoji 👍🏽 mix", "mix", 7, true, 1], "ok": false}
+{"fn": "repeatsEpisode", "args": ["./x/**/*.json", "ab", -1, false, -100], "ok": false}
+{"fn": "repeatsEpisode", "args": ["key_name-1", "src/a/b.ts", 0, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["./x/**/*.jsonΣΊΣΥΦΟΣ", "😀﻿bom", 2147483647, true, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["abcünïcödé", "ab", 100, false, -2147483648], "ok": false}
+{"fn": "repeatsEpisode", "args": ["tab\tseparated﻿bom", "d﻿bom", 7, true, 0], "ok": false}
+{"fn": "repeatsEpisode", "args": ["line1\nline2", "emoji 👍🏽 mix", 100, true, 1], "ok": false}
+{"fn": "repeatsEpisode", "args": ["trailing.a", "﻿bom.leading", 7, true, 2147483647], "ok": false}
+{"fn": "repeatsEpisode", "args": ["trailing.", "src/a/b.ts", -100, false, -100], "ok": false}
+{"fn": "repeatsEpisode", "args": [".leading", "日本語のテキスト", 100, true, -100], "ok": false}
+{"fn": "repeatsEpisode", "args": ["Hello World", "l", -100, true, 255], "ok": false}
+{"fn": "repeatsEpisode", "args": ["ns:key.path{name} has {count} items", "a..b", 2, false, 0], "ok": false}
+{"fn": "repeatsEpisode", "args": ["﻿boma😀b😀c", "c", 2147483647, false, 2], "ok": false}
+{"fn": "repeatsEpisode", "args": ["emoji 👍🏽 mix", "a😀b😀c", 2, true, 1], "ok": false}
+{"fn": "repeatsEpisode", "args": ["c", "a.b.c", 0, true, -100], "ok": false}
+{"fn": "repeatsEpisode", "args": ["NG", "trailing.", 1, true, 1], "ok": false}
+{"fn": "repeatsEpisode", "args": ["﻿bom", "tab\tseparated", 7, true, 42], "ok": false}
+{"fn": "repeatsEpisode", "args": ["HELLO", "key_name-1", 2, true, 255], "ok": false}
+{"fn": "repeatsEpisode", "args": ["key_name-1", "Hello World", 100, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["line1\nline2", "ine1\n", 255, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["é", "line1\nline2", 7, true, 0], "ok": false}
+{"fn": "repeatsEpisode", "args": ["ab日本語のテキスト", "key_name-1:", 2, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["aba😀b😀c", "ab", 2147483647, true, 2], "ok": false}
+{"fn": "repeatsEpisode", "args": ["ΣΊΣΥΦΟΣ", "😀a", 7, false, 42], "ok": false}
+{"fn": "repeatsEpisode", "args": ["trailing.", "./x/**/*.jsontab\tseparated", 42, true, 2], "ok": false}
+{"fn": "repeatsEpisode", "args": ["ab", "ns:key.path", 2, true, 2147483647], "ok": false}
+{"fn": "repeatsEpisode", "args": ["", "  padded  ", 42, true, 2147483647], "ok": false}
+{"fn": "repeatsEpisode", "args": ["é", "straßeHello World", 0, true, -100], "ok": false}
+{"fn": "repeatsEpisode", "args": ["tab\tseparated", "ΣΊΣΥΦΟΣ😀", 100, false, -1], "ok": false}
+{"fn": "repeatsEpisode", "args": ["./x/**/*.json", ".leading", 1, true, 2147483647], "ok": false}
+{"fn": "repeatsEpisode", "args": ["abca😀b😀c", "﻿bom", 2, false, 255], "ok": false}
+{"fn": "repeatsEpisode", "args": ["src/a/b.ts", "hello", 42, true, 2], "ok": false}
+{"fn": "repeatsEpisode", "args": [":", ":", 2147483647, false, 2], "ok": true}
+{"fn": "repeatsEpisode", "args": ["straße", "raß", 1, false, 0], "ok": false}
+{"fn": "repeatsEpisode", "args": [":", ":", 0, true, 2], "ok": true}
+{"fn": "repeatsEpisode", "args": ["a.b.c", "trailing.", 1, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["line1\nline2", "line1\nline2", 42, false, -1], "ok": true}
+{"fn": "repeatsEpisode", "args": ["  padded    padded  ", "hello", -100, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a", "a:b:c", -100, true, -100], "ok": false}
+{"fn": "repeatsEpisode", "args": ["  padded  ", "trailing.", 42, true, -1], "ok": false}
+{"fn": "repeatsEpisode", "args": ["A", "a", 42, true, 0], "ok": false}
+{"fn": "repeatsEpisode", "args": ["emoji 👍🏽 mixsrc/a/b.ts", "ns:key.path", 42, true, 100], "ok": false}
+{"fn": "repeatsEpisode", "args": ["line1\nline2", "\nl", 100, false, -1], "ok": false}
+{"fn": "repeatsEpisode", "args": ["tab\tseparated", "d", 7, true, 255], "ok": false}
+{"fn": "repeatsEpisode", "args": ["İstanbul", "abc", 2, false, 42], "ok": false}
+{"fn": "repeatsEpisode", "args": ["HELLO", "ΣΊΣΥΦΟΣ", 100, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["﻿bom", "hello", 255, false, 255], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a..b", "tab\tseparated", -2147483648, true, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["abc", "hello😀", -2147483648, true, -1], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a..b", ".leadingünïcödé", 255, false, -1], "ok": false}
+{"fn": "repeatsEpisode", "args": ["  padded  ", "abc", 1, false, 2147483647], "ok": false}
+{"fn": "repeatsEpisode", "args": ["A", "a", 255, false, 2], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a😀b😀c", "ΣΊΣΥΦΟΣ", 2, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["src/a/b.ts", "src/a/b.t", 1, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a.b.c", "hello", 1, false, 1], "ok": false}
+{"fn": "repeatsEpisode", "args": ["日本語のテキスト", "a..b", 255, true, 2], "ok": false}
+{"fn": "repeatsEpisode", "args": ["src/a/b.ts", "ünïcödé", 1, false, 2147483647], "ok": false}
+{"fn": "repeatsEpisode", "args": ["abc", "a😀b😀c", 255, false, 42], "ok": false}
+{"fn": "repeatsEpisode", "args": ["hello", ".leading", 2147483647, true, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": [":", "ΣΊΣΥΦΟΣhello world", 2147483647, true, 255], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a:b:c", "hello", 1, false, 42], "ok": false}
+{"fn": "repeatsEpisode", "args": ["straße", "hello", -100, true, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["", "src/a/b.tsHello World", -2147483648, true, -2147483648], "ok": false}
+{"fn": "repeatsEpisode", "args": ["./x/**/*.json", "İstanbul", 42, false, 100], "ok": false}
+{"fn": "repeatsEpisode", "args": ["line1\nline2", "line1\nline2", 7, false, 0], "ok": true}
+{"fn": "repeatsEpisode", "args": ["src/a/b.ts", "/b.t", -1, false, -2147483648], "ok": false}
+{"fn": "repeatsEpisode", "args": ["", "日本語のテキストa:b:c", 42, true, 2147483647], "ok": false}
+{"fn": "repeatsEpisode", "args": ["İstanbul", "abca:b:c", 1, true, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["abhello world", " wo", 1, false, 2147483647], "ok": false}
+{"fn": "repeatsEpisode", "args": [".leading", "abc", 0, true, -2147483648], "ok": false}
+{"fn": "repeatsEpisode", "args": ["ca", "a:b:ca", -1, true, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": [":a:b:c", "hello world", -100, false, 0], "ok": false}
+{"fn": "repeatsEpisode", "args": ["hello", "ello", 42, true, 100], "ok": false}
+{"fn": "repeatsEpisode", "args": ["日本語のテキスト", "src/a/b.ts", 7, false, -100], "ok": false}
+{"fn": "repeatsEpisode", "args": ["{name} has {count} items", "src/a/b.ts", -1, false, -1], "ok": false}
+{"fn": "repeatsEpisode", "args": ["hello", "ab", -2147483648, true, 2], "ok": false}
+{"fn": "repeatsEpisode", "args": ["hello", "e", 2147483647, false, -100], "ok": false}
+{"fn": "repeatsEpisode", "args": ["A", "a", 42, false, 100], "ok": false}
+{"fn": "repeatsEpisode", "args": ["abc", "hello", 0, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["straße", "line1\nline2trailing.", 42, false, -1], "ok": false}
+{"fn": "repeatsEpisode", "args": ["", "abc", 2147483647, true, -2147483648], "ok": false}
+{"fn": "repeatsEpisode", "args": [":", "a:b:c", -2147483648, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["hello world{name} has {count} items", "hello world", 0, true, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["TANBU", "İstanbul", 100, true, 2], "ok": false}
+{"fn": "repeatsEpisode", "args": ["2", "line1\nline2", -1, false, 100], "ok": false}
+{"fn": "repeatsEpisode", "args": ["日本語のテキスト", ":", 1, false, 1], "ok": false}
+{"fn": "repeatsEpisode", "args": ["é", "ΣΊΣΥΦΟΣ", -1, true, 2147483647], "ok": false}
+{"fn": "repeatsEpisode", "args": ["", "a😀b😀c", 42, true, 42], "ok": false}
+{"fn": "repeatsEpisode", "args": ["emoji 👍🏽 mix", "{name} has {count} items", 255, true, 100], "ok": false}
+{"fn": "repeatsEpisode", "args": [".leading", "ading", 42, false, 42], "ok": false}
+{"fn": "repeatsEpisode", "args": ["ünïcödé", "é", 42, false, -2147483648], "ok": false}
+{"fn": "repeatsEpisode", "args": ["Hello World", "abc", -2147483648, false, 2147483647], "ok": false}
+{"fn": "repeatsEpisode", "args": ["  padded  ", " padded ", 7, false, 1], "ok": true}
+{"fn": "repeatsEpisode", "args": ["ab\tsep", "tab\tseparated", 255, true, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["  padded  ", "src/a/b.ts", 0, true, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["trailing.", "tab\tseparated", 7, true, 42], "ok": false}
+{"fn": "repeatsEpisode", "args": ["ns:key.pathabc", "﻿bom", 255, true, -1], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a", "ΣΊΣΥΦΟΣ", -100, true, 2147483647], "ok": false}
+{"fn": "repeatsEpisode", "args": ["ünïcödé", "ïcö", 255, false, -100], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a😀b😀c", "日本語のテキスト", 7, false, 42], "ok": false}
+{"fn": "repeatsEpisode", "args": ["tab\tseparated", "\tsepara", -100, true, 255], "ok": false}
+{"fn": "repeatsEpisode", "args": ["İstanbul{name} has {count} items", "ab", 2, false, -1], "ok": false}
+{"fn": "repeatsEpisode", "args": ["straße{name} has {count} items", "trailing.", 42, true, -1], "ok": false}
+{"fn": "repeatsEpisode", "args": ["trailing.emoji 👍🏽 mix", "a.b.c", 42, false, 100], "ok": false}
+{"fn": "repeatsEpisode", "args": ["hello world😀", "﻿bom", 7, true, 42], "ok": false}
+{"fn": "repeatsEpisode", "args": ["hello", "a..b", -2147483648, false, 2147483647], "ok": false}
+{"fn": "repeatsEpisode", "args": [":", "é", 255, false, 0], "ok": false}
+{"fn": "repeatsEpisode", "args": ["HELLO", "LL", 42, false, -2147483648], "ok": false}
+{"fn": "repeatsEpisode", "args": ["", "a.b.c", 100, false, 0], "ok": false}
+{"fn": "repeatsEpisode", "args": ["", "﻿bom", -100, false, 42], "ok": false}
+{"fn": "repeatsEpisode", "args": ["ns:key.path", "ΣΊΣΥΦΟΣ", 2, true, -100], "ok": false}
+{"fn": "repeatsEpisode", "args": ["D", "tab\tseparated", 2147483647, true, 2], "ok": false}
+{"fn": "repeatsEpisode", "args": ["key_name-1", "a:b:c", 0, true, -1], "ok": false}
+{"fn": "repeatsEpisode", "args": ["é", "é", 0, false, 7], "ok": true}
+{"fn": "repeatsEpisode", "args": ["İstanbul", "L", 2147483647, true, -100], "ok": false}
+{"fn": "repeatsEpisode", "args": ["", "Hello World:", 2, true, 42], "ok": false}
+{"fn": "repeatsEpisode", "args": ["**", "./x/**/*.json", 100, true, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a", "ns:key.path", 2, true, 0], "ok": false}
+{"fn": "repeatsEpisode", "args": ["ns:key.path", "a:b:c", -1, false, 0], "ok": false}
+{"fn": "repeatsEpisode", "args": ["e", "key_name-1", 2, true, 2147483647], "ok": false}
+{"fn": "repeatsEpisode", "args": ["}", "{name} has {count} items", -100, false, 1], "ok": false}
+{"fn": "repeatsEpisode", "args": ["日本語のテキスト", "HELLO", 42, false, 255], "ok": false}
+{"fn": "repeatsEpisode", "args": ["é", "ΣΊΣΥΦΟΣ", -100, true, -2147483648], "ok": false}
+{"fn": "repeatsEpisode", "args": ["lo wo", "hello world:", 100, true, -100], "ok": false}
+{"fn": "repeatsEpisode", "args": ["", "😀", 255, true, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a..b", "a😀b😀cabc", 0, false, -100], "ok": false}
+{"fn": "repeatsEpisode", "args": ["", "Hello World", 255, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["本語", "日本語のテキスト", 0, true, -1], "ok": false}
+{"fn": "repeatsEpisode", "args": ["Σ", "ΣΊΣΥΦΟΣ", 0, false, 42], "ok": false}
+{"fn": "repeatsEpisode", "args": ["hello world", "tab\tseparated", 7, true, 100], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a..b", "a:b:c", 0, false, 0], "ok": false}
+{"fn": "repeatsEpisode", "args": ["héllo wörld", "HELLO", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["👍🏽 thumbs", "HELLO", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["日本語", "HELLO", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["", "HELLO", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["é", "HELLO", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["İstanbul", "HELLO", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["straße", "HELLO", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["ılık ırmak", "HELLO", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["👨‍👩‍👧 family", "HELLO", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a b", "HELLO", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["ΣΊΣΥΦΟΣ", "HELLO", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a😀b", "HELLO", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["﻿bom", "HELLO", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a²b x½ y①", "HELLO", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["aⅠb Ⅻ", "HELLO", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a𐐀b 𝐀bc", "HELLO", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["कि ٣٤", "HELLO", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["Iı İi", "HELLO", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["K K k", "HELLO", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["ſ s S", "HELLO", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["x‍y 👨‍👩‍👧", "HELLO", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a b c　d", "HELLO", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["١٢٣ ٤٥", "HELLO", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["𝟘𝟙 ²³", "HELLO", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["snake_case foo-bar o'neil", "HELLO", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["ǅungla Ǆ", "HELLO", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["one\r\ntwo threefour", "HELLO", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["café café", "HELLO", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["ΣΑΣ σας ς", "HELLO", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a.b.c", "héllo wörld", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a.b.c", "👍🏽 thumbs", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a.b.c", "日本語", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a.b.c", "", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a.b.c", "é", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a.b.c", "İstanbul", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a.b.c", "straße", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a.b.c", "ılık ırmak", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a.b.c", "👨‍👩‍👧 family", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a.b.c", "a b", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a.b.c", "ΣΊΣΥΦΟΣ", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a.b.c", "a😀b", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a.b.c", "﻿bom", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a.b.c", "a²b x½ y①", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a.b.c", "aⅠb Ⅻ", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a.b.c", "a𐐀b 𝐀bc", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a.b.c", "कि ٣٤", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a.b.c", "Iı İi", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a.b.c", "K K k", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a.b.c", "ſ s S", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a.b.c", "x‍y 👨‍👩‍👧", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a.b.c", "a b c　d", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a.b.c", "١٢٣ ٤٥", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a.b.c", "𝟘𝟙 ²³", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a.b.c", "snake_case foo-bar o'neil", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a.b.c", "ǅungla Ǆ", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a.b.c", "one\r\ntwo threefour", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a.b.c", "café café", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a.b.c", "ΣΑΣ σας ς", 7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a.b.c", "HELLO", -7, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a.b.c", "HELLO", -1, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a.b.c", "HELLO", 0, false, 7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a.b.c", "HELLO", 7, false, -7], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a.b.c", "HELLO", 7, false, -1], "ok": false}
+{"fn": "repeatsEpisode", "args": ["a.b.c", "HELLO", 7, false, 0], "ok": false}
+{"fn": "labelPrefix", "args": [true, false, 2, 2, "a.b.c"], "ok": "第 2 集"}
+{"fn": "labelPrefix", "args": [false, false, -1, 7, "ünïcödé"], "ok": "第 7 集"}
+{"fn": "labelPrefix", "args": [true, true, 7, 255, "﻿bom"], "ok": "第 7 季 · 第 255 集"}
+{"fn": "labelPrefix", "args": [true, true, 255, 7, "Hello World"], "ok": "第 255 季 · 第 7 集"}
+{"fn": "labelPrefix", "args": [true, false, -100, 255, "ab"], "ok": "第 255 集"}
+{"fn": "labelPrefix", "args": [false, true, 100, -2147483648, "hello world"], "ok": "hello world"}
+{"fn": "labelPrefix", "args": [true, false, 7, 100, "{name} has {count} items"], "ok": "第 100 集"}
+{"fn": "labelPrefix", "args": [false, false, 100, 0, "Hello World"], "ok": "Hello World"}
+{"fn": "labelPrefix", "args": [true, false, -100, 0, "a😀b😀c"], "ok": "a😀b😀c"}
+{"fn": "labelPrefix", "args": [true, false, -2147483648, 42, "İstanbul"], "ok": "第 42 集"}
+{"fn": "labelPrefix", "args": [true, true, -1, 2, "line1\nline2"], "ok": "第 -1 季 · 第 2 集"}
+{"fn": "labelPrefix", "args": [true, false, 255, 2, "key_name-1"], "ok": "第 2 集"}
+{"fn": "labelPrefix", "args": [false, false, 1, -2147483648, "HELLOa..b"], "ok": "HELLOa..b"}
+{"fn": "labelPrefix", "args": [false, false, -1, -2147483648, "HELLOtrailing."], "ok": "HELLOtrailing."}
+{"fn": "labelPrefix", "args": [true, true, -100, -100, "Hello World"], "ok": "第 -100 季 · 第 -100 集"}
+{"fn": "labelPrefix", "args": [false, false, 7, 100, "trailing."], "ok": "第 100 集"}
+{"fn": "labelPrefix", "args": [true, true, 7, 2147483647, ""], "ok": "第 7 季 · 第 2147483647 集"}
+{"fn": "labelPrefix", "args": [false, true, 255, -2147483648, "ab"], "ok": "ab"}
+{"fn": "labelPrefix", "args": [true, false, 0, 7, "src/a/b.ts"], "ok": "第 7 集"}
+{"fn": "labelPrefix", "args": [false, true, 0, 42, "ab"], "ok": "第 42 集"}
+{"fn": "labelPrefix", "args": [true, false, 0, 7, "HELLO"], "ok": "第 7 集"}
+{"fn": "labelPrefix", "args": [true, false, 2147483647, -2147483648, "line1\nline2"], "ok": "line1\nline2"}
+{"fn": "labelPrefix", "args": [false, true, -100, -100, "ΣΊΣΥΦΟΣ"], "ok": "ΣΊΣΥΦΟΣ"}
+{"fn": "labelPrefix", "args": [true, false, -1, 1, "tab\tseparated"], "ok": "第 1 集"}
+{"fn": "labelPrefix", "args": [false, false, -100, 100, "{name} has {count} items"], "ok": "第 100 集"}
+{"fn": "labelPrefix", "args": [true, false, 42, 255, "é"], "ok": "第 255 集"}
+{"fn": "labelPrefix", "args": [true, true, 255, 255, "emoji 👍🏽 mix"], "ok": "第 255 季 · 第 255 集"}
+{"fn": "labelPrefix", "args": [true, true, -1, 255, "ns:key.path:"], "ok": "第 -1 季 · 第 255 集"}
+{"fn": "labelPrefix", "args": [false, true, -2147483648, 7, "./x/**/*.json"], "ok": "第 7 集"}
+{"fn": "labelPrefix", "args": [true, false, -2147483648, -100, "emoji 👍🏽 mix"], "ok": "emoji 👍🏽 mix"}
+{"fn": "labelPrefix", "args": [false, true, 7, -100, "é"], "ok": "é"}
+{"fn": "labelPrefix", "args": [false, false, -2147483648, -100, "İstanbul"], "ok": "İstanbul"}
+{"fn": "labelPrefix", "args": [true, true, 2, 2147483647, "./x/**/*.json"], "ok": "第 2 季 · 第 2147483647 集"}
+{"fn": "labelPrefix", "args": [true, false, 1, -1, "hello😀"], "ok": "hello😀"}
+{"fn": "labelPrefix", "args": [true, false, 7, -2147483648, "a.b.c"], "ok": "a.b.c"}
+{"fn": "labelPrefix", "args": [true, true, 2, -100, "abc"], "ok": "第 2 季 · 第 -100 集"}
+{"fn": "labelPrefix", "args": [true, true, 1, 1, "ab"], "ok": "第 1 季 · 第 1 集"}
+{"fn": "labelPrefix", "args": [true, true, 100, -1, "a..b"], "ok": "第 100 季 · 第 -1 集"}
+{"fn": "labelPrefix", "args": [false, false, -2147483648, 1, "HELLO{name} has {count} items"], "ok": "第 1 集"}
+{"fn": "labelPrefix", "args": [false, false, 255, -100, "abc"], "ok": "abc"}
+{"fn": "labelPrefix", "args": [false, true, 1, -1, "emoji 👍🏽 mix"], "ok": "emoji 👍🏽 mix"}
+{"fn": "labelPrefix", "args": [true, false, 0, -1, "hello world"], "ok": "hello world"}
+{"fn": "labelPrefix", "args": [false, false, 100, 255, "src/a/b.ts"], "ok": "第 255 集"}
+{"fn": "labelPrefix", "args": [true, false, -100, -2147483648, "ünïcödéemoji 👍🏽 mix"], "ok": "ünïcödéemoji 👍🏽 mix"}
+{"fn": "labelPrefix", "args": [true, true, 7, 2, "a"], "ok": "第 7 季 · 第 2 集"}
+{"fn": "labelPrefix", "args": [false, true, 0, 100, "é"], "ok": "第 100 集"}
+{"fn": "labelPrefix", "args": [false, false, 100, 42, "Hello World"], "ok": "第 42 集"}
+{"fn": "labelPrefix", "args": [true, false, -1, -100, "key_name-1"], "ok": "key_name-1"}
+{"fn": "labelPrefix", "args": [false, false, 255, 42, "a😀b😀c"], "ok": "第 42 集"}
+{"fn": "labelPrefix", "args": [false, true, -2147483648, -1, "İstanbul"], "ok": "İstanbul"}
+{"fn": "labelPrefix", "args": [true, false, -2147483648, 100, "emoji 👍🏽 mix"], "ok": "第 100 集"}
+{"fn": "labelPrefix", "args": [false, true, -100, 2147483647, "Hello World"], "ok": "第 2147483647 集"}
+{"fn": "labelPrefix", "args": [false, false, 2, 7, "a..b"], "ok": "第 7 集"}
+{"fn": "labelPrefix", "args": [true, false, -100, 2147483647, "tab\tseparated"], "ok": "第 2147483647 集"}
+{"fn": "labelPrefix", "args": [false, false, -100, 0, "a.b.c"], "ok": "a.b.c"}
+{"fn": "labelPrefix", "args": [false, true, 7, 0, "ab"], "ok": "ab"}
+{"fn": "labelPrefix", "args": [false, false, -2147483648, 255, "abc"], "ok": "第 255 集"}
+{"fn": "labelPrefix", "args": [false, true, 42, 42, "{name} has {count} itemsa.b.c"], "ok": "第 42 集"}
+{"fn": "labelPrefix", "args": [true, true, 7, 100, "./x/**/*.json"], "ok": "第 7 季 · 第 100 集"}
+{"fn": "labelPrefix", "args": [true, false, -1, -2147483648, "a"], "ok": "a"}
+{"fn": "labelPrefix", "args": [true, true, 2, -1, "a.b.c"], "ok": "第 2 季 · 第 -1 集"}
+{"fn": "labelPrefix", "args": [false, false, 2147483647, 100, "ns:key.path"], "ok": "第 100 集"}
+{"fn": "labelPrefix", "args": [false, true, 42, 0, "key_name-1.leading"], "ok": "key_name-1.leading"}
+{"fn": "labelPrefix", "args": [false, false, 0, -100, "{name} has {count} items"], "ok": "{name} has {count} items"}
+{"fn": "labelPrefix", "args": [false, false, -2147483648, -2147483648, "﻿bom"], "ok": "﻿bom"}
+{"fn": "labelPrefix", "args": [false, false, 2, -1, "{name} has {count} items"], "ok": "{name} has {count} items"}
+{"fn": "labelPrefix", "args": [true, true, -2147483648, 1, "line1\nline2"], "ok": "第 -2147483648 季 · 第 1 集"}
+{"fn": "labelPrefix", "args": [false, true, 7, -1, "straße"], "ok": "straße"}
+{"fn": "labelPrefix", "args": [true, false, 2, 2147483647, "ab"], "ok": "第 2147483647 集"}
+{"fn": "labelPrefix", "args": [false, true, 2, 42, "a.b.c"], "ok": "第 42 集"}
+{"fn": "labelPrefix", "args": [true, false, 1, 2147483647, "a:b:c"], "ok": "第 2147483647 集"}
+{"fn": "labelPrefix", "args": [false, false, 2, 7, ""], "ok": "第 7 集"}
+{"fn": "labelPrefix", "args": [false, true, -2147483648, 2147483647, "a.b.c"], "ok": "第 2147483647 集"}
+{"fn": "labelPrefix", "args": [true, false, 2147483647, -100, "  padded  hello"], "ok": "  padded  hello"}
+{"fn": "labelPrefix", "args": [false, true, 0, 100, "hello worlda..b"], "ok": "第 100 集"}
+{"fn": "labelPrefix", "args": [true, true, -100, 1, ".leading"], "ok": "第 -100 季 · 第 1 集"}
+{"fn": "labelPrefix", "args": [true, false, -100, 2147483647, "ünïcödé"], "ok": "第 2147483647 集"}
+{"fn": "labelPrefix", "args": [true, true, 42, 2147483647, "a😀b😀ctrailing."], "ok": "第 42 季 · 第 2147483647 集"}
+{"fn": "labelPrefix", "args": [true, true, 7, 2, "Hello World"], "ok": "第 7 季 · 第 2 集"}
+{"fn": "labelPrefix", "args": [true, false, 255, -1, "./x/**/*.json"], "ok": "./x/**/*.json"}
+{"fn": "labelPrefix", "args": [false, true, 2147483647, 2, "ns:key.path"], "ok": "第 2 集"}
+{"fn": "labelPrefix", "args": [false, false, 42, 2147483647, "﻿bom"], "ok": "第 2147483647 集"}
+{"fn": "labelPrefix", "args": [false, true, 7, 7, "src/a/b.tsemoji 👍🏽 mix"], "ok": "第 7 集"}
+{"fn": "labelPrefix", "args": [true, false, -100, 7, "src/a/b.ts"], "ok": "第 7 集"}
+{"fn": "labelPrefix", "args": [false, true, -100, -1, "hello worldünïcödé"], "ok": "hello worldünïcödé"}
+{"fn": "labelPrefix", "args": [false, true, 7, 2147483647, "src/a/b.ts"], "ok": "第 2147483647 集"}
+{"fn": "labelPrefix", "args": [true, true, 100, 100, "abc  padded  "], "ok": "第 100 季 · 第 100 集"}
+{"fn": "labelPrefix", "args": [true, true, 1, 2, "helloemoji 👍🏽 mix"], "ok": "第 1 季 · 第 2 集"}
+{"fn": "labelPrefix", "args": [false, true, 0, -1, "tab\tseparated"], "ok": "tab\tseparated"}
+{"fn": "labelPrefix", "args": [false, true, 2, -2147483648, "hello world"], "ok": "hello world"}
+{"fn": "labelPrefix", "args": [true, true, 255, 2, "Hello World"], "ok": "第 255 季 · 第 2 集"}
+{"fn": "labelPrefix", "args": [false, true, 2, 0, "hello"], "ok": "hello"}
+{"fn": "labelPrefix", "args": [true, true, 0, 255, "日本語のテキストa:b:c"], "ok": "第 0 季 · 第 255 集"}
+{"fn": "labelPrefix", "args": [true, false, 1, 255, "./x/**/*.json"], "ok": "第 255 集"}
+{"fn": "labelPrefix", "args": [true, false, -100, 1, ".leading"], "ok": "第 1 集"}
+{"fn": "labelPrefix", "args": [true, false, -1, -100, "ns:key.pathkey_name-1"], "ok": "ns:key.pathkey_name-1"}
+{"fn": "labelPrefix", "args": [true, false, 42, 1, "a:b:c"], "ok": "第 1 集"}
+{"fn": "labelPrefix", "args": [true, true, -100, 0, "a:b:c"], "ok": "第 -100 季 · 第 0 集"}
+{"fn": "labelPrefix", "args": [true, false, 2, 255, "ünïcödé"], "ok": "第 255 集"}
+{"fn": "labelPrefix", "args": [true, false, -2147483648, 255, "İstanbul"], "ok": "第 255 集"}
+{"fn": "labelPrefix", "args": [false, true, 0, 0, "line1\nline2"], "ok": "line1\nline2"}
+{"fn": "labelPrefix", "args": [false, true, 2, 100, "日本語のテキスト﻿bom"], "ok": "第 100 集"}
+{"fn": "labelPrefix", "args": [false, true, 2, 1, "./x/**/*.json"], "ok": "第 1 集"}
+{"fn": "labelPrefix", "args": [false, true, -1, 1, ":"], "ok": "第 1 集"}
+{"fn": "labelPrefix", "args": [false, false, 2147483647, 2147483647, "abkey_name-1"], "ok": "第 2147483647 集"}
+{"fn": "labelPrefix", "args": [false, true, 42, 2147483647, "abc"], "ok": "第 2147483647 集"}
+{"fn": "labelPrefix", "args": [true, true, 100, 255, "line1\nline2"], "ok": "第 100 季 · 第 255 集"}
+{"fn": "labelPrefix", "args": [true, true, 100, 1, "ns:key.path﻿bom"], "ok": "第 100 季 · 第 1 集"}
+{"fn": "labelPrefix", "args": [true, false, 100, 1, ":HELLO"], "ok": "第 1 集"}
+{"fn": "labelPrefix", "args": [false, false, -100, 42, "😀"], "ok": "第 42 集"}
+{"fn": "labelPrefix", "args": [true, true, 0, 255, "İstanbul"], "ok": "第 0 季 · 第 255 集"}
+{"fn": "labelPrefix", "args": [true, true, 100, 2147483647, "{name} has {count} items"], "ok": "第 100 季 · 第 2147483647 集"}
+{"fn": "labelPrefix", "args": [false, true, 7, -1, ""], "ok": "剧集"}
+{"fn": "labelPrefix", "args": [false, false, 2147483647, 100, "ünïcödé"], "ok": "第 100 集"}
+{"fn": "labelPrefix", "args": [true, false, 100, 7, "a.b.c"], "ok": "第 7 集"}
+{"fn": "labelPrefix", "args": [true, false, -1, 255, "a"], "ok": "第 255 集"}
+{"fn": "labelPrefix", "args": [false, false, 2147483647, -2147483648, "😀"], "ok": "😀"}
+{"fn": "labelPrefix", "args": [true, true, 42, 2147483647, "key_name-1"], "ok": "第 42 季 · 第 2147483647 集"}
+{"fn": "labelPrefix", "args": [true, false, 255, 255, "ns:key.path"], "ok": "第 255 集"}
+{"fn": "labelPrefix", "args": [true, true, -100, -100, "straße"], "ok": "第 -100 季 · 第 -100 集"}
+{"fn": "labelPrefix", "args": [true, false, 1, -2147483648, "emoji 👍🏽 mix"], "ok": "emoji 👍🏽 mix"}
+{"fn": "labelPrefix", "args": [true, false, 1, 2, "./x/**/*.json"], "ok": "第 2 集"}
+{"fn": "labelPrefix", "args": [false, false, 2147483647, 1, "日本語のテキスト"], "ok": "第 1 集"}
+{"fn": "labelPrefix", "args": [false, true, 2, -100, "src/a/b.ts"], "ok": "src/a/b.ts"}
+{"fn": "labelPrefix", "args": [true, false, 2, 255, "src/a/b.ts"], "ok": "第 255 集"}
+{"fn": "labelPrefix", "args": [true, true, -2147483648, 2147483647, "a..b"], "ok": "第 -2147483648 季 · 第 2147483647 集"}
+{"fn": "labelPrefix", "args": [false, true, 2, 255, "﻿bom"], "ok": "第 255 集"}
+{"fn": "labelPrefix", "args": [true, true, -2147483648, 42, "a😀b😀c"], "ok": "第 -2147483648 季 · 第 42 集"}
+{"fn": "labelPrefix", "args": [false, false, 2147483647, 100, "  padded  key_name-1"], "ok": "第 100 集"}
+{"fn": "labelPrefix", "args": [true, true, 100, 2, "emoji 👍🏽 mix"], "ok": "第 100 季 · 第 2 集"}
+{"fn": "labelPrefix", "args": [true, false, 2147483647, 255, ":"], "ok": "第 255 集"}
+{"fn": "labelPrefix", "args": [true, true, 0, 100, "key_name-1"], "ok": "第 0 季 · 第 100 集"}
+{"fn": "labelPrefix", "args": [true, true, -2147483648, -100, ""], "ok": "第 -2147483648 季 · 第 -100 集"}
+{"fn": "labelPrefix", "args": [false, false, 0, 2147483647, "line1\nline2"], "ok": "第 2147483647 集"}
+{"fn": "labelPrefix", "args": [true, false, 2147483647, 1, "a:b:cstraße"], "ok": "第 1 集"}
+{"fn": "labelPrefix", "args": [true, false, 100, 2, "Hello World"], "ok": "第 2 集"}
+{"fn": "labelPrefix", "args": [false, false, -2147483648, 255, "src/a/b.ts"], "ok": "第 255 集"}
+{"fn": "labelPrefix", "args": [true, true, -2147483648, 2, "  padded  "], "ok": "第 -2147483648 季 · 第 2 集"}
+{"fn": "labelPrefix", "args": [true, false, -2147483648, -2147483648, ""], "ok": "剧集"}
+{"fn": "labelPrefix", "args": [false, false, 255, 7, "﻿bom"], "ok": "第 7 集"}
+{"fn": "labelPrefix", "args": [true, true, -1, 100, "straße"], "ok": "第 -1 季 · 第 100 集"}
+{"fn": "labelPrefix", "args": [true, false, -2147483648, -2147483648, "./x/**/*.json"], "ok": "./x/**/*.json"}
+{"fn": "labelPrefix", "args": [false, false, -100, 0, "abc"], "ok": "abc"}
+{"fn": "labelPrefix", "args": [false, false, -1, -2147483648, "src/a/b.ts"], "ok": "src/a/b.ts"}
+{"fn": "labelPrefix", "args": [false, true, 0, 1, ".leading"], "ok": "第 1 集"}
+{"fn": "labelPrefix", "args": [false, true, 100, 1, "./x/**/*.json"], "ok": "第 1 集"}
+{"fn": "labelPrefix", "args": [true, false, 1, -2147483648, "ns:key.path"], "ok": "ns:key.path"}
+{"fn": "labelPrefix", "args": [true, true, 1, 2, "ns:key.path"], "ok": "第 1 季 · 第 2 集"}
+{"fn": "labelPrefix", "args": [true, false, 1, -100, "straßeΣΊΣΥΦΟΣ"], "ok": "straßeΣΊΣΥΦΟΣ"}
+{"fn": "labelPrefix", "args": [false, true, 42, 2, "a.b.c"], "ok": "第 2 集"}
+{"fn": "labelPrefix", "args": [true, false, 100, -2147483648, "Hello World"], "ok": "Hello World"}
+{"fn": "labelPrefix", "args": [true, false, 42, 255, "straße"], "ok": "第 255 集"}
+{"fn": "labelPrefix", "args": [false, false, -2147483648, 255, "{name} has {count} items"], "ok": "第 255 集"}
+{"fn": "labelPrefix", "args": [false, true, 100, -2147483648, ":"], "ok": ":"}
+{"fn": "labelPrefix", "args": [false, true, -2147483648, 2, ":"], "ok": "第 2 集"}
+{"fn": "labelPrefix", "args": [true, false, 42, -1, ":key_name-1"], "ok": ":key_name-1"}
+{"fn": "labelPrefix", "args": [false, true, -100, 2, "ns:key.path"], "ok": "第 2 集"}
+{"fn": "labelPrefix", "args": [false, true, 1, 2, "abc"], "ok": "第 2 集"}
+{"fn": "labelPrefix", "args": [true, false, 2, -7, "HELLO"], "ok": "HELLO"}
+{"fn": "labelPrefix", "args": [true, false, 2, -1, "HELLO"], "ok": "HELLO"}
+{"fn": "labelPrefix", "args": [true, false, 2, 0, "HELLO"], "ok": "HELLO"}
+{"fn": "label", "args": ["{name} has {count} items", true, true, 100, 42, ".leading"], "ok": "第 100 季 · 第 42 集 · {name} has {count} items"}
+{"fn": "label", "args": ["separate", true, false, 2, 2, "tab\tseparatedtrailing."], "ok": "第 2 集 · separate"}
+{"fn": "label", "args": ["a😀", true, false, 100, 0, "a😀b😀ca..b"], "ok": "a😀b😀ca..b · a😀"}
+{"fn": "label", "args": ["😀hello", true, true, 0, 2, "日本語のテキスト"], "ok": "第 0 季 · 第 2 集 · 😀hello"}
+{"fn": "label", "args": ["key_name-1", false, false, 255, 2, "y_name-1"], "ok": "第 2 集 · key_name-1"}
+{"fn": "label", "args": ["a:b:c  padded  ", true, true, 1, 100, "d "], "ok": "第 1 季 · 第 100 集 · a:b:c  padded  "}
+{"fn": "label", "args": ["straßeé", false, true, -1, 255, "ab"], "ok": "第 255 集 · straßeé"}
+{"fn": "label", "args": ["straße", true, false, 2, -1, ""], "ok": "剧集 · straße"}
+{"fn": "label", "args": ["é", false, true, 1, -1, "trailing."], "ok": "trailing. · é"}
+{"fn": "label", "args": ["é", false, false, 2147483647, 2147483647, ":"], "ok": "第 2147483647 集 · é"}
+{"fn": "label", "args": ["ΣΊΣΥΦΟΣ", true, false, 0, 1, "  padded  ab"], "ok": "第 1 集 · ΣΊΣΥΦΟΣ"}
+{"fn": "label", "args": ["./x/**/*.json", false, true, 100, 2147483647, "/*.JSON"], "ok": "第 2147483647 集 · ./x/**/*.json"}
+{"fn": "label", "args": [":", false, false, -2147483648, 7, "a:b:c"], "ok": "第 7 集 · :"}
+{"fn": "label", "args": ["ab", false, true, -100, 7, "./x/**/*.json"], "ok": "第 7 集 · ab"}
+{"fn": "label", "args": ["", true, true, 1, -1, "src/a/b.ts"], "ok": "第 1 季 · 第 -1 集"}
+{"fn": "label", "args": ["a:b:cline1\nline2", true, true, 42, 2147483647, "hello"], "ok": "第 42 季 · 第 2147483647 集 · a:b:cline1\nline2"}
+{"fn": "label", "args": [":", true, true, 1, -1, "key_name-1"], "ok": "第 1 季 · 第 -1 集 · :"}
+{"fn": "label", "args": ["Hello Worldİstanbul", false, false, -100, -100, "  padded  "], "ok": "  padded   · Hello Worldİstanbul"}
+{"fn": "label", "args": ["tab\tseparated", false, true, 2147483647, 1, "straßetab\tseparated"], "ok": "第 1 集 · tab\tseparated"}
+{"fn": "label", "args": ["tab\tseparated", false, false, 42, -1, "é"], "ok": "é · tab\tseparated"}
+{"fn": "label", "args": ["c", false, true, -1, -1, "a😀b😀c"], "ok": "a😀b😀c · c"}
+{"fn": "label", "args": ["a..b", true, true, 2, 2, ".leading"], "ok": "第 2 季 · 第 2 集 · a..b"}
+{"fn": "label", "args": ["straße", true, false, 7, 42, "src/a/b.tsline1\nline2"], "ok": "第 42 集 · straße"}
+{"fn": "label", "args": ["tab\tseparated", true, false, 2, 2147483647, "hello:"], "ok": "第 2147483647 集 · tab\tseparated"}
+{"fn": "label", "args": ["./x/**/*.json", false, false, -100, -1, "﻿bom"], "ok": "﻿bom · ./x/**/*.json"}
+{"fn": "label", "args": ["a..b", false, true, -100, 2, "B"], "ok": "第 2 集 · a..b"}
+{"fn": "label", "args": ["hello world", true, false, 100, 42, "h"], "ok": "第 42 集 · hello world"}
+{"fn": "label", "args": ["straße", true, false, 0, 1, "abc"], "ok": "第 1 集 · straße"}
+{"fn": "label", "args": [" 👍🏽 mixa:b:c", false, false, 100, 255, "emoji 👍🏽 mixa:b:c"], "ok": "第 255 集 ·  👍🏽 mixa:b:c"}
+{"fn": "label", "args": ["HEL", true, true, 2147483647, 42, "hello"], "ok": "第 2147483647 季 · 第 42 集 · HEL"}
+{"fn": "label", "args": ["é", false, false, -1, 255, "tab\tseparatedemoji 👍🏽 mix"], "ok": "第 255 集 · é"}
+{"fn": "label", "args": ["emoji 👍🏽 mix", true, true, 42, -2147483648, "key_name-1"], "ok": "第 42 季 · 第 -2147483648 集 · emoji 👍🏽 mix"}
+{"fn": "label", "args": ["line1\nline2﻿bom", true, false, 0, 7, "ns:key.path"], "ok": "第 7 集 · line1\nline2﻿bom"}
+{"fn": "label", "args": ["LIN", false, true, -2147483648, -100, "line1\nline2"], "ok": "line1\nline2 · LIN"}
+{"fn": "label", "args": ["日本語のテキスト", true, true, 255, -100, "ns:key.path"], "ok": "第 255 季 · 第 -100 集 · 日本語のテキスト"}
+{"fn": "label", "args": ["ünïcödé", false, false, 42, -100, "ünïcödé"], "ok": "ünïcödé"}
+{"fn": "label", "args": ["straße", false, true, 1, 0, "raß"], "ok": "raß · straße"}
+{"fn": "label", "args": ["src/a/b.ts", false, false, 7, -100, "abHello World"], "ok": "abHello World · src/a/b.ts"}
+{"fn": "label", "args": ["tab\tseparated", false, true, 2147483647, 2, "trailing."], "ok": "第 2 集 · tab\tseparated"}
+{"fn": "label", "args": ["ns:key.path", true, true, 100, -100, "abc"], "ok": "第 100 季 · 第 -100 集 · ns:key.path"}
+{"fn": "label", "args": ["emoji 👍🏽 mix", true, true, 1, 7, "ji 👍🏽 mi"], "ok": "第 1 季 · 第 7 集 · emoji 👍🏽 mix"}
+{"fn": "label", "args": ["abcab", true, false, 7, 255, "HELLO"], "ok": "第 255 集 · abcab"}
+{"fn": "label", "args": ["a", false, true, 2, 0, "Hello World"], "ok": "Hello World · a"}
+{"fn": "label", "args": ["a", true, false, 1, 2147483647, "a"], "ok": "第 2147483647 集 · a"}
+{"fn": "label", "args": ["a:b:c", false, true, 2, 2, "a..b"], "ok": "第 2 集 · a:b:c"}
+{"fn": "label", "args": ["a.b.c", false, true, 255, 0, ".leading"], "ok": ".leading · a.b.c"}
+{"fn": "label", "args": ["rc/a/b", true, true, -100, -1, "src/a/b.ts"], "ok": "第 -100 季 · 第 -1 集 · rc/a/b"}
+{"fn": "label", "args": ["", false, false, 42, -1, "ab"], "ok": "ab"}
+{"fn": "label", "args": ["ad", true, true, 1, 2, "  padded  "], "ok": "第 1 季 · 第 2 集 · ad"}
+{"fn": "label", "args": ["Hello World", false, false, 7, 1, "İstanbul"], "ok": "第 1 集 · Hello World"}
+{"fn": "label", "args": ["straße", false, false, -100, 7, "tab\tseparated"], "ok": "第 7 集 · straße"}
+{"fn": "label", "args": ["straße", true, false, -100, -1, "a..bsrc/a/b.ts"], "ok": "a..bsrc/a/b.ts · straße"}
+{"fn": "label", "args": ["Hello World", true, false, 2, 2, "hello"], "ok": "第 2 集 · Hello World"}
+{"fn": "label", "args": ["src/a/b.ts", true, true, 7, 42, "key_name-1"], "ok": "第 7 季 · 第 42 集 · src/a/b.ts"}
+{"fn": "label", "args": [":", false, true, 100, 2, "ab"], "ok": "第 2 集 · :"}
+{"fn": "label", "args": ["😀", true, false, 255, 255, ":"], "ok": "第 255 集 · 😀"}
+{"fn": "label", "args": ["{name} has {count} items", true, true, 0, 0, "a:b:c﻿bom"], "ok": "第 0 季 · 第 0 集 · {name} has {count} items"}
+{"fn": "label", "args": ["日本語のテキスト", true, false, 42, 42, "ünïcödé日本語のテキスト"], "ok": "第 42 集 · 日本語のテキスト"}
+{"fn": "label", "args": ["a..b", true, true, 100, 2, "ünïcödé"], "ok": "第 100 季 · 第 2 集 · a..b"}
+{"fn": "label", "args": ["abca😀b😀c", false, true, 1, 100, "a"], "ok": "第 100 集 · abca😀b😀c"}
+{"fn": "label", "args": ["a..b", true, false, 7, -1, ".."], "ok": ".. · a..b"}
+{"fn": "label", "args": ["::", true, true, -1, 7, "hello world"], "ok": "第 -1 季 · 第 7 集 · ::"}
+{"fn": "label", "args": ["HELLO", false, true, -1, -100, "Hello World"], "ok": "Hello World · HELLO"}
+{"fn": "label", "args": ["emoji 👍🏽 mix", false, false, 2147483647, 2, "ab"], "ok": "第 2 集 · emoji 👍🏽 mix"}
+{"fn": "label", "args": [" WO", true, false, 2, -1, "Hello World"], "ok": "Hello World ·  WO"}
+{"fn": "label", "args": [".leading", true, false, 2, -100, "﻿bom"], "ok": "﻿bom · .leading"}
+{"fn": "label", "args": ["﻿bom", true, true, 255, -2147483648, "BO"], "ok": "第 255 季 · 第 -2147483648 集 · ﻿bom"}
+{"fn": "label", "args": ["abc", true, false, -1, 2147483647, "abc"], "ok": "第 2147483647 集 · abc"}
+{"fn": "label", "args": ["ΣΊΣΥΦΟΣ", false, false, 2147483647, 0, "helloa.b.c"], "ok": "helloa.b.c · ΣΊΣΥΦΟΣ"}
+{"fn": "label", "args": ["a😀b😀c", true, true, -100, 255, "😀c"], "ok": "第 -100 季 · 第 255 集 · a😀b😀c"}
+{"fn": "label", "args": ["a.b.c", false, true, 2, 42, "é"], "ok": "第 42 集 · a.b.c"}
+{"fn": "label", "args": ["./x/**/*.json", true, false, 42, -1, "  padded  "], "ok": "  padded   · ./x/**/*.json"}
+{"fn": "label", "args": ["abc", true, true, 255, 7, "straße"], "ok": "第 255 季 · 第 7 集 · abc"}
+{"fn": "label", "args": ["", true, false, 0, -1, "line1\nline2"], "ok": "line1\nline2"}
+{"fn": "label", "args": ["a", true, false, -100, 7, ".leading"], "ok": "第 7 集 · a"}
+{"fn": "label", "args": ["a", false, false, 7, 42, "./x/**/*.jsontab\tseparated"], "ok": "第 42 集 · a"}
+{"fn": "label", "args": ["ab", true, false, 1, 7, ":"], "ok": "第 7 集 · ab"}
+{"fn": "label", "args": ["abc", false, false, 2, -2147483648, "ab"], "ok": "ab · abc"}
+{"fn": "label", "args": ["ünïcödé", false, true, 2147483647, 42, "日本語のテキスト"], "ok": "第 42 集 · ünïcödé"}
+{"fn": "label", "args": ["Hello World", false, false, 42, 7, "./x/**/*.json"], "ok": "第 7 集 · Hello World"}
+{"fn": "label", "args": ["ab", false, false, 2147483647, 7, "a"], "ok": "第 7 集 · ab"}
+{"fn": "label", "args": ["é", true, false, -2147483648, 1, "e"], "ok": "第 1 集 · é"}
+{"fn": "label", "args": ["emoji 👍🏽 mix", true, false, -1, 1, "i 👍🏽 m"], "ok": "第 1 集 · emoji 👍🏽 mix"}
+{"fn": "label", "args": ["src/a/b.ts", false, true, 100, -100, "a.b.c"], "ok": "a.b.c · src/a/b.ts"}
+{"fn": "label", "args": ["Hello Worldİstanbul", true, true, -1, 7, "日本語のテキスト"], "ok": "第 -1 季 · 第 7 集 · Hello Worldİstanbul"}
+{"fn": "label", "args": ["abc", true, false, 42, 42, "hello😀"], "ok": "第 42 集 · abc"}
+{"fn": "label", "args": ["trailing.", false, false, -100, 100, "a😀b😀c"], "ok": "第 100 集 · trailing."}
+{"fn": "label", "args": ["ödé", false, false, -100, 2147483647, "ünïcödé"], "ok": "第 2147483647 集 · ödé"}
+{"fn": "label", "args": ["key_name-1", false, true, 255, 100, ":"], "ok": "第 100 集 · key_name-1"}
+{"fn": "label", "args": ["﻿bomabc", true, true, 100, -2147483648, "hello world"], "ok": "第 100 季 · 第 -2147483648 集 · ﻿bomabc"}
+{"fn": "label", "args": ["hello worldkey_name-1", false, false, 7, 255, "a:b:ca"], "ok": "第 255 集 · hello worldkey_name-1"}
+{"fn": "label", "args": ["ünïcödéline1\nline2", true, true, -100, 7, "ünïcödé"], "ok": "第 -100 季 · 第 7 集 · ünïcödéline1\nline2"}
+{"fn": "label", "args": ["ab", true, true, 7, 7, "a.b.c"], "ok": "第 7 季 · 第 7 集 · ab"}
+{"fn": "label", "args": ["日本語のテキストhello world", true, false, 1, -1, "ns:key.path"], "ok": "ns:key.path · 日本語のテキストhello world"}
+{"fn": "label", "args": ["hello worldsrc/a/b.ts", false, true, 0, -1, "./x/**/*.json"], "ok": "./x/**/*.json · hello worldsrc/a/b.ts"}
+{"fn": "label", "args": ["﻿bom.leading", false, true, 42, 42, "line1\nline2"], "ok": "第 42 集 · ﻿bom.leading"}
+{"fn": "label", "args": [".c", false, false, 42, 100, "a.b.c"], "ok": "第 100 集 · .c"}
+{"fn": "label", "args": ["a:b:c", false, true, -100, -1, "HELLO"], "ok": "HELLO · a:b:c"}
+{"fn": "label", "args": [".leadingİstanbul", false, false, -100, 100, "a.b.c"], "ok": "第 100 集 · .leadingİstanbul"}
+{"fn": "label", "args": ["  padded  ", true, false, 42, 1, "./x/**/*.json"], "ok": "第 1 集 ·   padded  "}
+{"fn": "label", "args": ["straße", false, true, 2, 0, "  padded  "], "ok": "  padded   · straße"}
+{"fn": "label", "args": ["emoji 👍🏽 mix:", false, true, -2147483648, -1, "tab\tseparated"], "ok": "tab\tseparated · emoji 👍🏽 mix:"}
+{"fn": "label", "args": ["src/a/b.ts", false, true, 1, 2147483647, "😀"], "ok": "第 2147483647 集 · src/a/b.ts"}
+{"fn": "label", "args": [":", false, false, 100, 100, ":"], "ok": "第 100 集 · :"}
+{"fn": "label", "args": ["  padded  ", true, true, 2, -1, "ab"], "ok": "第 2 季 · 第 -1 集 ·   padded  "}
+{"fn": "label", "args": ["abc", true, true, 100, 1, ".leading"], "ok": "第 100 季 · 第 1 集 · abc"}
+{"fn": "label", "args": ["n", true, false, 100, 42, "./x/**/*.json"], "ok": "第 42 集 · n"}
+{"fn": "label", "args": ["{name} has {count} items", true, true, 100, -100, "hello world"], "ok": "第 100 季 · 第 -100 集 · {name} has {count} items"}
+{"fn": "label", "args": ["😀", false, false, 2147483647, 7, "a..b"], "ok": "第 7 集 · 😀"}
+{"fn": "label", "args": ["key_name-1", false, false, -2147483648, -100, "./x/**/*.json"], "ok": "./x/**/*.json · key_name-1"}
+{"fn": "label", "args": ["a😀b😀chello", true, false, 2147483647, 2147483647, "😀"], "ok": "第 2147483647 集 · a😀b😀chello"}
+{"fn": "label", "args": ["hello worldHello World", false, true, 255, 7, "line1\nline2"], "ok": "第 7 集 · hello worldHello World"}
+{"fn": "label", "args": [":", false, false, -2147483648, 100, ":"], "ok": "第 100 集 · :"}
+{"fn": "label", "args": ["ΣΊΣΥΦΟΣ", true, false, -100, 2, "ΣΊΣΥΦΟΣ"], "ok": "第 2 集 · ΣΊΣΥΦΟΣ"}
+{"fn": "label", "args": ["src/a/b.ts", false, false, -2147483648, 42, "{name} has {count} itemsünïcödé"], "ok": "第 42 集 · src/a/b.ts"}
+{"fn": "label", "args": ["ab", false, false, -1, 2, "src/a/b.ts"], "ok": "第 2 集 · ab"}
+{"fn": "label", "args": ["日本語のテキストline1\nline2", true, false, -100, -2147483648, "line1\nline2"], "ok": "line1\nline2 · 日本語のテキストline1\nline2"}
+{"fn": "label", "args": ["ns:key.patha:b:c", true, true, 42, 2, "b"], "ok": "第 42 季 · 第 2 集 · ns:key.patha:b:c"}
+{"fn": "label", "args": ["a..b", true, false, 100, 2, ".leadingstraße"], "ok": "第 2 集 · a..b"}
+{"fn": "label", "args": ["😀c", false, false, 2, 1, "a😀b😀c"], "ok": "第 1 集 · 😀c"}
+{"fn": "label", "args": ["a.b.c", true, false, 2147483647, 0, "ünïcödé"], "ok": "ünïcödé · a.b.c"}
+{"fn": "label", "args": ["./x/**/*.json", false, true, 0, 255, "ünïcödé"], "ok": "第 255 集 · ./x/**/*.json"}
+{"fn": "label", "args": ["tab\tseparated", true, false, 255, 2, ":"], "ok": "第 2 集 · tab\tseparated"}
+{"fn": "label", "args": ["é", false, false, 2147483647, -2147483648, "ünïcödé"], "ok": "ünïcödé · é"}
+{"fn": "label", "args": ["日本語のテキスト", false, false, 1, 42, "ス"], "ok": "第 42 集 · 日本語のテキスト"}
+{"fn": "label", "args": ["{name} has {count} items", true, false, 42, 0, "ünïcödé"], "ok": "ünïcödé · {name} has {count} items"}
+{"fn": "label", "args": ["./x/**/*.json", true, true, -2147483648, -2147483648, ""], "ok": "第 -2147483648 季 · 第 -2147483648 集 · ./x/**/*.json"}
+{"fn": "label", "args": ["emoji 👍🏽 mix  padded  ", false, false, 0, 0, "ΣΊΣΥΦΟΣ"], "ok": "ΣΊΣΥΦΟΣ · emoji 👍🏽 mix  padded  "}
+{"fn": "label", "args": ["日本語のテキスト", true, true, 100, 42, "éstraße"], "ok": "第 100 季 · 第 42 集 · 日本語のテキスト"}
+{"fn": "label", "args": ["日本語のテキスト", true, false, 42, 100, "ΣΊΣΥΦΟΣa😀b😀c"], "ok": "第 100 集 · 日本語のテキスト"}
+{"fn": "label", "args": ["a..b", false, true, 100, 0, "a.b.c"], "ok": "a.b.c · a..b"}
+{"fn": "label", "args": [".leading", true, false, 0, 100, "a😀b😀c"], "ok": "第 100 集 · .leading"}
+{"fn": "label", "args": ["./x/**/*.json", true, false, 2147483647, 0, "trailing.ns:key.path"], "ok": "trailing.ns:key.path · ./x/**/*.json"}
+{"fn": "label", "args": ["日本語のテキスト", false, true, -1, -1, "a..b"], "ok": "a..b · 日本語のテキスト"}
+{"fn": "label", "args": ["a:b:c", false, true, 2147483647, 2147483647, "Hello World"], "ok": "第 2147483647 集 · a:b:c"}
+{"fn": "label", "args": [".leading", true, true, 42, 7, "😀"], "ok": "第 42 季 · 第 7 集 · .leading"}
+{"fn": "label", "args": ["a", false, false, 2147483647, 0, "straße:"], "ok": "straße: · a"}
+{"fn": "label", "args": ["日本語のテキスト", true, false, -1, 2147483647, "a:b:c"], "ok": "第 2147483647 集 · 日本語のテキスト"}
+{"fn": "label", "args": ["emoji 👍🏽 mix", true, true, 42, 100, " "], "ok": "第 42 季 · 第 100 集 · emoji 👍🏽 mix"}
+{"fn": "label", "args": ["ünïcödé", false, true, 42, -100, "src/a/b.tsHello World"], "ok": "src/a/b.tsHello World · ünïcödé"}
+{"fn": "label", "args": ["LO", true, false, 2, -1, "hello"], "ok": "hello · LO"}
+{"fn": "label", "args": ["trailing.tab\tseparated", true, true, 2, 2, "HELLO"], "ok": "第 2 季 · 第 2 集 · trailing.tab\tseparated"}
+{"fn": "label", "args": ["ns:key.path", true, false, 100, -1, "a.b.c"], "ok": "a.b.c · ns:key.path"}
+{"fn": "label", "args": ["src/a/b.ts", true, true, -2147483648, -100, "😀"], "ok": "第 -2147483648 季 · 第 -100 集 · src/a/b.ts"}
+{"fn": "label", "args": ["a", false, true, 7, 0, "src/a/b.ts"], "ok": "src/a/b.ts · a"}
+{"fn": "label", "args": ["line1\nline2", false, false, 255, 0, "hello world"], "ok": "hello world · line1\nline2"}
+{"fn": "label", "args": ["ns:key.path", false, true, 42, 42, "key_name-1"], "ok": "第 42 集 · ns:key.path"}
+{"fn": "label", "args": ["HELLO", false, true, 2, -1, "./x/**/*.json"], "ok": "./x/**/*.json · HELLO"}
+{"fn": "label", "args": ["é", true, false, 7, -1, "emoji 👍🏽 mix"], "ok": "emoji 👍🏽 mix · é"}
+{"fn": "label", "args": ["c", true, false, 2, -1, "a.b.c"], "ok": "a.b.c · c"}
+{"fn": "label", "args": ["emoji 👍🏽 mix", false, true, 2147483647, 42, "a😀b😀c"], "ok": "第 42 集 · emoji 👍🏽 mix"}
+{"fn": "label", "args": ["hello", false, false, -2147483648, 2, "e"], "ok": "第 2 集 · hello"}
+{"fn": "label", "args": ["HELLO", true, true, 1, -100, "hello"], "ok": "第 1 季 · 第 -100 集 · HELLO"}
+{"fn": "label", "args": ["abc", true, true, 2147483647, 2147483647, "ΣΊΣΥΦΟΣ"], "ok": "第 2147483647 季 · 第 2147483647 集 · abc"}
+{"fn": "label", "args": ["a:b:c", true, true, 2, -1, "b:c"], "ok": "第 2 季 · 第 -1 集 · a:b:c"}
+{"fn": "label", "args": ["", false, false, 0, 2147483647, "a..b"], "ok": "第 2147483647 集"}
+{"fn": "label", "args": ["ab", true, false, -100, 1, "{name} has {count} items"], "ok": "第 1 集 · ab"}
+{"fn": "label", "args": ["straße", false, false, 1, 42, "emoji 👍🏽 mix"], "ok": "第 42 集 · straße"}
+{"fn": "label", "args": [" ", false, true, 255, 100, "hello world"], "ok": "第 100 集 ·  "}
+{"fn": "label", "args": ["a..bHello World", true, false, 100, 2147483647, "./x/**/*.json"], "ok": "第 2147483647 集 · a..bHello World"}
+{"fn": "label", "args": ["{name} has {count} items", true, true, 2147483647, 2147483647, "hello"], "ok": "第 2147483647 季 · 第 2147483647 集 · {name} has {count} items"}
+{"fn": "label", "args": ["é", false, true, -1, 7, "ns:key.path"], "ok": "第 7 集 · é"}
+{"fn": "label", "args": ["é", true, true, 7, 7, "key_name-1"], "ok": "第 7 季 · 第 7 集 · é"}
+{"fn": "label", "args": ["", true, false, -100, 0, "ΣΊΣΥΦΟΣ"], "ok": "ΣΊΣΥΦΟΣ"}
+{"fn": "label", "args": ["trailing.", true, false, -1, -2147483648, "ünïcödé"], "ok": "ünïcödé · trailing."}
+{"fn": "label", "args": ["tab\tseparated", true, false, -100, 100, "a"], "ok": "第 100 集 · tab\tseparated"}
+{"fn": "label", "args": ["hello world", false, false, -2147483648, -2147483648, "wor"], "ok": "wor · hello world"}
+{"fn": "label", "args": ["key_name-1", true, true, -1, 42, "./x/**/*.jsonİstanbul"], "ok": "第 -1 季 · 第 42 集 · key_name-1"}
+{"fn": "label", "args": ["ab", true, true, 7, 2, "ab"], "ok": "第 7 季 · 第 2 集 · ab"}
+{"fn": "label", "args": ["{name} has {count} items", true, true, 7, 0, "😀"], "ok": "第 7 季 · 第 0 集 · {name} has {count} items"}
+{"fn": "label", "args": ["é日本語のテキスト", true, false, -2147483648, 2, "hello"], "ok": "第 2 集 · é日本語のテキスト"}
+{"fn": "label", "args": ["", false, true, 100, 2, "ünïcödé"], "ok": "第 2 集"}
+{"fn": "label", "args": ["ELLO", true, true, 255, -2147483648, "HELLO"], "ok": "第 255 季 · 第 -2147483648 集 · ELLO"}
+{"fn": "label", "args": ["héllo wörld", true, true, 100, 42, ".leading"], "ok": "第 100 季 · 第 42 集 · héllo wörld"}
+{"fn": "label", "args": ["👍🏽 thumbs", true, true, 100, 42, ".leading"], "ok": "第 100 季 · 第 42 集 · 👍🏽 thumbs"}
+{"fn": "label", "args": ["日本語", true, true, 100, 42, ".leading"], "ok": "第 100 季 · 第 42 集 · 日本語"}
+{"fn": "label", "args": ["", true, true, 100, 42, ".leading"], "ok": "第 100 季 · 第 42 集"}
+{"fn": "label", "args": ["é", true, true, 100, 42, ".leading"], "ok": "第 100 季 · 第 42 集 · é"}
+{"fn": "label", "args": ["İstanbul", true, true, 100, 42, ".leading"], "ok": "第 100 季 · 第 42 集 · İstanbul"}
+{"fn": "label", "args": ["straße", true, true, 100, 42, ".leading"], "ok": "第 100 季 · 第 42 集 · straße"}
+{"fn": "label", "args": ["ılık ırmak", true, true, 100, 42, ".leading"], "ok": "第 100 季 · 第 42 集 · ılık ırmak"}
+{"fn": "label", "args": ["👨‍👩‍👧 family", true, true, 100, 42, ".leading"], "ok": "第 100 季 · 第 42 集 · 👨‍👩‍👧 family"}
+{"fn": "label", "args": ["a b", true, true, 100, 42, ".leading"], "ok": "第 100 季 · 第 42 集 · a b"}
+{"fn": "label", "args": ["ΣΊΣΥΦΟΣ", true, true, 100, 42, ".leading"], "ok": "第 100 季 · 第 42 集 · ΣΊΣΥΦΟΣ"}
+{"fn": "label", "args": ["a😀b", true, true, 100, 42, ".leading"], "ok": "第 100 季 · 第 42 集 · a😀b"}
+{"fn": "label", "args": ["﻿bom", true, true, 100, 42, ".leading"], "ok": "第 100 季 · 第 42 集 · ﻿bom"}
+{"fn": "label", "args": ["a²b x½ y①", true, true, 100, 42, ".leading"], "ok": "第 100 季 · 第 42 集 · a²b x½ y①"}
+{"fn": "label", "args": ["aⅠb Ⅻ", true, true, 100, 42, ".leading"], "ok": "第 100 季 · 第 42 集 · aⅠb Ⅻ"}
+{"fn": "label", "args": ["a𐐀b 𝐀bc", true, true, 100, 42, ".leading"], "ok": "第 100 季 · 第 42 集 · a𐐀b 𝐀bc"}
+{"fn": "label", "args": ["कि ٣٤", true, true, 100, 42, ".leading"], "ok": "第 100 季 · 第 42 集 · कि ٣٤"}
+{"fn": "label", "args": ["Iı İi", true, true, 100, 42, ".leading"], "ok": "第 100 季 · 第 42 集 · Iı İi"}
+{"fn": "label", "args": ["K K k", true, true, 100, 42, ".leading"], "ok": "第 100 季 · 第 42 集 · K K k"}
+{"fn": "label", "args": ["ſ s S", true, true, 100, 42, ".leading"], "ok": "第 100 季 · 第 42 集 · ſ s S"}
+{"fn": "label", "args": ["x‍y 👨‍👩‍👧", true, true, 100, 42, ".leading"], "ok": "第 100 季 · 第 42 集 · x‍y 👨‍👩‍👧"}
+{"fn": "label", "args": ["a b c　d", true, true, 100, 42, ".leading"], "ok": "第 100 季 · 第 42 集 · a b c　d"}
+{"fn": "label", "args": ["١٢٣ ٤٥", true, true, 100, 42, ".leading"], "ok": "第 100 季 · 第 42 集 · ١٢٣ ٤٥"}
+{"fn": "label", "args": ["𝟘𝟙 ²³", true, true, 100, 42, ".leading"], "ok": "第 100 季 · 第 42 集 · 𝟘𝟙 ²³"}
+{"fn": "label", "args": ["snake_case foo-bar o'neil", true, true, 100, 42, ".leading"], "ok": "第 100 季 · 第 42 集 · snake_case foo-bar o'neil"}
+{"fn": "label", "args": ["ǅungla Ǆ", true, true, 100, 42, ".leading"], "ok": "第 100 季 · 第 42 集 · ǅungla Ǆ"}
+{"fn": "label", "args": ["one\r\ntwo threefour", true, true, 100, 42, ".leading"], "ok": "第 100 季 · 第 42 集 · one\r\ntwo threefour"}
+{"fn": "label", "args": ["café café", true, true, 100, 42, ".leading"], "ok": "第 100 季 · 第 42 集 · café café"}
+{"fn": "label", "args": ["ΣΑΣ σας ς", true, true, 100, 42, ".leading"], "ok": "第 100 季 · 第 42 集 · ΣΑΣ σας ς"}
+{"fn": "label", "args": ["{name} has {count} items", true, true, -7, 42, ".leading"], "ok": "第 -7 季 · 第 42 集 · {name} has {count} items"}
+{"fn": "label", "args": ["{name} has {count} items", true, true, -1, 42, ".leading"], "ok": "第 -1 季 · 第 42 集 · {name} has {count} items"}
+{"fn": "label", "args": ["{name} has {count} items", true, true, 0, 42, ".leading"], "ok": "第 0 季 · 第 42 集 · {name} has {count} items"}
+{"fn": "label", "args": ["{name} has {count} items", true, true, 100, -7, ".leading"], "ok": "第 100 季 · 第 -7 集 · {name} has {count} items"}
+{"fn": "label", "args": ["{name} has {count} items", true, true, 100, -1, ".leading"], "ok": "第 100 季 · 第 -1 集 · {name} has {count} items"}
+{"fn": "label", "args": ["{name} has {count} items", true, true, 100, 0, ".leading"], "ok": "第 100 季 · 第 0 集 · {name} has {count} items"}
+{"fn": "label", "args": ["{name} has {count} items", true, true, 100, 42, "héllo wörld"], "ok": "第 100 季 · 第 42 集 · {name} has {count} items"}
+{"fn": "label", "args": ["{name} has {count} items", true, true, 100, 42, "👍🏽 thumbs"], "ok": "第 100 季 · 第 42 集 · {name} has {count} items"}
+{"fn": "label", "args": ["{name} has {count} items", true, true, 100, 42, "日本語"], "ok": "第 100 季 · 第 42 集 · {name} has {count} items"}
+{"fn": "label", "args": ["{name} has {count} items", true, true, 100, 42, ""], "ok": "第 100 季 · 第 42 集 · {name} has {count} items"}
+{"fn": "label", "args": ["{name} has {count} items", true, true, 100, 42, "é"], "ok": "第 100 季 · 第 42 集 · {name} has {count} items"}
+{"fn": "label", "args": ["{name} has {count} items", true, true, 100, 42, "İstanbul"], "ok": "第 100 季 · 第 42 集 · {name} has {count} items"}
+{"fn": "label", "args": ["{name} has {count} items", true, true, 100, 42, "straße"], "ok": "第 100 季 · 第 42 集 · {name} has {count} items"}
+{"fn": "label", "args": ["{name} has {count} items", true, true, 100, 42, "ılık ırmak"], "ok": "第 100 季 · 第 42 集 · {name} has {count} items"}
+{"fn": "label", "args": ["{name} has {count} items", true, true, 100, 42, "👨‍👩‍👧 family"], "ok": "第 100 季 · 第 42 集 · {name} has {count} items"}
+{"fn": "label", "args": ["{name} has {count} items", true, true, 100, 42, "a b"], "ok": "第 100 季 · 第 42 集 · {name} has {count} items"}
+{"fn": "label", "args": ["{name} has {count} items", true, true, 100, 42, "ΣΊΣΥΦΟΣ"], "ok": "第 100 季 · 第 42 集 · {name} has {count} items"}
+{"fn": "label", "args": ["{name} has {count} items", true, true, 100, 42, "a😀b"], "ok": "第 100 季 · 第 42 集 · {name} has {count} items"}
+{"fn": "label", "args": ["{name} has {count} items", true, true, 100, 42, "﻿bom"], "ok": "第 100 季 · 第 42 集 · {name} has {count} items"}
+{"fn": "label", "args": ["{name} has {count} items", true, true, 100, 42, "a²b x½ y①"], "ok": "第 100 季 · 第 42 集 · {name} has {count} items"}
+{"fn": "label", "args": ["{name} has {count} items", true, true, 100, 42, "aⅠb Ⅻ"], "ok": "第 100 季 · 第 42 集 · {name} has {count} items"}
+{"fn": "label", "args": ["{name} has {count} items", true, true, 100, 42, "a𐐀b 𝐀bc"], "ok": "第 100 季 · 第 42 集 · {name} has {count} items"}
+{"fn": "label", "args": ["{name} has {count} items", true, true, 100, 42, "कि ٣٤"], "ok": "第 100 季 · 第 42 集 · {name} has {count} items"}
+{"fn": "label", "args": ["{name} has {count} items", true, true, 100, 42, "Iı İi"], "ok": "第 100 季 · 第 42 集 · {name} has {count} items"}
+{"fn": "label", "args": ["{name} has {count} items", true, true, 100, 42, "K K k"], "ok": "第 100 季 · 第 42 集 · {name} has {count} items"}
+{"fn": "label", "args": ["{name} has {count} items", true, true, 100, 42, "ſ s S"], "ok": "第 100 季 · 第 42 集 · {name} has {count} items"}
+{"fn": "label", "args": ["{name} has {count} items", true, true, 100, 42, "x‍y 👨‍👩‍👧"], "ok": "第 100 季 · 第 42 集 · {name} has {count} items"}
+{"fn": "label", "args": ["{name} has {count} items", true, true, 100, 42, "a b c　d"], "ok": "第 100 季 · 第 42 集 · {name} has {count} items"}
+{"fn": "label", "args": ["{name} has {count} items", true, true, 100, 42, "١٢٣ ٤٥"], "ok": "第 100 季 · 第 42 集 · {name} has {count} items"}
+{"fn": "label", "args": ["{name} has {count} items", true, true, 100, 42, "𝟘𝟙 ²³"], "ok": "第 100 季 · 第 42 集 · {name} has {count} items"}
+{"fn": "label", "args": ["{name} has {count} items", true, true, 100, 42, "snake_case foo-bar o'neil"], "ok": "第 100 季 · 第 42 集 · {name} has {count} items"}
+{"fn": "label", "args": ["{name} has {count} items", true, true, 100, 42, "ǅungla Ǆ"], "ok": "第 100 季 · 第 42 集 · {name} has {count} items"}
+{"fn": "label", "args": ["{name} has {count} items", true, true, 100, 42, "one\r\ntwo threefour"], "ok": "第 100 季 · 第 42 集 · {name} has {count} items"}
+{"fn": "label", "args": ["{name} has {count} items", true, true, 100, 42, "café café"], "ok": "第 100 季 · 第 42 集 · {name} has {count} items"}
+{"fn": "label", "args": ["{name} has {count} items", true, true, 100, 42, "ΣΑΣ σας ς"], "ok": "第 100 季 · 第 42 集 · {name} has {count} items"}
