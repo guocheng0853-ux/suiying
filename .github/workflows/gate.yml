@@ -17,6 +17,7 @@ env:
   CARGO_HOME: ${{ github.workspace }}/.cargo-home
   RUSTFLAGS: "-Clinker=rust-lld"
   NDK_VERSION: "27.1.12297006"
+  CARGO_TARGET_DIR: ${{ github.workspace }}/target/${{ matrix.crate }}
 
 jobs:
   gate:
@@ -236,25 +237,35 @@ jobs:
       - name: Run clippy (host target)
         working-directory: rust/${{ matrix.crate }}
         run: cargo clippy --all-targets -- -D warnings
+        env:
+          CARGO_TARGET_DIR: ${{ github.workspace }}/target/${{ matrix.crate }}
 
       - name: Run tests (host target)
         working-directory: rust/${{ matrix.crate }}
         run: cargo test --all-targets
+        env:
+          CARGO_TARGET_DIR: ${{ github.workspace }}/target/${{ matrix.crate }}
 
       - name: Cross-compile check (aarch64-linux-android)
         working-directory: rust/${{ matrix.crate }}
         run: |
           export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER=${ANDROID_NDK_HOME}/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android26-clang
           cargo build --release --target aarch64-linux-android
+        env:
+          CARGO_TARGET_DIR: ${{ github.workspace }}/target/${{ matrix.crate }}
 
       - name: Cross-compile check (armv7-linux-androideabi)
         working-directory: rust/${{ matrix.crate }}
         run: |
           export CARGO_TARGET_ARMV7_LINUX_ANDROIDEABI_LINKER=${ANDROID_NDK_HOME}/toolchains/llvm/prebuilt/linux-x86_64/bin/armv7a-linux-androideabi26-clang
           cargo build --release --target armv7-linux-androideabi
+        env:
+          CARGO_TARGET_DIR: ${{ github.workspace }}/target/${{ matrix.crate }}
 
       - name: Cross-compile check (x86_64-linux-android)
         working-directory: rust/${{ matrix.crate }}
         run: |
           export CARGO_TARGET_X86_64_LINUX_ANDROID_LINKER=${ANDROID_NDK_HOME}/toolchains/llvm/prebuilt/linux-x86_64/bin/x86_64-linux-android26-clang
           cargo build --release --target x86_64-linux-android
+        env:
+          CARGO_TARGET_DIR: ${{ github.workspace }}/target/${{ matrix.crate }}
