@@ -1,0 +1,260 @@
+name: Rust Gate (fmt / clippy / test)
+
+on:
+  pull_request:
+    paths:
+      - 'rust/**'
+      - 'portables/**'
+      - '.github/workflows/gate.yml'
+  push:
+    branches:
+      - cursor/rust-anything-whole-app-*
+
+permissions:
+  contents: read
+
+env:
+  CARGO_HOME: ${{ github.workspace }}/.cargo-home
+  RUSTFLAGS: "-Clinker=rust-lld"
+  NDK_VERSION: "27.2.12479018"
+
+jobs:
+  gate:
+    name: Gate (fmt, clippy, test)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        crate: 
+          - aggregate-rs
+          - aggregatefresh-rs
+          - assetip-rs
+          - audio-effect-rs
+          - auth-rs
+          - authparse-rs
+          - auto-next-rs
+          - autonextids-rs
+          - backup-rs
+          - backupencode-rs
+          - backupseal-rs
+          - backupsummary-rs
+          - bif-rs
+          - bottom-nav-rs
+          - buffer-rs
+          - carousel-rs
+          - cast-rs
+          - catvodutil-rs
+          - claw-unpin-rs
+          - config-text-rs
+          - contentkind-rs
+          - crypto-rs
+          - cryptohex-rs
+          - cryptomode-rs
+          - cryptorsa-rs
+          - cryptorsachunk-rs
+          - dandanplay-rs
+          - danmu-rs
+          - debugtext-rs
+          - decode-policy-rs
+          - detail-split-rs
+          - detailmeta-rs
+          - dlnadidl-rs
+          - dlnastatetext-rs
+          - dlnaxmlescape-rs
+          - dolby-rs
+          - dolbykind-rs
+          - emby-recovery-rs
+          - emby-resume-rs
+          - embyaudiolabel-rs
+          - embyauth-rs
+          - embybases-rs
+          - embycachelatest-rs
+          - embychapters-rs
+          - embycue-rs
+          - embycueheroes-rs
+          - embycuehome-rs
+          - embyncuelib-rs
+          - embycuenext-rs
+          - embycuetrack-rs
+          - embyexplain-rs
+          - embyhealthtext-rs
+          - embyid-rs
+          - embyimageref-rs
+          - embylabel-rs
+          - embypath-rs
+          - embyreason-rs
+          - embysafe-rs
+          - embyseries-rs
+          - embyspans-rs
+          - embystaticurl-rs
+          - embystream-rs
+          - embysubtitlelabel-rs
+          - embytags-rs
+          - embytext-rs
+          - embythumb-rs
+          - embytranscode-rs
+          - embyuri-rs
+          - embyversionlabel-rs
+          - episode-source-rs
+          - episodeactions-rs
+          - external-play-rs
+          - external-player-rs
+          - follow-rs
+          - followjson-rs
+          - fullscreen-rs
+          - fusion-playback-rs
+          - fusion-reconnect-rs
+          - glass-rs
+          - headerroute-rs
+          - headerroutedigest-rs
+          - home-hero-rs
+          - home-motion-rs
+          - home-rs
+          - homenavblend-rs
+          - http-range-rs
+          - installdefaults-rs
+          - jsoncheck-rs
+          - jsongson-rs
+          - keyboard-rs
+          - levelhud-rs
+          - levelicon-rs
+          - magnet-links-rs
+          - magnetpack-rs
+          - magnetpick-rs
+          - market-install-rs
+          - media-badge-rs
+          - media-match-rs
+          - media3-error-rs
+          - mediabadgetitle-rs
+          - offline-rs
+          - offlineprogress-rs
+          - offlinequeue-rs
+          - onlinesubtitle-rs
+          - onlinesubtitlehit-rs
+          - onlinesubtitleunwrap-rs
+          - paper-layout-rs
+          - pathlocal-rs
+          - pathpref-rs
+          - piece-deadlines-rs
+          - playback-end-rs
+          - playback-failure-rs
+          - playback-review-rs
+          - playbackbackend-rs
+          - playbackmatch-rs
+          - playbackmime-rs
+          - playbackorientation-rs
+          - playbackspeed-rs
+          - player-chrome-rs
+          - player-gesture-rs
+          - player-glass-rs
+          - player-switch-rs
+          - player-touch-rs
+          - playericon-rs
+          - playerlayout-rs
+          - playermotion-rs
+          - playernoise-rs
+          - playeroverlay-rs
+          - playerstatus-rs
+          - poster-detail-rs
+          - posterreason-rs
+          - postersample-rs
+          - previewfetchkey-rs
+          - rangespan-rs
+          - requestheaders-rs
+          - retired-source-rs
+          - rules-rs
+          - scene-rs
+          - secondaryheaders-rs
+          - settings-rs
+          - sha256hex-rs
+          - sniff-rs
+          - sniffjson-rs
+          - source-search-rs
+          - sourcecard-rs
+          - speedhold-rs
+          - spideremptysearch-rs
+          - streaminfo-rs
+          - streamsame-rs
+          - stremiostreams-rs
+          - subtitle-text-rs
+          - subtitle-vlc-rs
+          - subtitleauto-rs
+          - subtitlecue-rs
+          - subtitleprefs-rs
+          - subtitlestore-rs
+          - synopsis-rs
+          - torrent-startup-rs
+          - torrentboostmagnet-rs
+          - torrentepisode-rs
+          - trackaudio-rs
+          - trackcontains-rs
+          - trackflags-rs
+          - tracklangs-rs
+          - trans-rs
+          - trickplay-rs
+          - tvclock-rs
+          - tvposter-rs
+          - uiscale-rs
+          - update-rs
+          - uriutil-rs
+          - whisperclient-rs
+          - whispercloud-rs
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+          submodules: recursive
+
+      - name: Install Rust (msvc for host, gnu for cross)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
+
+      - name: Install NDK
+        uses: android-actions/setup-android@v3
+        with:
+          ndk-version: ${{ env.NDK_VERSION }}
+
+      - name: Cache cargo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ${{ env.CARGO_HOME }}/registry
+            ${{ env.CARGO_HOME }}/git
+            rust/**/target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}-${{ matrix.crate }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-
+
+      - name: Run fmt check
+        working-directory: rust/${{ matrix.crate }}
+        run: cargo fmt --check --all-targets
+
+      - name: Run clippy (host target)
+        working-directory: rust/${{ matrix.crate }}
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: Run tests (host target)
+        working-directory: rust/${{ matrix.crate }}
+        run: cargo test --all-targets
+
+      - name: Cross-compile check (aarch64-linux-android)
+        working-directory: rust/${{ matrix.crate }}
+        run: |
+          export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER=${ANDROID_NDK_HOME}/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android26-clang
+          cargo build --release --target aarch64-linux-android
+
+      - name: Cross-compile check (armv7-linux-androideabi)
+        working-directory: rust/${{ matrix.crate }}
+        run: |
+          export CARGO_TARGET_ARMV7_LINUX_ANDROIDEABI_LINKER=${ANDROID_NDK_HOME}/toolchains/llvm/prebuilt/linux-x86_64/bin/armv7a-linux-androideabi26-clang
+          cargo build --release --target armv7-linux-androideabi
+
+      - name: Cross-compile check (x86_64-linux-android)
+        working-directory: rust/${{ matrix.crate }}
+        run: |
+          export CARGO_TARGET_X86_64_LINUX_ANDROID_LINKER=${ANDROID_NDK_HOME}/toolchains/llvm/prebuilt/linux-x86_64/bin/x86_64-linux-android26-clang
+          cargo build --release --target x86_64-linux-android
