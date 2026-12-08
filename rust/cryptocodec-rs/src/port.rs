@@ -11,7 +11,10 @@ use md5::{Digest, Md5};
 use aes::Aes128;
 use des::Des;
 use cbc::{cipher::BlockEncryptMut, cipher::BlockDecryptMut, cipher::KeyIvInit, Encryptor, Decryptor};
+use rsa::{Pkcs1v15Encrypt, RsaPublicKey, RsaPrivateKey};
+use pkcs8::DecodePublicKey;
 use base64::{Engine as _, engine::general_purpose};
+use rand::rngs::OsRng;
 
 type Aes128CbcEnc = Encryptor<Aes128>;
 type Aes128CbcDec = Decryptor<Aes128>;
@@ -103,7 +106,41 @@ pub fn des(mode: String, encrypt: bool, input: String, input_base64: bool, key: 
 }
 
 /// Port of `rsa` (`portables/crypto-codec/com/guocheng/mediapocket/cryptocodec/CryptoCodecRules.java:62`).
-/// Placeholder: Java RSA/ECB/PKCS1Padding. Return empty for now.
+/// Java: RSA/ECB/PKCS1Padding.
+/// key: X.509 PEM (public) 或 PKCS#8 PEM (private)。
+/// mode: "encrypt" / "decrypt"（忽略，由 encrypt 参数决定）。
+/// public_key: true=公钥操作, false=私钥操作。
+/// encrypt: true=加密, false=解密。
+/// input_base64/output_base64: 输入/输出是否 Base64。
 pub fn rsa(mode: String, public_key: bool, encrypt: bool, input: String, input_base64: bool, key: String, output_base64: bool) -> Result<String, String> {
-    Ok("".to_string())
+    let input_bytes = if input_base64 {
+        general_purpose::STANDARD.decode(&input).map_err(|e| e.to_string())?
+    } else {
+        input.as_bytes().to_vec()
+    };
+
+    let mut rng = OsRng;
+    let output_bytes = if encrypt {
+        if public_key {
+            // 公钥加密
+            let pub_key = RsaPublicKey::from_public_key_pem(&key).map_err(|e| e.to_string())?;
+            pub_key.encrypt(&mut rng, Pkcs1v15Encrypt, &input_bytes).map_err(|e| e.to_string())?
+        } else {
+            // 私钥加密（签名场景）
+            let priv_key = RsaPrivateKey::from_pkcs8_pem(&key).map_err(|e| e.to_string())?;
+            priv_key.encrypt(&mut rng, Pkcs1v15Encrypt, &input_bytes).map_err(|e| e.to_string())?
+        }
+    } else {
+        if public_key {
+            // 公钥解密（验签场景）
+            let pub_key = RsaPublicKey::from_public_key_pem(&key).map_err(|e| e.to_string())?;
+            pub_key.decrypt(Pkcs1v15Encrypt, &input_bytes).map_err(|e| e.to_string())?
+        } else {
+            // 私钥解密
+            let priv_key = RsaPrivateKey::from_pkcs8_pem(&key).map_err(|e| e.to_string())?;
+            priv_key.decrypt(Pkcs1v15Encrypt, &input_bytes).map_err(|e| e.to_string())?
+        }
+    };
+
+    Ok(if output_base64 { general_purpose::STANDARD.encode(&output_bytes) } else { String::from_utf8(output_bytes).map_err(|e| e.to_string())? })
 }
