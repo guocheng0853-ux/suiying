@@ -271,3 +271,27 @@ jobs:
           cargo build --release --target x86_64-linux-android
         env:
           CARGO_TARGET_DIR: ${{ github.workspace }}/target/${{ matrix.crate }}
+
+      - name: Upload aarch64-linux-android artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.crate }}-aarch64
+          path: ${{ github.workspace }}/target/${{ matrix.crate }}/aarch64-linux-android/release/*.so
+          retention-days: 7
+
+      - name: Upload armv7-linux-androideabi artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.crate }}-armv7
+          path: ${{ github.workspace }}/target/${{ matrix.crate }}/armv7-linux-androideabi/release/*.so
+          retention-days: 7
+
+      - name: Upload x86_64-linux-android artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.crate }}-x86_64
+          path: ${{ github.workspace }}/target/${{ matrix.crate }}/x86_64-linux-android/release/*.so
+          retention-days: 7
