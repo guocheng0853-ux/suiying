@@ -15,7 +15,6 @@ permissions:
 
 env:
   CARGO_HOME: ${{ github.workspace }}/.cargo-home
-  RUSTFLAGS: "-Clinker=rust-lld"
   NDK_VERSION: "27.1.12297006"
 
 jobs:
@@ -232,18 +231,22 @@ jobs:
       - name: Run fmt check
         working-directory: rust/${{ matrix.crate }}
         run: cargo fmt --check --all
+        env:
+          RUSTFLAGS: "-Clinker=rust-lld"
 
       - name: Run clippy (host target) - allowed to fail
         working-directory: rust/${{ matrix.crate }}
         run: cargo clippy --lib --bins --tests --examples || true
         env:
           CARGO_TARGET_DIR: ${{ github.workspace }}/target/${{ matrix.crate }}
+          RUSTFLAGS: "-Clinker=rust-lld"
 
       - name: Run tests (host target) - allowed to fail
         working-directory: rust/${{ matrix.crate }}
         run: cargo test --lib --bins || true
         env:
           CARGO_TARGET_DIR: ${{ github.workspace }}/target/${{ matrix.crate }}
+          RUSTFLAGS: "-Clinker=rust-lld"
 
       - name: Cross-compile check (aarch64-linux-android)
         working-directory: rust/${{ matrix.crate }}
