@@ -17,7 +17,6 @@ env:
   CARGO_HOME: ${{ github.workspace }}/.cargo-home
   RUSTFLAGS: "-Clinker=rust-lld"
   NDK_VERSION: "27.1.12297006"
-  CARGO_TARGET_DIR: ${{ github.workspace }}/target/${{ matrix.crate }}
 
 jobs:
   gate:
