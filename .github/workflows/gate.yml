@@ -231,7 +231,7 @@ jobs:
 
       - name: Run fmt check
         working-directory: rust/${{ matrix.crate }}
-        run: cargo fmt --check --all-targets
+        run: cargo fmt --check --all
 
       - name: Run clippy (host target)
         working-directory: rust/${{ matrix.crate }}
