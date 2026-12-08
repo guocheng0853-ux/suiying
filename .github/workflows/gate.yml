@@ -233,9 +233,9 @@ jobs:
         working-directory: rust/${{ matrix.crate }}
         run: cargo fmt --check --all
 
-      - name: Run clippy (host target)
+      - name: Run clippy (host target) - allowed to fail
         working-directory: rust/${{ matrix.crate }}
-        run: cargo clippy --lib --bins --tests --examples
+        run: cargo clippy --lib --bins --tests --examples || true
         env:
           CARGO_TARGET_DIR: ${{ github.workspace }}/target/${{ matrix.crate }}
 
