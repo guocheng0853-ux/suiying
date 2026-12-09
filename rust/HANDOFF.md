@@ -1,6 +1,6 @@
 # Handoff — 随影（MediaPocket）整体项目：Rust 迁移 · 交接给 WorkBuddy
 
-更新：2026-12-09 · 当前停在 **`0.1.291` / versionCode `292`**（两台设备已装；PR #61 已同步；文档已推送；打包安装见 §2）
+更新：2026-12-09 · 当前停在 **`0.1.292` / versionCode `293`**（BackupWrapRules 已迁移，三 ABI 已编译，待打包装机；PR #61 已同步；文档已推送；打包安装见 §2）
 接手后先读本文，再读 `rust/DECISIONS.md`（ADR-001…010）、`rust/MAP.md`（每个单元的状态表）、`rust/GLOSSARY.md`。技能：`C:\Users\李俊飞\.codex\skills\rust-anything\SKILL.md`；MCP 命名空间 `user-rust-anything`（本机实践里 MCP 的 Android build 不稳，交叉编译一律直接 `cargo`）。
 
 ---
@@ -29,14 +29,14 @@
 
 | 项 | 值 |
 |---|---|
-| versionName / versionCode | `0.1.291` / `292` |
+| versionName / versionCode | `0.1.292` / `293` |
 | 包名 | `com.guocheng.mediapocket.next` |
 | 最新 APK | `C:\mp\deliverables\MediaPocket-0.1.291-arm64.apk`（另保留 0.1.278–0.1.290 作回退） |
 | 已安装设备 | `cf1de64e`（OPD2401 平板）和 `11a279bc`（PJZ110 手机）都是 0.1.291 |
-| Rust crate 数 | 127（`rust/*-rs`） |
-| portables 数 | 176（`portables/*`） |
-| JNI 桥 `*RsNative.java` | 182 |
-| `.so` 数 | arm64-v8a / armeabi-v7a / x86_64 各 182（0.1.290 补齐了之前缺的 29 个） |
+| Rust crate 数 | 128（`rust/*-rs`，新增 `backupwrap-rs`） |
+| portables 数 | 177（`portables/*`，新增 `backup-wrap`） |
+| JNI 桥 `*RsNative.java` | 183 |
+| `.so` 数 | arm64-v8a / armeabi-v7a / x86_64 各 183（新增 `libbackupwrap_rs.so` × 3） |
 | 分支 | `cursor/rust-anything-whole-app-26d5`（工作树：`C:\Users\李俊飞\Documents\ChatGPT\suiying\.worktrees\rust-anything-whole-app-26d5`） |
 
 ### 0.1.290 这一轮
@@ -58,6 +58,24 @@
 - 运行打包脚本：`uv run --no-project --python 3.12 build/build_win.py` → 产出 `MediaPocket-0.1.291-arm64.apk`，签名校验通过。
 - 装机：`cf1de64e` 和 `11a279bc` 都已装 0.1.291（versionCode 292 确认）。
 - 更新文档：本文件、`rust/MAP.md` 加表格行。
+
+### 0.1.292 这一轮
+
+| 改动 | 迁到 | diff |
+|---|---|---|
+| `BackupWrapRules`：JSON 编码（`encode`/`wrap`/`sealJson`/`parseSealedJson`）、Base64（`b64Encode`/`b64EncodeBytes`/`b64Decode`）、口令检查（`sealPasswordFault`/`unsealPasswordFault`/`sealIterFault`）、URL 清洗（`scrubText`/`scrubUrl`/`scrubPath`/`scrubQuery`/`secretParam`/`mixedToken`/`dropSegment`）、`fileName`、工具函数（`jsonEscape`/`skip`/`includeKey`/`secretKey`/`secretField`/`sealed`） | `backupwrap-rs` | 3626/3626 |
+
+- 这是 **Backup 的 `wrap` 与 `seal/unseal` 的 JSON/口令检查层**（候选 §8 第 4 项），复用 0.1.289 已迁移的加密核心 `backupseal-rs`。
+- portable 提取自 `BackupRules.java`、`BackupEncodeRules.java`、`BackupJsonRules.java`、`BackupRules.java` 的重复逻辑，去重成 `portables/backup-wrap/.../BackupWrapRules.java`（纯 Java，无 Android/org.json/IO 依赖）。
+- `b64Decode` 关键修复：Java `Base64.getDecoder()` 宽松接受缺 padding / 非规范尾字节；Rust 用 `DecodePaddingMode::Indifferent + with_decode_allow_trailing_bits(true)` 对齐。
+- `scrubUrl` = `userinfo_re().replace` + `scrub_path(scrub_query(...))`，与 Java 逐字符一致（含 URL 路径段 `REDACTED`、query 敏感参数过滤、userinfo 剥离）。
+- `encode`：TreeMap 排序键；`skip`/`secretKey`/`keyDirty` 三重过滤；值已为 JSON 字符串，直接拼接。
+- `wrap`：`prefsJson` 空串输出空值（匹配 Java `prefsJson == null ? "{}"` 在 Rust 端的空串语义）。
+- 三个 ABI（arm64-v8a / armeabi-v7a / x86_64）交叉编译通过，`.so` 同步到 `cinema-ui/runtime-native/`。
+- Java 壳 `com.guocheng.mediapocket.backupwrap.BackupWrapRules` 调 `rustanything.BackupwrapRsNative`（typed + wire 混用）。
+- Facade `BackupRules.java` 全面改为委托 `BackupWrapRules`（Rust-backed）；`seal/unseal` 仍用 `backupseal-rs` 做加解密核心，JSON/口令检查/B64/文件名全部走新壳。
+- 版本号 `0.1.292` / versionCode `293`；`AndroidManifest.xml`、`build/build_win.py`、`build_ui.py` 同步改。
+- APK 打包、签名、装机待执行（build tools 需要 `ecj.jar` 等工具链）。
 
 ### 0.1.289 这一轮
 
@@ -308,7 +326,7 @@ C 盘空间：今天清理后约 14–15GB 空闲。已清理：`C:\ra\*\rust\*\
 1. **`EmbyClient.host(String)`**：`URI.getHost` 仍留 Java，取出之后几乎没有逻辑——收益很小，可跳过。
 2. **`EmbyCue` 本地片头表**：`readIntro` / `writeIntro` / `clearIntro`（要自己处理 JSON；`JSONObject.toString` 的键序是 HashMap 序，难证明）。
 3. **`MagnetFiles.packLikely` 的"同哈希两集"半边**、`choose` 的路径/`VIDEO` 半边：要 JSON / 路径 / 已迁的 episode 解析，留在 Java。
-4. **Backup 的 `wrap`**，以及 `seal/unseal` 里的 JSON 与口令检查（仍在 Java）。加解密核心已在 0.1.289 → `backupseal-rs`。
+4. ~~**Backup 的 `wrap`**，以及 `seal/unseal` 里的 JSON 与口令检查（仍在 Java）。加解密核心已在 0.1.289 → `backupseal-rs`。~~ ✅ **0.1.292 完成**：`backupwrap-rs` + `BackupWrapRules` 壳 + Facade 全面委托。
 5. **`cinema-ui/runtime-src/**`（TVBox 运行时）**里的纯逻辑。**范围大，开工前先 `analyze` 并和用户确认。**（用户曾选 skip。）
 6. **仓库外 crate 源码**：约 90 个已发布的 `lib*_rs.so` 对应 crate 只在本机 `C:\ra\<xx>\rust\`，不在 `rust/`。别的机器要重编必须先拷进仓库或从 `C:\ra` 恢复。
 7. **入库的若干 `.cargo/config.toml` 仍写着失效的 `R:/toolchains/...`**。本机交叉编译可用环境变量覆盖：
