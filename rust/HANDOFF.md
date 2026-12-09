@@ -1,6 +1,6 @@
 # Handoff — 随影（MediaPocket）整体项目：Rust 迁移 · 交接给 WorkBuddy
 
-更新：2026-12-08 · 当前停在 **`0.1.290` / versionCode `291`**（两台设备已装；打包安装见 §2）
+更新：2026-12-09 · 当前停在 **`0.1.291` / versionCode `292`**（两台设备已装；打包安装见 §2）
 接手后先读本文，再读 `rust/DECISIONS.md`（ADR-001…010）、`rust/MAP.md`（每个单元的状态表）、`rust/GLOSSARY.md`。技能：`C:\Users\李俊飞\.codex\skills\rust-anything\SKILL.md`；MCP 命名空间 `user-rust-anything`（本机实践里 MCP 的 Android build 不稳，交叉编译一律直接 `cargo`）。
 
 ---
@@ -29,10 +29,10 @@
 
 | 项 | 值 |
 |---|---|
-| versionName / versionCode | `0.1.290` / `291` |
+| versionName / versionCode | `0.1.291` / `292` |
 | 包名 | `com.guocheng.mediapocket.next` |
-| 最新 APK | `C:\mp\deliverables\MediaPocket-0.1.290-abi-gap-fill-arm64.apk`（另保留 0.1.278–0.1.289 作回退） |
-| 已安装设备 | `cf1de64e`（OPD2401 平板）和 `11a279bc`（PJZ110 手机）都是 0.1.290 |
+| 最新 APK | `C:\mp\deliverables\MediaPocket-0.1.291-arm64.apk`（另保留 0.1.278–0.1.290 作回退） |
+| 已安装设备 | `cf1de64e`（OPD2401 平板）和 `11a279bc`（PJZ110 手机）都是 0.1.291 |
 | Rust crate 数 | 127（`rust/*-rs`） |
 | portables 数 | 176（`portables/*`） |
 | JNI 桥 `*RsNative.java` | 182 |
@@ -49,6 +49,15 @@
 - 版本号 `0.1.290` / versionCode `291`；三个 ABI 现在都是 182 个 `lib*_rs.so`。
 - APK：`C:\mp\deliverables\MediaPocket-0.1.290-abi-gap-fill-arm64.apk`；`cf1de64e` 和 `11a279bc` 都已装 0.1.290（两台都是 arm64，本轮对它们的行为不变，补的是 32 位 ARM / x86）。
 - 没做新单元。
+
+### 0.1.291 这一轮
+
+下载并整理 GitHub Actions CI 产物：173 个 crate × 3 个 ABI = 519 个 `.so` 文件，从 workflow run 48107536120 下载并按 ABI/单元名组织到 `C:/tmp/artifacts/{aarch64,armv7,x86_64}/<crate>/`。同步到打包根 `C:/mp/cinema-ui/runtime-native/{arm64-v8a,armeabi-v7a,x86_64}/`（原有 182/182/182 个 `.so`，覆盖更新）。
+
+- 版本号升到 `0.1.291` / versionCode `292`；同步修改 `AndroidManifest.xml`、`build/build_win.py`、`build_ui.py`。
+- 运行打包脚本：`uv run --no-project --python 3.12 build/build_win.py` → 产出 `MediaPocket-0.1.291-arm64.apk`，签名校验通过。
+- 装机：`cf1de64e` 和 `11a279bc` 都已装 0.1.291（versionCode 292 确认）。
+- 更新文档：本文件、`rust/MAP.md` 加表格行。
 
 ### 0.1.289 这一轮
 
