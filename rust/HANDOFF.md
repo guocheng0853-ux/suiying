@@ -1,6 +1,6 @@
 # Handoff — 随影（MediaPocket）整体项目：Rust 迁移 · 交接给 WorkBuddy
 
-更新：2026-12-09 · 当前停在 **`0.1.292` / versionCode `293`**（BackupWrapRules 已迁移，三 ABI 已编译，待打包装机；PR #61 已同步；文档已推送；打包安装见 §2）
+更新：2026-12-09 · 当前停在 **`0.1.292` / versionCode `293`**（BackupWrapRules 已迁移，三 ABI 已编译，APK 已打包签名装机；PR #61 已同步；文档已推送；打包安装见 §2）
 接手后先读本文，再读 `rust/DECISIONS.md`（ADR-001…010）、`rust/MAP.md`（每个单元的状态表）、`rust/GLOSSARY.md`。技能：`C:\Users\李俊飞\.codex\skills\rust-anything\SKILL.md`；MCP 命名空间 `user-rust-anything`（本机实践里 MCP 的 Android build 不稳，交叉编译一律直接 `cargo`）。
 
 ---
@@ -31,8 +31,8 @@
 |---|---|
 | versionName / versionCode | `0.1.292` / `293` |
 | 包名 | `com.guocheng.mediapocket.next` |
-| 最新 APK | `C:\mp\deliverables\MediaPocket-0.1.291-arm64.apk`（另保留 0.1.278–0.1.290 作回退） |
-| 已安装设备 | `cf1de64e`（OPD2401 平板）和 `11a279bc`（PJZ110 手机）都是 0.1.291 |
+| 最新 APK | `C:\mp\deliverables\MediaPocket-0.1.292-arm64.apk`（另保留 0.1.278–0.1.291 作回退） |
+| 已安装设备 | `cf1de64e`（OPD2401 平板）和 `11a279bc`（PJZ110 手机）都是 0.1.292 |
 | Rust crate 数 | 128（`rust/*-rs`，新增 `backupwrap-rs`） |
 | portables 数 | 177（`portables/*`，新增 `backup-wrap`） |
 | JNI 桥 `*RsNative.java` | 183 |
@@ -75,7 +75,8 @@
 - Java 壳 `com.guocheng.mediapocket.backupwrap.BackupWrapRules` 调 `rustanything.BackupwrapRsNative`（typed + wire 混用）。
 - Facade `BackupRules.java` 全面改为委托 `BackupWrapRules`（Rust-backed）；`seal/unseal` 仍用 `backupseal-rs` 做加解密核心，JSON/口令检查/B64/文件名全部走新壳。
 - 版本号 `0.1.292` / versionCode `293`；`AndroidManifest.xml`、`build/build_win.py`、`build_ui.py` 同步改。
-- APK 打包、签名、装机待执行（build tools 需要 `ecj.jar` 等工具链）。
+- APK 打包、签名完成：`C:\mp\deliverables\MediaPocket-0.1.292-arm64.apk`。
+- 装机验证：`11a279bc` (PJZ110 手机) 和 `cf1de64e` (OPD2401 平板) 均已安装 0.1.292，versionCode 293 确认。
 
 ### 0.1.289 这一轮
 
