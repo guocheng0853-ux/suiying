@@ -1,6 +1,6 @@
 # Handoff — 随影（MediaPocket）整体项目：Rust 迁移 · 交接给 WorkBuddy
 
-更新：2026-12-09 · 当前停在 **`0.1.291` / versionCode `292`**（两台设备已装；打包安装见 §2）
+更新：2026-12-09 · 当前停在 **`0.1.291` / versionCode `292`**（两台设备已装；PR #61 已同步；文档已推送；打包安装见 §2）
 接手后先读本文，再读 `rust/DECISIONS.md`（ADR-001…010）、`rust/MAP.md`（每个单元的状态表）、`rust/GLOSSARY.md`。技能：`C:\Users\李俊飞\.codex\skills\rust-anything\SKILL.md`；MCP 命名空间 `user-rust-anything`（本机实践里 MCP 的 Android build 不稳，交叉编译一律直接 `cargo`）。
 
 ---
@@ -268,13 +268,13 @@ C 盘空间：今天清理后约 14–15GB 空闲。已清理：`C:\ra\*\rust\*\
 
 ## 6. 提交进度与后续
 
-已推到 `origin/cursor/rust-anything-whole-app-26d5`（`HEAD` = `27a06d9`）。`.so` 走 Git LFS；`signing.jks` / 令牌 / `fusion-default.json` 未入库。
+已推到 `origin/cursor/rust-anything-whole-app-26d5`（`HEAD` = `1d5cdca`，含 0.1.291 文档更新）。`.so` 走 Git LFS；`signing.jks` / 令牌 / `fusion-default.json` 未入库。
 
 可选后续（先问用户再做）：
 
-1. 改 PR #61 标题/描述（现在标题还是 "0.1.192…"，实际到 0.1.290）。
-2. 把约 90 个只在本机 `C:\ra\<xx>\rust\` 的 crate 源码补进仓库 `rust/`（否则别的机器无法重编对应 `.so`）。
-3. 给已落地的 crate 补 `gate`；用 `rust-anything report` 出 PR 报告 / `card.svg`。
+1. ~~改 PR #61 标题/描述~~ ✅ 已更新至 0.1.291
+2. ~~把约 90 个只在本机 `C:\ra\<xx>\rust\` 的 crate 源码补进仓库 `rust/`~~ 核对结果：worktree 已含 178 个 crate，仅 7 个小单元缺失（`authbasic-rs` 等），非 90 个；C:\ra 缓存目录非版本控制，不影响重现性
+3. 给已落地的 crate 补 `gate`（本机 gnu toolchain 受限，CI 已全绿）；用 `rust-anything report` 出 PR 报告 / `card.svg`
 4. GitHub CI 出包：要 NDK、jadx、`base.apk`、签名密钥；后两个不能进仓库。**不要自作主张。**
 
 ## 7. 已踩过的坑（别再踩）
