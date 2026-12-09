@@ -90,16 +90,25 @@ final class PlayerOverlay {
   */
  static final int R_SERIF=0x7f0c0141;
  static void appleBottom(Activity a,LinearLayout bottom){
+  JSONObject meta=meta(a);String id=id(a);boolean isSeries=PlaybackReviewRules.series(meta,type(a));
   LinearLayout epRow=findTag(bottom,"mp-episode-row"),time=timeRow(bottom),transport=findTag(bottom,"mp-transport");if(epRow==null||time==null)return;
   ViewGroup.LayoutParams el=epRow.getLayoutParams();if(el!=null&&el.height!=ViewGroup.LayoutParams.WRAP_CONTENT){el.height=ViewGroup.LayoutParams.WRAP_CONTENT;epRow.setLayoutParams(el);}epRow.setMinimumHeight(dp(a,Ui.TOUCH));
   TextView remain=findTag(epRow,"mp-remain");if(remain!=null)remain.setVisibility(View.GONE);
   TextView line=findTag(epRow,"mp-episode");if(line!=null&&!"serif".equals(line.getTag(R_SERIF))){line.setTag(R_SERIF,"serif");line.setTypeface(CinemaTheme.paperTitle(a));line.setTextSize(Ui.SECTION);}if(line!=null&&line.getLayoutParams() instanceof LinearLayout.LayoutParams){LinearLayout.LayoutParams l=(LinearLayout.LayoutParams)line.getLayoutParams();if(l.height!=ViewGroup.LayoutParams.WRAP_CONTENT){l.height=ViewGroup.LayoutParams.WRAP_CONTENT;l.gravity=Gravity.CENTER_VERTICAL;line.setLayoutParams(l);}}
-  TextView series=findTag(bottom,"mp-series");if(series==null){series=label(a,Ui.SMALL);series.setTag("mp-series");series.setTextColor(0xCCFFFFFF);series.setIncludeFontPadding(false);bottom.addView(series,Math.max(0,bottom.indexOfChild(epRow)),new LinearLayout.LayoutParams(-1,-2));}
+  TextView seriesView=findTag(bottom,"mp-series");if(seriesView==null){seriesView=label(a,Ui.SMALL);seriesView.setTag("mp-series");seriesView.setTextColor(0xCCFFFFFF);seriesView.setIncludeFontPadding(false);bottom.addView(seriesView,Math.max(0,bottom.indexOfChild(epRow)),new LinearLayout.LayoutParams(-1,-2));}
   LinearLayout actions=findTag(epRow,"mp-actions");if(actions==null){actions=new LinearLayout(a);actions.setTag("mp-actions");actions.setGravity(Gravity.CENTER_VERTICAL|Gravity.END);epRow.addView(actions,new LinearLayout.LayoutParams(-2,dp(a,Ui.TOUCH)));}
   for(int i=0;i<3;i++){final String action=PlayerOverlayRules.bottomAction(i);if(findTag(bottom,"mp-slot-"+action)!=null)continue;int kind=PlayerOverlayRules.AUDIO.equals(action)?PlayerIcons.NOTE:PlayerOverlayRules.SUBTITLE.equals(action)?PlayerIcons.CC:PlayerIcons.LIST;String description=PlayerOverlayRules.AUDIO.equals(action)?"音轨":PlayerOverlayRules.SUBTITLE.equals(action)?"字幕":"选集";Button b=icon(a,kind,description,v->dispatch(a,action));b.setTag("mp-slot-"+action);actions.addView(b);}
-  // 0.1.151：字幕、音轨、选集、下一集、倍速；上一集收进选集面板
-  View prevKey=findTag(bottom,"mp-prev");if(prevKey!=null&&prevKey.getParent()==actions){actions.removeView(prevKey);LinearLayout tr=findTag(bottom,"mp-transport");if(tr!=null)tr.addView(prevKey,0);}
-  String[] order={"mp-slot-"+PlayerOverlayRules.SUBTITLE,"mp-slot-"+PlayerOverlayRules.AUDIO,"mp-slot-"+PlayerOverlayRules.EPISODES,"mp-next","mp-fixed-rate"};
+  // 0.1.293：上一集、字幕、音轨、选集、下一集、倍速；上下集在有邻居集时显示
+  View prevKey=findTag(bottom,"mp-prev");
+  if(prevKey!=null){
+    boolean showPrev=isSeries&&PlayerOverlayRules.neighbor(meta,id,-1)!=null;
+    show(prevKey,showPrev);
+    if(prevKey.getParent()!=actions){
+      if(prevKey.getParent() instanceof ViewGroup)((ViewGroup)prevKey.getParent()).removeView(prevKey);
+      actions.addView(prevKey,0);
+    }
+  }
+  String[] order={"mp-prev","mp-slot-"+PlayerOverlayRules.SUBTITLE,"mp-slot-"+PlayerOverlayRules.AUDIO,"mp-slot-"+PlayerOverlayRules.EPISODES,"mp-next","mp-fixed-rate"};
   for(int i=0;i<order.length;i++){View v=findTag(bottom,order[i]);if(v==null)continue;boolean rate="mp-fixed-rate".equals(order[i]);int want=0;for(int k=0;k<i;k++){View before=findTag(bottom,order[k]);if(before!=null&&before.getParent()==actions)want++;}if(v.getParent()!=actions||actions.indexOfChild(v)!=want){if(v.getParent() instanceof ViewGroup)((ViewGroup)v.getParent()).removeView(v);actions.addView(v,Math.min(want,actions.getChildCount()));}
    LinearLayout.LayoutParams p=v.getLayoutParams() instanceof LinearLayout.LayoutParams?(LinearLayout.LayoutParams)v.getLayoutParams():new LinearLayout.LayoutParams(-2,-2);int s=dp(a,Ui.TOUCH);p.width=rate?ViewGroup.LayoutParams.WRAP_CONTENT:s;p.height=s;p.leftMargin=i==0?0:dp(a,Ui.S1);p.rightMargin=0;p.gravity=Gravity.CENTER_VERTICAL;v.setLayoutParams(p);if(!rate&&v instanceof Button)PlayerGlass.centerIcon(a,(Button)v,s);if(rate&&v instanceof Button){((Button)v).setPadding(dp(a,Ui.S2),0,0,0);((Button)v).setTextSize(Ui.SMALL);}}
   if(actions.getChildCount()>0&&actions.indexOfChild(findTag(bottom,"mp-fixed-rate"))!=actions.getChildCount()-1){View r=findTag(bottom,"mp-fixed-rate");if(r!=null){actions.removeView(r);actions.addView(r);}}
@@ -170,8 +179,8 @@ final class PlayerOverlay {
  }
  static void paintFixedSpeed(Activity a){Button rate=findTag(bar(a,"bottom"),"mp-fixed-rate");if(rate==null)return;String label=PlayerOverlayRules.speedPill(PlaybackPrefs.speed(a.getSharedPreferences("data",0))).replace("x","×");if(!label.equals(text(rate)))rate.setText(label);rate.setTextColor(PlayerGlassRules.speedAccent(PlaybackPrefs.speed(a.getSharedPreferences("data",0)))?PlayerTheme.playbackAccent(CinemaTheme.gold(a)):PlayerGlassRules.QUIET_TEXT);rate.setContentDescription("播放速度 "+label);}
  static void transport(Activity a){LinearLayout bottom=bar(a,"bottom");if(bottom==null)return;JSONObject meta=meta(a);String id=id(a);boolean series=PlaybackReviewRules.series(meta,type(a));
-  show(findTag(bottom,"mp-prev"),false);// 0.1.151：上一集在选集面板里
-  show(findTag(bottom,"mp-next"),series&&PlayerOverlayRules.showNeighbor(PlayerOverlayRules.neighbor(meta,id,1)));
+  show(findTag(bottom,"mp-prev"),series&&PlayerOverlayRules.neighbor(meta,id,-1)!=null);
+  show(findTag(bottom,"mp-next"),series&&PlayerOverlayRules.neighbor(meta,id,1)!=null);
   show(findTag(bottom,"mp-play"),false);// 播放 / 暂停在画面正中
   Button play=findTag(bottom,"mp-play");if(play==null)return;boolean on=playing(a);if(!Boolean.valueOf(on).equals(PLAYING.get(play))){PLAYING.put(play,on);paint(a,play,on?PlayerIcons.PAUSE:PlayerIcons.PLAY);play.setContentDescription(on?"暂停":"播放");}
  }
