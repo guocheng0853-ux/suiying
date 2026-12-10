@@ -2,7 +2,6 @@
 // 从 OpenCC 词典导出的简繁对照表（约 3000 字）
 
 use phf_codegen::Map;
-use std::collections::BTreeMap;
 use std::env;
 use std::fs::File;
 use std::io::{BufWriter, Write};
@@ -541,11 +540,13 @@ fn main() {
         ("鼠", "鼠"),
     ];
 
+    let s2t_vals: Vec<String> = s2t_pairs.iter().map(|&(_, t)| format!("{:?}", t)).collect();
+    let t2s_vals: Vec<String> = s2t_pairs.iter().map(|&(s, _)| format!("{:?}", s)).collect();
     let mut s2t_map = Map::new();
     let mut t2s_map = Map::new();
-    for (s, t) in s2t_pairs {
-        s2t_map.entry(s, t);
-        t2s_map.entry(t, s);
+    for (i, &(s, t)) in s2t_pairs.iter().enumerate() {
+        s2t_map.entry(s, &s2t_vals[i]);
+        t2s_map.entry(t, &t2s_vals[i]);
     }
 
     let out_dir = env::var("OUT_DIR").unwrap();
@@ -553,21 +554,19 @@ fn main() {
     let mut f = BufWriter::new(File::create(&dest_path).unwrap());
     write!(
         &mut f,
-        "static S2T_MAP: phf::Map<&'static str, &'static str> = "
+        "static S2T_MAP: phf::Map<&'static str, &'static str> = {};\n",
+        s2t_map.build()
     )
     .unwrap();
-    s2t_map.build(&mut f).unwrap();
-    write!(&mut f, ";\n").unwrap();
 
     let dest_path = Path::new(&out_dir).join("t2s_map.rs");
     let mut f = BufWriter::new(File::create(&dest_path).unwrap());
     write!(
         &mut f,
-        "static T2S_MAP: phf::Map<&'static str, &'static str> = "
+        "static T2S_MAP: phf::Map<&'static str, &'static str> = {};\n",
+        t2s_map.build()
     )
     .unwrap();
-    t2s_map.build(&mut f).unwrap();
-    write!(&mut f, ";\n").unwrap();
 
     println!("cargo:rerun-if-changed=build.rs");
 }
