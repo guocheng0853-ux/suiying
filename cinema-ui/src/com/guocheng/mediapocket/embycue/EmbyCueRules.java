@@ -33,6 +33,21 @@ public final class EmbyCueRules {
         introStart, introEnd, creditsStart, manualStart, manualEnd);
   }
 
+  /** Port of {@code EmbyCue.writeIntro}: null start/end leaves that field untouched. */
+  public static String writeIntro(String json, String seriesId, Long start, Long end) {
+    return rustanything.EmbycueRsNative.call_writeIntro(json, seriesId, start, end);
+  }
+
+  /** Port of {@code EmbyCue.clearIntro}: unparseable input yields {@code "{}"}. */
+  public static String clearIntro(String json, String seriesId) {
+    return rustanything.EmbycueRsNative.call_clearIntro(json, seriesId);
+  }
+
+  /** Port of {@code EmbyCue.readIntro}: missing/unparseable yields {@code [-1, -1]}. */
+  public static long[] readIntro(String json, String seriesId) {
+    return rustanything.EmbycueRsNative.call_readIntro(json, seriesId);
+  }
+
   public static int introLeft(long shownAtMs, long nowMs) {
     return rustanything.EmbycueRsNative.call_introLeft(shownAtMs, nowMs);
   }

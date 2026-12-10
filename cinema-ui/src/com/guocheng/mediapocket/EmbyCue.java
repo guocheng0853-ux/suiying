@@ -56,21 +56,14 @@ final class EmbyCue {
  }
  /** 本地片头表。start 或 end 传 null 表示这一项保持原值。系列 id 为空时原样返回。 */
  static String writeIntro(String json,String seriesId,Long start,Long end){
-  if(seriesId==null||seriesId.isEmpty())return json==null?"{}":json;
-  JSONObject all;try{all=json==null||json.isEmpty()?new JSONObject():new JSONObject(json);}catch(Exception e){all=new JSONObject();}
-  JSONObject row=all.optJSONObject(seriesId);if(row==null)row=new JSONObject();
-  try{if(start!=null)row.put("start",start.longValue());if(end!=null)row.put("end",end.longValue());all.put(seriesId,row);}catch(Exception ignored){}
-  return all.toString();
+  return com.guocheng.mediapocket.embycue.EmbyCueRules.writeIntro(json,seriesId,start,end);
  }
  static String clearIntro(String json,String seriesId){
-  if(seriesId==null||seriesId.isEmpty())return json==null?"{}":json;
-  JSONObject all;try{all=json==null||json.isEmpty()?new JSONObject():new JSONObject(json);}catch(Exception e){return "{}";}
-  all.remove(seriesId);return all.toString();
+  return com.guocheng.mediapocket.embycue.EmbyCueRules.clearIntro(json,seriesId);
  }
  /** 没有记录时返回 {-1,-1}。 */
  static long[] readIntro(String json,String seriesId){
-  if(json==null||seriesId==null||seriesId.isEmpty())return new long[]{-1,-1};
-  try{JSONObject row=new JSONObject(json).optJSONObject(seriesId);if(row==null)return new long[]{-1,-1};return new long[]{row.has("start")?row.optLong("start",-1):-1,row.has("end")?row.optLong("end",-1):-1};}catch(Exception e){return new long[]{-1,-1};}
+  return com.guocheng.mediapocket.embycue.EmbyCueRules.readIntro(json,seriesId);
  }
  static int introLeft(long shownAtMs,long nowMs){return com.guocheng.mediapocket.embycue.EmbyCueRules.introLeft(shownAtMs,nowMs);}
  static String introCountdown(int seconds){return com.guocheng.mediapocket.embycue.EmbyCueRules.introCountdown(seconds);}
