@@ -1,0 +1,75 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\tp3",
+  "unit": "portables/trickplay-pick/com/guocheng/mediapocket/trickplaypick/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "trickplaypick-rs",
+  "exports": [
+    {
+      "name": "pickIndex",
+      "file": "portables/trickplay-pick/com/guocheng/mediapocket/trickplaypick/TrickplayPickRules.java",
+      "line": 10,
+      "params": [
+        {
+          "name": "widths",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "int[]"
+        },
+        {
+          "name": "heights",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "int[]"
+        },
+        {
+          "name": "tileWs",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "int[]"
+        },
+        {
+          "name": "tileHs",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "int[]"
+        },
+        {
+          "name": "counts",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "int[]"
+        },
+        {
+          "name": "intervals",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "int[]"
+        },
+        {
+          "name": "targetWidth",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.trickplaypick.TrickplayPickRules.pickIndex(int[] widths, int[] heights, int[] tileWs, int[] tileHs, int[] counts, int[] intervals, int targetWidth)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}
