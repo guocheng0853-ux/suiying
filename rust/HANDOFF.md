@@ -1,6 +1,6 @@
 # Handoff — 随影（MediaPocket）整体项目：Rust 迁移 · 交接给 WorkBuddy
 
-更新：2026-12-10 · 当前停在 **`0.1.294` / versionCode `295`**（EmbyCue 本地片头表 `writeIntro`/`clearIntro`/`readIntro` 已迁入 `embycue-rs`，代码与 HANDOFF 已推送；候选 §8 第 2 项已勾完；CI 同步 `.so` 后打包装机验证，见 §2）
+更新：2026-12-10 · 当前停在 **`0.1.294` / versionCode `295`**（EmbyCue 本地片头表 `writeIntro`/`clearIntro`/`readIntro` 已迁入 `embycue-rs` 并接到 Facade；三 ABI `.so` 已同步；APK 已打包签名装机；候选 §8 第 2 项已勾完；见 §2）
 接手后先读本文，再读 `rust/DECISIONS.md`（ADR-001…010）、`rust/MAP.md`（每个单元的状态表）、`rust/GLOSSARY.md`。技能：`C:\Users\李俊飞\.codex\skills\rust-anything\SKILL.md`；MCP 命名空间 `user-rust-anything`（本机实践里 MCP 的 Android build 不稳，交叉编译一律直接 `cargo`）。
 
 ---
@@ -8,7 +8,7 @@
 ## 0. 先看这三件事
 
 1. **分支已推到 GitHub，`.so` 走 Git LFS，工作树干净。**
-   - 分支 `cursor/rust-anything-whole-app-26d5`；关键提交：`6b67076`（embycue-rs 三函数代码）、`5f13bc7`（HANDOFF 0.1.294 章节 + 候选 §8 第 2 项完成）及本轮 §2 状态表修正。
+   - 分支 `cursor/rust-anything-whole-app-26d5`；关键提交：`6b67076`（embycue-rs 三函数代码）、`5f13bc7`/`635ed41`（HANDOFF）、本轮 cinema-ui 接线 + `.so` + 升号装机。
    - PR #61：`https://github.com/guocheng0853-ux/suiying/pull/61`（标题还停在 "0.1.192…"，内容已覆盖到 0.1.294；`gh` 已登录为 `guocheng0853-ux`）。
    - `.gitattributes` 跟踪 `cinema-ui/runtime-native/**/*.so` → LFS；当前约 **547** 个 LFS 指针。三个 ABI 各 **183** 个 `lib*_rs.so`。
    - `.so` 可由 GitHub Actions CI 构建后同步；APK 打包与装机仍在本机跑。
@@ -29,14 +29,14 @@
 
 | 项 | 值 |
 |---|---|
-| versionName / versionCode | `0.1.294` / `295`（本轮目标；仓库 `AndroidManifest`/`build_*.py` 尚未升号） |
+| versionName / versionCode | `0.1.294` / `295` |
 | 包名 | `com.guocheng.mediapocket.next` |
-| 最新 APK | 仍为 `C:\mp\deliverables\MediaPocket-0.1.292-arm64.apk`；`0.1.294` 待 CI 同步 `libembycue_rs.so` 后打包 |
-| 已安装设备 | `cf1de64e`（OPD2401 平板）和 `11a279bc`（PJZ110 手机）目前仍是 **0.1.292** / versionCode **293** |
+| 最新 APK | `C:\mp\deliverables\MediaPocket-0.1.294-arm64.apk`（另保留 0.1.278–0.1.292 作回退） |
+| 已安装设备 | `cf1de64e`（OPD2401 平板）和 `11a279bc`（PJZ110 手机）都是 0.1.294 |
 | Rust crate 数 | 128（`rust/*-rs`；本轮扩展已有 `embycue-rs`，无新 crate） |
 | portables 数 | 177（`portables/*`） |
 | JNI 桥 `*RsNative.java` | 183 |
-| `.so` 数 | arm64-v8a / armeabi-v7a / x86_64 各 183（本轮更新 `libembycue_rs.so` × 3，待 CI 同步） |
+| `.so` 数 | arm64-v8a / armeabi-v7a / x86_64 各 183（本轮更新 `libembycue_rs.so` × 3） |
 | 分支 | `cursor/rust-anything-whole-app-26d5`（工作树：`C:\Users\李俊飞\Documents\ChatGPT\suiying\.worktrees\rust-anything-whole-app-26d5`） |
 
 ### 0.1.290 这一轮
@@ -112,9 +112,11 @@
 - `rust/embycue-rs/.rust-anything/targets.json`：加入 `writeIntro`/`clearIntro`/`readIntro` 三条
 - `rust/embycue-rs/cases.jsonl`：新增 17 条测试用例（3 函数 × 边界场景）
 
-- host `diff` 1075/1075；三 ABI 交叉编译代码已合入（`6b67076`）。
-- 版本号目标 `0.1.294` / versionCode `295`（升号 / 打包 / 装机尚未做）。
-- 下一步：等 CI 把 `libembycue_rs.so` 同步到 `cinema-ui/runtime-native/`，再升 `AndroidManifest.xml` + `build/build_win.py` + `build_ui.py`，打包装机验证。
+- host `diff` 1075/1075；三 ABI 交叉编译产物来自 `C:\ra\ec\rust\embycue-rs\target\...\libembycue_rs.so`（含 `w_writeIntro`/`w_clearIntro`/`w_readIntro`），已同步到工作树与 `C:\mp\cinema-ui\runtime-native/`。
+- **APK 接线补齐**（此前 `6b67076` 只改了 crate，Facade 仍走 Java）：`EmbyCue.java` 三方法改委托 `EmbyCueRules`；`cinema-ui` 的 `EmbyCueRules`/`EmbycueRsNative` 补 binary wire。
+- 版本号 `0.1.294` / versionCode `295`；`AndroidManifest.xml`、`build/build_win.py`、`build_ui.py` 同步改。
+- APK 打包、签名完成：`C:\mp\deliverables\MediaPocket-0.1.294-arm64.apk`。
+- 装机验证：`11a279bc` 和 `cf1de64e` 均已安装 0.1.294（versionCode 295）。
 
 ### 0.1.289 这一轮
 

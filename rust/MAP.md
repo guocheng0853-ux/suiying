@@ -163,7 +163,7 @@ See `DECISIONS.md` (ADR-001 … ADR-007).
 | Emby path/auth helpers (via `portables/emby-path`) | diff 727/727 + JNI in APK (0.1.265) | `EmbypathRsNative` + `libembypath_rs.so`; authorization/hideResume/thumbnailSet/bif/thumbnailIndex/runtimeLabel |
 | Emby stream URL helpers (via `portables/emby-stream`) | diff 505/505 + JNI in APK (0.1.266) | `EmbystreamRsNative` + `libembystream_rs.so`; authenticateUrl/thumbnailImageUrl/chapterImage/directUrl |
 | Emby `serverReason` (via `portables/emby-reason`) | diff 115/115 + JNI in APK (0.1.267) | `EmbyreasonRsNative` + `libembyreason_rs.so`; JSON string peek + HTML/URL/token sanitize; UTF-16 truncate |
-| EmbyCue pure rules (via `portables/emby-cue`) | diff 1075/1075 + JNI in APK (0.1.268) | `EmbycueRsNative` + `libembycue_rs.so`; skip/intro/subtitle/path helpers; JSON/集合门面 stay Java |
+| EmbyCue pure rules (via `portables/emby-cue`) | diff 1075/1075 + JNI in APK (0.1.268; intro table 0.1.294) | `EmbycueRsNative` + `libembycue_rs.so`; skip/intro/subtitle/path helpers + `writeIntro`/`clearIntro`/`readIntro` (binary wire, null tags); JSON/集合门面 stay Java |
 | EmbyCue track match (via `portables/emby-cue-track`) | diff 493/493 + JNI in APK (0.1.269) | `EmbycuetrackRsNative` + `libembycuetrack_rs.so`; matchTrack/containsLang |
 | EmbyCue home sections (via `portables/emby-cue-home`) | diff 477/477 + JNI in APK (0.1.270) | `EmbycuehomeRsNative` + `libembycuehome_rs.so`; sectionKey/homeOrder; JSON walk stays Java |
 | EmbyCue lib helpers (via `portables/emby-cue-lib`) | diff 951/951 + JNI in APK (0.1.271) | `EmbycuelibRsNative` + `libembycuelib_rs.so`; hidden/toggleHidden/backupLines/retryable |
