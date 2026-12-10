@@ -7,8 +7,6 @@
 
 #![forbid(unsafe_code)]
 
-use md5::{Digest, Md5};
-
 /// Port of `digest` (`portables/auth-digest/com/guocheng/mediapocket/authdigest/AuthDigestRules.java:11`).
 pub fn digest(
     username: String,
@@ -20,8 +18,8 @@ pub fn digest(
     cnonce: String,
     qop: String,
     realm: String,
-    opaque: String,
-    algorithm: String,
+    _opaque: String,
+    _algorithm: String,
 ) -> Result<String, String> {
     let ha1 = md5_hex(&format!("{}:{}:{}", username, realm, password));
     let ha2 = md5_hex(&format!("{}:{}", method, uri));
@@ -33,8 +31,5 @@ pub fn digest(
 }
 
 fn md5_hex(s: &str) -> String {
-    let mut hasher = Md5::new();
-    hasher.update(s.as_bytes());
-    let result = hasher.finalize();
-    format!("{:x}", result)
+    format!("{:x}", md5::compute(s.as_bytes()))
 }
