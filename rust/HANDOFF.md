@@ -1,6 +1,6 @@
 # Handoff — 随影（MediaPocket）整体项目：Rust 迁移 · 交接给 WorkBuddy
 
-更新：2026-12-10 · 当前停在 **`0.1.294` / versionCode `295`**（设备与 APK 未升号；本轮是候选 §8 第 6 项收尾：把仓库缺失的 5 个已发布 crate 源码入库，gate 矩阵补齐 187；见 §2 / 0.1.295）
+更新：2026-12-10 · 当前停在 **`0.1.294` / versionCode `295`**（设备未升号；0.1.295 源码入库完成；另修 `backupwrap-rs` fmt 以清 CI；TVBox `runtime-src` utils 已基本迁完，见 §8）
 接手后先读本文，再读 `rust/DECISIONS.md`（ADR-001…010）、`rust/MAP.md`（每个单元的状态表）、`rust/GLOSSARY.md`。技能：`C:\Users\李俊飞\.codex\skills\rust-anything\SKILL.md`；MCP 命名空间 `user-rust-anything`（本机实践里 MCP 的 Android build 不稳，交叉编译一律直接 `cargo`）。
 
 ---
@@ -38,6 +38,13 @@
 | JNI 桥 `*RsNative.java` | 183 |
 | `.so` 数 | arm64-v8a / armeabi-v7a / x86_64 各 183 |
 | 分支 | `cursor/rust-anything-whole-app-26d5`（工作树：`C:\Users\李俊飞\Documents\ChatGPT\suiying\.worktrees\rust-anything-whole-app-26d5`） |
+
+### 0.1.296 这一轮（CI 卫生，不升 APK）
+
+- `cargo fmt` 修复 `backupwrap-rs/src/port.rs`（CI Gate 的 fmt check 失败项）。
+- 扫过 `cinema-ui/runtime-src`（39 个 Java）：`Util`/`UriUtil`/`Trans`/`Crypto`/`Auth`/`Json`/`Path` 等已通过 reflection/`Rules` 接到既有 crate；`Prefers`/`Shell`/`Asset`/`net/**` 依赖 Android/网络，不适合本轮。
+- 纯逻辑候选仍薄：`EmbyClient.host` 收益低可跳；MagnetFiles 剩余半边依赖 JSON/`MagnetLinks`/jlibtorrent，继续留 Java；TVBox 剩余多为 IO/网络。
+- 未动：`authdigest-rs` / `cryptocodec-rs` 的 CI 交叉编译失败（需看 Actions 日志；本机复现卡在 MSVC `link.exe` / build-script 环境，不像业务逻辑回归）。
 
 ### 0.1.295 这一轮（源码入库，不升 APK）
 
@@ -385,7 +392,7 @@ C 盘空间：今天清理后约 14–15GB 空闲。已清理：`C:\ra\*\rust\*\
 2. ~~**`EmbyCue` 本地片头表**：`readIntro` / `writeIntro` / `clearIntro`（要自己处理 JSON；`JSONObject.toString` 的键序是 HashMap 序，难证明）。~~ ✅ **0.1.294 完成**：`embycue-rs` 新增三函数，`preserve_order` + `float_roundtrip` 对齐键序，binary wire 消除 null 歧义。
 3. **`MagnetFiles.packLikely` 的"同哈希两集"半边**、`choose` 的路径/`VIDEO` 半边：要 JSON / 路径 / 已迁的 episode 解析，留在 Java。
 4. ~~**Backup 的 `wrap`**，以及 `seal/unseal` 里的 JSON 与口令检查（仍在 Java）。加解密核心已在 0.1.289 → `backupseal-rs`。~~ ✅ **0.1.292 完成**：`backupwrap-rs` + `BackupWrapRules` 壳 + Facade 全面委托。
-5. **`cinema-ui/runtime-src/**`（TVBox 运行时）**里的纯逻辑。**范围大，开工前先 `analyze` 并和用户确认。**（用户曾选 skip。）
+5. ~~**`cinema-ui/runtime-src/**`（TVBox 运行时）**里的纯逻辑。**~~ ✅ **抽查 0.1.296**：utils 层（Util/UriUtil/Trans/Crypto/Auth/Json/Path）已基本接到既有 `*-rs`；剩 Prefers/Shell/Asset/net/crawler 偏 Android·IO·网络。若再迁，先点具体类，不要整包开干。
 6. ~~**仓库外 crate 源码**：约 90 个已发布的 `lib*_rs.so` 对应 crate 只在本机 `C:\ra\<xx>\rust\`，不在 `rust/`。~~ ✅ **0.1.295**：对照 183 个已发布 `.so`，缺源码的只剩 5 个，已入库（`backupjson` / `catvodb64` / `playbackpick` / `sidecarheaders` / `trickplaypick`）；其余此前已在 `rust/`。
 7. **入库的若干 `.cargo/config.toml` 仍写着失效的 `R:/toolchains/...`**。本机交叉编译可用环境变量覆盖：
    ```
