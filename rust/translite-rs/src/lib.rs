@@ -139,7 +139,8 @@ fn split_error(message: &str) -> (&str, &str) {
         .split_once(": ")
         .filter(|(k, _)| {
             k.starts_with(|c: char| c.is_ascii_alphabetic())
-                && k.chars().all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '_' | '$'))
+                && k.chars()
+                    .all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '_' | '$'))
         })
         .unwrap_or(("RuntimeException", message))
 }
@@ -250,7 +251,12 @@ fn java_string(env: &mut jni::JNIEnv, text: &str) -> jni::sys::jstring {
 /// `com.guocheng.mediapocket.translite.TransLiteRules.s2t(String text)`: typed, no JSON.
 // SAFETY: the JNI symbol of `rustanything.TransliteRsNative.n_s2t`; nothing else defines it.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_rustanything_TransliteRsNative_n_1s2t<'local>(mut env: jni::JNIEnv<'local>, _class: jni::objects::JClass<'local>, text: jni::objects::JString<'local>, slot: jni::objects::JObjectArray<'local>) -> jni::sys::jstring {
+pub extern "system" fn Java_rustanything_TransliteRsNative_n_1s2t<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    text: jni::objects::JString<'local>,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jstring {
     let Some(text) = string_arg(&mut env, &text) else {
         return std::ptr::null_mut();
     };
@@ -266,7 +272,12 @@ pub extern "system" fn Java_rustanything_TransliteRsNative_n_1s2t<'local>(mut en
 /// `com.guocheng.mediapocket.translite.TransLiteRules.t2s(String text)`: typed, no JSON.
 // SAFETY: the JNI symbol of `rustanything.TransliteRsNative.n_t2s`; nothing else defines it.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_rustanything_TransliteRsNative_n_1t2s<'local>(mut env: jni::JNIEnv<'local>, _class: jni::objects::JClass<'local>, text: jni::objects::JString<'local>, slot: jni::objects::JObjectArray<'local>) -> jni::sys::jstring {
+pub extern "system" fn Java_rustanything_TransliteRsNative_n_1t2s<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    text: jni::objects::JString<'local>,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jstring {
     let Some(text) = string_arg(&mut env, &text) else {
         return std::ptr::null_mut();
     };

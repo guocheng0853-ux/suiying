@@ -143,9 +143,7 @@ fn drop_segment(seg: &str, prev: Option<&str>, next: Option<&str>) -> bool {
             return true;
         }
     }
-    (next.is_none() || next == Some(""))
-        && (prev.is_none() || prev == Some(""))
-        && mixed_token(seg)
+    (next.is_none() || next == Some("")) && (prev.is_none() || prev == Some("")) && mixed_token(seg)
 }
 
 fn scrub_path(url: &str) -> String {
