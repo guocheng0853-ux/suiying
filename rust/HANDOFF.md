@@ -44,7 +44,8 @@
 - `cargo fmt` 修复 `backupwrap-rs/src/port.rs`（CI Gate 的 fmt check 失败项）。
 - 扫过 `cinema-ui/runtime-src`（39 个 Java）：`Util`/`UriUtil`/`Trans`/`Crypto`/`Auth`/`Json`/`Path` 等已通过 reflection/`Rules` 接到既有 crate；`Prefers`/`Shell`/`Asset`/`net/**` 依赖 Android/网络，不适合本轮。
 - 纯逻辑候选仍薄：`EmbyClient.host` 收益低可跳；MagnetFiles 剩余半边依赖 JSON/`MagnetLinks`/jlibtorrent，继续留 Java；TVBox 剩余多为 IO/网络。
-- 未动：`authdigest-rs` / `cryptocodec-rs` 的 CI 交叉编译失败（需看 Actions 日志；本机复现卡在 MSVC `link.exe` / build-script 环境，不像业务逻辑回归）。
+- `cryptocodec-rs` CI 交叉编译失败根因：`md5::Md5` 用错 crate API、`encrypt_padded_b2b_mut` 多传参、`rsa` 缺 `pem` feature。已在源码修好（`md5::compute` + `Pkcs7` + `rsa` features）；**未重打 `.so`/APK**，等 CI 绿再决定是否同步产物。
+- 仍待查：`authdigest-rs` 交叉编译（日志拉取不稳定）；本机缺 `link.exe`，host check 跑不起来。
 
 ### 0.1.295 这一轮（源码入库，不升 APK）
 

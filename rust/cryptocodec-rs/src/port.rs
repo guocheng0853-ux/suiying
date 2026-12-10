@@ -12,10 +12,10 @@ use base64::{Engine as _, engine::general_purpose};
 use cbc::{
     Decryptor, Encryptor, cipher::BlockDecryptMut, cipher::BlockEncryptMut, cipher::KeyIvInit,
 };
+use cipher::block_padding::Pkcs7;
 use des::Des;
-use md5::{Digest, Md5};
-use pkcs8::DecodePublicKey;
 use rand::rngs::OsRng;
+use rsa::pkcs8::{DecodePrivateKey, DecodePublicKey};
 use rsa::{Pkcs1v15Encrypt, RsaPrivateKey, RsaPublicKey};
 
 type Aes128CbcEnc = Encryptor<Aes128>;
@@ -25,10 +25,7 @@ type DesCbcDec = Decryptor<Des>;
 
 /// Port of `md5` (`portables/crypto-codec/com/guocheng/mediapocket/cryptocodec/CryptoCodecRules.java:14`).
 pub fn md5(value: String) -> Result<String, String> {
-    let mut hasher = Md5::new();
-    hasher.update(value.as_bytes());
-    let result = hasher.finalize();
-    Ok(format!("{:x}", result))
+    Ok(format!("{:x}", md5::compute(value.as_bytes())))
 }
 
 /// Port of `aes` (`portables/crypto-codec/com/guocheng/mediapocket/cryptocodec/CryptoCodecRules.java:28`).
@@ -57,33 +54,25 @@ pub fn aes(
     } else {
         input.as_bytes().to_vec()
     };
-    let mut buffer = input_bytes.clone();
-    let pad_len = 16 - (buffer.len() % 16);
-    for _ in 0..pad_len {
-        buffer.push(pad_len as u8);
-    }
-    let mut output = vec![0u8; buffer.len()];
-    if encrypt {
+    let out = if encrypt {
+        let mut output = vec![0u8; input_bytes.len() + 16];
         let cipher = Aes128CbcEnc::new(key_bytes.into(), iv_bytes.into());
-        cipher
-            .encrypt_padded_b2b_mut(&mut buffer, &mut output, &mut [0u8; 16])
+        let written = cipher
+            .encrypt_padded_b2b_mut::<Pkcs7>(&input_bytes, &mut output)
             .map_err(|e| e.to_string())?;
+        written.to_vec()
     } else {
+        let mut output = vec![0u8; input_bytes.len()];
         let cipher = Aes128CbcDec::new(key_bytes.into(), iv_bytes.into());
-        cipher
-            .decrypt_padded_b2b_mut(&mut buffer, &mut output)
+        let written = cipher
+            .decrypt_padded_b2b_mut::<Pkcs7>(&input_bytes, &mut output)
             .map_err(|e| e.to_string())?;
-        if let Some(&last) = output.last() {
-            if last > 0 && last <= 16 {
-                let len = output.len() - last as usize;
-                output.truncate(len);
-            }
-        }
-    }
+        written.to_vec()
+    };
     Ok(if output_base64 {
-        general_purpose::STANDARD.encode(&output)
+        general_purpose::STANDARD.encode(&out)
     } else {
-        String::from_utf8(output).map_err(|e| e.to_string())?
+        String::from_utf8(out).map_err(|e| e.to_string())?
     })
 }
 
@@ -113,33 +102,25 @@ pub fn des(
     } else {
         input.as_bytes().to_vec()
     };
-    let mut buffer = input_bytes.clone();
-    let pad_len = 8 - (buffer.len() % 8);
-    for _ in 0..pad_len {
-        buffer.push(pad_len as u8);
-    }
-    let mut output = vec![0u8; buffer.len()];
-    if encrypt {
+    let out = if encrypt {
+        let mut output = vec![0u8; input_bytes.len() + 8];
         let cipher = DesCbcEnc::new(key_bytes.into(), iv_bytes.into());
-        cipher
-            .encrypt_padded_b2b_mut(&mut buffer, &mut output, &mut [0u8; 8])
+        let written = cipher
+            .encrypt_padded_b2b_mut::<Pkcs7>(&input_bytes, &mut output)
             .map_err(|e| e.to_string())?;
+        written.to_vec()
     } else {
+        let mut output = vec![0u8; input_bytes.len()];
         let cipher = DesCbcDec::new(key_bytes.into(), iv_bytes.into());
-        cipher
-            .decrypt_padded_b2b_mut(&mut buffer, &mut output)
+        let written = cipher
+            .decrypt_padded_b2b_mut::<Pkcs7>(&input_bytes, &mut output)
             .map_err(|e| e.to_string())?;
-        if let Some(&last) = output.last() {
-            if last > 0 && last <= 8 {
-                let len = output.len() - last as usize;
-                output.truncate(len);
-            }
-        }
-    }
+        written.to_vec()
+    };
     Ok(if output_base64 {
-        general_purpose::STANDARD.encode(&output)
+        general_purpose::STANDARD.encode(&out)
     } else {
-        String::from_utf8(output).map_err(|e| e.to_string())?
+        String::from_utf8(out).map_err(|e| e.to_string())?
     })
 }
 

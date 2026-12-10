@@ -16,10 +16,10 @@ jni = "0.21"
 md5 = "0.7"
 aes = "0.8"
 cbc = "0.1"
+cipher = "0.4"
 des = "0.8"
 base64 = "0.22"
-rsa = "0.9"
-pkcs8 = "0.11"
+rsa = { version = "0.9", features = ["pem", "std"] }
 rand = "0.8"
 
 [profile.release]
