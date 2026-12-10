@@ -1,20 +1,20 @@
 # Handoff — 随影（MediaPocket）整体项目：Rust 迁移 · 交接给 WorkBuddy
 
-更新：2026-12-10 · 当前停在 **`0.1.294` / versionCode `295`**（设备未升号；0.1.295 源码入库完成；另修 `backupwrap-rs` fmt 以清 CI；TVBox `runtime-src` utils 已基本迁完，见 §8）
+更新：2026-12-11 · 当前停在 **`0.1.297` / versionCode `296`**（CI Gate 全绿后同步 cryptocodec/authdigest/translite `.so`；0.1.295 源码入库 / 0.1.296 CI 卫生为文档轮）
 接手后先读本文，再读 `rust/DECISIONS.md`（ADR-001…010）、`rust/MAP.md`（每个单元的状态表）、`rust/GLOSSARY.md`。技能：`C:\Users\李俊飞\.codex\skills\rust-anything\SKILL.md`；MCP 命名空间 `user-rust-anything`（本机实践里 MCP 的 Android build 不稳，交叉编译一律直接 `cargo`）。
 
 ---
 
 ## 0. 先看这三件事
 
-1. **分支已推到 GitHub，`.so` 走 Git LFS，工作树干净。**
-   - 分支 `cursor/rust-anything-whole-app-26d5`；设备仍是 0.1.294；本轮只入库源码，不重打 APK。
-   - PR #61：`https://github.com/guocheng0853-ux/suiying/pull/61`（标题还停在 "0.1.192…"，内容已覆盖到 0.1.294 + 源码入库；`gh` 已登录为 `guocheng0853-ux`）。
-   - `.gitattributes` 跟踪 `cinema-ui/runtime-native/**/*.so` → LFS；当前约 **547** 个 LFS 指针。三个 ABI 各 **183** 个 `lib*_rs.so`。
-   - `.so` 可由 GitHub Actions CI 构建后同步；APK 打包与装机仍在本机跑。
+1. **分支已推到 GitHub，`.so` 走 Git LFS。**
+   - 分支 `cursor/rust-anything-whole-app-26d5`；设备目标 0.1.297；Rust Gate run `48601313316` 187/187 绿。
+   - PR #61：`https://github.com/guocheng0853-ux/suiying/pull/61`（标题已改为 0.1.294 收尾线；产物已到 0.1.297）。
+   - `.gitattributes` 跟踪 `cinema-ui/runtime-native/**/*.so` → LFS；三个 ABI 各约 **186** 个 `lib*_rs.so`（补 `cryptocodec` / `authdigest` / `translite`）。
+   - `.so` 可由 GitHub Actions CI 构建后同步；APK 打包与装机仍在本机跑。本机缺 MSVC `link.exe`，交叉编译以 CI 产物为准。
    - **不要** `git add -A`：会碰到 `signing.jks`、`fusion-default.json`（已在 `.gitignore`）。提交按组：crates/portables → cinema-ui 壳/版本 → docs → `.so`（LFS）。
 2. **这个项目不是“整个 App 重写成 Rust”**：是把可移植的纯逻辑一块块搬进 Rust，用 JNI 装进现有 APK。UI、VLC、jlibtorrent、`base.apk` 都不动（ADR-001/002/007）。
-3. **最近几轮没有跑完整 `gate`**，只做了 `record → host build → diff`（全部 100% 通过）。原因：`gate` 在 Cursor 沙箱里会因路径失败，而主机构建和 diff 是通的。接手后想补严格证明，可以对已落地的 crate 在本机补跑 `gate`（fmt / clippy -D warnings / cargo test）。
+3. **最近几轮没有跑完整本地 `gate`**（本机缺 `link.exe`）；CI Gate 已对 187 crate 跑 fmt + Android 交叉编译。
 
 ---
 
@@ -29,23 +29,28 @@
 
 | 项 | 值 |
 |---|---|
-| versionName / versionCode | `0.1.294` / `295`（本轮不升号） |
+| versionName / versionCode | `0.1.297` / `296` |
 | 包名 | `com.guocheng.mediapocket.next` |
-| 最新 APK | `C:\mp\deliverables\MediaPocket-0.1.294-arm64.apk`（另保留 0.1.278–0.1.292 作回退） |
-| 已安装设备 | `cf1de64e`（OPD2401 平板）和 `11a279bc`（PJZ110 手机）都是 0.1.294 |
-| Rust crate 数 | **187**（`rust/*-rs`；本轮入库 5 个此前只在 `C:\ra` 的已发布 crate） |
+| 最新 APK | `C:\mp\deliverables\MediaPocket-0.1.297-arm64.apk`（另保留 0.1.278–0.1.294 作回退） |
+| 已安装设备 | 目标 `cf1de64e` / `11a279bc` → 0.1.297（装机见本轮） |
+| Rust crate 数 | **187**（`rust/*-rs`） |
 | portables 数 | 177（`portables/*`） |
-| JNI 桥 `*RsNative.java` | 183 |
-| `.so` 数 | arm64-v8a / armeabi-v7a / x86_64 各 183 |
+| JNI 桥 `*RsNative.java` | 183+ |
+| `.so` 数 | arm64-v8a / armeabi-v7a / x86_64 各约 **186** |
 | 分支 | `cursor/rust-anything-whole-app-26d5`（工作树：`C:\Users\李俊飞\Documents\ChatGPT\suiying\.worktrees\rust-anything-whole-app-26d5`） |
+
+### 0.1.297 这一轮（CI 绿 + 补 native）
+
+- Gate `48601313316`：**187/187 success**。修：`backupjson`/`catvodb64`/`embycue`/`translite` fmt；`cryptocodec` 的 `rsa` 对齐 Java stub（恒 `""`）；`translite` phf_codegen 0.11 API + 去重键。
+- 从 CI 产物同步此前缺失的 `libcryptocodec_rs.so` / `libauthdigest_rs.so` / `libtranslite_rs.so`（三 ABI）到 `cinema-ui/runtime-native` 与 `C:\mp\cinema-ui\runtime-native`。
+- PR #61 标题已改到收尾口径。
 
 ### 0.1.296 这一轮（CI 卫生，不升 APK）
 
 - `cargo fmt` 修复 `backupwrap-rs/src/port.rs`（CI Gate 的 fmt check 失败项）。
 - 扫过 `cinema-ui/runtime-src`（39 个 Java）：`Util`/`UriUtil`/`Trans`/`Crypto`/`Auth`/`Json`/`Path` 等已通过 reflection/`Rules` 接到既有 crate；`Prefers`/`Shell`/`Asset`/`net/**` 依赖 Android/网络，不适合本轮。
 - 纯逻辑候选仍薄：`EmbyClient.host` 收益低可跳；MagnetFiles 剩余半边依赖 JSON/`MagnetLinks`/jlibtorrent，继续留 Java；TVBox 剩余多为 IO/网络。
-- `cryptocodec-rs` CI 交叉编译失败根因：`md5::Md5` 用错 crate API、`encrypt_padded_b2b_mut` 多传参、`rsa` 缺 `pem` feature。已在源码修好（`md5::compute` + `Pkcs7` + `rsa` features）；**未重打 `.so`/APK**，等 CI 绿再决定是否同步产物。
-- `authdigest-rs` 同病：`md5::Md5` → 已改 `md5::compute`（未重打 `.so`）。本机缺 `link.exe`，host check 仍跑不起来。
+- `cryptocodec-rs` / `authdigest-rs` 源码 API 修好；产物同步挪到 0.1.297。
 
 ### 0.1.295 这一轮（源码入库，不升 APK）
 
