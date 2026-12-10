@@ -1,6 +1,6 @@
 # Handoff — 随影（MediaPocket）整体项目：Rust 迁移 · 交接给 WorkBuddy
 
-更新：2026-12-10 · 当前停在 **`0.1.294` / versionCode `295`**（EmbyCue 本地片头表 `writeIntro`/`clearIntro`/`readIntro` 已迁入 `embycue-rs` 并接到 Facade；三 ABI `.so` 已同步；APK 已打包签名装机；候选 §8 第 2 项已勾完；见 §2）
+更新：2026-12-10 · 当前停在 **`0.1.294` / versionCode `295`**（设备与 APK 未升号；本轮是候选 §8 第 6 项收尾：把仓库缺失的 5 个已发布 crate 源码入库，gate 矩阵补齐 187；见 §2 / 0.1.295）
 接手后先读本文，再读 `rust/DECISIONS.md`（ADR-001…010）、`rust/MAP.md`（每个单元的状态表）、`rust/GLOSSARY.md`。技能：`C:\Users\李俊飞\.codex\skills\rust-anything\SKILL.md`；MCP 命名空间 `user-rust-anything`（本机实践里 MCP 的 Android build 不稳，交叉编译一律直接 `cargo`）。
 
 ---
@@ -8,8 +8,8 @@
 ## 0. 先看这三件事
 
 1. **分支已推到 GitHub，`.so` 走 Git LFS，工作树干净。**
-   - 分支 `cursor/rust-anything-whole-app-26d5`；关键提交：`6b67076`（embycue-rs 三函数代码）、`5f13bc7`/`635ed41`（HANDOFF）、本轮 cinema-ui 接线 + `.so` + 升号装机。
-   - PR #61：`https://github.com/guocheng0853-ux/suiying/pull/61`（标题还停在 "0.1.192…"，内容已覆盖到 0.1.294；`gh` 已登录为 `guocheng0853-ux`）。
+   - 分支 `cursor/rust-anything-whole-app-26d5`；设备仍是 0.1.294；本轮只入库源码，不重打 APK。
+   - PR #61：`https://github.com/guocheng0853-ux/suiying/pull/61`（标题还停在 "0.1.192…"，内容已覆盖到 0.1.294 + 源码入库；`gh` 已登录为 `guocheng0853-ux`）。
    - `.gitattributes` 跟踪 `cinema-ui/runtime-native/**/*.so` → LFS；当前约 **547** 个 LFS 指针。三个 ABI 各 **183** 个 `lib*_rs.so`。
    - `.so` 可由 GitHub Actions CI 构建后同步；APK 打包与装机仍在本机跑。
    - **不要** `git add -A`：会碰到 `signing.jks`、`fusion-default.json`（已在 `.gitignore`）。提交按组：crates/portables → cinema-ui 壳/版本 → docs → `.so`（LFS）。
@@ -29,15 +29,32 @@
 
 | 项 | 值 |
 |---|---|
-| versionName / versionCode | `0.1.294` / `295` |
+| versionName / versionCode | `0.1.294` / `295`（本轮不升号） |
 | 包名 | `com.guocheng.mediapocket.next` |
 | 最新 APK | `C:\mp\deliverables\MediaPocket-0.1.294-arm64.apk`（另保留 0.1.278–0.1.292 作回退） |
 | 已安装设备 | `cf1de64e`（OPD2401 平板）和 `11a279bc`（PJZ110 手机）都是 0.1.294 |
-| Rust crate 数 | 128（`rust/*-rs`；本轮扩展已有 `embycue-rs`，无新 crate） |
+| Rust crate 数 | **187**（`rust/*-rs`；本轮入库 5 个此前只在 `C:\ra` 的已发布 crate） |
 | portables 数 | 177（`portables/*`） |
 | JNI 桥 `*RsNative.java` | 183 |
-| `.so` 数 | arm64-v8a / armeabi-v7a / x86_64 各 183（本轮更新 `libembycue_rs.so` × 3） |
+| `.so` 数 | arm64-v8a / armeabi-v7a / x86_64 各 183 |
 | 分支 | `cursor/rust-anything-whole-app-26d5`（工作树：`C:\Users\李俊飞\Documents\ChatGPT\suiying\.worktrees\rust-anything-whole-app-26d5`） |
+
+### 0.1.295 这一轮（源码入库，不升 APK）
+
+把「`.so` 已在 APK、但 `rust/` 缺源码」的 5 个 crate 从本机短根拷进仓库（排除 `target` / `.rust-anything` / `jniLibs`）：
+
+| crate | 来源 | 说明 |
+|---|---|---|
+| `backupjson-rs` | `C:\ra\b2\rust\backupjson-rs` | Backup JSON 字段过滤 |
+| `catvodb64-rs` | `C:\ra\b64\rust\catvodb64-rs` | Catvod Base64；入库时去掉 `jniLibs`，`.cargo` 的失效 `R:/toolchains` 改成本机 NDK 27 |
+| `playbackpick-rs` | `C:\ra\pp2\rust\playbackpick-rs` | 播放源选择 |
+| `sidecarheaders-rs` | `C:\ra\sh2\rust\sidecarheaders-rs` | sidecar 请求头键值对 |
+| `trickplaypick-rs` | `C:\ra\tp3\rust\trickplaypick-rs` | trickplay 瓦片索引 |
+
+- 核对：183 个 `lib*_rs.so` 现均可在 `rust/` 找到对应 crate（hyphen / underscore 归一后 0 missing）。
+- `.github/workflows/gate.yml` 矩阵补这 5 项（187）。
+- **不改** Facade / 不重编 `.so` / **不升** versionName；设备仍留 0.1.294。
+- 候选 §8 第 6 项：这 5 个缺口已补；若还有「只在 `C:\ra`、连 `.so` 也未进 cinema-ui」的旧实验目录，不在本轮范围。
 
 ### 0.1.290 这一轮
 
@@ -369,7 +386,7 @@ C 盘空间：今天清理后约 14–15GB 空闲。已清理：`C:\ra\*\rust\*\
 3. **`MagnetFiles.packLikely` 的"同哈希两集"半边**、`choose` 的路径/`VIDEO` 半边：要 JSON / 路径 / 已迁的 episode 解析，留在 Java。
 4. ~~**Backup 的 `wrap`**，以及 `seal/unseal` 里的 JSON 与口令检查（仍在 Java）。加解密核心已在 0.1.289 → `backupseal-rs`。~~ ✅ **0.1.292 完成**：`backupwrap-rs` + `BackupWrapRules` 壳 + Facade 全面委托。
 5. **`cinema-ui/runtime-src/**`（TVBox 运行时）**里的纯逻辑。**范围大，开工前先 `analyze` 并和用户确认。**（用户曾选 skip。）
-6. **仓库外 crate 源码**：约 90 个已发布的 `lib*_rs.so` 对应 crate 只在本机 `C:\ra\<xx>\rust\`，不在 `rust/`。别的机器要重编必须先拷进仓库或从 `C:\ra` 恢复。
+6. ~~**仓库外 crate 源码**：约 90 个已发布的 `lib*_rs.so` 对应 crate 只在本机 `C:\ra\<xx>\rust\`，不在 `rust/`。~~ ✅ **0.1.295**：对照 183 个已发布 `.so`，缺源码的只剩 5 个，已入库（`backupjson` / `catvodb64` / `playbackpick` / `sidecarheaders` / `trickplaypick`）；其余此前已在 `rust/`。
 7. **入库的若干 `.cargo/config.toml` 仍写着失效的 `R:/toolchains/...`**。本机交叉编译可用环境变量覆盖：
    ```
    $env:CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER='…\aarch64-linux-android26-clang.cmd'
