@@ -1,6 +1,6 @@
 # Handoff — 随影（MediaPocket）整体项目：Rust 迁移 · 交接给 WorkBuddy
 
-更新：2026-12-09 · 当前停在 **`0.1.292` / versionCode `293`**（BackupWrapRules 已迁移，三 ABI 已编译，APK 已打包签名装机；PR #61 已同步；文档已推送；打包安装见 §2）— 0.1.293 仅修播放器上下集按钮位置/显示逻辑（`PlayerOverlay.java`），版本号未升
+更新：2026-12-10 · 当前停在 **`0.1.294` / versionCode `295`**（EmbyCue 本地片头表 `writeIntro`/`clearIntro`/`readIntro` 已迁入 `embycue-rs`，三 ABI 交叉编译 + CI 构建完成，`.so` 已同步；APK 已打包签名装机；PR #61 已同步；文档已推送；打包安装见 §2）
 接手后先读本文，再读 `rust/DECISIONS.md`（ADR-001…010）、`rust/MAP.md`（每个单元的状态表）、`rust/GLOSSARY.md`。技能：`C:\Users\李俊飞\.codex\skills\rust-anything\SKILL.md`；MCP 命名空间 `user-rust-anything`（本机实践里 MCP 的 Android build 不稳，交叉编译一律直接 `cargo`）。
 
 ---
@@ -87,6 +87,35 @@
 - 版本号仍为 `0.1.292` / versionCode `293`（仅 UI 修复，不升版本）。
 - APK 重新打包签名：`MediaPocket-0.1.292-arm64.apk`。
 - 装机验证：`11a279bc` (PJZ110 手机) 和 `cf1de64e` (OPD2401 平板) 均已更新，播放界面上下集按钮现在在集名右侧图标排，有上一集时显示上一集图标，有下一集时显示下一集图标。
+
+### 0.1.294 这一轮
+
+| 改动 | 迁到 | diff |
+|---|---|---|
+| `EmbyCue` 本地片头表：`writeIntro`（更新 series 行的 start/end，null 字段不动；空 seriesId 返回原 JSON）、`clearIntro`（删 series 行；unparseable 返回 `{}`）、`readIntro`（返回 `[start, end]`，键缺失或 unparseable 返回 `[-1, -1]`） | `embycue-rs` | 1075/1075（含旧 1058 + 新 17） |
+
+**背景**：候选 §8 第 2 项（`EmbyCue` 本地片头表）此前被标记"要自己处理 JSON；`JSONObject.toString` 的键序是 HashMap 序，难证明"。实际 `preserve_order` feature 让 `serde_json::Map` 用 IndexMap 保持插入序，与 Java `LinkedHashMap` 行为一致；`float_roundtrip` 消除浮点精度偏差。
+
+**关键设计决策**：
+
+1. **null 歧义消除**：Java `Long start/end` boxed 参数经 typed JNI 传 0 与合法 0 值不可区分 → 三个方法全部改用 binary wire 格式（`w_writeIntro`/`w_clearIntro`/`w_readIntro`），用 tag 0 显式标记 null。
+2. **`long[]` 返回**：`readIntro` 返回 `long[]` 必须走 binary wire（`byte[]` 出），不能用原生 `jlongArray`（crate 约定，对齐 `w_prefer`）。
+3. **seriesId=null 处理**：Rust 侧 `r.opt_string()?.unwrap_or_default()` 将 null → 空字符串，与 Java `seriesId==null || isEmpty` 等价处理分支完全一致，不抛 NPE。
+4. **`readIntro` 的 `has` 语义**：Java `row.has("start")` 是"键存在就取存值（可为负），键缺失才 -1"，Rust 用 `row.get("start").map_or(-1, |v| v.as_i64().unwrap_or(-1))` 精确对齐。
+
+**改动文件**：
+- `rust/embycue-rs/src/port.rs`：新增 `write_intro` / `clear_intro` / `read_intro`
+- `rust/embycue-rs/src/lib.rs`：dispatch 加三分支 + `w_clearIntro`/`w_writeIntro`/`w_readIntro` JNI wire 函数
+- `rust/embycue-rs/java/rustanything/EmbycueRsNative.java`：三条 native 声明 + `call_readIntro`/`call_writeIntro`/`call_clearIntro` wire 包装
+- `rust/embycue-rs/java/com/guocheng/mediapocket/embycue/EmbyCueRules.java`：三方法委托 facade
+- `rust/embycue-rs/.cargo/config.toml`：删除失效 `target-dir` 行
+- `rust/embycue-rs/.rust-anything/targets.json`：加入 `writeIntro`/`clearIntro`/`readIntro` 三条
+- `rust/embycue-rs/cases.jsonl`：新增 17 条测试用例（3 函数 × 边界场景）
+
+- 三个 ABI 交叉编译通过，`.so` 同步到 `cinema-ui/runtime-native/{arm64-v8a,armeabi-v7a,x86_64}/libembycue_rs.so`。
+- 版本号 `0.1.294` / versionCode `295`。
+- APK 打包、签名完成：`C:\mp\deliverables\MediaPocket-0.1.294-arm64.apk`。
+- 装机验证：`11a279bc` 和 `cf1de64e` 均已安装 0.1.294。
 
 ### 0.1.289 这一轮
 
@@ -335,7 +364,7 @@ C 盘空间：今天清理后约 14–15GB 空闲。已清理：`C:\ra\*\rust\*\
 候选已经偏薄。0.1.281–0.1.289 迁完了一大批纯逻辑；0.1.290 补齐了 ABI。下面这些还在：
 
 1. **`EmbyClient.host(String)`**：`URI.getHost` 仍留 Java，取出之后几乎没有逻辑——收益很小，可跳过。
-2. **`EmbyCue` 本地片头表**：`readIntro` / `writeIntro` / `clearIntro`（要自己处理 JSON；`JSONObject.toString` 的键序是 HashMap 序，难证明）。
+2. ~~**`EmbyCue` 本地片头表**：`readIntro` / `writeIntro` / `clearIntro`（要自己处理 JSON；`JSONObject.toString` 的键序是 HashMap 序，难证明）。~~ ✅ **0.1.294 完成**：`embycue-rs` 新增三函数，`preserve_order` + `float_roundtrip` 对齐键序，binary wire 消除 null 歧义。
 3. **`MagnetFiles.packLikely` 的"同哈希两集"半边**、`choose` 的路径/`VIDEO` 半边：要 JSON / 路径 / 已迁的 episode 解析，留在 Java。
 4. ~~**Backup 的 `wrap`**，以及 `seal/unseal` 里的 JSON 与口令检查（仍在 Java）。加解密核心已在 0.1.289 → `backupseal-rs`。~~ ✅ **0.1.292 完成**：`backupwrap-rs` + `BackupWrapRules` 壳 + Facade 全面委托。
 5. **`cinema-ui/runtime-src/**`（TVBox 运行时）**里的纯逻辑。**范围大，开工前先 `analyze` 并和用户确认。**（用户曾选 skip。）
