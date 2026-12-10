@@ -7,7 +7,11 @@
 
 #![forbid(unsafe_code)]
 
-use base64::{engine::general_purpose::STANDARD, Engine as _, alphabet, engine::{GeneralPurpose, GeneralPurposeConfig, DecodePaddingMode}};
+use base64::{
+    Engine as _, alphabet,
+    engine::general_purpose::STANDARD,
+    engine::{DecodePaddingMode, GeneralPurpose, GeneralPurposeConfig},
+};
 use regex::Regex;
 use std::sync::OnceLock;
 
@@ -47,7 +51,10 @@ fn url_in_text_re() -> &'static Regex {
 
 fn userinfo_re() -> &'static Regex {
     static RE: OnceLock<Regex> = OnceLock::new();
-    RE.get_or_init(|| Regex::new(r"(?i)^(https?://)(?:[^/@ \t\n\x0B\x0C\r]+(?::[^/@ \t\n\x0B\x0C\r]*)?@)").expect("USERINFO"))
+    RE.get_or_init(|| {
+        Regex::new(r"(?i)^(https?://)(?:[^/@ \t\n\x0B\x0C\r]+(?::[^/@ \t\n\x0B\x0C\r]*)?@)")
+            .expect("USERINFO")
+    })
 }
 
 fn token_seg_12_re() -> &'static Regex {
@@ -254,7 +261,11 @@ fn scrub_path(url: &str) -> String {
         if i > 0 {
             nb.push('/');
         }
-        let next = if i + 1 < seg.len() { Some(seg[i + 1]) } else { None };
+        let next = if i + 1 < seg.len() {
+            Some(seg[i + 1])
+        } else {
+            None
+        };
         let prev = if i > 0 { Some(seg[i - 1]) } else { None };
         if drop_segment_inner(seg[i], prev, next) {
             nb.push_str("REDACTED");
@@ -368,7 +379,11 @@ pub fn wrap(
     b.push(',');
     b.push_str(&json_escape("version".to_string())?);
     b.push(':');
-    b.push_str(&json_escape(if version.is_empty() { "".to_string() } else { version })?);
+    b.push_str(&json_escape(if version.is_empty() {
+        "".to_string()
+    } else {
+        version
+    })?);
     b.push(',');
     b.push_str(&json_escape("created".to_string())?);
     b.push(':');
@@ -507,11 +522,23 @@ pub fn parse_sealed_json(text: String) -> Result<Option<Vec<String>>, String> {
         };
         // Skip whitespace
         let mut i = i;
-        while i < text.len() && text.chars().nth(i).map(|c| c.is_whitespace()).unwrap_or(false) {
+        while i < text.len()
+            && text
+                .chars()
+                .nth(i)
+                .map(|c| c.is_whitespace())
+                .unwrap_or(false)
+        {
             i += 1;
         }
         let start = i;
-        while i < text.len() && text.chars().nth(i).map(|c| c.is_ascii_digit()).unwrap_or(false) {
+        while i < text.len()
+            && text
+                .chars()
+                .nth(i)
+                .map(|c| c.is_ascii_digit())
+                .unwrap_or(false)
+        {
             i += 1;
         }
         if i == start {
@@ -568,14 +595,16 @@ pub fn b64_encode_bytes(b: Vec<i64>) -> Result<String, String> {
 // Lenient base64 decoder matching Java's Base64.getDecoder() behavior (ignores missing padding and trailing bits)
 fn lenient_decoder() -> GeneralPurpose {
     static DECODER: OnceLock<GeneralPurpose> = OnceLock::new();
-    DECODER.get_or_init(|| {
-        GeneralPurpose::new(
-            &alphabet::STANDARD,
-            GeneralPurposeConfig::new()
-                .with_decode_padding_mode(DecodePaddingMode::Indifferent)
-                .with_decode_allow_trailing_bits(true)
-        )
-    }).clone()
+    DECODER
+        .get_or_init(|| {
+            GeneralPurpose::new(
+                &alphabet::STANDARD,
+                GeneralPurposeConfig::new()
+                    .with_decode_padding_mode(DecodePaddingMode::Indifferent)
+                    .with_decode_allow_trailing_bits(true),
+            )
+        })
+        .clone()
 }
 
 /// Port of `b64Decode` (returns byte[] as Vec<i64> or None on failure).
@@ -623,17 +652,3 @@ pub fn file_name(version: String, now: i64) -> Result<String, String> {
         version
     ))
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
