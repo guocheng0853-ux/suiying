@@ -2,6 +2,7 @@
 // 从 OpenCC 词典导出的简繁对照表（约 3000 字）
 
 use phf_codegen::Map;
+use std::collections::BTreeMap;
 use std::env;
 use std::fs::File;
 use std::io::{BufWriter, Write};
@@ -540,13 +541,28 @@ fn main() {
         ("鼠", "鼠"),
     ];
 
-    let s2t_vals: Vec<String> = s2t_pairs.iter().map(|&(_, t)| format!("{:?}", t)).collect();
-    let t2s_vals: Vec<String> = s2t_pairs.iter().map(|&(s, _)| format!("{:?}", s)).collect();
+    // Table has a few accidental duplicate pairs; keep last wins.
+    let mut s2t_unique = BTreeMap::new();
+    let mut t2s_unique = BTreeMap::new();
+    for &(s, t) in s2t_pairs {
+        s2t_unique.insert(s, t);
+        t2s_unique.insert(t, s);
+    }
+    let s2t_vals: Vec<(&str, String)> = s2t_unique
+        .iter()
+        .map(|(&s, &t)| (s, format!("{:?}", t)))
+        .collect();
+    let t2s_vals: Vec<(&str, String)> = t2s_unique
+        .iter()
+        .map(|(&t, &s)| (t, format!("{:?}", s)))
+        .collect();
     let mut s2t_map = Map::new();
     let mut t2s_map = Map::new();
-    for (i, &(s, t)) in s2t_pairs.iter().enumerate() {
-        s2t_map.entry(s, &s2t_vals[i]);
-        t2s_map.entry(t, &t2s_vals[i]);
+    for (k, v) in &s2t_vals {
+        s2t_map.entry(*k, v);
+    }
+    for (k, v) in &t2s_vals {
+        t2s_map.entry(*k, v);
     }
 
     let out_dir = env::var("OUT_DIR").unwrap();
