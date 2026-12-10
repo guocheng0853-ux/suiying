@@ -192,6 +192,26 @@ fn dispatch(name: &str, args: &[Value]) -> Result<Value, String> {
             )?;
             Ok(serde_json::to_value(out).map_err(|e| e.to_string())?)
         }
+        "writeIntro" => {
+            let json: Option<String> = arg(args, 0)?;
+            let series_id: String = arg(args, 1)?;
+            let start: Option<i64> = arg(args, 2)?;
+            let end: Option<i64> = arg(args, 3)?;
+            let out = port::write_intro(json, series_id, start, end)?;
+            Ok(serde_json::to_value(out).map_err(|e| e.to_string())?)
+        }
+        "clearIntro" => {
+            let json: Option<String> = arg(args, 0)?;
+            let series_id: String = arg(args, 1)?;
+            let out = port::clear_intro(json, series_id)?;
+            Ok(serde_json::to_value(out).map_err(|e| e.to_string())?)
+        }
+        "readIntro" => {
+            let json: Option<String> = arg(args, 0)?;
+            let series_id: String = arg(args, 1)?;
+            let out = port::read_intro(json, series_id)?;
+            Ok(serde_json::to_value(out).map_err(|e| e.to_string())?)
+        }
         _ => Err(format!("no function `{name}`")),
     }
 }
@@ -802,6 +822,100 @@ pub extern "system" fn Java_rustanything_EmbycueRsNative_n_1libraryPath<'local>(
     }
 }
 
+/// `com.guocheng.mediapocket.embycue.EmbyCueRules.clearIntro(String json, String seriesId)`: binary wire.
+// SAFETY: the JNI symbol of `rustanything.EmbycueRsNative.w_clearIntro`; nothing else defines it.
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_rustanything_EmbycueRsNative_w_1clearIntro<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    args: jni::objects::JByteArray<'local>,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jstring {
+    let Ok(input) = env.convert_byte_array(&args) else {
+        return std::ptr::null_mut();
+    };
+    let result = run(|| {
+        let r = &mut wire::Reader::new(&input);
+        let json: Option<String> = r.opt_string()?;
+        let series_id: String = r.opt_string()?.unwrap_or_default();
+        let out = port::clear_intro(json, series_id)?;
+        Ok(out)
+    });
+    match result {
+        Ok(out) => java_string(&mut env, &out),
+        Err(message) => {
+            report(&mut env, &slot, &message);
+            std::ptr::null_mut()
+        }
+    }
+}
+
+/// `com.guocheng.mediapocket.embycue.EmbyCueRules.writeIntro(String json, String seriesId, Long start, Long end)`: binary wire; null boxed Longs cross as tag 0.
+// SAFETY: the JNI symbol of `rustanything.EmbycueRsNative.w_writeIntro`; nothing else defines it.
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_rustanything_EmbycueRsNative_w_1writeIntro<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    args: jni::objects::JByteArray<'local>,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jstring {
+    let Ok(input) = env.convert_byte_array(&args) else {
+        return std::ptr::null_mut();
+    };
+    let result = run(|| {
+        let r = &mut wire::Reader::new(&input);
+        let json: Option<String> = r.opt_string()?;
+        let series_id: String = r.opt_string()?.unwrap_or_default();
+        let start: Option<i64> = r.opt(|r| r.i64())?;
+        let end: Option<i64> = r.opt(|r| r.i64())?;
+        let out = port::write_intro(json, series_id, start, end)?;
+        Ok(out)
+    });
+    match result {
+        Ok(out) => java_string(&mut env, &out),
+        Err(message) => {
+            report(&mut env, &slot, &message);
+            std::ptr::null_mut()
+        }
+    }
+}
+
+/// `com.guocheng.mediapocket.embycue.EmbyCueRules.readIntro(String json, String seriesId)`: binary wire.
+// SAFETY: the JNI symbol of `rustanything.EmbycueRsNative.w_readIntro`; nothing else defines it.
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_rustanything_EmbycueRsNative_w_1readIntro<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    args: jni::objects::JByteArray<'local>,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jbyteArray {
+    let Ok(input) = env.convert_byte_array(&args) else {
+        return std::ptr::null_mut();
+    };
+    let result = run(|| {
+        let r = &mut wire::Reader::new(&input);
+        let json: Option<String> = r.opt_string()?;
+        let series_id: String = r.opt_string()?.unwrap_or_default();
+        let w = &mut wire::Writer::default();
+        let out = port::read_intro(json, series_id)?;
+        w.tag(1);
+        w.count(out.len());
+        for x0 in out.iter() {
+            w.i64(*x0);
+        }
+        Ok(std::mem::take(&mut w.0))
+    });
+    match result {
+        Ok(bytes) => env
+            .byte_array_from_slice(&bytes)
+            .map_or(std::ptr::null_mut(), jni::objects::JByteArray::into_raw),
+        Err(message) => {
+            report(&mut env, &slot, &message);
+            std::ptr::null_mut()
+        }
+    }
+}
+
 /// `com.guocheng.mediapocket.embycue.EmbyCueRules.prefer(long introStart, long introEnd, long creditsStart, long manualStart, long manualEnd)`: binary wire.
 // SAFETY: the JNI symbol of `rustanything.EmbycueRsNative.w_prefer`; nothing else defines it.
 #[unsafe(no_mangle)]
@@ -822,7 +936,7 @@ pub extern "system" fn Java_rustanything_EmbycueRsNative_w_1prefer<'local>(
         let manual_start: i64 = r.i64()?;
         let manual_end: i64 = r.i64()?;
         let w = &mut wire::Writer::default();
-        let out = &port::prefer(
+        let out = port::prefer(
             intro_start,
             intro_end,
             credits_start,

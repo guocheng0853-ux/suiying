@@ -229,12 +229,7 @@ pub fn file_name(path: String) -> Result<String, String> {
 }
 
 /// Port of `episodePageDone`.
-pub fn episode_page_done(
-    start: i64,
-    page_count: i64,
-    limit: i64,
-    total: i64,
-) -> Result<bool, String> {
+pub fn episode_page_done(start: i64, page_count: i64, limit: i64, total: i64) -> Result<bool, String> {
     let start = start as i32;
     let page_count = page_count as i32;
     let limit = limit as i32;
@@ -317,6 +312,78 @@ pub fn library_path(
 
 fn eq_ignore_ascii_case(a: &str, b: &str) -> bool {
     a.eq_ignore_ascii_case(b)
+}
+
+/// Port of `writeIntro`: keep insertion order, empty/null series id returns the input as-is
+/// (`{}` when it was null/empty). Null start or end leaves that field untouched.
+pub fn write_intro(
+    json: Option<String>,
+    series_id: String,
+    start: Option<i64>,
+    end: Option<i64>,
+) -> Result<String, String> {
+    if series_id.is_empty() {
+        return Ok(json.map_or_else(|| "{}".to_string(), String::from));
+    }
+    let raw = json.unwrap_or_default();
+    let mut all: serde_json::Map<String, serde_json::Value> = if raw.is_empty() {
+        serde_json::Map::new()
+    } else {
+        serde_json::from_str(&raw).unwrap_or_default()
+    };
+    let mut row: serde_json::Map<String, serde_json::Value> = match all.remove(&series_id) {
+        Some(serde_json::Value::Object(existing)) => existing,
+        _ => serde_json::Map::new(),
+    };
+    if let Some(value) = start {
+        row.insert("start".to_string(), serde_json::Value::from(value));
+    }
+    if let Some(value) = end {
+        row.insert("end".to_string(), serde_json::Value::from(value));
+    }
+    all.insert(series_id, serde_json::Value::Object(row));
+    Ok(serde_json::to_string(&serde_json::Value::Object(all)).unwrap_or_else(|_| "{}".to_string()))
+}
+
+/// Port of `clearIntro`: empty/null series id returns the input as-is; unparseable input returns `{}`.
+pub fn clear_intro(json: Option<String>, series_id: String) -> Result<String, String> {
+    if series_id.is_empty() {
+        return Ok(json.map_or_else(|| "{}".to_string(), String::from));
+    }
+    let mut all: serde_json::Map<String, serde_json::Value> = match json.as_deref() {
+        None | Some("") => serde_json::Map::new(),
+        Some(text) => match serde_json::from_str(text) {
+            Ok(serde_json::Value::Object(map)) => map,
+            _ => return Ok("{}".to_string()),
+        },
+    };
+    let _ = all.remove(&series_id);
+    Ok(serde_json::to_string(&serde_json::Value::Object(all)).unwrap_or_else(|_| "{}".to_string()))
+}
+
+/// Port of `readIntro`: returns `[start, end]`; missing record or unparseable input yields `[-1, -1]`.
+pub fn read_intro(json: Option<String>, series_id: String) -> Result<Vec<i64>, String> {
+    let Some(text) = json.filter(|t| !t.is_empty()) else {
+        return Ok(vec![-1, -1]);
+    };
+    if series_id.is_empty() {
+        return Ok(vec![-1, -1]);
+    }
+    let Ok(serde_json::Value::Object(map)) = serde_json::from_str(&text) else {
+        return Ok(vec![-1, -1]);
+    };
+    let Some(serde_json::Value::Object(row)) = map.get(&series_id) else {
+        return Ok(vec![-1, -1]);
+    };
+    let start = match row.get("start") {
+        Some(value) => value.as_i64().unwrap_or(-1),
+        None => -1,
+    };
+    let end = match row.get("end") {
+        Some(value) => value.as_i64().unwrap_or(-1),
+        None => -1,
+    };
+    Ok(vec![start, end])
 }
 
 fn java_url_encode(s: &str) -> String {

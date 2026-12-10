@@ -2,6 +2,7 @@ package com.guocheng.mediapocket.embycue;
 
 import java.net.URLEncoder;
 import java.util.Locale;
+import rustanything.EmbycueRsNative;
 
 /**
  * Portable EmbyCue helpers without JSONObject/Throwable (flattened Span → longs).
@@ -48,14 +49,23 @@ public final class EmbyCueRules {
   /** Flattened {@code prefer}: returns {introStart, introEnd, creditsStart}. */
   public static long[] prefer(
       long introStart, long introEnd, long creditsStart, long manualStart, long manualEnd) {
-    long credits = creditsStart;
-    if (introStart >= 0 && introEnd > introStart) {
-      return new long[] {introStart, introEnd, credits};
-    }
-    if (manualStart >= 0 && manualEnd > manualStart) {
-      return new long[] {manualStart, manualEnd, credits};
-    }
-    return new long[] {introStart, introEnd, credits};
+    return EmbycueRsNative.call_prefer(
+        introStart, introEnd, creditsStart, manualStart, manualEnd);
+  }
+
+  /** Port of {@code EmbyCue.writeIntro}: updates the series row's start/end; null leaves that field untouched. */
+  public static String writeIntro(String json, String seriesId, Long start, Long end) {
+    return EmbycueRsNative.call_writeIntro(json, seriesId, start, end);
+  }
+
+  /** Port of {@code EmbyCue.clearIntro}: removes the series row; unparseable input yields {@code "{}"}. */
+  public static String clearIntro(String json, String seriesId) {
+    return EmbycueRsNative.call_clearIntro(json, seriesId);
+  }
+
+  /** Port of {@code EmbyCue.readIntro}: returns {@code [start, end]}; missing record or unparseable input yields {@code [-1, -1]}. */
+  public static long[] readIntro(String json, String seriesId) {
+    return EmbycueRsNative.call_readIntro(json, seriesId);
   }
 
   public static int introLeft(long shownAtMs, long nowMs) {

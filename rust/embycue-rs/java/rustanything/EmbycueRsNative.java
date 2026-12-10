@@ -237,6 +237,9 @@ public final class EmbycueRsNative {
     }
 
     private static native byte[] w_prefer(byte[] args, String[] slot);
+    private static native byte[] w_readIntro(byte[] args, String[] slot);
+    private static native String w_writeIntro(byte[] args, String[] slot);
+    private static native String w_clearIntro(byte[] args, String[] slot);
 
     @SuppressWarnings("unchecked")
     public static long[] call_prefer(long introStart, long introEnd, long creditsStart, long manualStart, long manualEnd) {
@@ -252,6 +255,54 @@ public final class EmbycueRsNative {
         RustAnythingError.check(slot);
         RustAnythingWire.Reader r = new RustAnythingWire.Reader(out);
         return r.longs();
+        } catch (RustAnythingError e) {
+            throw e.real();
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    public static long[] call_readIntro(String json, String seriesId) {
+        try {
+        RustAnythingWire.Writer w = new RustAnythingWire.Writer();
+        w.str(json);
+        w.str(seriesId);
+        String[] slot = RustAnythingError.slot();
+        byte[] out = w_readIntro(w.bytes(), slot);
+        RustAnythingError.check(slot);
+        RustAnythingWire.Reader r = new RustAnythingWire.Reader(out);
+        return r.longs();
+        } catch (RustAnythingError e) {
+            throw e.real();
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    public static String call_writeIntro(String json, String seriesId, Long start, Long end) {
+        try {
+        RustAnythingWire.Writer w = new RustAnythingWire.Writer();
+        w.str(json);
+        w.str(seriesId);
+        if (start == null) { w.tag(0); } else { w.tag(1); w.i64(start); }
+        if (end == null) { w.tag(0); } else { w.tag(1); w.i64(end); }
+        String[] slot = RustAnythingError.slot();
+        String out = w_writeIntro(w.bytes(), slot);
+        RustAnythingError.check(slot);
+        return out;
+        } catch (RustAnythingError e) {
+            throw e.real();
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    public static String call_clearIntro(String json, String seriesId) {
+        try {
+        RustAnythingWire.Writer w = new RustAnythingWire.Writer();
+        w.str(json);
+        w.str(seriesId);
+        String[] slot = RustAnythingError.slot();
+        String out = w_clearIntro(w.bytes(), slot);
+        RustAnythingError.check(slot);
+        return out;
         } catch (RustAnythingError e) {
             throw e.real();
         }
