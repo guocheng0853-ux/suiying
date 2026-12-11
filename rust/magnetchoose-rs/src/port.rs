@@ -24,13 +24,17 @@ fn se() -> &'static Regex {
 
 fn season_re() -> &'static Regex {
     SEASON.get_or_init(|| {
-        Regex::new(r"(?i)(?:第\s*([零〇一二两三四五六七八九十百0-9]+)\s*季|(?:Season\s+|\bS)([0-9]+)\b)")
-            .expect("SEASON")
+        Regex::new(
+            r"(?i)(?:第\s*([零〇一二两三四五六七八九十百0-9]+)\s*季|(?:Season\s+|\bS)([0-9]+)\b)",
+        )
+        .expect("SEASON")
     })
 }
 
 fn ep_cn() -> &'static Regex {
-    EP_CN.get_or_init(|| Regex::new(r"第\s*([零〇一二两三四五六七八九十百0-9]+)\s*集").expect("EP_CN"))
+    EP_CN.get_or_init(|| {
+        Regex::new(r"第\s*([零〇一二两三四五六七八九十百0-9]+)\s*集").expect("EP_CN")
+    })
 }
 
 fn ep_en() -> &'static Regex {
@@ -73,7 +77,10 @@ fn number(text: &str) -> i32 {
 /// `{season, number}`; season -1 / number -1 when missing.
 fn episode(text: &str, context: &str) -> (i32, i32) {
     if let Some(c) = se().captures(text) {
-        return (number(c.get(1).unwrap().as_str()), number(c.get(2).unwrap().as_str()));
+        return (
+            number(c.get(1).unwrap().as_str()),
+            number(c.get(2).unwrap().as_str()),
+        );
     }
     let joined = format!("{text} {context}");
     let s = season_re()
@@ -124,11 +131,7 @@ fn pick(
             best = i as i64;
         }
     }
-    if videos <= 1 {
-        -1
-    } else {
-        best
-    }
+    if videos <= 1 { -1 } else { best }
 }
 
 /// Port of `choose` (`MagnetChooseRules.java`).
