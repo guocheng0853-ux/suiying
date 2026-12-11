@@ -15,21 +15,21 @@ final class SubtitlePrefs {
   Values(String size,String look,String lift,String color,String language,boolean bold,boolean hdrDim,String secondarySize,String secondaryLift,int offsetMs){this.size=size;this.look=look;this.lift=lift;this.color=color;this.language=language;this.bold=bold;this.hdrDim=hdrDim;this.secondarySize=secondarySize;this.secondaryLift=secondaryLift;this.offsetMs=offsetMs;}
  }
  static Values defaults(){return new Values("normal","shadow","0","white","zho",false,true,"normal","2",0);}
- static int index(String[] values,String v,int def){if(values==null)return def;for(int i=0;i<values.length;i++)if(values[i].equals(v))return i;return def;}
- static String pick(String[] values,String v,String def){return values[index(values,v,index(values,def,0))];}
- static int clampOffset(int ms){if(ms<-5000)return -5000;if(ms>5000)return 5000;return ms;}
+ static int index(String[] values,String v,int def){return com.guocheng.mediapocket.subtitleprefs.SubtitlePrefsRules.index(values,v,def);}
+ static String pick(String[] values,String v,String def){return com.guocheng.mediapocket.subtitleprefs.SubtitlePrefsRules.pick(values,v,def);}
+ static int clampOffset(int ms){return com.guocheng.mediapocket.subtitleprefs.SubtitlePrefsRules.clampOffset(ms);}
  /** off 开关优先。eng / hant 原样保留，其余（含 all、空）回到简体优先。 */
- static String language(boolean off,String stored){if(off)return "off";if("eng".equals(stored))return "eng";if("hant".equals(stored))return "hant";if("off".equals(stored))return "off";return "zho";}
- static String languageLabel(String lang){return LANG_LABELS[index(LANGS,language(false,lang),0)];}
- static String sizeLabel(String v){return SIZE_LABELS[index(SIZES,v,1)];}
- static String lookLabel(String v){return LOOK_LABELS[index(LOOKS,v,0)];}
- static String colorLabel(String v){return COLOR_LABELS[index(COLORS,v,0)];}
- static String liftLabel(String v){return LIFT_LABELS[index(LIFTS,v,0)];}
- static int sizeSp(String v){return SIZE_SP[index(SIZES,v,1)];}
- static int liftDp(String v){return LIFT_DP[index(LIFTS,v,0)];}
- static int colorArgb(String v){return COLOR_ARGB[index(COLORS,v,0)];}
- static int parseOffset(String raw){if(raw==null)return 0;try{return clampOffset(Integer.parseInt(raw.trim()));}catch(Exception e){return 0;}}
- static boolean flag(String raw,boolean def){if(raw==null)return def;return "true".equals(raw)||"1".equals(raw);}
+ static String language(boolean off,String stored){return com.guocheng.mediapocket.subtitleprefs.SubtitlePrefsRules.language(off,stored);}
+ static String languageLabel(String lang){return com.guocheng.mediapocket.subtitleprefs.SubtitlePrefsRules.languageLabel(lang);}
+ static String sizeLabel(String v){return com.guocheng.mediapocket.subtitleprefs.SubtitlePrefsRules.sizeLabel(v);}
+ static String lookLabel(String v){return com.guocheng.mediapocket.subtitleprefs.SubtitlePrefsRules.lookLabel(v);}
+ static String colorLabel(String v){return com.guocheng.mediapocket.subtitleprefs.SubtitlePrefsRules.colorLabel(v);}
+ static String liftLabel(String v){return com.guocheng.mediapocket.subtitleprefs.SubtitlePrefsRules.liftLabel(v);}
+ static int sizeSp(String v){return com.guocheng.mediapocket.subtitleprefs.SubtitlePrefsRules.sizeSp(v);}
+ static int liftDp(String v){return com.guocheng.mediapocket.subtitleprefs.SubtitlePrefsRules.liftDp(v);}
+ static int colorArgb(String v){return com.guocheng.mediapocket.subtitleprefs.SubtitlePrefsRules.colorArgb(v);}
+ static int parseOffset(String raw){return com.guocheng.mediapocket.subtitleprefs.SubtitlePrefsRules.parseOffset(raw);}
+ static boolean flag(String raw,boolean def){return com.guocheng.mediapocket.subtitleprefs.SubtitlePrefsRules.flag(raw,def);}
  static Values read(Map<String,String> m){
   if(m==null)return defaults();
   return new Values(pick(SIZES,m.get("sub.size"),"normal"),pick(LOOKS,m.get("sub.look"),"shadow"),pick(LIFTS,m.get("sub.lift"),"0"),pick(COLORS,m.get("sub.color"),"white"),language(flag(m.get("pref.subtitleOff"),false),m.get("subtitleLanguage")),flag(m.get("sub.bold"),false),flag(m.get("sub.hdrDim"),true),pick(SIZES,m.get("sub.secondarySize"),"normal"),pick(LIFTS,m.get("sub.secondaryLift"),"2"),parseOffset(m.get("sub.offsetMs")));

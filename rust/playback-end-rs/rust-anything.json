@@ -1,0 +1,376 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\pe",
+  "unit": "portables/playback-end/com/guocheng/mediapocket/playback/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "playback-end-rs",
+  "exports": [
+    {
+      "name": "endReached",
+      "file": "portables/playback-end/com/guocheng/mediapocket/playback/PlaybackEndRules.java",
+      "line": 15,
+      "params": [
+        {
+          "name": "playerState",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.playback.PlaybackEndRules.endReached(int playerState)"
+    },
+    {
+      "name": "premature",
+      "file": "portables/playback-end/com/guocheng/mediapocket/playback/PlaybackEndRules.java",
+      "line": 27,
+      "params": [
+        {
+          "name": "lastPosMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "runtimeMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "durationMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.playback.PlaybackEndRules.premature(long lastPosMs, long runtimeMs, long durationMs)"
+    },
+    {
+      "name": "prematureFlag",
+      "file": "portables/playback-end/com/guocheng/mediapocket/playback/PlaybackEndRules.java",
+      "line": 35,
+      "params": [
+        {
+          "name": "terminal",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "playerState",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "lastPosMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "runtimeMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "durationMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.playback.PlaybackEndRules.prematureFlag(boolean terminal, int playerState, long lastPosMs, long runtimeMs, long durationMs)"
+    },
+    {
+      "name": "naturalFinish",
+      "file": "portables/playback-end/com/guocheng/mediapocket/playback/PlaybackEndRules.java",
+      "line": 41,
+      "params": [
+        {
+          "name": "terminal",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "premature",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.playback.PlaybackEndRules.naturalFinish(boolean terminal, boolean premature)"
+    },
+    {
+      "name": "mmss",
+      "file": "portables/playback-end/com/guocheng/mediapocket/playback/PlaybackEndRules.java",
+      "line": 45,
+      "params": [
+        {
+          "name": "ms",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.playback.PlaybackEndRules.mmss(long ms)"
+    },
+    {
+      "name": "prematureText",
+      "file": "portables/playback-end/com/guocheng/mediapocket/playback/PlaybackEndRules.java",
+      "line": 54,
+      "params": [
+        {
+          "name": "lastPosMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "runtimeMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.playback.PlaybackEndRules.prematureText(long lastPosMs, long runtimeMs)"
+    },
+    {
+      "name": "ticksToMs",
+      "file": "portables/playback-end/com/guocheng/mediapocket/playback/PlaybackEndRules.java",
+      "line": 62,
+      "params": [
+        {
+          "name": "ticks",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "long",
+      "prototype": "com.guocheng.mediapocket.playback.PlaybackEndRules.ticksToMs(long ticks)"
+    },
+    {
+      "name": "playingWithoutVout",
+      "file": "portables/playback-end/com/guocheng/mediapocket/playback/PlaybackEndRules.java",
+      "line": 70,
+      "params": [
+        {
+          "name": "rendered",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "outputReady",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "playing",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "videoWidth",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "timeMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.playback.PlaybackEndRules.playingWithoutVout(boolean rendered, boolean outputReady, boolean playing, int videoWidth, long timeMs)"
+    },
+    {
+      "name": "imageSubtitle",
+      "file": "portables/playback-end/com/guocheng/mediapocket/playback/PlaybackEndRules.java",
+      "line": 76,
+      "params": [
+        {
+          "name": "codec",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.playback.PlaybackEndRules.imageSubtitle(String codec, String name)"
+    },
+    {
+      "name": "pathPattern",
+      "file": "portables/playback-end/com/guocheng/mediapocket/playback/PlaybackEndRules.java",
+      "line": 90,
+      "params": [
+        {
+          "name": "path",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.playback.PlaybackEndRules.pathPattern(String path)"
+    },
+    {
+      "name": "resetLegacyDecode",
+      "file": "portables/playback-end/com/guocheng/mediapocket/playback/PlaybackEndRules.java",
+      "line": 100,
+      "params": [
+        {
+          "name": "mode",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "migrated",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.playback.PlaybackEndRules.resetLegacyDecode(String mode, boolean migrated)"
+    },
+    {
+      "name": "dropPremature",
+      "file": "portables/playback-end/com/guocheng/mediapocket/playback/PlaybackEndRules.java",
+      "line": 114,
+      "params": [
+        {
+          "name": "previousAttempt",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "attempt",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.playback.PlaybackEndRules.dropPremature(String previousAttempt, String attempt)"
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "unwindDecodeSession",
+      "file": "portables/playback-end/com/guocheng/mediapocket/playback/PlaybackEndRules.java",
+      "line": 108,
+      "reason": "nullable String[] null vs Option JSON convert; keep in Java"
+    }
+  ]
+}

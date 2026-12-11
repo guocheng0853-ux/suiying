@@ -1,0 +1,33 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\ew",
+  "unit": "portables/emby-bases/com/guocheng/mediapocket/embybases/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "embybases-rs",
+  "exports": [
+    {
+      "name": "merge",
+      "file": "portables/emby-bases/com/guocheng/mediapocket/embybases/EmbyBasesRules.java",
+      "line": 11,
+      "params": [
+        {
+          "name": "normalized",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String[]",
+      "prototype": "com.guocheng.mediapocket.embybases.EmbyBasesRules.merge(String[] normalized)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

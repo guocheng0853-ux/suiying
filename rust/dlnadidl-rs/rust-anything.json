@@ -1,0 +1,47 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\ru",
+  "unit": "portables/dlna-didl/com/guocheng/mediapocket/dlnadidl/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "dlnadidl-rs",
+  "exports": [
+    {
+      "name": "didl",
+      "file": "portables/dlna-didl/com/guocheng/mediapocket/dlnadidl/DlnaDidlRules.java",
+      "line": 18,
+      "params": [
+        {
+          "name": "url",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "title",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "mime",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.dlnadidl.DlnaDidlRules.didl(String url, String title, String mime)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

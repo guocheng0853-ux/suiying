@@ -1,0 +1,75 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\st",
+  "unit": "portables/subtitle-text/com/guocheng/mediapocket/subtitletext/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "subtitle-text-rs",
+  "exports": [
+    {
+      "name": "decode",
+      "file": "portables/subtitle-text/com/guocheng/mediapocket/subtitletext/SubtitleTextRules.java",
+      "line": 13,
+      "params": [
+        {
+          "name": "b",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "byte[]"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.subtitletext.SubtitleTextRules.decode(byte[] b)"
+    },
+    {
+      "name": "timeline",
+      "file": "portables/subtitle-text/com/guocheng/mediapocket/subtitletext/SubtitleTextRules.java",
+      "line": 32,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.subtitletext.SubtitleTextRules.timeline(String text)"
+    },
+    {
+      "name": "time",
+      "file": "portables/subtitle-text/com/guocheng/mediapocket/subtitletext/SubtitleTextRules.java",
+      "line": 84,
+      "params": [
+        {
+          "name": "raw",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.subtitletext.SubtitleTextRules.time(String raw)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

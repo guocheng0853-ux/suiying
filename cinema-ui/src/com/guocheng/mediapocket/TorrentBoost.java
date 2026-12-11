@@ -58,14 +58,7 @@ public final class TorrentBoost {
   }catch(Throwable ignored){}
  }
  public static String magnet(String uri){
-  if(!enabled||uri==null||!uri.startsWith("magnet:?"))return uri;
-  try{return augment(uri);}catch(Throwable t){return uri;}
- }
- static String augment(String uri)throws Exception{
-  HashSet<String> have=new HashSet<>();
-  for(String part:uri.substring(8).split("&"))if(part.startsWith("tr="))have.add(java.net.URLDecoder.decode(part.substring(3),"UTF-8").trim().toLowerCase(Locale.ROOT));
-  StringBuilder b=new StringBuilder(uri);
-  for(String t:TRACKERS)if(have.add(t.toLowerCase(Locale.ROOT)))b.append("&tr=").append(URLEncoder.encode(t,"UTF-8"));
-  return b.toString();
+  if(uri==null)return null;
+  return com.guocheng.mediapocket.torrentboostmagnet.TorrentBoostMagnetRules.magnet(enabled,uri);
  }
 }

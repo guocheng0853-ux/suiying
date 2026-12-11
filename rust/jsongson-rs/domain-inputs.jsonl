@@ -1,0 +1,12 @@
+{"fn":"isEmpty","args":[2,0,"\u0000\t \r"]}
+{"fn":"isEmpty","args":[2,0," "]}
+{"fn":"isEmpty","args":[2,0," "]}
+{"fn":"isEmpty","args":[1,0,"ignored"]}
+{"fn":"isEmpty","args":[1,1,""]}
+{"fn":"isEmpty","args":[0,99,"123"]}
+{"fn":"trimBounds","args":["\u0001😀中\u001f \t"]}
+{"fn":"trimBounds","args":["\u0000 "]}
+{"fn":"trimBounds","args":["  "]}
+{"fn":"trimBounds","args":["\r\n a\u0000b \r"]}
+{"fn":"trimBatch","args":[[""," \t"," x ","  x ","\u0000😀\u0000"," 1e+03 "," true "]]}
+{"fn":"trimBatch","args":[[]]}

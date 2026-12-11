@@ -1,0 +1,16 @@
+{"fn":"pickDirectRaw","args":["https://d/x",""]}
+{"fn":"pickDirectRaw","args":["","https://p/y"]}
+{"fn":"pickDirectRaw","args":["","/local/path"]}
+{"fn":"pickDirectRaw","args":["",""]}
+{"fn":"staticUrl","args":["http://a?static=true"]}
+{"fn":"staticUrl","args":["http://a?Static=TRUE"]}
+{"fn":"staticUrl","args":["http://a?static=1"]}
+{"fn":"staticUrl","args":[""]}
+{"fn":"ensureStatic","args":["http://a/v"]}
+{"fn":"ensureStatic","args":["http://a/v?x=1"]}
+{"fn":"ensureStatic","args":["http://a?static=true"]}
+{"fn":"withPlaySession","args":["http://a/v","sess"]}
+{"fn":"withPlaySession","args":["http://a/v?x=1","sess"]}
+{"fn":"withPlaySession","args":["http://a?PlaySessionId=old","new"]}
+{"fn":"withPlaySession","args":["http://a",""]}
+{"fn":"withPlaySession","args":["","s"]}

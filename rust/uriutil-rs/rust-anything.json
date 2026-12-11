@@ -1,0 +1,61 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\ur",
+  "unit": "portables/uri-util/com/guocheng/mediapocket/uriutil/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "uriutil-rs",
+  "exports": [
+    {
+      "name": "resolve",
+      "file": "portables/uri-util/com/guocheng/mediapocket/uriutil/UriUtilRules.java",
+      "line": 16,
+      "params": [
+        {
+          "name": "baseUri",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "referenceUri",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.uriutil.UriUtilRules.resolve(String baseUri, String referenceUri)"
+    },
+    {
+      "name": "indices",
+      "file": "portables/uri-util/com/guocheng/mediapocket/uriutil/UriUtilRules.java",
+      "line": 96,
+      "params": [
+        {
+          "name": "uriString",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int[]",
+      "prototype": "com.guocheng.mediapocket.uriutil.UriUtilRules.indices(String uriString)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

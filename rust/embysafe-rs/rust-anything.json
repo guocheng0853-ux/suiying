@@ -1,0 +1,33 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\fy",
+  "unit": "portables/emby-safe/com/guocheng/mediapocket/embysafe/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "embysafe-rs",
+  "exports": [
+    {
+      "name": "safe",
+      "file": "portables/emby-safe/com/guocheng/mediapocket/embysafe/EmbySafeRules.java",
+      "line": 7,
+      "params": [
+        {
+          "name": "s",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embysafe.EmbySafeRules.safe(String s)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

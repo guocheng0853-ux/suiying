@@ -23,7 +23,7 @@ final class CacheFiles {
  static void invalidateFreshness(){refreshEpoch=System.currentTimeMillis();}
  static String memory(String key){return key==null?null:MEMORY.get(key);}
  static JSONObject parsed(String key){return key==null?null:PARSED.get(key);}
- static boolean isBlob(String key){return key!=null&&(key.startsWith("cinema.catalog.")||key.startsWith("fusion.catalog")||key.startsWith("fusion.home:")||key.startsWith(META_PREFIX)||key.startsWith("cinema.hero"));}
+ static boolean isBlob(String key){return com.guocheng.mediapocket.cacheblob.CacheBlobRules.isBlob(key);}
  static CacheFiles of(Context c){File dir=new File(c.getApplicationContext().getCacheDir(),"mp-json-v1");synchronized(CacheFiles.class){if(shared==null||!shared.root.equals(dir))shared=new CacheFiles(dir);return shared;}}
  synchronized String read(String key){JSONObject e=index.optJSONObject(key);if(e==null)return null;File f=new File(root,e.optString("h")+".json");if(!f.isFile())return null;try{return new String(java.nio.file.Files.readAllBytes(f.toPath()),StandardCharsets.UTF_8);}catch(Exception ex){return null;}}
  synchronized long time(String key){JSONObject e=index.optJSONObject(key);return e==null?0:e.optLong("t");}
@@ -51,5 +51,5 @@ final class CacheFiles {
  void save(){File tmp=new File(indexFile.getPath()+".tmp");try{java.nio.file.Files.write(tmp.toPath(),index.toString().getBytes(StandardCharsets.UTF_8));if(indexFile.exists()&&!indexFile.delete()){tmp.delete();return;}if(!tmp.renameTo(indexFile))tmp.delete();}catch(Exception e){tmp.delete();}}
  static void forget(String key){if(key==null)return;synchronized(MEMORY){String prev=MEMORY.remove(key);if(prev!=null)memoryChars-=prev.length();PARSED.remove(key);}}
  static void remember(String key,String value){if(key==null||value==null)return;JSONObject obj=null;if(value.length()<=65536)try{obj=new JSONObject(value);}catch(Exception ignored){}synchronized(MEMORY){if(value.length()>MEMORY_CAP_CHARS){String prev=MEMORY.remove(key);if(prev!=null)memoryChars-=prev.length();PARSED.remove(key);return;}String prev=MEMORY.remove(key);if(prev!=null)memoryChars-=prev.length();MEMORY.put(key,value);memoryChars+=value.length();if(obj!=null)PARSED.put(key,obj);else PARSED.remove(key);while(memoryChars>MEMORY_CAP_CHARS&&!MEMORY.isEmpty()){Iterator<String> it=MEMORY.keySet().iterator();if(!it.hasNext())break;String eldest=it.next();String dropped=MEMORY.remove(eldest);if(dropped!=null)memoryChars-=dropped.length();PARSED.remove(eldest);}}}
- static String hash(String s){try{byte[] bytes=MessageDigest.getInstance("SHA-256").digest(s.getBytes(StandardCharsets.UTF_8));StringBuilder out=new StringBuilder();for(byte b:bytes)out.append(String.format(Locale.ROOT,"%02x",b&255));return out.toString();}catch(Exception e){return Integer.toHexString(s.hashCode());}}
+ static String hash(String s){return com.guocheng.mediapocket.sha256hex.Sha256HexRules.hex(s);}
 }

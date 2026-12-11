@@ -44,5 +44,5 @@ final class TvSupport {
     held.add(k);try{OnlineSubtitleSearch.call(a,"controls",new Class<?>[]{boolean.class},true);}catch(Exception ignored){}return true;
    default:return null;}
  }
- static String clock(int ms){int s=Math.max(0,ms/1000),h=s/3600,m=s/60%60,sec=s%60;return h>0?String.format(Locale.ROOT,"%d:%02d:%02d",h,m,sec):String.format(Locale.ROOT,"%02d:%02d",m,sec);}
+ static String clock(int ms){return com.guocheng.mediapocket.tvclock.TvClockRules.clock(ms);}
 }

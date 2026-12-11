@@ -1,0 +1,452 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\ge",
+  "unit": "portables/player-gesture/com/guocheng/mediapocket/playergesture/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "player-gesture-rs",
+  "exports": [
+    {
+      "name": "third",
+      "file": "portables/player-gesture/com/guocheng/mediapocket/playergesture/PlayerGestureRules.java",
+      "line": 18,
+      "params": [
+        {
+          "name": "x",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "width",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.playergesture.PlayerGestureRules.third(float x, float width)"
+    },
+    {
+      "name": "brightnessSide",
+      "file": "portables/player-gesture/com/guocheng/mediapocket/playergesture/PlayerGestureRules.java",
+      "line": 26,
+      "params": [
+        {
+          "name": "x",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "width",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.playergesture.PlayerGestureRules.brightnessSide(float x, float width)"
+    },
+    {
+      "name": "axis",
+      "file": "portables/player-gesture/com/guocheng/mediapocket/playergesture/PlayerGestureRules.java",
+      "line": 31,
+      "params": [
+        {
+          "name": "dx",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "dy",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "slop",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.playergesture.PlayerGestureRules.axis(float dx, float dy, float slop)"
+    },
+    {
+      "name": "gesturesOpen",
+      "file": "portables/player-gesture/com/guocheng/mediapocket/playergesture/PlayerGestureRules.java",
+      "line": 48,
+      "params": [
+        {
+          "name": "locked",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.playergesture.PlayerGestureRules.gesturesOpen(boolean locked)"
+    },
+    {
+      "name": "tapHint",
+      "file": "portables/player-gesture/com/guocheng/mediapocket/playergesture/PlayerGestureRules.java",
+      "line": 53,
+      "params": [
+        {
+          "name": "deltaMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.playergesture.PlayerGestureRules.tapHint(int deltaMs)"
+    },
+    {
+      "name": "seekSpan",
+      "file": "portables/player-gesture/com/guocheng/mediapocket/playergesture/PlayerGestureRules.java",
+      "line": 75,
+      "params": [
+        {
+          "name": "durationMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.playergesture.PlayerGestureRules.seekSpan(int durationMs)"
+    },
+    {
+      "name": "clampSeek",
+      "file": "portables/player-gesture/com/guocheng/mediapocket/playergesture/PlayerGestureRules.java",
+      "line": 81,
+      "params": [
+        {
+          "name": "target",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "durationMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.playergesture.PlayerGestureRules.clampSeek(long target, int durationMs)"
+    },
+    {
+      "name": "seekTarget",
+      "file": "portables/player-gesture/com/guocheng/mediapocket/playergesture/PlayerGestureRules.java",
+      "line": 88,
+      "params": [
+        {
+          "name": "startMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "durationMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "dx",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "width",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.playergesture.PlayerGestureRules.seekTarget(int startMs, int durationMs, float dx, float width)"
+    },
+    {
+      "name": "time",
+      "file": "portables/player-gesture/com/guocheng/mediapocket/playergesture/PlayerGestureRules.java",
+      "line": 94,
+      "params": [
+        {
+          "name": "ms",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.playergesture.PlayerGestureRules.time(long ms)"
+    },
+    {
+      "name": "seekLabel",
+      "file": "portables/player-gesture/com/guocheng/mediapocket/playergesture/PlayerGestureRules.java",
+      "line": 101,
+      "params": [
+        {
+          "name": "targetMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "startMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "durationMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.playergesture.PlayerGestureRules.seekLabel(int targetMs, int startMs, int durationMs)"
+    },
+    {
+      "name": "brightness",
+      "file": "portables/player-gesture/com/guocheng/mediapocket/playergesture/PlayerGestureRules.java",
+      "line": 111,
+      "params": [
+        {
+          "name": "initial",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "fraction",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "float",
+      "prototype": "com.guocheng.mediapocket.playergesture.PlayerGestureRules.brightness(float initial, float fraction)"
+    },
+    {
+      "name": "volume",
+      "file": "portables/player-gesture/com/guocheng/mediapocket/playergesture/PlayerGestureRules.java",
+      "line": 116,
+      "params": [
+        {
+          "name": "initial",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "max",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "fraction",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.playergesture.PlayerGestureRules.volume(int initial, int max, float fraction)"
+    },
+    {
+      "name": "brightnessSwipe",
+      "file": "portables/player-gesture/com/guocheng/mediapocket/playergesture/PlayerGestureRules.java",
+      "line": 122,
+      "params": [
+        {
+          "name": "initial",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "dy",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "minSide",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "float",
+      "prototype": "com.guocheng.mediapocket.playergesture.PlayerGestureRules.brightnessSwipe(float initial, float dy, float minSide)"
+    },
+    {
+      "name": "volumeSwipe",
+      "file": "portables/player-gesture/com/guocheng/mediapocket/playergesture/PlayerGestureRules.java",
+      "line": 135,
+      "params": [
+        {
+          "name": "startPercent",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "dy",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "minSide",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "systemMax",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "allowBoost",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "number[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "float[]",
+      "prototype": "com.guocheng.mediapocket.playergesture.PlayerGestureRules.volumeSwipe(float startPercent, float dy, float minSide, int systemMax, boolean allowBoost)"
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "tapDelta",
+      "file": "portables/player-gesture/com/guocheng/mediapocket/playergesture/PlayerGestureRules.java",
+      "line": 38,
+      "reason": "overloaded: one name, several signatures"
+    },
+    {
+      "name": "burstDelta",
+      "file": "portables/player-gesture/com/guocheng/mediapocket/playergesture/PlayerGestureRules.java",
+      "line": 58,
+      "reason": "overloaded: one name, several signatures"
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\ps",
+  "unit": "portables/player-status/com/guocheng/mediapocket/playerstatus/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "playerstatus-rs",
+  "exports": [
+    {
+      "name": "clock",
+      "file": "portables/player-status/com/guocheng/mediapocket/playerstatus/PlayerStatusRules.java",
+      "line": 9,
+      "params": [
+        {
+          "name": "hour",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "minute",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.playerstatus.PlayerStatusRules.clock(int hour, int minute)"
+    },
+    {
+      "name": "net",
+      "file": "portables/player-status/com/guocheng/mediapocket/playerstatus/PlayerStatusRules.java",
+      "line": 14,
+      "params": [
+        {
+          "name": "bytesPerSec",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.playerstatus.PlayerStatusRules.net(long bytesPerSec)"
+    },
+    {
+      "name": "batteryLevel",
+      "file": "portables/player-status/com/guocheng/mediapocket/playerstatus/PlayerStatusRules.java",
+      "line": 20,
+      "params": [
+        {
+          "name": "percent",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "charging",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.playerstatus.PlayerStatusRules.batteryLevel(int percent, boolean charging)"
+    },
+    {
+      "name": "battery",
+      "file": "portables/player-status/com/guocheng/mediapocket/playerstatus/PlayerStatusRules.java",
+      "line": 28,
+      "params": [
+        {
+          "name": "percent",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "charging",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.playerstatus.PlayerStatusRules.battery(int percent, boolean charging)"
+    },
+    {
+      "name": "batteryPercent",
+      "file": "portables/player-status/com/guocheng/mediapocket/playerstatus/PlayerStatusRules.java",
+      "line": 35,
+      "params": [
+        {
+          "name": "percent",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.playerstatus.PlayerStatusRules.batteryPercent(int percent)"
+    },
+    {
+      "name": "line",
+      "file": "portables/player-status/com/guocheng/mediapocket/playerstatus/PlayerStatusRules.java",
+      "line": 40,
+      "params": [
+        {
+          "name": "time",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "net",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "battery",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "clock",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "speed",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "batt",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.playerstatus.PlayerStatusRules.line(boolean time, boolean net, boolean battery, String clock, String speed, String batt)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

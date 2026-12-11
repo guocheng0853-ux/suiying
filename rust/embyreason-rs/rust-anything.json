@@ -1,0 +1,33 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\er",
+  "unit": "portables/emby-reason/com/guocheng/mediapocket/embyreason/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "embyreason-rs",
+  "exports": [
+    {
+      "name": "serverReason",
+      "file": "portables/emby-reason/com/guocheng/mediapocket/embyreason/EmbyReasonRules.java",
+      "line": 18,
+      "params": [
+        {
+          "name": "body",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embyreason.EmbyReasonRules.serverReason(String body)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

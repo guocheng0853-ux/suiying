@@ -1,0 +1,33 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\hx",
+  "unit": "portables/sha256-hex/com/guocheng/mediapocket/sha256hex/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "sha256hex-rs",
+  "exports": [
+    {
+      "name": "hex",
+      "file": "portables/sha256-hex/com/guocheng/mediapocket/sha256hex/Sha256HexRules.java",
+      "line": 11,
+      "params": [
+        {
+          "name": "s",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.sha256hex.Sha256HexRules.hex(String s)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

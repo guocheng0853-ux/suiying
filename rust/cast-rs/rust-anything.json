@@ -1,0 +1,61 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\ca",
+  "unit": "portables/cast/com/guocheng/mediapocket/cast/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "cast-rs",
+  "exports": [
+    {
+      "name": "problem",
+      "file": "portables/cast/com/guocheng/mediapocket/cast/CastRules.java",
+      "line": 12,
+      "params": [
+        {
+          "name": "raw",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "hasRequestHeaders",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.cast.CastRules.problem(String raw, boolean hasRequestHeaders)"
+    },
+    {
+      "name": "mime",
+      "file": "portables/cast/com/guocheng/mediapocket/cast/CastRules.java",
+      "line": 36,
+      "params": [
+        {
+          "name": "url",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.cast.CastRules.mime(String url)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

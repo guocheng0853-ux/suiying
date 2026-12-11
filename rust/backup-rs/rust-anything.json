@@ -1,0 +1,264 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\bk",
+  "unit": "portables/backup/com/guocheng/mediapocket/backup/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "backup-rs",
+  "exports": [
+    {
+      "name": "skip",
+      "file": "portables/backup/com/guocheng/mediapocket/backup/BackupRules.java",
+      "line": 47,
+      "params": [
+        {
+          "name": "key",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.backup.BackupRules.skip(String key)"
+    },
+    {
+      "name": "secretKey",
+      "file": "portables/backup/com/guocheng/mediapocket/backup/BackupRules.java",
+      "line": 53,
+      "params": [
+        {
+          "name": "key",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.backup.BackupRules.secretKey(String key)"
+    },
+    {
+      "name": "secretField",
+      "file": "portables/backup/com/guocheng/mediapocket/backup/BackupRules.java",
+      "line": 63,
+      "params": [
+        {
+          "name": "k",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.backup.BackupRules.secretField(String k)"
+    },
+    {
+      "name": "secretParam",
+      "file": "portables/backup/com/guocheng/mediapocket/backup/BackupRules.java",
+      "line": 69,
+      "params": [
+        {
+          "name": "name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.backup.BackupRules.secretParam(String name)"
+    },
+    {
+      "name": "scrubText",
+      "file": "portables/backup/com/guocheng/mediapocket/backup/BackupRules.java",
+      "line": 85,
+      "params": [
+        {
+          "name": "s",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.backup.BackupRules.scrubText(String s)"
+    },
+    {
+      "name": "scrubUrl",
+      "file": "portables/backup/com/guocheng/mediapocket/backup/BackupRules.java",
+      "line": 94,
+      "params": [
+        {
+          "name": "url",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.backup.BackupRules.scrubUrl(String url)"
+    },
+    {
+      "name": "scrubQuery",
+      "file": "portables/backup/com/guocheng/mediapocket/backup/BackupRules.java",
+      "line": 98,
+      "params": [
+        {
+          "name": "url",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.backup.BackupRules.scrubQuery(String url)"
+    },
+    {
+      "name": "mixedToken",
+      "file": "portables/backup/com/guocheng/mediapocket/backup/BackupRules.java",
+      "line": 117,
+      "params": [
+        {
+          "name": "seg",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.backup.BackupRules.mixedToken(String seg)"
+    },
+    {
+      "name": "dropSegment",
+      "file": "portables/backup/com/guocheng/mediapocket/backup/BackupRules.java",
+      "line": 128,
+      "params": [
+        {
+          "name": "seg",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "prev",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "next",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.backup.BackupRules.dropSegment(String seg, String prev, String next)"
+    },
+    {
+      "name": "scrubPath",
+      "file": "portables/backup/com/guocheng/mediapocket/backup/BackupRules.java",
+      "line": 144,
+      "params": [
+        {
+          "name": "url",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.backup.BackupRules.scrubPath(String url)"
+    },
+    {
+      "name": "fileName",
+      "file": "portables/backup/com/guocheng/mediapocket/backup/BackupRules.java",
+      "line": 162,
+      "params": [
+        {
+          "name": "version",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "now",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.backup.BackupRules.fileName(String version, long now)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

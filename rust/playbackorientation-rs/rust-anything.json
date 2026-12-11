@@ -1,0 +1,40 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\qo",
+  "unit": "portables/playback-orientation/com/guocheng/mediapocket/playbackorientation/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "playbackorientation-rs",
+  "exports": [
+    {
+      "name": "forVideo",
+      "file": "portables/playback-orientation/com/guocheng/mediapocket/playbackorientation/PlaybackOrientationRules.java",
+      "line": 14,
+      "params": [
+        {
+          "name": "w",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "h",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.playbackorientation.PlaybackOrientationRules.forVideo(int w, int h)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

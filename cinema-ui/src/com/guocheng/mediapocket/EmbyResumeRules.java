@@ -1,5 +1,14 @@
 package com.guocheng.mediapocket;
-/** Switching versions keeps position; switching episodes must use the new episode's progress. */
+
+/**
+ * Emby 续播位置门面。纯逻辑在 {@link
+ * com.guocheng.mediapocket.embyresume.EmbyResumeRules}（rust-anything 可移植单元）。
+ */
 final class EmbyResumeRules {
- static int keep(boolean replace,String current,String requested,int position){return replace&&current!=null&&!current.isEmpty()&&current.equals(requested)?position:-1;}
+  private EmbyResumeRules() {}
+
+  static int keep(boolean replace, String current, String requested, int position) {
+    return com.guocheng.mediapocket.embyresume.EmbyResumeRules.keep(
+        replace, current, requested, position);
+  }
 }

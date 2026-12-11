@@ -1,0 +1,40 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\dp",
+  "unit": "portables/decode-policy/com/guocheng/mediapocket/decodepolicy/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "decode-policy-rs",
+  "exports": [
+    {
+      "name": "software",
+      "file": "portables/decode-policy/com/guocheng/mediapocket/decodepolicy/DecodePolicyRules.java",
+      "line": 12,
+      "params": [
+        {
+          "name": "mode",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "hints",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.decodepolicy.DecodePolicyRules.software(String mode, String hints)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

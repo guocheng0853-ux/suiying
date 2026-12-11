@@ -1,0 +1,54 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\lg",
+  "unit": "portables/level-icon/com/guocheng/mediapocket/levelicon/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "levelicon-rs",
+  "exports": [
+    {
+      "name": "volume",
+      "file": "portables/level-icon/com/guocheng/mediapocket/levelicon/LevelIconGeometryRules.java",
+      "line": 14,
+      "params": [
+        {
+          "name": "percent",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.levelicon.LevelIconGeometryRules.volume(int percent)"
+    },
+    {
+      "name": "drawOps",
+      "file": "portables/level-icon/com/guocheng/mediapocket/levelicon/LevelIconGeometryRules.java",
+      "line": 21,
+      "params": [
+        {
+          "name": "type",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "number[][]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "float[][]",
+      "prototype": "com.guocheng.mediapocket.levelicon.LevelIconGeometryRules.drawOps(int type)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

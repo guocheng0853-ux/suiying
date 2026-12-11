@@ -1,0 +1,505 @@
+{"fn":"authenticateUrl","args":["  padded  "],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["a.b.c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["Hello World:"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["a:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["trailing."],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["ns:key.path{name} has {count} items"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":[""],"error":"请填写服务器地址","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["ns:key.path"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["Hello World"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["emoji \ud83d\udc4d\ud83c\udffd mix"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["ab./x/**/*.json"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":[".leading"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["tab\tseparated"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["éİstanbul"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["a\ud83d\ude00b\ud83d\ude00c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["a..b"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["a"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["\ud83d\ude00"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["İstanbul"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["ns:key.pathé"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["line1\nline2"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["HELLOns:key.path"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["a.b.c\ud83d\ude00"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["﻿bom"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["HELLO"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":[":"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["ababc"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["hello world"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["{name} has {count} items.leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["ΣΊΣΥΦΟΣ"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["日本語のテキスト"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["{name} has {count} items"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["ΣΊΣΥΦΟΣ:"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":[":{name} has {count} items"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["key_name-1"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["abc"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["asrc/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["ünïcödé"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["line1\nline2./x/**/*.json"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["./x/**/*.json"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["ab"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["HELLOa:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":[":a\ud83d\ude00b\ud83d\ude00c"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["a..bline1\nline2"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["a\ud83d\ude00b\ud83d\ude00c  padded  "],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["\ud83d\ude00a"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["src/a/b.tsHELLO"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["a..ba..b"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["hello"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["a.b.ca"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["é  padded  "],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["abtab\tseparated"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["hello worldtab\tseparated"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["emoji \ud83d\udc4d\ud83c\udffd mixé"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["Hello Worldhello"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["ns:key.pathline1\nline2"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["é"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["hellokey_name-1"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["héllo wörld"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["\ud83d\udc4d\ud83c\udffd thumbs"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["日本語"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["ılık ırmak"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["a b"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["a\ud83d\ude00b"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["a²b x½ y①"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["aⅠb Ⅻ"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["a\ud801\udc00b \ud835\udc00bc"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["कि ٣٤"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483648,"ns:key.path","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["abc","ünïcödéa.b.c","HELLO",7,"\ud83d\ude00","Hello World"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["ΣΊΣΥΦΟΣ",".leading","ns:key.path",100,"a",""],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["ab./x/**/*.json","ns:key.pathabc",".leadinghello world",-100,"ΣΊΣΥΦΟΣ","helloİstanbul"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["  padded  ","{name} has {count} items",":",7,"a:b:c","key_name-1﻿bom"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["ns:key.path","ab",":",9223372036854775807,"a\ud83d\ude00b\ud83d\ude00c","trailing."],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":[":tab\tseparated","  padded  ","a..b",-1,"a.b.c",".b"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["ΣΊΣΥΦΟΣ","trailing.","hello worlda..b",7,"hello world","HELLO"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["line1\nline2","E2",":",1,"aba\ud83d\ude00b\ud83d\ude00c",":"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["ünïcödéhello world","é","",255,"İstanbul","emoji \ud83d\udc4d\ud83c\udffd mix"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["./x/**/*.json","İstanbula..b","ab",-2147483648,"﻿bomΣΊΣΥΦΟΣ",""],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["a\ud83d\ude00b\ud83d\ude00c\ud83d\ude00","d","  padded  ",-100,"日本語のテキスト./x/**/*.json","./x/**/*.json"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["İstanbula:b:c","a:b:c","{name} has {count} items",255,"é","e"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["é","HELLO","hello world",7,"key_name-1","İstanbultrailing."],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["a:b:c","tab\tseparated","trailing.",7,"ΣΊΣΥΦΟΣ","\ud83d\ude00\ud83d\ude00"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["İstanbul{name} has {count} items","./x/**/*.json",".leading",1,"ΣΊΣΥΦΟΣ","日本語のテキスト\ud83d\ude00"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["HELLO","hello worldtab\tseparated","{name} has {count} items",1,"ount} ","./x/**/*.json"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["﻿bom","İstanbul","a\ud83d\ude00b\ud83d\ude00c",0,"hello","Hello World"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["","ab./x/**/*.json","key_name-1straße",42,"tab\tseparatedns:key.path","key_name-1"],"error":"请填写服务器地址","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["{name} has {count} items","abc","key_name-1",-1,"HELLO","straße"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["{name} has {count} items","{name} has {count} items","a..b",255,"a.b.cab","{name} has {count} itemsns:key.path"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["﻿bomHELLO","b","a:b:c",-100,"İstanbul","ab"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["a..b","ΣΊΣΥΦΟΣ","",42,"﻿bom",":"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["﻿","a\ud83d\ude00b\ud83d\ude00c","ns:key.path",-2147483648,"﻿bomtrailing.","ns:key.path:"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["straße","a..bé","a",7,"İstanbul","T"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["","src/a/b.ts","のテ",7,"日本語のテキスト","trailing.ab"],"error":"请填写服务器地址","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["helloİstanbul","İ","a.b.ca.b.c",2147483647,"tab\tseparated","src/a/b.tsünïcödé"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["hello world","key_name-1","ünïcödé",2,"a.leading","abc"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["{name} has {count} items","key_name-1","ΣΊΣΥΦΟΣ",7,"ab","b"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["é","tab\tseparated","a\ud83d\ude00b\ud83d\ude00c",1,"HELLO","\ud83d\ude00"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["abc","\ud83d\ude00tab\tseparated","src/a/b.ts",7,".leading","Hello World"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["é","Hello World","éa",-2147483648,"./x/**/*.jsontrailing.","İstanbul"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["trailing.","İstanbul","./x/**/*.json",7,"/**/*","a\ud83d\ude00b\ud83d\ude00c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["a\ud83d\ude00b\ud83d\ude00c",".leadingünïcödé","helloHELLO",1,"a\ud83d\ude00b\ud83d\ude00c","dé"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["İstanbul","./x/**/*.json","E",2147483647,"ΣΊΣΥΦΟΣ","é"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["İs","HELLOa..b","a",42,"ΣΊΣΥΦΟΣ","İstanbulünïcödé"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["./x/**/*.json","","a\ud83d\ude00b\ud83d\ude00ca",-1,"hello","a"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["日本語のテキスト","tanbul","ünïcödéstraße",2,"  padded  İstanbul","./x/**/*.json"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["./x/**/*.json","hello","\ud83d\ude00",-2147483648,"\ud83d\ude00","hello worldtrailing."],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["hello world","a..b","./x/**/*.jsontrailing.",2147483647,"a:b:c","trailing."],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["emoji \ud83d\udc4d\ud83c\udffd mix","ünïcödé","é",-100,"src/a/b.ts","a\ud83d\ude00b\ud83d\ude00c"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":[":a","本語のテキストΣ","key_name-1",7,"日本語のテキストΣΊΣΥΦΟΣ","a..b"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["ünïcödé","line1\nline2","é",-2147483648,"İstanbul","cöd"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["a\ud83d\ude00b\ud83d\ude00c","HELLO","a:b:c",-100,"a.b.c","\ud83d\ude00src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["hello world","Hello World","emoji \ud83d\udc4d\ud83c\udffd mix",100,"ünïcödé","\ud83c\udffd mix"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["emoji \ud83d\udc4d\ud83c\udffd mix","a\ud83d\ude00b\ud83d\ude00ckey_name-1","trailing.",255,"﻿bom","straße"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["{name} has {count} items","\ud83d\ude00","HELLO",100,"a","a"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["abline1\nline2","Hello World","hello world",100,"ünïcödé",":.leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":[".leading","key_name-1key_name-1","abc",42,"line1\nline2","{name} has {count} items"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["trailing../x/**/*.json","abc","a.b.c",1,"{name} has {count} items","a.b.c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["ΣΊΣΥΦΟΣ","hello world","line1\nline2",0,"key_name-1","é"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["ΣΊΣΥΦΟΣ","\ud83d\ude00",".leading",-2147483648,"","key_name-1"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["  padded  ","abc","key_name-1ΣΊΣΥΦΟΣ",0,"HELLO","pad"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["İstanbul","a\ud83d\ude00b\ud83d\ude00c","a",-100,".leading","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["tab\tseparatedsrc/a/b.ts","RL","straße",9223372036854775807,"key_name-1","hello world"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["Hello World","trailing.","trailing.",7,"a","straße"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["\ud83d\ude00",":","Hello Worldstraße",255,"  padded  ","\ud83d\ude00"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["İstanbul",".leading﻿bom","tab\tseparated",9223372036854775807,"Hello Worldkey_name-1","a"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["ello world","a\ud83d\ude00b\ud83d\ude00c","tab\tseparated",-1,"tab\tseparated","hello world"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":[":日本語のテキスト",".leading","tab\tseparated",100,"a:b:c","a\ud83d\ude00b\ud83d\ude00c"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["héllo wörld","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483648,"ns:key.path","straße"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["\ud83d\udc4d\ud83c\udffd thumbs","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483648,"ns:key.path","straße"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["日本語","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483648,"ns:key.path","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483648,"ns:key.path","straße"],"error":"请填写服务器地址","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["é","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483648,"ns:key.path","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["İstanbul","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483648,"ns:key.path","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["straße","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483648,"ns:key.path","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["ılık ırmak","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483648,"ns:key.path","straße"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483648,"ns:key.path","straße"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["a b","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483648,"ns:key.path","straße"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["ΣΊΣΥΦΟΣ","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483648,"ns:key.path","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["a\ud83d\ude00b","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483648,"ns:key.path","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["﻿bom","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483648,"ns:key.path","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["a²b x½ y①","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483648,"ns:key.path","straße"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["aⅠb Ⅻ","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483648,"ns:key.path","straße"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["a\ud801\udc00b \ud835\udc00bc","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483648,"ns:key.path","straße"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["कि ٣٤","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483648,"ns:key.path","straße"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","héllo wörld","日本語のテキスト",-2147483648,"ns:key.path","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","\ud83d\udc4d\ud83c\udffd thumbs","日本語のテキスト",-2147483648,"ns:key.path","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","日本語","日本語のテキスト",-2147483648,"ns:key.path","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","","日本語のテキスト",-2147483648,"ns:key.path","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","é","日本語のテキスト",-2147483648,"ns:key.path","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","İstanbul","日本語のテキスト",-2147483648,"ns:key.path","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","straße","日本語のテキスト",-2147483648,"ns:key.path","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","ılık ırmak","日本語のテキスト",-2147483648,"ns:key.path","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family","日本語のテキスト",-2147483648,"ns:key.path","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","a b","日本語のテキスト",-2147483648,"ns:key.path","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","ΣΊΣΥΦΟΣ","日本語のテキスト",-2147483648,"ns:key.path","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","a\ud83d\ude00b","日本語のテキスト",-2147483648,"ns:key.path","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","﻿bom","日本語のテキスト",-2147483648,"ns:key.path","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","a²b x½ y①","日本語のテキスト",-2147483648,"ns:key.path","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","aⅠb Ⅻ","日本語のテキスト",-2147483648,"ns:key.path","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","a\ud801\udc00b \ud835\udc00bc","日本語のテキスト",-2147483648,"ns:key.path","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","कि ٣٤","日本語のテキスト",-2147483648,"ns:key.path","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","héllo wörld",-2147483648,"ns:key.path","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","\ud83d\udc4d\ud83c\udffd thumbs",-2147483648,"ns:key.path","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","日本語",-2147483648,"ns:key.path","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","",-2147483648,"ns:key.path","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","é",-2147483648,"ns:key.path","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","İstanbul",-2147483648,"ns:key.path","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","straße",-2147483648,"ns:key.path","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","ılık ırmak",-2147483648,"ns:key.path","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family",-2147483648,"ns:key.path","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","a b",-2147483648,"ns:key.path","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","ΣΊΣΥΦΟΣ",-2147483648,"ns:key.path","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","a\ud83d\ude00b",-2147483648,"ns:key.path","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","﻿bom",-2147483648,"ns:key.path","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","a²b x½ y①",-2147483648,"ns:key.path","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","aⅠb Ⅻ",-2147483648,"ns:key.path","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","a\ud801\udc00b \ud835\udc00bc",-2147483648,"ns:key.path","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","कि ٣٤",-2147483648,"ns:key.path","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-7,"ns:key.path","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-1,"ns:key.path","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",0,"ns:key.path","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",2147483648,"ns:key.path","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483649,"ns:key.path","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",9007199254740993,"ns:key.path","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",9223372036854775807,"ns:key.path","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-9223372036854775808,"ns:key.path","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483648,"héllo wörld","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483648,"\ud83d\udc4d\ud83c\udffd thumbs","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483648,"日本語","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483648,"","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483648,"é","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483648,"İstanbul","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483648,"straße","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483648,"ılık ırmak","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483648,"\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483648,"a b","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483648,"ΣΊΣΥΦΟΣ","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483648,"a\ud83d\ude00b","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483648,"﻿bom","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483648,"a²b x½ y①","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483648,"aⅠb Ⅻ","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483648,"a\ud801\udc00b \ud835\udc00bc","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483648,"कि ٣٤","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483648,"ns:key.path","héllo wörld"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483648,"ns:key.path","\ud83d\udc4d\ud83c\udffd thumbs"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483648,"ns:key.path","日本語"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483648,"ns:key.path",""],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483648,"ns:key.path","é"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483648,"ns:key.path","İstanbul"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483648,"ns:key.path","ılık ırmak"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483648,"ns:key.path","\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483648,"ns:key.path","a b"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483648,"ns:key.path","ΣΊΣΥΦΟΣ"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483648,"ns:key.path","a\ud83d\ude00b"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483648,"ns:key.path","﻿bom"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483648,"ns:key.path","a²b x½ y①"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483648,"ns:key.path","aⅠb Ⅻ"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483648,"ns:key.path","a\ud801\udc00b \ud835\udc00bc"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"thumbnailImageUrl","args":["éa\ud83d\ude00b\ud83d\ude00c","́a\ud83d\ude00b\ud83d\ude00","日本語のテキスト",-2147483648,"ns:key.path","कि ٣٤"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","﻿bomline1\nline2",1,"./x/**/*.json","src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":[":","key_name-1",-100,"src/a/b.ts","./x/**/*.json./x/**/*.json"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["HELLO./x/**/*.json","key_name-1",2147483647,"trailing.","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["HELLO{name} has {count} items","\ud83d\ude00",-1,"line1\nline2","日本語のテキスト"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["a:b:cé","Hello World{name} has {count} items",-2147483648,"a\ud83d\ude00b\ud83d\ude00c","rld{name"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["ns:key.path","{name} has {count} items",100,"","s"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["a..b","  padded  ",1,"日本語のテキストΣΊΣΥΦΟΣ","日本語のテキスト"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["ns:key.path","éé",0,":","a\ud83d\ude00b\ud83d\ude00c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["\ud83d\ude00","{name} has {count} itemstrailing.",2,"日本語のテキストünïcödé","ΣΊΣΥΦΟΣ"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["\ud83d\ude00",".leading./x/**/*.json",255,"é","{name} has {count} items"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["a.b.c","ns:key.path",2,"ünïcödéa:b:c","ünïcödé"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["src/a/b.ts","a\ud83d\ude00b\ud83d\ude00ca\ud83d\ude00b\ud83d\ude00c",2,"hello world","trailing."],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["line1\nline2","A",-2147483648,"key_name-1","abc"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["straße",".leading",42,"src/a/b.ts","L"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["ΣΥΦΟΣ","ab",100,"\ud83d\ude00","ΣΊΣΥΦΟΣ"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["\n","HELLO",-1,"line1\nline2","tab\tseparated"],"error":"请填写服务器地址","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["hello worldünïcödé","a..b",1,"straße","key_name-1"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["スト","hello日本語のテキスト",-100,"a","a..b\ud83d\ude00"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["src/a/b.ts","abc",42,"src/a/b.ts","b"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["ab","a\ud83d\ude00b\ud83d\ude00c",42,"İstanbul","İstanbul"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["tab\tseparatedhello world","a:b:c",255,"a:b:c","src/a/b.tstab\tseparated"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["a\ud83d\ude00b\ud83d\ude00c","ΣΊΣΥΦΟΣ",255,"./x/**/*.json","Ο"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["a\ud83d\ude00b\ud83d\ude00c","a:b:c",-2147483648,"trailing.","hello"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["trailing.","abc./x/**/*.json",-2147483648,".leading","\ud83d\ude00"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["a..b","  padded  ",2147483647,"a.b.c","  padded  "],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["ns:key.path","a..ba.b",-100,"key_name-1./x/**/*.json","a..ba.b.c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["ünïcödé","cödé",42,"ΣΊΣΥΦΟΣ","./x/**/*.json"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":[".leading","key_name-1",1,"./x/**/*.json","./x/**/*.json"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["HELLO",":straße",1,":","日本語のテキスト"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["ns:key.path","{name} has {count} items",-100,"emoji \ud83d\udc4d\ud83c\udffd mix","key_name-1"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["ünïcödéΣΊΣΥΦΟΣ","src/a/b.ts",-2147483648,"a..b","hello"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["ünïcödé","é",42,"key_name-1","src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["emoji \ud83d\udc4d\ud83c\udffd mix",":",100,"İstanbul","./x/**/*.json"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["\ud83d\udc4d\ud83c\udffd ","ΣΊΣΥΦΟΣ",2147483647,"ΣΊΣΥΦΟΣ","emoji \ud83d\udc4d\ud83c\udffd mix"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["trailing.","HELLO",-1,"a..b","日本語のテキスト"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["ünïcödé","src/a/b.ts",42,".leading","a..b"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["abc","hello world",42,"a..b","日本語のテキスト"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["ab","b",1,"日本語のテキスト","  padded  a:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":[".leading","ns:key.path",2147483647,":",":"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["tab\tseparated","hello",0,".leadingtab\tseparated","E"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["src/a/b.ts","abcab",-2147483648,"İstanbul","hello world"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["Hello World","src/a/b.ts",0,"a..b","ns:key.path"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["Hello World","a\ud83d\ude00b\ud83d\ude00c",1,"a:b:c","ns:key.path"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["key_name-1","a\ud83d\ude00b\ud83d\ude00c",42,"hello world","HELLO"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["d","é",1,"hello world","abc"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["  padded  ",".leading",-1,"a.b.c","ADI"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["ΣΊΣΥΦΟΣ","emoji \ud83d\udc4d\ud83c\udffd mix",0,"src/a/b.tsHELLO","Φ"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["emoji \ud83d\udc4d\ud83c\udffd mixab","HELLO",-1,"  padded  ","LL"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["abc","İstanbulsrc/a/b.ts",-2147483648,"﻿bom","İstanbul"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["ab","İstanbul",-100,"a.b.c","\ud83d\ude00"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["abc","line",2147483647,"line1\nline2","ns:key.path"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["src/a/b.ts","line1\nline2",1,"ΣΊΣΥΦΟΣ","{name} has {count} items"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["./x/**/*.json","a:b:c",0,"﻿","﻿bom"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["a\ud83d\ude00b\ud83d\ude00c","a..b:",2,"hello world","\ud83d\ude00"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["HELLOHELLO","abc",7,"abc","ab"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["ns:key.path","a..b",0,":","İstanbul"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["hello world",".leadingkey_name-1",42,"\ud83d\ude00","ns:key.path"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["abc",".pa",-2147483648,"ns:key.path","HELLO"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["héllo wörld","﻿bomline1\nline2",1,"./x/**/*.json","src/a/b.ts"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["\ud83d\udc4d\ud83c\udffd thumbs","﻿bomline1\nline2",1,"./x/**/*.json","src/a/b.ts"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語","﻿bomline1\nline2",1,"./x/**/*.json","src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["","﻿bomline1\nline2",1,"./x/**/*.json","src/a/b.ts"],"error":"请填写服务器地址","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["é","﻿bomline1\nline2",1,"./x/**/*.json","src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["İstanbul","﻿bomline1\nline2",1,"./x/**/*.json","src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["straße","﻿bomline1\nline2",1,"./x/**/*.json","src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["ılık ırmak","﻿bomline1\nline2",1,"./x/**/*.json","src/a/b.ts"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family","﻿bomline1\nline2",1,"./x/**/*.json","src/a/b.ts"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["a b","﻿bomline1\nline2",1,"./x/**/*.json","src/a/b.ts"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["ΣΊΣΥΦΟΣ","﻿bomline1\nline2",1,"./x/**/*.json","src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["a\ud83d\ude00b","﻿bomline1\nline2",1,"./x/**/*.json","src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["﻿bom","﻿bomline1\nline2",1,"./x/**/*.json","src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["a²b x½ y①","﻿bomline1\nline2",1,"./x/**/*.json","src/a/b.ts"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["aⅠb Ⅻ","﻿bomline1\nline2",1,"./x/**/*.json","src/a/b.ts"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["a\ud801\udc00b \ud835\udc00bc","﻿bomline1\nline2",1,"./x/**/*.json","src/a/b.ts"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["कि ٣٤","﻿bomline1\nline2",1,"./x/**/*.json","src/a/b.ts"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","héllo wörld",1,"./x/**/*.json","src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","\ud83d\udc4d\ud83c\udffd thumbs",1,"./x/**/*.json","src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","日本語",1,"./x/**/*.json","src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","",1,"./x/**/*.json","src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","é",1,"./x/**/*.json","src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","İstanbul",1,"./x/**/*.json","src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","straße",1,"./x/**/*.json","src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","ılık ırmak",1,"./x/**/*.json","src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family",1,"./x/**/*.json","src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","a b",1,"./x/**/*.json","src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","ΣΊΣΥΦΟΣ",1,"./x/**/*.json","src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","a\ud83d\ude00b",1,"./x/**/*.json","src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","﻿bom",1,"./x/**/*.json","src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","a²b x½ y①",1,"./x/**/*.json","src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","aⅠb Ⅻ",1,"./x/**/*.json","src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","a\ud801\udc00b \ud835\udc00bc",1,"./x/**/*.json","src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","कि ٣٤",1,"./x/**/*.json","src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","﻿bomline1\nline2",-7,"./x/**/*.json","src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","﻿bomline1\nline2",-1,"./x/**/*.json","src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","﻿bomline1\nline2",0,"./x/**/*.json","src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","﻿bomline1\nline2",1,"héllo wörld","src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","﻿bomline1\nline2",1,"\ud83d\udc4d\ud83c\udffd thumbs","src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","﻿bomline1\nline2",1,"日本語","src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","﻿bomline1\nline2",1,"","src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","﻿bomline1\nline2",1,"é","src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","﻿bomline1\nline2",1,"İstanbul","src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","﻿bomline1\nline2",1,"straße","src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","﻿bomline1\nline2",1,"ılık ırmak","src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","﻿bomline1\nline2",1,"\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family","src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","﻿bomline1\nline2",1,"a b","src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","﻿bomline1\nline2",1,"ΣΊΣΥΦΟΣ","src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","﻿bomline1\nline2",1,"a\ud83d\ude00b","src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","﻿bomline1\nline2",1,"﻿bom","src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","﻿bomline1\nline2",1,"a²b x½ y①","src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","﻿bomline1\nline2",1,"aⅠb Ⅻ","src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","﻿bomline1\nline2",1,"a\ud801\udc00b \ud835\udc00bc","src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","﻿bomline1\nline2",1,"कि ٣٤","src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","﻿bomline1\nline2",1,"./x/**/*.json","héllo wörld"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","﻿bomline1\nline2",1,"./x/**/*.json","\ud83d\udc4d\ud83c\udffd thumbs"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","﻿bomline1\nline2",1,"./x/**/*.json","日本語"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","﻿bomline1\nline2",1,"./x/**/*.json",""],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","﻿bomline1\nline2",1,"./x/**/*.json","é"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","﻿bomline1\nline2",1,"./x/**/*.json","İstanbul"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","﻿bomline1\nline2",1,"./x/**/*.json","straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","﻿bomline1\nline2",1,"./x/**/*.json","ılık ırmak"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","﻿bomline1\nline2",1,"./x/**/*.json","\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","﻿bomline1\nline2",1,"./x/**/*.json","a b"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","﻿bomline1\nline2",1,"./x/**/*.json","ΣΊΣΥΦΟΣ"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","﻿bomline1\nline2",1,"./x/**/*.json","a\ud83d\ude00b"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","﻿bomline1\nline2",1,"./x/**/*.json","﻿bom"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","﻿bomline1\nline2",1,"./x/**/*.json","a²b x½ y①"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","﻿bomline1\nline2",1,"./x/**/*.json","aⅠb Ⅻ"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","﻿bomline1\nline2",1,"./x/**/*.json","a\ud801\udc00b \ud835\udc00bc"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"chapterImage","args":["日本語のテキスト","﻿bomline1\nline2",1,"./x/**/*.json","कि ٣٤"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ns:key.path","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["line1\nline2","a.b.c","ΣΊΣΥΦΟΣ","日本語のテキスト","a\ud83d\ude00b\ud83d\ude00c"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["trailing.","é","abc","  padded  ","abc"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["a","hello world","L","src/a/b.ts","line1\nline2.leading"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["tab\tseparated","hellons:key.path","Hello Worldns:key.path",".leadinga","o Worl"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["a:b:c","ab","a:b:c","aba","src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[".leadinga:b:c","a..b","a:b:c","","éhello world"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["a..b","ünïcödé","İstanbul","straßeünïcödé","ünïcödé"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["Hello World",":","o Wo","\ud83d\ude00","aab"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["  padded  é","trailing.﻿bom","D  E","  padded  ","ab"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["a\ud83d\ude00b\ud83d\ude00c","a\ud83d\ude00b\ud83d\ude00c","a\ud83d\ude00b\ud83d\ude00c","abc","  padded  "],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["a:b:c","tab\tseparated","ΣΊΣΥΦΟΣ","tab\tseparated","a\ud83d\ude00b\ud83d\ude00c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["﻿bom",":","日本語のテキスト:","","key_name-1"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["ünïcödéns:key.path",".leading","  padded  ","ab","﻿bom"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["Hello Worldstraße","\ud83d\ude00","src/a/b.ts","ünïcödé","ns:key.pathkey_name-1"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["abchello","a\ud83d\ude00b\ud83d\ude00c","key_name-1","a:b:c","trailing."],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["ΣΊΣΥΦΟΣ","ünïcödé",".leadingkey_name-1","日本語のテキスト","a\ud83d\ude00b\ud83d\ude00c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["a..b","ns:key.pathtab\tseparated","abca.b.c","{name} has {count} items","a.b.c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["key_name-1","ünïcödé","hello","a..b","Hello World"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["aratedemoji \ud83d\udc4d\ud83c\udffd mix","日本語のテキスト","tab\tseparatedemoji \ud83d\udc4d\ud83c\udffd mix","a\ud83d\ude00b\ud83d\ude00ca","ab"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["a\ud83d\ude00b\ud83d\ude00c","A\ud83d\ude00B\ud83d\ude00CA","./x/**/*.json","HELLO  padded  ","a\ud83d\ude00b\ud83d\ude00cab"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["ΣΊΣΥΦΟΣ","日本語のテキスト","éa:b:c","hello world","hellotab\tseparated"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["a\ud83d\ude00b\ud83d\ude00c","abc","\ud83d\ude00","a:b:c",""],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["ünïcödé","İstanbul","trailing.","{name} has {count} itemshello","a..b"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["ea",".leading","  padded  ","a..b","ünïcödéabc"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["hello﻿bom","hello world","HELLO","a\ud83d\ude00b\ud83d\ude00c","line1\nline2a:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["key_name-1","","./x/**/*.json",":",""],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["{name} has {count} itemstrailing.","éa:b:c","key_name-1emoji \ud83d\udc4d\ud83c\udffd mix",".leading  padded  ","abc"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["hello worldabc","ΣΊΣΥΦΟΣ","hello world","./x/**/*.json","a:b:c"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["a..b","src/a/b.ts:","key_name-1","trailing.","a.b.c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["a.b.c",".leading","a\ud83d\ude00b\ud83d\ude00c","helloa\ud83d\ude00b\ud83d\ude00c","helloa"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[".leading","abc","emoji \ud83d\udc4d\ud83c\udffd mix","ünïcödé","  padded  "],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["hello","","a:b:c","Hello World",".leading"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["a.b.c","trailing.hello world","a.b.cHELLO","raß","straßeé"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["Hello World",".leading","./x/**/*.json","a\ud83d\ude00b\ud83d\ude00c","/*.js"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["a.b.c","src/a/b.ts","a..b","key_name-1","HELLOline1\nline2"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["hello worlda","  padded  .leading","ab","a..bsrc/a/b.ts","ünïcödéstraße"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["Hello World","ey_nam","key_name-1","日本語のテキスト","line1\nline2"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["﻿bom","İstanbul","ns:key.path","ΣΊΣΥΦΟΣ","a..b"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[".leading","ΣΊΣΥΦΟΣ","İstanbul",":","日本語のテキスト"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["a",":ΣΊΣΥΦΟΣ","hello","line1\nline2","{name} has {count} items"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["a.b.c","line1\nline2emoji \ud83d\udc4d\ud83c\udffd mix","Hello World","\ud83d\ude00./x/**/*.json","tab\tseparated"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["absrc/a/b.ts","é.leading",":","ab  padded  ","{name} has {count} items"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["a.b.c","﻿bom","Hello World","emoji \ud83d\udc4d\ud83c\udffd mix","  padded  "],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["a..b","日本語のテキスト","a:b:c","HELLO","tab\tseparated"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["ΣΊΣΥΦΟΣ","a..b","trailing.","é","a:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["trailing.","a.b.c","src/a/b.ts","HELLO","ab"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["Hello World","HELLO","d","a","éΣΊΣΥΦΟΣ"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["trailing.","İstanbul",":","straße﻿bom","hello"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["ab","hello worldstraße","a:b:c","a\ud83d\ude00b\ud83d\ude00c./x/**/*.json",":"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["﻿bomkey_name-1","a﻿bom","./x/**/*.json",".J","İstanbul"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["emoji \ud83d\udc4d\ud83c\udffd mix","HELLOns:key.path","hello world:","ΣΊΣΥΦΟΣ","key_name-1"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["","ünïcödé","ns:key.path","","hellosrc/a/b.ts"],"error":"请填写服务器地址","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["",":c","abc","a:b:ca.b.c","trailing."],"error":"请填写服务器地址","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["helloline1\nline2","abc","ab","trailing.",""],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["日本語のテキスト","a\ud83d\ude00b\ud83d\ude00c","語のテキスト","日本語のテキスト","src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[".leadingab",".leading","hello world","HELLO","a"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["ΣΊΣΥΦΟΣ","日本語のテキスト","ünïcödé","a","a\ud83d\ude00b\ud83d\ude00c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["a..b","a.","src/a/b.ts","tab\tseparated","straßeline1\nline2"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["./x/**/*.jsona:b:c","src/a/b.ts","ünïcödé","ΣΊΣΥΦΟΣ","./x/**/*.json"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["héllo wörld","ns:key.path","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["\ud83d\udc4d\ud83c\udffd thumbs","ns:key.path","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["日本語","ns:key.path","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",".leading"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["","ns:key.path","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",".leading"],"error":"请填写服务器地址","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["é","ns:key.path","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",".leading"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["İstanbul","ns:key.path","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",".leading"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["straße","ns:key.path","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",".leading"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["ılık ırmak","ns:key.path","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family","ns:key.path","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["a b","ns:key.path","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["ΣΊΣΥΦΟΣ","ns:key.path","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",".leading"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["a\ud83d\ude00b","ns:key.path","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",".leading"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["﻿bom","ns:key.path","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",".leading"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["a²b x½ y①","ns:key.path","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["aⅠb Ⅻ","ns:key.path","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["a\ud801\udc00b \ud835\udc00bc","ns:key.path","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":["कि ٣٤","ns:key.path","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","héllo wörld","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","\ud83d\udc4d\ud83c\udffd thumbs","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","日本語","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","é","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","İstanbul","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","straße","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ılık ırmak","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","a b","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ΣΊΣΥΦΟΣ","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","a\ud83d\ude00b","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","﻿bom","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","a²b x½ y①","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","aⅠb Ⅻ","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","a\ud801\udc00b \ud835\udc00bc","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","कि ٣٤","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ns:key.path","héllo wörld","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ns:key.path","\ud83d\udc4d\ud83c\udffd thumbs","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ns:key.path","日本語","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ns:key.path","","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ns:key.path","é","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ns:key.path","İstanbul","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ns:key.path","ılık ırmak","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ns:key.path","\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ns:key.path","a b","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ns:key.path","ΣΊΣΥΦΟΣ","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ns:key.path","a\ud83d\ude00b","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ns:key.path","﻿bom","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ns:key.path","a²b x½ y①","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ns:key.path","aⅠb Ⅻ","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ns:key.path","a\ud801\udc00b \ud835\udc00bc","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ns:key.path","कि ٣٤","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ns:key.path","straße","héllo wörld",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ns:key.path","straße","\ud83d\udc4d\ud83c\udffd thumbs",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ns:key.path","straße","日本語",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ns:key.path","straße","",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ns:key.path","straße","é",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ns:key.path","straße","İstanbul",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ns:key.path","straße","straße",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ns:key.path","straße","ılık ırmak",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ns:key.path","straße","\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ns:key.path","straße","a b",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ns:key.path","straße","ΣΊΣΥΦΟΣ",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ns:key.path","straße","a\ud83d\ude00b",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ns:key.path","straße","﻿bom",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ns:key.path","straße","a²b x½ y①",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ns:key.path","straße","aⅠb Ⅻ",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ns:key.path","straße","a\ud801\udc00b \ud835\udc00bc",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ns:key.path","straße","कि ٣٤",".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ns:key.path","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO","héllo wörld"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ns:key.path","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO","\ud83d\udc4d\ud83c\udffd thumbs"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ns:key.path","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO","日本語"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ns:key.path","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO",""],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ns:key.path","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO","é"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ns:key.path","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO","İstanbul"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ns:key.path","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO","straße"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ns:key.path","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO","ılık ırmak"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ns:key.path","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO","\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ns:key.path","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO","a b"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ns:key.path","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO","ΣΊΣΥΦΟΣ"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ns:key.path","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO","a\ud83d\ude00b"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ns:key.path","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO","﻿bom"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ns:key.path","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO","a²b x½ y①"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ns:key.path","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO","aⅠb Ⅻ"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ns:key.path","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO","a\ud801\udc00b \ud835\udc00bc"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"directUrl","args":[":","ns:key.path","straße","emoji \ud83d\udc4d\ud83c\udffd mixHELLO","कि ٣٤"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"authenticateUrl","args":["https://emby.example.com:8096/"],"ok":"https://emby.example.com:8096/Users/AuthenticateByName"}
+{"fn":"authenticateUrl","args":["http://192.168.1.8"],"ok":"http://192.168.1.8/Users/AuthenticateByName"}
+{"fn":"thumbnailImageUrl","args":["https://emby.example.com:8096","id1","tok",12345,"ms1","tg"],"ok":"https://emby.example.com:8096/Items/id1/Images/Thumbnail?quality=90&PositionTicks=12345&MediaSourceId=ms1&tag=tg&api_key=tok"}
+{"fn":"thumbnailImageUrl","args":["https://emby.example.com:8096","id1","tok",-5,"",""],"ok":"https://emby.example.com:8096/Items/id1/Images/Thumbnail?quality=90&PositionTicks=0&api_key=tok"}
+{"fn":"chapterImage","args":["https://emby.example.com:8096","id1",2,"tok","tg"],"ok":"https://emby.example.com:8096/Items/id1/Images/Chapter/2?maxWidth=320&quality=80&tag=tg&api_key=tok"}
+{"fn":"chapterImage","args":["https://emby.example.com:8096","id1",-3,"tok",""],"ok":"https://emby.example.com:8096/Items/id1/Images/Chapter/0?maxWidth=320&quality=80&api_key=tok"}
+{"fn":"directUrl","args":["https://emby.example.com:8096","vid","ms","play","tok"],"ok":"https://emby.example.com:8096/Videos/vid/stream?static=true&MediaSourceId=ms&PlaySessionId=play&api_key=tok"}
+{"fn":"directUrl","args":["https://emby.example.com:8096","vid","","","tok"],"ok":"https://emby.example.com:8096/Videos/vid/stream?static=true&api_key=tok"}
+{"fn":"directUrl","args":["bad","vid","ms","play","tok"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}

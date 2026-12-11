@@ -1,0 +1,33 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\dt",
+  "unit": "portables/debug-text/com/guocheng/mediapocket/debugtext/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "debugtext-rs",
+  "exports": [
+    {
+      "name": "sanitize",
+      "file": "portables/debug-text/com/guocheng/mediapocket/debugtext/DebugTextRules.java",
+      "line": 9,
+      "params": [
+        {
+          "name": "s",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.debugtext.DebugTextRules.sanitize(String s)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

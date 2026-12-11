@@ -1,0 +1,103 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\pp2",
+  "unit": "portables/playback-pick/com/guocheng/mediapocket/playbackpick/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "playbackpick-rs",
+  "exports": [
+    {
+      "name": "index",
+      "file": "portables/playback-pick/com/guocheng/mediapocket/playbackpick/PlaybackPickRules.java",
+      "line": 12,
+      "params": [
+        {
+          "name": "values",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "v",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.playbackpick.PlaybackPickRules.index(String[] values, String v)"
+    },
+    {
+      "name": "pick",
+      "file": "portables/playback-pick/com/guocheng/mediapocket/playbackpick/PlaybackPickRules.java",
+      "line": 48,
+      "params": [
+        {
+          "name": "names",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "ids",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "int[]"
+        },
+        {
+          "name": "current",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "pref",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.playbackpick.PlaybackPickRules.pick(String[] names, int[] ids, int current, String pref)"
+    },
+    {
+      "name": "holdLabel",
+      "file": "portables/playback-pick/com/guocheng/mediapocket/playbackpick/PlaybackPickRules.java",
+      "line": 66,
+      "params": [
+        {
+          "name": "v",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.playbackpick.PlaybackPickRules.holdLabel(float v)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

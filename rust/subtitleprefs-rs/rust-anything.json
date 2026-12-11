@@ -1,0 +1,348 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\su",
+  "unit": "portables/subtitle-prefs/com/guocheng/mediapocket/subtitleprefs/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "subtitleprefs-rs",
+  "exports": [
+    {
+      "name": "index",
+      "file": "portables/subtitle-prefs/com/guocheng/mediapocket/subtitleprefs/SubtitlePrefsRules.java",
+      "line": 23,
+      "params": [
+        {
+          "name": "values",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "v",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "def",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.subtitleprefs.SubtitlePrefsRules.index(String[] values, String v, int def)"
+    },
+    {
+      "name": "pick",
+      "file": "portables/subtitle-prefs/com/guocheng/mediapocket/subtitleprefs/SubtitlePrefsRules.java",
+      "line": 29,
+      "params": [
+        {
+          "name": "values",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "v",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "def",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.subtitleprefs.SubtitlePrefsRules.pick(String[] values, String v, String def)"
+    },
+    {
+      "name": "clampOffset",
+      "file": "portables/subtitle-prefs/com/guocheng/mediapocket/subtitleprefs/SubtitlePrefsRules.java",
+      "line": 33,
+      "params": [
+        {
+          "name": "ms",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.subtitleprefs.SubtitlePrefsRules.clampOffset(int ms)"
+    },
+    {
+      "name": "language",
+      "file": "portables/subtitle-prefs/com/guocheng/mediapocket/subtitleprefs/SubtitlePrefsRules.java",
+      "line": 39,
+      "params": [
+        {
+          "name": "off",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "stored",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.subtitleprefs.SubtitlePrefsRules.language(boolean off, String stored)"
+    },
+    {
+      "name": "languageLabel",
+      "file": "portables/subtitle-prefs/com/guocheng/mediapocket/subtitleprefs/SubtitlePrefsRules.java",
+      "line": 47,
+      "params": [
+        {
+          "name": "lang",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.subtitleprefs.SubtitlePrefsRules.languageLabel(String lang)"
+    },
+    {
+      "name": "sizeLabel",
+      "file": "portables/subtitle-prefs/com/guocheng/mediapocket/subtitleprefs/SubtitlePrefsRules.java",
+      "line": 51,
+      "params": [
+        {
+          "name": "v",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.subtitleprefs.SubtitlePrefsRules.sizeLabel(String v)"
+    },
+    {
+      "name": "lookLabel",
+      "file": "portables/subtitle-prefs/com/guocheng/mediapocket/subtitleprefs/SubtitlePrefsRules.java",
+      "line": 55,
+      "params": [
+        {
+          "name": "v",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.subtitleprefs.SubtitlePrefsRules.lookLabel(String v)"
+    },
+    {
+      "name": "colorLabel",
+      "file": "portables/subtitle-prefs/com/guocheng/mediapocket/subtitleprefs/SubtitlePrefsRules.java",
+      "line": 59,
+      "params": [
+        {
+          "name": "v",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.subtitleprefs.SubtitlePrefsRules.colorLabel(String v)"
+    },
+    {
+      "name": "liftLabel",
+      "file": "portables/subtitle-prefs/com/guocheng/mediapocket/subtitleprefs/SubtitlePrefsRules.java",
+      "line": 63,
+      "params": [
+        {
+          "name": "v",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.subtitleprefs.SubtitlePrefsRules.liftLabel(String v)"
+    },
+    {
+      "name": "sizeSp",
+      "file": "portables/subtitle-prefs/com/guocheng/mediapocket/subtitleprefs/SubtitlePrefsRules.java",
+      "line": 67,
+      "params": [
+        {
+          "name": "v",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.subtitleprefs.SubtitlePrefsRules.sizeSp(String v)"
+    },
+    {
+      "name": "liftDp",
+      "file": "portables/subtitle-prefs/com/guocheng/mediapocket/subtitleprefs/SubtitlePrefsRules.java",
+      "line": 71,
+      "params": [
+        {
+          "name": "v",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.subtitleprefs.SubtitlePrefsRules.liftDp(String v)"
+    },
+    {
+      "name": "colorArgb",
+      "file": "portables/subtitle-prefs/com/guocheng/mediapocket/subtitleprefs/SubtitlePrefsRules.java",
+      "line": 75,
+      "params": [
+        {
+          "name": "v",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.subtitleprefs.SubtitlePrefsRules.colorArgb(String v)"
+    },
+    {
+      "name": "parseOffset",
+      "file": "portables/subtitle-prefs/com/guocheng/mediapocket/subtitleprefs/SubtitlePrefsRules.java",
+      "line": 79,
+      "params": [
+        {
+          "name": "raw",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.subtitleprefs.SubtitlePrefsRules.parseOffset(String raw)"
+    },
+    {
+      "name": "flag",
+      "file": "portables/subtitle-prefs/com/guocheng/mediapocket/subtitleprefs/SubtitlePrefsRules.java",
+      "line": 88,
+      "params": [
+        {
+          "name": "raw",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "def",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.subtitleprefs.SubtitlePrefsRules.flag(String raw, boolean def)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

@@ -1,0 +1,201 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\rh",
+  "unit": "portables/request-headers/com/guocheng/mediapocket/requestheaders/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "requestheaders-rs",
+  "exports": [
+    {
+      "name": "credential",
+      "file": "portables/request-headers/com/guocheng/mediapocket/requestheaders/RequestHeadersRules.java",
+      "line": 9,
+      "params": [
+        {
+          "name": "name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.requestheaders.RequestHeadersRules.credential(String name)"
+    },
+    {
+      "name": "referer",
+      "file": "portables/request-headers/com/guocheng/mediapocket/requestheaders/RequestHeadersRules.java",
+      "line": 16,
+      "params": [
+        {
+          "name": "name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.requestheaders.RequestHeadersRules.referer(String name)"
+    },
+    {
+      "name": "sameOrigin",
+      "file": "portables/request-headers/com/guocheng/mediapocket/requestheaders/RequestHeadersRules.java",
+      "line": 20,
+      "params": [
+        {
+          "name": "aProto",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "aHost",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "aPort",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "bProto",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "bHost",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "bPort",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.requestheaders.RequestHeadersRules.sameOrigin(String aProto, String aHost, int aPort, String bProto, String bHost, int bPort)"
+    },
+    {
+      "name": "downgrade",
+      "file": "portables/request-headers/com/guocheng/mediapocket/requestheaders/RequestHeadersRules.java",
+      "line": 30,
+      "params": [
+        {
+          "name": "fromProto",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "toProto",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.requestheaders.RequestHeadersRules.downgrade(String fromProto, String toProto)"
+    },
+    {
+      "name": "allow",
+      "file": "portables/request-headers/com/guocheng/mediapocket/requestheaders/RequestHeadersRules.java",
+      "line": 41,
+      "params": [
+        {
+          "name": "name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "originProto",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "originHost",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "originPort",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "currentProto",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "currentHost",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "currentPort",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.requestheaders.RequestHeadersRules.allow(String name, String originProto, String originHost, int originPort, String currentProto, String currentHost, int currentPort)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

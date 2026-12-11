@@ -1,0 +1,208 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\ep",
+  "unit": "portables/emby-path/com/guocheng/mediapocket/embypath/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "embypath-rs",
+  "exports": [
+    {
+      "name": "authorization",
+      "file": "portables/emby-path/com/guocheng/mediapocket/embypath/EmbyPathRules.java",
+      "line": 42,
+      "params": [
+        {
+          "name": "client",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "device",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "deviceId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "version",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "token",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embypath.EmbyPathRules.authorization(String client, String device, String deviceId, String version, String token)"
+    },
+    {
+      "name": "hideResumePath",
+      "file": "portables/emby-path/com/guocheng/mediapocket/embypath/EmbyPathRules.java",
+      "line": 64,
+      "params": [
+        {
+          "name": "userId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "itemId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "hide",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embypath.EmbyPathRules.hideResumePath(String userId, String itemId, boolean hide)"
+    },
+    {
+      "name": "thumbnailSetPath",
+      "file": "portables/emby-path/com/guocheng/mediapocket/embypath/EmbyPathRules.java",
+      "line": 73,
+      "params": [
+        {
+          "name": "itemId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "mediaSourceId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "width",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embypath.EmbyPathRules.thumbnailSetPath(String itemId, String mediaSourceId, int width)"
+    },
+    {
+      "name": "bifPath",
+      "file": "portables/emby-path/com/guocheng/mediapocket/embypath/EmbyPathRules.java",
+      "line": 85,
+      "params": [
+        {
+          "name": "itemId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "mediaSourceId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embypath.EmbyPathRules.bifPath(String itemId, String mediaSourceId)"
+    },
+    {
+      "name": "thumbnailIndex",
+      "file": "portables/emby-path/com/guocheng/mediapocket/embypath/EmbyPathRules.java",
+      "line": 94,
+      "params": [
+        {
+          "name": "ticks",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "long[]"
+        },
+        {
+          "name": "target",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.embypath.EmbyPathRules.thumbnailIndex(long[] ticks, long target)"
+    },
+    {
+      "name": "runtimeLabel",
+      "file": "portables/emby-path/com/guocheng/mediapocket/embypath/EmbyPathRules.java",
+      "line": 109,
+      "params": [
+        {
+          "name": "ticks",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embypath.EmbyPathRules.runtimeLabel(long ticks)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

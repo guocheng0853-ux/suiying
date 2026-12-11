@@ -1,0 +1,75 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\mb",
+  "unit": "portables/media-badge-title/com/guocheng/mediapocket/mediabadgetitle/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "mediabadgetitle-rs",
+  "exports": [
+    {
+      "name": "chineseSub",
+      "file": "portables/media-badge-title/com/guocheng/mediapocket/mediabadgetitle/MediaBadgeTitleRules.java",
+      "line": 9,
+      "params": [
+        {
+          "name": "language",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "displayTitle",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "title",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.mediabadgetitle.MediaBadgeTitleRules.chineseSub(String language, String displayTitle, String title)"
+    },
+    {
+      "name": "episodeTitle",
+      "file": "portables/media-badge-title/com/guocheng/mediapocket/mediabadgetitle/MediaBadgeTitleRules.java",
+      "line": 27,
+      "params": [
+        {
+          "name": "indexNumber",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.mediabadgetitle.MediaBadgeTitleRules.episodeTitle(int indexNumber, String name)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

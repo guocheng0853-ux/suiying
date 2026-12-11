@@ -1,0 +1,704 @@
+{"fn":"encode","args":["{name} has {count} itemskey_name-1",255],"ok":"e25hbWV9IGhhcyB7Y291bnR9IGl0ZW1za2V5X25hbWUtMQ"}
+{"fn":"encode","args":["key_name-1",-2147483648],"ok":"a2V5X25hbWUtMQ=="}
+{"fn":"encode","args":["ΣΊΣΥΦΟΣΣΊΣΥΦΟΣ",255],"ok":"zqPOis6jzqXOps6fzqPOo86KzqPOpc6mzp_Oow"}
+{"fn":"encode","args":["ns:key.path",-1],"ok":"bnM6a2V5LnBhdGg"}
+{"fn":"encode","args":["é",1],"ok":"ZcyB"}
+{"fn":"encode","args":[".leading",2147483647],"ok":"LmxlYWRpbmc"}
+{"fn":"encode","args":["  padded  ",1],"ok":"ICBwYWRkZWQgIA"}
+{"fn":"encode","args":["ab",2],"ok":"YWI="}
+{"fn":"encode","args":["trailing.",2147483647],"ok":"dHJhaWxpbmcu"}
+{"fn":"encode","args":["a..b",42],"ok":"YS4uYg=="}
+{"fn":"encode","args":["a.b.cé",255],"ok":"YS5iLmNlzIE"}
+{"fn":"encode","args":["hello world",255],"ok":"aGVsbG8gd29ybGQ"}
+{"fn":"encode","args":[".leading",-100],"ok":"LmxlYWRpbmc="}
+{"fn":"encode","args":["hello",100],"ok":"aGVsbG8="}
+{"fn":"encode","args":["a.b.c",7],"ok":"YS5iLmM"}
+{"fn":"encode","args":["ΣΊΣΥΦΟΣ",-100],"ok":"zqPOis6jzqXOps6fzqM="}
+{"fn":"encode","args":["Hello World",-1],"ok":"SGVsbG8gV29ybGQ"}
+{"fn":"encode","args":["src/a/b.ts:",2147483647],"ok":"c3JjL2EvYi50czo"}
+{"fn":"encode","args":["abc",7],"ok":"YWJj"}
+{"fn":"encode","args":["\ud83d\ude00",-100],"ok":"8J-YgA=="}
+{"fn":"encode","args":["日本語のテキスト",-2147483648],"ok":"5pel5pys6Kqe44Gu44OG44Kt44K544OI"}
+{"fn":"encode","args":["a.b.c",0],"ok":"YS5iLmM="}
+{"fn":"encode","args":["  padded  ",-100],"ok":"ICBwYWRkZWQgIA=="}
+{"fn":"encode","args":["hello",255],"ok":"aGVsbG8"}
+{"fn":"encode","args":["ns:key.path",-100],"ok":"bnM6a2V5LnBhdGg="}
+{"fn":"encode","args":["abc\ud83d\ude00",-100],"ok":"YWJj8J-YgA=="}
+{"fn":"encode","args":["a:b:c",42],"ok":"YTpiOmM="}
+{"fn":"encode","args":[".leading",-2147483648],"ok":"LmxlYWRpbmc="}
+{"fn":"encode","args":["﻿bom",100],"ok":"77u/Ym9t"}
+{"fn":"encode","args":["aba..b",-1],"ok":"YWJhLi5i"}
+{"fn":"encode","args":["straßens:key.path",0],"ok":"c3RyYcOfZW5zOmtleS5wYXRo"}
+{"fn":"encode","args":["﻿bom",-100],"ok":"77u_Ym9t"}
+{"fn":"encode","args":["a..b",7],"ok":"YS4uYg"}
+{"fn":"encode","args":["abc",1],"ok":"YWJj"}
+{"fn":"encode","args":["ns:key.path",2147483647],"ok":"bnM6a2V5LnBhdGg"}
+{"fn":"encode","args":["trailing.",7],"ok":"dHJhaWxpbmcu"}
+{"fn":"encode","args":["a\ud83d\ude00b\ud83d\ude00c",2],"ok":"YfCfmIBi8J+YgGM="}
+{"fn":"encode","args":["Hello World",2],"ok":"SGVsbG8gV29ybGQ="}
+{"fn":"encode","args":["ΣΊΣΥΦΟΣ",-1],"ok":"zqPOis6jzqXOps6fzqM"}
+{"fn":"encode","args":["./x/**/*.json",-100],"ok":"Li94LyoqLyouanNvbg=="}
+{"fn":"encode","args":["src/a/b.ts",2],"ok":"c3JjL2EvYi50cw=="}
+{"fn":"encode","args":["{name} has {count} items",2147483647],"ok":"e25hbWV9IGhhcyB7Y291bnR9IGl0ZW1z"}
+{"fn":"encode","args":["﻿bomemoji \ud83d\udc4d\ud83c\udffd mix",2147483647],"ok":"77u_Ym9tZW1vamkg8J-RjfCfj70gbWl4"}
+{"fn":"encode","args":["key_name-1",42],"ok":"a2V5X25hbWUtMQ=="}
+{"fn":"encode","args":["ünïcödé",2147483647],"ok":"w7xuw69jw7Zkw6k"}
+{"fn":"encode","args":["é./x/**/*.json",7],"ok":"ZcyBLi94LyoqLyouanNvbg"}
+{"fn":"encode","args":["日本語のテキスト",1],"ok":"5pel5pys6Kqe44Gu44OG44Kt44K544OI"}
+{"fn":"encode","args":["{name} has {count} items",42],"ok":"e25hbWV9IGhhcyB7Y291bnR9IGl0ZW1z"}
+{"fn":"encode","args":["key_name-1",7],"ok":"a2V5X25hbWUtMQ"}
+{"fn":"encode","args":["\ud83d\ude00",255],"ok":"8J-YgA"}
+{"fn":"encode","args":["  padded  ",100],"ok":"ICBwYWRkZWQgIA=="}
+{"fn":"encode","args":["straße",0],"ok":"c3RyYcOfZQ=="}
+{"fn":"encode","args":["trailing.",-2147483648],"ok":"dHJhaWxpbmcu"}
+{"fn":"encode","args":[":",7],"ok":"Og"}
+{"fn":"encode","args":["key_name-1ns:key.path",1],"ok":"a2V5X25hbWUtMW5zOmtleS5wYXRo"}
+{"fn":"encode","args":["straße",42],"ok":"c3RyYcOfZQ=="}
+{"fn":"encode","args":[":",-2147483648],"ok":"Og=="}
+{"fn":"encode","args":["ünïcödé",2],"ok":"w7xuw69jw7Zkw6k="}
+{"fn":"encode","args":[".leading",0],"ok":"LmxlYWRpbmc="}
+{"fn":"encode","args":["helloünïcödé",7],"ok":"aGVsbG/DvG7Dr2PDtmTDqQ"}
+{"fn":"encode","args":["a\ud83d\ude00b\ud83d\ude00cline1\nline2",2147483647],"ok":"YfCfmIBi8J-YgGNsaW5lMQpsaW5lMg"}
+{"fn":"encode","args":["line1\nline2",255],"ok":"bGluZTEKbGluZTI"}
+{"fn":"encode","args":["a.b.c",1],"ok":"YS5iLmM"}
+{"fn":"encode","args":["ΣΊΣΥΦΟΣ",2],"ok":"zqPOis6jzqXOps6fzqM="}
+{"fn":"encode","args":["a",2147483647],"ok":"YQ"}
+{"fn":"encode","args":["ns:key.path",255],"ok":"bnM6a2V5LnBhdGg"}
+{"fn":"encode","args":["./x/**/*.jsonline1\nline2",100],"ok":"Li94LyoqLyouanNvbmxpbmUxCmxpbmUy"}
+{"fn":"encode","args":["hello",-2147483648],"ok":"aGVsbG8="}
+{"fn":"encode","args":["Hello Worlda\ud83d\ude00b\ud83d\ude00c",-100],"ok":"SGVsbG8gV29ybGRh8J-YgGLwn5iAYw=="}
+{"fn":"encode","args":["a\ud83d\ude00b\ud83d\ude00c",1],"ok":"YfCfmIBi8J+YgGM"}
+{"fn":"encode","args":["line1\nline2",100],"ok":"bGluZTEKbGluZTI="}
+{"fn":"encode","args":["a:b:c",100],"ok":"YTpiOmM="}
+{"fn":"encode","args":["hello",-1],"ok":"aGVsbG8"}
+{"fn":"encode","args":["straße日本語のテキスト",-1],"ok":"c3RyYcOfZeaXpeacrOiqnuOBruODhuOCreOCueODiA"}
+{"fn":"encode","args":["HELLO",2],"ok":"SEVMTE8="}
+{"fn":"encode","args":["tab\tseparated",7],"ok":"dGFiCXNlcGFyYXRlZA"}
+{"fn":"encode","args":["  padded  ",2],"ok":"ICBwYWRkZWQgIA=="}
+{"fn":"encode","args":["﻿bom",42],"ok":"77u_Ym9t"}
+{"fn":"encode","args":["emoji \ud83d\udc4d\ud83c\udffd mix",2],"ok":"ZW1vamkg8J+RjfCfj70gbWl4"}
+{"fn":"encode","args":["tab\tseparated",42],"ok":"dGFiCXNlcGFyYXRlZA=="}
+{"fn":"encode","args":["",0],"ok":""}
+{"fn":"encode","args":["helloa.b.c",1],"ok":"aGVsbG9hLmIuYw"}
+{"fn":"encode","args":[":",-100],"ok":"Og=="}
+{"fn":"encode","args":["é",100],"ok":"ZcyB"}
+{"fn":"encode","args":["\ud83d\ude00a:b:c",-1],"ok":"8J-YgGE6Yjpj"}
+{"fn":"encode","args":[".leadinga..b",2],"ok":"LmxlYWRpbmdhLi5i"}
+{"fn":"encode","args":["tab\tseparated",-2147483648],"ok":"dGFiCXNlcGFyYXRlZA=="}
+{"fn":"encode","args":["a:b:c",-1],"ok":"YTpiOmM"}
+{"fn":"encode","args":["日本語のテキスト",-1],"ok":"5pel5pys6Kqe44Gu44OG44Kt44K544OI"}
+{"fn":"encode","args":[".leading",1],"ok":"LmxlYWRpbmc"}
+{"fn":"encode","args":["a",0],"ok":"YQ=="}
+{"fn":"encode","args":["trailing.:",-1],"ok":"dHJhaWxpbmcuOg"}
+{"fn":"encode","args":["a.b.c",-2147483648],"ok":"YS5iLmM="}
+{"fn":"encode","args":["emoji \ud83d\udc4d\ud83c\udffd mix",255],"ok":"ZW1vamkg8J-RjfCfj70gbWl4"}
+{"fn":"encode","args":["İstanbul",-2147483648],"ok":"xLBzdGFuYnVs"}
+{"fn":"encode","args":["",42],"ok":""}
+{"fn":"encode","args":["ns:key.path",-2147483648],"ok":"bnM6a2V5LnBhdGg="}
+{"fn":"encode","args":["İstanbul",255],"ok":"xLBzdGFuYnVs"}
+{"fn":"encode","args":["Hello World",7],"ok":"SGVsbG8gV29ybGQ"}
+{"fn":"encode","args":["{name} has {count} items",-1],"ok":"e25hbWV9IGhhcyB7Y291bnR9IGl0ZW1z"}
+{"fn":"encode","args":["﻿bomab",-1],"ok":"77u_Ym9tYWI"}
+{"fn":"encode","args":["a\ud83d\ude00b\ud83d\ude00c",100],"ok":"YfCfmIBi8J+YgGM="}
+{"fn":"encode","args":["./x/**/*.json",2147483647],"ok":"Li94LyoqLyouanNvbg"}
+{"fn":"encode","args":["\ud83d\ude00",2],"ok":"8J+YgA=="}
+{"fn":"encode","args":["a..b",-1],"ok":"YS4uYg"}
+{"fn":"encode","args":["a\ud83d\ude00b\ud83d\ude00c",255],"ok":"YfCfmIBi8J-YgGM"}
+{"fn":"encode","args":["{name} has {count} itemshello",100],"ok":"e25hbWV9IGhhcyB7Y291bnR9IGl0ZW1zaGVsbG8="}
+{"fn":"encode","args":["line1\nline2emoji \ud83d\udc4d\ud83c\udffd mix",1],"ok":"bGluZTEKbGluZTJlbW9qaSDwn5GN8J+PvSBtaXg"}
+{"fn":"encode","args":["\ud83d\ude00İstanbul",1],"ok":"8J+YgMSwc3RhbmJ1bA"}
+{"fn":"encode","args":["ünïcödéns:key.path",-1],"ok":"w7xuw69jw7Zkw6luczprZXkucGF0aA"}
+{"fn":"encode","args":["ünïcödéHello World",255],"ok":"w7xuw69jw7Zkw6lIZWxsbyBXb3JsZA"}
+{"fn":"encode","args":["ünïcödé",0],"ok":"w7xuw69jw7Zkw6k="}
+{"fn":"encode","args":["tab\tseparated",100],"ok":"dGFiCXNlcGFyYXRlZA=="}
+{"fn":"encode","args":["\ud83d\ude00",2147483647],"ok":"8J-YgA"}
+{"fn":"encode","args":["tab\tseparated",2147483647],"ok":"dGFiCXNlcGFyYXRlZA"}
+{"fn":"encode","args":["{name} has {count} items",1],"ok":"e25hbWV9IGhhcyB7Y291bnR9IGl0ZW1z"}
+{"fn":"encode","args":[":",-1],"ok":"Og"}
+{"fn":"encode","args":["\ud83d\ude00",1],"ok":"8J+YgA"}
+{"fn":"encode","args":["akey_name-1",7],"ok":"YWtleV9uYW1lLTE"}
+{"fn":"encode","args":["a.b.c",100],"ok":"YS5iLmM="}
+{"fn":"encode","args":["line1\nline2",1],"ok":"bGluZTEKbGluZTI"}
+{"fn":"encode","args":["tab\tseparated",2],"ok":"dGFiCXNlcGFyYXRlZA=="}
+{"fn":"encode","args":["Hello World",-100],"ok":"SGVsbG8gV29ybGQ="}
+{"fn":"encode","args":["hello world",1],"ok":"aGVsbG8gd29ybGQ"}
+{"fn":"encode","args":["a",255],"ok":"YQ"}
+{"fn":"encode","args":["tab\tseparated",-100],"ok":"dGFiCXNlcGFyYXRlZA=="}
+{"fn":"encode","args":["HELLO",255],"ok":"SEVMTE8"}
+{"fn":"encode","args":["﻿bom",255],"ok":"77u_Ym9t"}
+{"fn":"encode","args":["tab\tseparated",-1],"ok":"dGFiCXNlcGFyYXRlZA"}
+{"fn":"encode","args":["﻿bom",-2147483648],"ok":"77u/Ym9t"}
+{"fn":"encode","args":["hello world",2],"ok":"aGVsbG8gd29ybGQ="}
+{"fn":"encode","args":["ab",0],"ok":"YWI="}
+{"fn":"encode","args":["\ud83d\ude00",100],"ok":"8J+YgA=="}
+{"fn":"encode","args":["a",-1],"ok":"YQ"}
+{"fn":"encode","args":["hello world",7],"ok":"aGVsbG8gd29ybGQ"}
+{"fn":"encode","args":["src/a/b.ts",1],"ok":"c3JjL2EvYi50cw"}
+{"fn":"encode","args":["ünïcödé",-100],"ok":"w7xuw69jw7Zkw6k="}
+{"fn":"encode","args":["abc",2147483647],"ok":"YWJj"}
+{"fn":"encode","args":["İstanbul",2147483647],"ok":"xLBzdGFuYnVs"}
+{"fn":"encode","args":["",100],"ok":""}
+{"fn":"encode","args":["emoji \ud83d\udc4d\ud83c\udffd mix",7],"ok":"ZW1vamkg8J+RjfCfj70gbWl4"}
+{"fn":"encode","args":["./x/**/*.json",1],"ok":"Li94LyoqLyouanNvbg"}
+{"fn":"encode","args":["key_name-1ünïcödé",100],"ok":"a2V5X25hbWUtMcO8bsOvY8O2ZMOp"}
+{"fn":"encode","args":["İstanbulHello World",42],"ok":"xLBzdGFuYnVsSGVsbG8gV29ybGQ="}
+{"fn":"encode","args":["key_name-1",100],"ok":"a2V5X25hbWUtMQ=="}
+{"fn":"encode","args":["ab",2147483647],"ok":"YWI"}
+{"fn":"encode","args":["ab",-100],"ok":"YWI="}
+{"fn":"encode","args":["straße",-100],"ok":"c3RyYcOfZQ=="}
+{"fn":"encode","args":["a..b",100],"ok":"YS4uYg=="}
+{"fn":"encode","args":["İstanbul",0],"ok":"xLBzdGFuYnVs"}
+{"fn":"encode","args":["straße",-1],"ok":"c3RyYcOfZQ"}
+{"fn":"encode","args":["a",-2147483648],"ok":"YQ=="}
+{"fn":"encode","args":["Hello World",1],"ok":"SGVsbG8gV29ybGQ"}
+{"fn":"encode","args":["ns:key.pathtrailing.",2],"ok":"bnM6a2V5LnBhdGh0cmFpbGluZy4="}
+{"fn":"encode","args":["a",2],"ok":"YQ=="}
+{"fn":"encode","args":["é",42],"ok":"ZcyB"}
+{"fn":"encode","args":["src/a/b.ts",255],"ok":"c3JjL2EvYi50cw"}
+{"fn":"encode","args":["HELLO",-100],"ok":"SEVMTE8="}
+{"fn":"encode","args":["\ud83d\ude00  padded  ",7],"ok":"8J+YgCAgcGFkZGVkICA"}
+{"fn":"encode","args":["  padded  ",-2147483648],"ok":"ICBwYWRkZWQgIA=="}
+{"fn":"encode","args":["﻿bomab",-2147483648],"ok":"77u/Ym9tYWI="}
+{"fn":"encode","args":["src/a/b.tsline1\nline2",42],"ok":"c3JjL2EvYi50c2xpbmUxCmxpbmUy"}
+{"fn":"encode","args":["hello world",100],"ok":"aGVsbG8gd29ybGQ="}
+{"fn":"encode","args":["emoji \ud83d\udc4d\ud83c\udffd mix",1],"ok":"ZW1vamkg8J+RjfCfj70gbWl4"}
+{"fn":"encode","args":["hello world",2147483647],"ok":"aGVsbG8gd29ybGQ"}
+{"fn":"encode","args":["ab",42],"ok":"YWI="}
+{"fn":"encode","args":["İstanbul",7],"ok":"xLBzdGFuYnVs"}
+{"fn":"encode","args":[".leading",2],"ok":"LmxlYWRpbmc="}
+{"fn":"encode","args":["İstanbul",-1],"ok":"xLBzdGFuYnVs"}
+{"fn":"encode","args":["emoji \ud83d\udc4d\ud83c\udffd mix",-100],"ok":"ZW1vamkg8J-RjfCfj70gbWl4"}
+{"fn":"encode","args":["src/a/b.ts",7],"ok":"c3JjL2EvYi50cw"}
+{"fn":"encode","args":["İstanbul",2],"ok":"xLBzdGFuYnVs"}
+{"fn":"encode","args":["日本語のテキスト",2],"ok":"5pel5pys6Kqe44Gu44OG44Kt44K544OI"}
+{"fn":"encode","args":["HELLO",2147483647],"ok":"SEVMTE8"}
+{"fn":"encode","args":["abc",0],"ok":"YWJj"}
+{"fn":"encode","args":["ab",-1],"ok":"YWI"}
+{"fn":"encode","args":["a\ud83d\ude00b\ud83d\ude00c",42],"ok":"YfCfmIBi8J-YgGM="}
+{"fn":"encode","args":["é",2],"ok":"ZcyB"}
+{"fn":"encode","args":["hello worldabc",255],"ok":"aGVsbG8gd29ybGRhYmM"}
+{"fn":"encode","args":["HELLO",-1],"ok":"SEVMTE8"}
+{"fn":"encode","args":["日本語のテキスト",7],"ok":"5pel5pys6Kqe44Gu44OG44Kt44K544OI"}
+{"fn":"encode","args":["./x/**/*.json",42],"ok":"Li94LyoqLyouanNvbg=="}
+{"fn":"encode","args":["  padded  ",255],"ok":"ICBwYWRkZWQgIA"}
+{"fn":"encode","args":["İstanbul",1],"ok":"xLBzdGFuYnVs"}
+{"fn":"encode","args":["a",1],"ok":"YQ"}
+{"fn":"encode","args":["emoji \ud83d\udc4d\ud83c\udffd mixns:key.path",100],"ok":"ZW1vamkg8J+RjfCfj70gbWl4bnM6a2V5LnBhdGg="}
+{"fn":"encode","args":["a:b:ca.b.c",1],"ok":"YTpiOmNhLmIuYw"}
+{"fn":"encode","args":["HELLO日本語のテキスト",-2147483648],"ok":"SEVMTE/ml6XmnKzoqp7jga7jg4bjgq3jgrnjg4g="}
+{"fn":"encode","args":["héllo wörld",255],"ok":"aMOpbGxvIHfDtnJsZA"}
+{"fn":"encode","args":["\ud83d\udc4d\ud83c\udffd thumbs",255],"ok":"8J-RjfCfj70gdGh1bWJz"}
+{"fn":"encode","args":["日本語",255],"ok":"5pel5pys6Kqe"}
+{"fn":"encode","args":["",255],"ok":""}
+{"fn":"encode","args":["é",255],"ok":"ZcyB"}
+{"fn":"encode","args":["straße",255],"ok":"c3RyYcOfZQ"}
+{"fn":"encode","args":["ılık ırmak",255],"ok":"xLFsxLFrIMSxcm1haw"}
+{"fn":"encode","args":["\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family",255],"ok":"8J-RqOKAjfCfkanigI3wn5GnIGZhbWlseQ"}
+{"fn":"encode","args":["a b",255],"ok":"YcKgYg"}
+{"fn":"encode","args":["ΣΊΣΥΦΟΣ",255],"ok":"zqPOis6jzqXOps6fzqM"}
+{"fn":"encode","args":["a\ud83d\ude00b",255],"ok":"YfCfmIBi"}
+{"fn":"encode","args":["a²b x½ y①",255],"ok":"YcKyYiB4wr0geeKRoA"}
+{"fn":"encode","args":["aⅠb Ⅻ",255],"ok":"YeKFoGIg4oWr"}
+{"fn":"encode","args":["a\ud801\udc00b \ud835\udc00bc",255],"ok":"YfCQkIBiIPCdkIBiYw"}
+{"fn":"encode","args":["कि ٣٤",255],"ok":"4KSV4KS_INmj2aQ"}
+{"fn":"encode","args":["{name} has {count} itemskey_name-1",-7],"ok":"e25hbWV9IGhhcyB7Y291bnR9IGl0ZW1za2V5X25hbWUtMQ"}
+{"fn":"encode","args":["{name} has {count} itemskey_name-1",-1],"ok":"e25hbWV9IGhhcyB7Y291bnR9IGl0ZW1za2V5X25hbWUtMQ"}
+{"fn":"encode","args":["{name} has {count} itemskey_name-1",0],"ok":"e25hbWV9IGhhcyB7Y291bnR9IGl0ZW1za2V5X25hbWUtMQ=="}
+{"fn":"encodeBytes","args":[[0,42],100],"ok":"ACo="}
+{"fn":"encodeBytes","args":[[],-2147483648],"ok":""}
+{"fn":"encodeBytes","args":[[-1],100],"ok":"/w=="}
+{"fn":"encodeBytes","args":[[1],-2147483648],"ok":"AQ=="}
+{"fn":"encodeBytes","args":[[],100],"ok":""}
+{"fn":"encodeBytes","args":[[-1,42],2],"ok":"/yo="}
+{"fn":"encodeBytes","args":[[2,2,42],1],"ok":"AgIq"}
+{"fn":"encodeBytes","args":[[2],1],"ok":"Ag"}
+{"fn":"encodeBytes","args":[[-1],2147483647],"ok":"_w"}
+{"fn":"encodeBytes","args":[[42,-100],42],"ok":"Kpw="}
+{"fn":"encodeBytes","args":[[],2147483647],"ok":""}
+{"fn":"encodeBytes","args":[[],42],"ok":""}
+{"fn":"encodeBytes","args":[[1],2],"ok":"AQ=="}
+{"fn":"encodeBytes","args":[[2],-100],"ok":"Ag=="}
+{"fn":"encodeBytes","args":[[],0],"ok":""}
+{"fn":"encodeBytes","args":[[0],0],"ok":"AA=="}
+{"fn":"encodeBytes","args":[[100],-1],"ok":"ZA"}
+{"fn":"encodeBytes","args":[[0,0,0],7],"ok":"AAAA"}
+{"fn":"encodeBytes","args":[[],-1],"ok":""}
+{"fn":"encodeBytes","args":[[-1],0],"ok":"/w=="}
+{"fn":"encodeBytes","args":[[42],-2147483648],"ok":"Kg=="}
+{"fn":"encodeBytes","args":[[100,-1],0],"ok":"ZP8="}
+{"fn":"encodeBytes","args":[[2,7],7],"ok":"Agc"}
+{"fn":"encodeBytes","args":[[-100],-2147483648],"ok":"nA=="}
+{"fn":"encodeBytes","args":[[-1,0,1],2],"ok":"/wAB"}
+{"fn":"encodeBytes","args":[[7],255],"ok":"Bw"}
+{"fn":"encodeBytes","args":[[-1],-2147483648],"ok":"/w=="}
+{"fn":"encodeBytes","args":[[-100,2,7],255],"ok":"nAIH"}
+{"fn":"encodeBytes","args":[[100],-100],"ok":"ZA=="}
+{"fn":"encodeBytes","args":[[-100],100],"ok":"nA=="}
+{"fn":"encodeBytes","args":[[1],-100],"ok":"AQ=="}
+{"fn":"encodeBytes","args":[[100],0],"ok":"ZA=="}
+{"fn":"encodeBytes","args":[[7,1],-1],"ok":"BwE"}
+{"fn":"encodeBytes","args":[[],2],"ok":""}
+{"fn":"encodeBytes","args":[[2],255],"ok":"Ag"}
+{"fn":"encodeBytes","args":[[-1,1],7],"ok":"/wE"}
+{"fn":"encodeBytes","args":[[],7],"ok":""}
+{"fn":"encodeBytes","args":[[42],-100],"ok":"Kg=="}
+{"fn":"encodeBytes","args":[[7,2,-1],-100],"ok":"BwL_"}
+{"fn":"encodeBytes","args":[[0],2147483647],"ok":"AA"}
+{"fn":"encodeBytes","args":[[-100],42],"ok":"nA=="}
+{"fn":"encodeBytes","args":[[],1],"ok":""}
+{"fn":"encodeBytes","args":[[42,-100],-1],"ok":"Kpw"}
+{"fn":"encodeBytes","args":[[0],42],"ok":"AA=="}
+{"fn":"encodeBytes","args":[[0],1],"ok":"AA"}
+{"fn":"encodeBytes","args":[[100,42,100],2147483647],"ok":"ZCpk"}
+{"fn":"encodeBytes","args":[[-100],-1],"ok":"nA"}
+{"fn":"encodeBytes","args":[[-1,-1],1],"ok":"//8"}
+{"fn":"encodeBytes","args":[[1,-1,-1],-2147483648],"ok":"Af//"}
+{"fn":"encodeBytes","args":[[42],-1],"ok":"Kg"}
+{"fn":"encodeBytes","args":[[-100,1],2],"ok":"nAE="}
+{"fn":"encodeBytes","args":[[-100],-100],"ok":"nA=="}
+{"fn":"encodeBytes","args":[[1],7],"ok":"AQ"}
+{"fn":"encodeBytes","args":[[7,0,100],255],"ok":"BwBk"}
+{"fn":"encodeBytes","args":[[],255],"ok":""}
+{"fn":"encodeBytes","args":[[42,100],42],"ok":"KmQ="}
+{"fn":"encodeBytes","args":[[0,-1,1],100],"ok":"AP8B"}
+{"fn":"encodeBytes","args":[[1],42],"ok":"AQ=="}
+{"fn":"encodeBytes","args":[[7,2,0],42],"ok":"BwIA"}
+{"fn":"encodeBytes","args":[[100,2],0],"ok":"ZAI="}
+{"fn":"encodeBytes","args":[[-1,7],7],"ok":"/wc"}
+{"fn":"encodeBytes","args":[[0],7],"ok":"AA"}
+{"fn":"encodeBytes","args":[[-1],2],"ok":"/w=="}
+{"fn":"encodeBytes","args":[[42,2,7],-2147483648],"ok":"KgIH"}
+{"fn":"encodeBytes","args":[[100],100],"ok":"ZA=="}
+{"fn":"encodeBytes","args":[[-100],7],"ok":"nA"}
+{"fn":"encodeBytes","args":[[7,0,0],2],"ok":"BwAA"}
+{"fn":"encodeBytes","args":[[7,-100,1],100],"ok":"B5wB"}
+{"fn":"encodeBytes","args":[[100,7,42],2],"ok":"ZAcq"}
+{"fn":"encodeBytes","args":[[42,42,7],2],"ok":"KioH"}
+{"fn":"encodeBytes","args":[[-1,-100],7],"ok":"/5w"}
+{"fn":"encodeBytes","args":[[1,7],100],"ok":"AQc="}
+{"fn":"encodeBytes","args":[[0],-2147483648],"ok":"AA=="}
+{"fn":"encodeBytes","args":[[7,42],-100],"ok":"Byo="}
+{"fn":"encodeBytes","args":[[0,7,7],42],"ok":"AAcH"}
+{"fn":"encodeBytes","args":[[2,0,2],-2147483648],"ok":"AgAC"}
+{"fn":"encodeBytes","args":[[1],100],"ok":"AQ=="}
+{"fn":"encodeBytes","args":[[-1],-100],"ok":"_w=="}
+{"fn":"encodeBytes","args":[[-100,2],2147483647],"ok":"nAI"}
+{"fn":"encodeBytes","args":[[100,0,2],1],"ok":"ZAAC"}
+{"fn":"encodeBytes","args":[[7,-1],7],"ok":"B/8"}
+{"fn":"encodeBytes","args":[[0,-1],42],"ok":"AP8="}
+{"fn":"encodeBytes","args":[[100],2],"ok":"ZA=="}
+{"fn":"encodeBytes","args":[[7],1],"ok":"Bw"}
+{"fn":"encodeBytes","args":[[7],2],"ok":"Bw=="}
+{"fn":"encodeBytes","args":[[7,2],100],"ok":"BwI="}
+{"fn":"encodeBytes","args":[[7,-1,100],42],"ok":"B_9k"}
+{"fn":"encodeBytes","args":[[42,0],2147483647],"ok":"KgA"}
+{"fn":"encodeBytes","args":[[0,7],255],"ok":"AAc"}
+{"fn":"encodeBytes","args":[[0],-100],"ok":"AA=="}
+{"fn":"encodeBytes","args":[[-1,7],1],"ok":"/wc"}
+{"fn":"encodeBytes","args":[[42],1],"ok":"Kg"}
+{"fn":"encodeBytes","args":[[-100,1],-1],"ok":"nAE"}
+{"fn":"encodeBytes","args":[[100,7,1],7],"ok":"ZAcB"}
+{"fn":"encodeBytes","args":[[1],255],"ok":"AQ"}
+{"fn":"encodeBytes","args":[[-1],42],"ok":"_w=="}
+{"fn":"encodeBytes","args":[[7,100,100],-100],"ok":"B2Rk"}
+{"fn":"encodeBytes","args":[[-1],255],"ok":"_w"}
+{"fn":"encodeBytes","args":[[-100],255],"ok":"nA"}
+{"fn":"decodeInts","args":["ΣΊΣΥΦΟΣ",0],"ok":[]}
+{"fn":"decodeInts","args":["./x/**/*.json",-2147483648],"ok":[-1,31,-1,-114,-54,39]}
+{"fn":"decodeInts","args":["a\ud83d\ude00b\ud83d\ude00c",2147483647],"error":"Illegal base64 character 3f","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":[".leading",42],"error":"Illegal base64 character 2e","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["a..bİstanbul",42],"error":"Illegal base64 character 2e","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["a.b.c",-2147483648],"ok":[105,-73]}
+{"fn":"decodeInts","args":["é",255],"error":"Illegal base64 character 3f","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["straße",42],"error":"Illegal base64 character -21","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["﻿bomstraße",2],"error":"Illegal base64 character 3f","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["straße",-2147483648],"error":"Last unit does not have enough valid bits","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["ns:key.path",2],"error":"Illegal base64 character 3a","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["a:b:c",7],"error":"Illegal base64 character 3a","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["  padded  ",-1],"error":"Illegal base64 character 20","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["hello",100],"error":"Last unit does not have enough valid bits","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["\ud83d\ude00",-2147483648],"ok":[]}
+{"fn":"decodeInts","args":["a\ud83d\ude00b\ud83d\ude00ca\ud83d\ude00b\ud83d\ude00c",-1],"error":"Illegal base64 character 3f","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["ünïcödé",7],"error":"Illegal base64 character -4","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["./x/**/*.jsonHello World",255],"error":"Illegal base64 character 2e","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["﻿bom",2147483647],"error":"Illegal base64 character 3f","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["trailing.",-1],"error":"Illegal base64 character 2e","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["éemoji \ud83d\udc4d\ud83c\udffd mix",-1],"error":"Illegal base64 character 3f","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["ab",100],"ok":[105]}
+{"fn":"decodeInts","args":["﻿bom",42],"error":"Illegal base64 character 3f","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":[".leading",2],"error":"Illegal base64 character 2e","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["\ud83d\ude00",100],"ok":[]}
+{"fn":"decodeInts","args":["",1],"ok":[]}
+{"fn":"decodeInts","args":["hello",0],"error":"Last unit does not have enough valid bits","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["key_name-1",-100],"ok":[-111,-20,-65,-99,-87,-98,-5]}
+{"fn":"decodeInts","args":["Hello World",100],"ok":[29,-23,101,-95,106,43,-107]}
+{"fn":"decodeInts","args":["é",7],"error":"Illegal base64 character 3f","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["a.b.c",1],"ok":[105,-73]}
+{"fn":"decodeInts","args":[":",7],"error":"Input byte[] should at least have 2 bytes for base64 bytes","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["é",0],"error":"Last unit does not have enough valid bits","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["\ud83d\ude00",2147483647],"error":"Input byte[] should at least have 2 bytes for base64 bytes","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["  padded  ",100],"ok":[-91,-89,93,121]}
+{"fn":"decodeInts","args":["\ud83d\ude00tab\tseparated",0],"ok":[-75,-90,-20,122,-106,-85,106,-41,-99]}
+{"fn":"decodeInts","args":["trailing.",42],"error":"Illegal base64 character 2e","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["hello world",0],"ok":[-123,-23,101,-93,10,43,-107]}
+{"fn":"decodeInts","args":["a",255],"error":"Input byte[] should at least have 2 bytes for base64 bytes","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":[":",2],"error":"Input byte[] should at least have 2 bytes for base64 bytes","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["./x/**/*.json",100],"ok":[-1,31,-1,-114,-54,39]}
+{"fn":"decodeInts","args":["a..b",7],"error":"Illegal base64 character 2e","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":[":",-1],"error":"Input byte[] should at least have 2 bytes for base64 bytes","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["trailing.",2],"error":"Illegal base64 character 2e","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":[".leadinghello",-1],"error":"Illegal base64 character 2e","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["\ud83d\ude00a\ud83d\ude00b\ud83d\ude00c",100],"ok":[105,-73]}
+{"fn":"decodeInts","args":["ns:key.path",100],"error":"Last unit does not have enough valid bits","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["a..b",0],"ok":[105]}
+{"fn":"decodeInts","args":["trailing.",100],"ok":[-74,-74,-94,-106,41,-32]}
+{"fn":"decodeInts","args":["ünïcödé",1],"ok":[-99,-57]}
+{"fn":"decodeInts","args":["hellosrc/a/b.ts",7],"error":"Illegal base64 character 2e","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["{name} has {count} items",-100],"error":"Illegal base64 character 7b","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["a.b.c",100],"ok":[105,-73]}
+{"fn":"decodeInts","args":["a\ud83d\ude00b\ud83d\ude00c",100],"ok":[105,-73]}
+{"fn":"decodeInts","args":["日本語のテキストkey_name-1",-2147483648],"ok":[-111,-20,-89,106,103,-75]}
+{"fn":"decodeInts","args":["a",42],"error":"Input byte[] should at least have 2 bytes for base64 bytes","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["ns:key.path",1],"error":"Last unit does not have enough valid bits","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["hello",2],"error":"Last unit does not have enough valid bits","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["日本語のテキスト",-100],"error":"Illegal base64 character 3f","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["{name} has {count} items",42],"error":"Illegal base64 character 7b","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["ΣΊΣΥΦΟΣa\ud83d\ude00b\ud83d\ude00c",0],"ok":[105,-73]}
+{"fn":"decodeInts","args":["ab",1],"ok":[105]}
+{"fn":"decodeInts","args":["emoji \ud83d\udc4d\ud83c\udffd mix",1],"ok":[122,106,35,-118,104,-79]}
+{"fn":"decodeInts","args":["ΣΊΣΥΦΟΣ",1],"ok":[]}
+{"fn":"decodeInts","args":["a",7],"error":"Input byte[] should at least have 2 bytes for base64 bytes","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["hello world",255],"error":"Illegal base64 character 20","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["abc",7],"ok":[105,-73]}
+{"fn":"decodeInts","args":["Hello World",0],"ok":[29,-23,101,-95,106,43,-107]}
+{"fn":"decodeInts","args":["\ud83d\ude00",0],"ok":[]}
+{"fn":"decodeInts","args":[":",255],"error":"Input byte[] should at least have 2 bytes for base64 bytes","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["é",-100],"error":"Illegal base64 character 3f","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["ünïcödé",255],"error":"Illegal base64 character -4","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["Hello World.leading",-2147483648],"error":"Last unit does not have enough valid bits","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["日本語のテキストabc",255],"error":"Illegal base64 character 3f","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["straße",-1],"error":"Illegal base64 character -21","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["hello",-1],"error":"Last unit does not have enough valid bits","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["a\ud83d\ude00b\ud83d\ude00c",255],"error":"Illegal base64 character 3f","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["line1\nline2a",100],"ok":[-106,41,-34,-42,88,-89,123,102]}
+{"fn":"decodeInts","args":["tab\tseparated",-100],"error":"Illegal base64 character 9","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["日本語のテキスト",2],"error":"Illegal base64 character 3f","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":[":",-2147483648],"ok":[]}
+{"fn":"decodeInts","args":["a.b.ca..b",2],"error":"Illegal base64 character 2e","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["",-2147483648],"ok":[]}
+{"fn":"decodeInts","args":["a.b.c",2147483647],"error":"Illegal base64 character 2e","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["  padded  a.b.c",-1],"error":"Illegal base64 character 20","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["Hello World",1],"ok":[29,-23,101,-95,106,43,-107]}
+{"fn":"decodeInts","args":["ΣΊΣΥΦΟΣHELLO",2],"error":"Illegal base64 character 3f","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["straßeΣΊΣΥΦΟΣ",7],"error":"Illegal base64 character -21","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["trailing.",-100],"error":"Illegal base64 character 2e","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["ünïcödéstraße",7],"error":"Illegal base64 character -4","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["HELLOline1\nline2",255],"error":"Illegal base64 character a","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["日本語のテキストsrc/a/b.ts",-2147483648],"error":"Last unit does not have enough valid bits","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":[".leading.leading",255],"error":"Illegal base64 character 2e","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["key_name-1",0],"ok":[-111,-20,-89,106,103,-75]}
+{"fn":"decodeInts","args":["﻿bom",-1],"error":"Illegal base64 character 3f","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["a..b",2147483647],"error":"Illegal base64 character 2e","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["",-1],"ok":[]}
+{"fn":"decodeInts","args":["a..b",-100],"error":"Illegal base64 character 2e","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["emoji \ud83d\udc4d\ud83c\udffd mix",2],"error":"Illegal base64 character 20","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["hello",-2147483648],"error":"Last unit does not have enough valid bits","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["emoji \ud83d\udc4d\ud83c\udffd mixΣΊΣΥΦΟΣ",2147483647],"error":"Illegal base64 character 20","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["é",1],"error":"Last unit does not have enough valid bits","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["aabc",2147483647],"ok":[105,-90,-36]}
+{"fn":"decodeInts","args":[".leadingstraße",-1],"error":"Illegal base64 character 2e","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["  padded  ",-2147483648],"ok":[-91,-89,93,121]}
+{"fn":"decodeInts","args":["é:",42],"error":"Illegal base64 character 3f","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["abc",0],"ok":[105,-73]}
+{"fn":"decodeInts","args":["tab\tseparatedhello world",2],"error":"Illegal base64 character 9","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["{name} has {count} items",2],"error":"Illegal base64 character 7b","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["ns:key.path\ud83d\ude00",2147483647],"error":"Illegal base64 character 3a","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["ΣΊΣΥΦΟΣ﻿bom",-2147483648],"ok":[110,-119]}
+{"fn":"decodeInts","args":["./x/**/*.json",-100],"error":"Illegal base64 character 2e","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["straßetab\tseparated",2],"error":"Illegal base64 character -21","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["./x/**/*.json:",-2147483648],"ok":[-1,31,-1,-114,-54,39]}
+{"fn":"decodeInts","args":["ns:key.pathΣΊΣΥΦΟΣ",7],"error":"Illegal base64 character 3a","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["HELLO",100],"error":"Last unit does not have enough valid bits","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["ünïcödé",100],"ok":[-99,-57]}
+{"fn":"decodeInts","args":["  padded  ",2147483647],"error":"Illegal base64 character 20","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["ünïcödé",2],"error":"Illegal base64 character -4","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["\ud83d\ude00",255],"error":"Input byte[] should at least have 2 bytes for base64 bytes","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["a",-100],"error":"Input byte[] should at least have 2 bytes for base64 bytes","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["ΣΊΣΥΦΟΣ",-2147483648],"ok":[]}
+{"fn":"decodeInts","args":["a\ud83d\ude00b\ud83d\ude00c",-2147483648],"ok":[105,-73]}
+{"fn":"decodeInts","args":["hello world",7],"error":"Illegal base64 character 20","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["",7],"ok":[]}
+{"fn":"decodeInts","args":["",2],"ok":[]}
+{"fn":"decodeInts","args":["ΣΊΣΥΦΟΣ",7],"error":"Illegal base64 character 3f","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["{name} has {count} itemssrc/a/b.ts",0],"ok":[-99,-87,-98,-123,-85,28,-94,-23,-19,-118,-41,-90,-78,-54,-36,-3,-81,-37,-74]}
+{"fn":"decodeInts","args":["abc",42],"ok":[105,-73]}
+{"fn":"decodeInts","args":["ünïcödéİstanbul",1],"ok":[-99,-57,108,-75,-87,-37,-70]}
+{"fn":"decodeInts","args":["abc",-2147483648],"ok":[105,-73]}
+{"fn":"decodeInts","args":["abc",-1],"ok":[105,-73]}
+{"fn":"decodeInts","args":["src/a/b.ts",2147483647],"error":"Illegal base64 character 2f","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["日本語のテキスト",1],"ok":[]}
+{"fn":"decodeInts","args":["éΣΊΣΥΦΟΣ",255],"error":"Illegal base64 character 3f","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["İstanbul",1],"ok":[-78,-42,-89,110,-23]}
+{"fn":"decodeInts","args":["abc",100],"ok":[105,-73]}
+{"fn":"decodeInts","args":["a.b.cab",2147483647],"error":"Illegal base64 character 2e","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["日本語のテキスト﻿bom",-2147483648],"ok":[110,-119]}
+{"fn":"decodeInts","args":["ünïcödétab\tseparated",0],"ok":[-99,-57,109,105,-69,30,-91,-86,-38,-75,-25]}
+{"fn":"decodeInts","args":["emoji \ud83d\udc4d\ud83c\udffd mix",-2147483648],"ok":[122,106,35,-118,104,-79]}
+{"fn":"decodeInts","args":["İstanbulline1\nline2",-1],"error":"Illegal base64 character 3f","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["tab\tseparated",100],"ok":[-75,-90,-20,122,-106,-85,106,-41,-99]}
+{"fn":"decodeInts","args":["  padded  ",-100],"error":"Illegal base64 character 20","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["a..b",42],"error":"Illegal base64 character 2e","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["Hello World",-2147483648],"ok":[29,-23,101,-95,106,43,-107]}
+{"fn":"decodeInts","args":["./x/**/*.json:",-100],"error":"Illegal base64 character 2e","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["\ud83d\ude00a",100],"error":"Last unit does not have enough valid bits","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["key_name-1./x/**/*.json",1],"ok":[-111,-20,-89,106,103,-75,-1,31,-1,-114,-54,39]}
+{"fn":"decodeInts","args":["line1\nline2\ud83d\ude00",-100],"error":"Illegal base64 character a","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["İstanbul",2147483647],"error":"Illegal base64 character 3f","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["ab.leading",0],"error":"Last unit does not have enough valid bits","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["key_name-1",42],"ok":[-111,-20,-65,-99,-87,-98,-5]}
+{"fn":"decodeInts","args":["a:b:cHello World",7],"error":"Illegal base64 character 3a","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["HELLOa\ud83d\ude00b\ud83d\ude00c",2147483647],"error":"Illegal base64 character 3f","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":[".leading",100],"ok":[-107,-26,-99,-118,120]}
+{"fn":"decodeInts","args":["Hello World",255],"error":"Illegal base64 character 20","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["{name} has {count} items  padded  ",7],"error":"Illegal base64 character 7b","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["tab\tseparated",42],"error":"Illegal base64 character 9","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["key_name-1日本語のテキスト",2],"error":"Illegal base64 character 5f","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["{name} has {count} items﻿bom",0],"ok":[-99,-87,-98,-123,-85,28,-94,-23,-19,-118,-41,-90,-79,-70,38]}
+{"fn":"decodeInts","args":["tab\tseparated",255],"error":"Illegal base64 character 9","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["trailing.",2147483647],"error":"Illegal base64 character 2e","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["trailing.hello world",255],"error":"Illegal base64 character 2e","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["{name} has {count} items",255],"error":"Illegal base64 character 7b","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["src/a/b.ts.leading",255],"error":"Illegal base64 character 2f","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["hellotab\tseparated",100],"error":"Last unit does not have enough valid bits","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["key_name-1",-1],"ok":[-111,-20,-65,-99,-87,-98,-5]}
+{"fn":"decodeInts","args":[".leading",2147483647],"error":"Illegal base64 character 2e","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix",-2147483648],"ok":[122,106,35,-118,104,-79]}
+{"fn":"decodeInts","args":["﻿bom",-100],"error":"Illegal base64 character 3f","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["a:b:c",2],"error":"Illegal base64 character 3a","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["emoji \ud83d\udc4d\ud83c\udffd mix",7],"error":"Illegal base64 character 20","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["hello world",100],"ok":[-123,-23,101,-93,10,43,-107]}
+{"fn":"decodeInts","args":["{name} has {count} items",2147483647],"error":"Illegal base64 character 7b","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["{name} has {count} items",-1],"error":"Illegal base64 character 7b","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["İstanbul",0],"ok":[-78,-42,-89,110,-23]}
+{"fn":"decodeInts","args":["{name} has {count} items",1],"error":"Last unit does not have enough valid bits","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["a..b",-2147483648],"ok":[105]}
+{"fn":"decodeInts","args":["line1\nline2",-1],"error":"Illegal base64 character a","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["tab\tseparated",-1],"error":"Illegal base64 character 9","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["héllo wörld",0],"ok":[-122,89,104,-62,-71,93]}
+{"fn":"decodeInts","args":["\ud83d\udc4d\ud83c\udffd thumbs",0],"ok":[-74,27,-90,110]}
+{"fn":"decodeInts","args":["日本語",0],"ok":[]}
+{"fn":"decodeInts","args":["",0],"ok":[]}
+{"fn":"decodeInts","args":["straße",0],"error":"Last unit does not have enough valid bits","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["ılık ırmak",0],"ok":[-106,74,-26,106]}
+{"fn":"decodeInts","args":["\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family",0],"ok":[125,-87,-94,-105]}
+{"fn":"decodeInts","args":["a b",0],"ok":[105]}
+{"fn":"decodeInts","args":["a\ud83d\ude00b",0],"ok":[105]}
+{"fn":"decodeInts","args":["﻿bom",0],"ok":[110,-119]}
+{"fn":"decodeInts","args":["a²b x½ y①",0],"ok":[105,-68,114]}
+{"fn":"decodeInts","args":["aⅠb Ⅻ",0],"ok":[105]}
+{"fn":"decodeInts","args":["a\ud801\udc00b \ud835\udc00bc",0],"ok":[105,-74,-36]}
+{"fn":"decodeInts","args":["कि ٣٤",0],"ok":[]}
+{"fn":"decodeInts","args":["ΣΊΣΥΦΟΣ",-7],"error":"Illegal base64 character 3f","error_type":"IllegalArgumentException"}
+{"fn":"decodeInts","args":["ΣΊΣΥΦΟΣ",-1],"error":"Illegal base64 character 3f","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":[".leading",100],"ok":[-107,-26,-99,-118,120]}
+{"fn":"decode","args":["  padded  .leading",-2147483648],"error":"Last unit does not have enough valid bits","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["  padded  ",42],"error":"Illegal base64 character 20","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["\ud83d\ude00",42],"error":"Input byte[] should at least have 2 bytes for base64 bytes","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["src/a/b.ts",100],"error":"Last unit does not have enough valid bits","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["a:b:c",0],"ok":[105,-73]}
+{"fn":"decode","args":["",42],"ok":[]}
+{"fn":"decode","args":["tab\tseparated",2147483647],"error":"Illegal base64 character 9","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["ns:key.path",2],"error":"Illegal base64 character 3a","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["a.b.c",7],"error":"Illegal base64 character 2e","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":[".leading",0],"ok":[-107,-26,-99,-118,120]}
+{"fn":"decode","args":["emoji \ud83d\udc4d\ud83c\udffd mix",-2147483648],"ok":[122,106,35,-118,104,-79]}
+{"fn":"decode","args":["a:b:c﻿bom",-100],"error":"Illegal base64 character 3a","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["src/a/b.ts",-2147483648],"error":"Last unit does not have enough valid bits","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["",255],"ok":[]}
+{"fn":"decode","args":["line1\nline2",0],"ok":[-106,41,-34,-42,88,-89,123]}
+{"fn":"decode","args":["trailing.",2],"error":"Illegal base64 character 2e","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["ünïcödéhello world",-100],"error":"Illegal base64 character -4","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["\ud83d\ude00src/a/b.ts",-100],"error":"Illegal base64 character 3f","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["HELLO",100],"error":"Last unit does not have enough valid bits","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["./x/**/*.json",2],"error":"Illegal base64 character 2e","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["﻿bom.leading",0],"ok":[110,-119,-91,121,-89,98,-98]}
+{"fn":"decode","args":["é",7],"error":"Illegal base64 character 3f","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["hellotab\tseparated",1],"error":"Last unit does not have enough valid bits","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["./x/**/*.json\ud83d\ude00",2147483647],"error":"Illegal base64 character 2e","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["",-100],"ok":[]}
+{"fn":"decode","args":["HELLO",255],"error":"Last unit does not have enough valid bits","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["é",0],"error":"Last unit does not have enough valid bits","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["ünïcödé",2],"error":"Illegal base64 character -4","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":[".leading",255],"error":"Illegal base64 character 2e","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["﻿bom",-100],"error":"Illegal base64 character 3f","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["astraße",255],"error":"Illegal base64 character -21","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["ns:key.path",1],"error":"Last unit does not have enough valid bits","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["a..b﻿bom",42],"error":"Illegal base64 character 2e","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["ab",-100],"ok":[105]}
+{"fn":"decode","args":[".leading",42],"error":"Illegal base64 character 2e","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["İstanbul",-1],"error":"Illegal base64 character 3f","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":[".leading",-100],"error":"Illegal base64 character 2e","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["İstanbul",42],"error":"Illegal base64 character 3f","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["emoji \ud83d\udc4d\ud83c\udffd mix",2147483647],"error":"Illegal base64 character 20","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["./x/**/*.json",-1],"error":"Illegal base64 character 2e","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["  padded  ",1],"ok":[-91,-89,93,121]}
+{"fn":"decode","args":["\ud83d\ude00",0],"ok":[]}
+{"fn":"decode","args":["key_name-1",7],"error":"Illegal base64 character 5f","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["",0],"ok":[]}
+{"fn":"decode","args":["abc",-2147483648],"ok":[105,-73]}
+{"fn":"decode","args":["a\ud83d\ude00b\ud83d\ude00c",-1],"error":"Illegal base64 character 3f","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["line1\nline2",255],"error":"Illegal base64 character a","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["a.b.c",-1],"error":"Illegal base64 character 2e","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["日本語のテキスト",0],"ok":[]}
+{"fn":"decode","args":["a",-1],"error":"Input byte[] should at least have 2 bytes for base64 bytes","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["a..b",-100],"error":"Illegal base64 character 2e","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["a.b.c",2147483647],"error":"Illegal base64 character 2e","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["İstanbul",-2147483648],"ok":[-78,-42,-89,110,-23]}
+{"fn":"decode","args":["key_name-1",0],"ok":[-111,-20,-89,106,103,-75]}
+{"fn":"decode","args":["a.b.cHello World",-100],"error":"Illegal base64 character 2e","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["abc",1],"ok":[105,-73]}
+{"fn":"decode","args":["HELLO",7],"error":"Last unit does not have enough valid bits","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["  padded  ",255],"error":"Illegal base64 character 20","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["ünïcödé",100],"ok":[-99,-57]}
+{"fn":"decode","args":["é",-100],"error":"Illegal base64 character 3f","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["﻿bom",2],"error":"Illegal base64 character 3f","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["İstanbul",7],"error":"Illegal base64 character 3f","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["key_name-1",2],"error":"Illegal base64 character 5f","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["hello",2],"error":"Last unit does not have enough valid bits","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["a..b",255],"error":"Illegal base64 character 2e","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["hello",7],"error":"Last unit does not have enough valid bits","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["Hello World",-100],"error":"Illegal base64 character 20","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["ΣΊΣΥΦΟΣ",0],"ok":[]}
+{"fn":"decode","args":["a",-100],"error":"Input byte[] should at least have 2 bytes for base64 bytes","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":[":",2],"error":"Input byte[] should at least have 2 bytes for base64 bytes","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["Hello World",0],"ok":[29,-23,101,-95,106,43,-107]}
+{"fn":"decode","args":["a.b.ca",42],"error":"Illegal base64 character 2e","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":[":",255],"error":"Input byte[] should at least have 2 bytes for base64 bytes","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["./x/**/*.json",1],"ok":[-1,31,-1,-114,-54,39]}
+{"fn":"decode","args":["Hello World",-2147483648],"ok":[29,-23,101,-95,106,43,-107]}
+{"fn":"decode","args":["key_name-1",1],"ok":[-111,-20,-89,106,103,-75]}
+{"fn":"decode","args":["{name} has {count} items",-2147483648],"error":"Last unit does not have enough valid bits","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["\ud83d\ude00",2147483647],"error":"Input byte[] should at least have 2 bytes for base64 bytes","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["hello world",0],"ok":[-123,-23,101,-93,10,43,-107]}
+{"fn":"decode","args":["{name} has {count} items",7],"error":"Illegal base64 character 7b","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["./x/**/*.json",2147483647],"error":"Illegal base64 character 2e","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["{name} has {count} itemsa\ud83d\ude00b\ud83d\ude00c",2],"error":"Illegal base64 character 7b","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":[":",-2147483648],"ok":[]}
+{"fn":"decode","args":["日本語のテキストab",-100],"error":"Illegal base64 character 3f","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["\ud83d\ude00",255],"error":"Input byte[] should at least have 2 bytes for base64 bytes","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["ns:key.path",42],"error":"Illegal base64 character 3a","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["key_name-1日本語のテキスト",1],"ok":[-111,-20,-89,106,103,-75]}
+{"fn":"decode","args":["HELLO",-1],"error":"Last unit does not have enough valid bits","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["ab:",-100],"error":"Illegal base64 character 3a","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":[":",7],"error":"Input byte[] should at least have 2 bytes for base64 bytes","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["abc",100],"ok":[105,-73]}
+{"fn":"decode","args":["a:b:cemoji \ud83d\udc4d\ud83c\udffd mix",2147483647],"error":"Illegal base64 character 3a","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["a",1],"error":"Last unit does not have enough valid bits","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["{name} has {count} items",255],"error":"Illegal base64 character 7b","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["line1\nline2ns:key.path",1],"ok":[-106,41,-34,-42,88,-89,123,105,-20,-111,-20,-87,106,-40]}
+{"fn":"decode","args":["tab\tseparated",-2147483648],"ok":[-75,-90,-20,122,-106,-85,106,-41,-99]}
+{"fn":"decode","args":["emoji \ud83d\udc4d\ud83c\udffd mix",255],"error":"Illegal base64 character 20","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["ns:key.path",-1],"error":"Illegal base64 character 3a","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["{name} has {count} items",2147483647],"error":"Illegal base64 character 7b","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["a\ud83d\ude00b\ud83d\ude00c",-100],"error":"Illegal base64 character 3f","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["key_name-1",100],"ok":[-111,-20,-89,106,103,-75]}
+{"fn":"decode","args":["  padded  ",100],"ok":[-91,-89,93,121]}
+{"fn":"decode","args":["ΣΊΣΥΦΟΣİstanbul",2147483647],"error":"Illegal base64 character 3f","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["a",-2147483648],"error":"Last unit does not have enough valid bits","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["HELLO",0],"error":"Last unit does not have enough valid bits","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["é",2147483647],"error":"Illegal base64 character 3f","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["a\ud83d\ude00b\ud83d\ude00c",100],"ok":[105,-73]}
+{"fn":"decode","args":["a",0],"error":"Last unit does not have enough valid bits","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":[":trailing.",100],"ok":[-74,-74,-94,-106,41,-32]}
+{"fn":"decode","args":["",1],"ok":[]}
+{"fn":"decode","args":["日本語のテキストé",-1],"error":"Illegal base64 character 3f","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["trailing.",7],"error":"Illegal base64 character 2e","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["  padded  ",-2147483648],"ok":[-91,-89,93,121]}
+{"fn":"decode","args":["a:b:c",42],"error":"Illegal base64 character 3a","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["ab",-1],"ok":[105]}
+{"fn":"decode","args":["straße",2],"error":"Illegal base64 character -21","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["a",2147483647],"error":"Input byte[] should at least have 2 bytes for base64 bytes","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["ΣΊΣΥΦΟΣ",42],"error":"Illegal base64 character 3f","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["src/a/b.ts",-1],"error":"Illegal base64 character 2f","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["./x/**/*.json",255],"error":"Illegal base64 character 2e","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["é",-1],"error":"Illegal base64 character 3f","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["trailing.",255],"error":"Illegal base64 character 2e","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["﻿bom",-1],"error":"Illegal base64 character 3f","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["  padded  ",-1],"error":"Illegal base64 character 20","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["hello",-100],"error":"Last unit does not have enough valid bits","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["a:b:c",1],"ok":[105,-73]}
+{"fn":"decode","args":["ab",42],"ok":[105]}
+{"fn":"decode","args":["Hello World",-1],"error":"Illegal base64 character 20","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["ünïcödé",-100],"error":"Illegal base64 character -4","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["line1\nline2",42],"error":"Illegal base64 character a","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["ΣΊΣΥΦΟΣ",7],"error":"Illegal base64 character 3f","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":[":",-1],"error":"Input byte[] should at least have 2 bytes for base64 bytes","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["abc",-1],"ok":[105,-73]}
+{"fn":"decode","args":["src/a/b.ts",0],"error":"Last unit does not have enough valid bits","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["line1\nline2",-2147483648],"ok":[-106,41,-34,-42,88,-89,123]}
+{"fn":"decode","args":["\ud83d\ude00",-100],"error":"Input byte[] should at least have 2 bytes for base64 bytes","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["line1\nline2",7],"error":"Illegal base64 character a","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["ns:key.path",255],"error":"Illegal base64 character 3a","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["",2147483647],"ok":[]}
+{"fn":"decode","args":[".leading",2],"error":"Illegal base64 character 2e","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["line1\nline2",-1],"error":"Illegal base64 character a","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["tab\tseparated",-100],"error":"Illegal base64 character 9","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["{name} has {count} items",-100],"error":"Illegal base64 character 7b","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["ékey_name-1",42],"error":"Illegal base64 character 3f","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["Hello World",7],"error":"Illegal base64 character 20","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["HELLO",2],"error":"Last unit does not have enough valid bits","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["emoji \ud83d\udc4d\ud83c\udffd mix",2],"error":"Illegal base64 character 20","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["ΣΊΣΥΦΟΣ",255],"error":"Illegal base64 character 3f","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["abc",7],"ok":[105,-73]}
+{"fn":"decode","args":["emoji \ud83d\udc4d\ud83c\udffd mix",42],"error":"Illegal base64 character 20","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["ab",0],"ok":[105]}
+{"fn":"decode","args":[".leading﻿bom",-100],"error":"Illegal base64 character 2e","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["{name} has {count} items",2],"error":"Illegal base64 character 7b","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["./x/**/*.json",7],"error":"Illegal base64 character 2e","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":[":",100],"ok":[]}
+{"fn":"decode","args":["./x/**/*.json{name} has {count} items",100],"error":"Last unit does not have enough valid bits","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["a:b:c",255],"error":"Illegal base64 character 3a","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["trailing.",0],"ok":[-74,-74,-94,-106,41,-32]}
+{"fn":"decode","args":["abc",255],"ok":[105,-73]}
+{"fn":"decode","args":["line1\nline2hello world",-2147483648],"ok":[-106,41,-34,-42,88,-89,123,104,94,-106,90,48,-94,-71,93]}
+{"fn":"decode","args":["a.b.c",100],"ok":[105,-73]}
+{"fn":"decode","args":["ab",-2147483648],"ok":[105]}
+{"fn":"decode","args":[".leading日本語のテキスト",42],"error":"Illegal base64 character 2e","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["日本語のテキストemoji \ud83d\udc4d\ud83c\udffd mix",1],"ok":[122,106,35,-118,104,-79]}
+{"fn":"decode","args":["éhello",-100],"error":"Illegal base64 character 3f","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["hello world{name} has {count} items",-1],"error":"Illegal base64 character 20","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["::",42],"error":"Illegal base64 character 3a","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["straße",-2147483648],"error":"Last unit does not have enough valid bits","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["hello world",2],"error":"Illegal base64 character 20","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["ΣΊΣΥΦΟΣ",-1],"error":"Illegal base64 character 3f","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["日本語のテキストtrailing.",0],"ok":[-74,-74,-94,-106,41,-32]}
+{"fn":"decode","args":["{name} has {count} items",100],"error":"Last unit does not have enough valid bits","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["abcabc",7],"ok":[105,-73,26,109]}
+{"fn":"decode","args":["ünïcödé",255],"error":"Illegal base64 character -4","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":[":日本語のテキスト",-2147483648],"ok":[]}
+{"fn":"decode","args":["tab\tseparateda..b",42],"error":"Illegal base64 character 9","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["a..b",42],"error":"Illegal base64 character 2e","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["straße",-100],"error":"Illegal base64 character -21","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":[".leadingtrailing.",0],"ok":[-107,-26,-99,-118,120,45,-83,-88,-91,-118,120]}
+{"fn":"decode","args":["  padded  ",7],"error":"Illegal base64 character 20","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["emoji \ud83d\udc4d\ud83c\udffd mixé",1],"error":"Last unit does not have enough valid bits","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["ns:key.patha:b:c",7],"error":"Illegal base64 character 3a","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["héllo wörld",100],"ok":[-122,89,104,-62,-71,93]}
+{"fn":"decode","args":["\ud83d\udc4d\ud83c\udffd thumbs",100],"ok":[-74,27,-90,110]}
+{"fn":"decode","args":["日本語",100],"ok":[]}
+{"fn":"decode","args":["",100],"ok":[]}
+{"fn":"decode","args":["é",100],"error":"Last unit does not have enough valid bits","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["İstanbul",100],"ok":[-78,-42,-89,110,-23]}
+{"fn":"decode","args":["straße",100],"error":"Last unit does not have enough valid bits","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":["ılık ırmak",100],"ok":[-106,74,-26,106]}
+{"fn":"decode","args":["\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family",100],"ok":[125,-87,-94,-105]}
+{"fn":"decode","args":["a b",100],"ok":[105]}
+{"fn":"decode","args":["ΣΊΣΥΦΟΣ",100],"ok":[]}
+{"fn":"decode","args":["a\ud83d\ude00b",100],"ok":[105]}
+{"fn":"decode","args":["﻿bom",100],"ok":[110,-119]}
+{"fn":"decode","args":["a²b x½ y①",100],"ok":[105,-68,114]}
+{"fn":"decode","args":["aⅠb Ⅻ",100],"ok":[105]}
+{"fn":"decode","args":["a\ud801\udc00b \ud835\udc00bc",100],"ok":[105,-74,-36]}
+{"fn":"decode","args":["कि ٣٤",100],"ok":[]}
+{"fn":"decode","args":[".leading",-7],"error":"Illegal base64 character 2e","error_type":"IllegalArgumentException"}
+{"fn":"decode","args":[".leading",-1],"error":"Illegal base64 character 2e","error_type":"IllegalArgumentException"}

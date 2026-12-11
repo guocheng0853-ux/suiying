@@ -1,0 +1,40 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\sh2",
+  "unit": "portables/sidecar-headers/com/guocheng/mediapocket/sidecarheaders/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "sidecarheaders-rs",
+  "exports": [
+    {
+      "name": "pairs",
+      "file": "portables/sidecar-headers/com/guocheng/mediapocket/sidecarheaders/SidecarHeadersRules.java",
+      "line": 13,
+      "params": [
+        {
+          "name": "keys",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "values",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String[]",
+      "prototype": "com.guocheng.mediapocket.sidecarheaders.SidecarHeadersRules.pairs(String[] keys, String[] values)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

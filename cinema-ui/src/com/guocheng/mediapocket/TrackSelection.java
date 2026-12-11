@@ -1,40 +1,39 @@
 package com.guocheng.mediapocket;
-import android.app.Activity;import android.content.SharedPreferences;import android.os.*;import org.json.*;import java.util.*;import java.util.regex.*;
+import android.app.Activity;import android.content.SharedPreferences;import android.os.*;import org.json.*;import java.util.*;
 /** 显式轨道只作用于带有该 id 的片源；开播时也按偏好自动选择中文（简体优先）或英文字幕。 */
 final class TrackSelection {
  static final int DISABLE=-1,UNCHANGED=-2;
- static final Pattern LANGS=Pattern.compile("简体中文|繁体中文|繁體中文|Chinese Simplified|Chinese Traditional|简体|繁体|繁體|简中|繁中|中文字幕|中文|中字|English|英文|英语|\\bCHS\\b|\\bCHT\\b|\\bENG\\b",Pattern.CASE_INSENSITIVE);
  static JSONObject stream(Activity a){Object value=OnlineSubtitleSearch.field(a,"stream");if(value instanceof JSONObject)return (JSONObject)value;try{return new JSONObject(a.getIntent().getStringExtra("stream"));}catch(Exception e){return new JSONObject();}}
  static boolean hasAudio(JSONObject s){return s.has("mp.audioTrack");}
  static boolean hasSubtitle(JSONObject s){return s.has("mp.subtitleTrack");}
- static boolean contains(Object tracks,int target){if(target==-1)return true;if(tracks instanceof Object[])for(Object track:(Object[])tracks){if(track==null)continue;Object id=trackId(track);if(id instanceof Number&&((Number)id).intValue()==target)return true;}return false;}
+ static boolean contains(Object tracks,int target){if(target==-1)return true;if(!(tracks instanceof Object[]))return false;Object[] list=(Object[])tracks;int[] ids=new int[list.length];for(int i=0;i<list.length;i++){Object id=list[i]==null?null:trackId(list[i]);ids[i]=id instanceof Number?((Number)id).intValue():Integer.MIN_VALUE;}return com.guocheng.mediapocket.trackcontains.TrackContainsRules.contains(ids,target);}
  static Object trackId(Object track){java.lang.reflect.Field field=ReflectCache.field(track.getClass(),"id");if(field==null)return null;try{return field.get(track);}catch(Exception e){return null;}}
- static boolean sameSource(JSONObject one,JSONObject two){return one==two||one.optString("url").equals(two.optString("url"))&&one.optString("infoHash").equals(two.optString("infoHash"))&&one.optInt("fileIdx",-1)==two.optInt("fileIdx",-1);}
+ static boolean sameSource(JSONObject one,JSONObject two){return one==two||com.guocheng.mediapocket.streamsame.StreamSameRules.sameSource(one.optString("url"),one.optString("infoHash"),one.optInt("fileIdx",-1),two.optString("url"),two.optString("infoHash"),two.optInt("fileIdx",-1));}
  /** 字幕文字归类：hans 简体、hant 繁体、zh 未标明字形的中文、en、off（无字幕/关闭）、other。 */
- static String script(String raw){String n=raw==null?"":raw.toLowerCase(Locale.ROOT);if(n.isEmpty())return "other";if(isOff(n))return "off";if(n.contains("简体")||n.contains("简中")||n.contains("simplified")||n.contains("zh-hans")||n.contains("zh-cn")||n.contains("chs"))return "hans";if(n.contains("繁体")||n.contains("繁體")||n.contains("繁中")||n.contains("traditional")||n.contains("zh-hant")||n.contains("zh-tw")||n.contains("zh-hk")||n.contains("cht")||n.contains("big5"))return "hant";if(n.contains("中文")||n.contains("中字")||n.contains("chinese")||n.contains("国语")||n.contains("普通话")||PlaybackPrefs.has(n,"chi")||PlaybackPrefs.has(n,"zho")||PlaybackPrefs.has(n,"zh"))return "zh";if(n.contains("英文")||n.contains("英语")||n.contains("english")||PlaybackPrefs.has(n,"eng")||PlaybackPrefs.has(n,"en"))return "en";return "other";}
- static boolean isOff(String n){return n.contains("无字幕")||n.contains("禁用")||n.contains("关闭")||n.contains("disable")||n.contains("no subtitle")||n.equals("none")||n.equals("off");}
- static boolean commentary(String n){String l=n==null?"":n.toLowerCase(Locale.ROOT);return l.contains("commentary")||l.contains("评论");}
- static boolean sparse(String n){String l=n==null?"":n.toLowerCase(Locale.ROOT);return l.contains("forced")||l.contains("signs")||l.contains("songs")||l.contains("lyrics")||l.contains("歌词")||l.contains("特效");}
+ static String script(String raw){return com.guocheng.mediapocket.trackflags.TrackFlagsRules.script(raw==null?"":raw.toLowerCase(Locale.ROOT));}
+ static boolean isOff(String n){return com.guocheng.mediapocket.trackflags.TrackFlagsRules.isOff(n);}
+ static boolean commentary(String n){return com.guocheng.mediapocket.trackflags.TrackFlagsRules.commentary(n);}
+ static boolean sparse(String n){return com.guocheng.mediapocket.trackflags.TrackFlagsRules.sparse(n);}
  /** 越高越适合。评论轨和不属于中/英的轨为 -1。简体高于未标明字形的中文，再高于繁体。 */
- static int score(String label,String pref){if(commentary(label))return -1;String k=script(label);if(k.equals("off")||k.equals("other"))return -1;int base;if("eng".equals(pref))base=k.equals("en")?300:k.equals("hans")?120:k.equals("zh")?100:k.equals("hant")?80:-1;else base=k.equals("hans")?300:k.equals("zh")?220:k.equals("hant")?160:k.equals("en")?40:-1;if(base<0)return -1;return sparse(label)?base-50:base;}
+ static int score(String label,String pref){return com.guocheng.mediapocket.trackflags.TrackFlagsRules.score(label,pref);}
  /** 排序用，数值越小越优先。all 保持原顺序。 */
- static int rank(String language,String preferred){if(preferred==null||preferred.equals("all"))return 0;String k=script(language);if(commentary(language))return 8;if("eng".equals(preferred))return k.equals("en")?0:k.equals("hans")?1:k.equals("zh")?2:k.equals("hant")?3:9;if("hant".equals(preferred))return k.equals("hant")?0:k.equals("zh")?1:k.equals("hans")?2:k.equals("en")?3:9;return k.equals("hans")?0:k.equals("zh")?1:k.equals("hant")?2:k.equals("en")?3:9;}
+ static int rank(String language,String preferred){return com.guocheng.mediapocket.trackflags.TrackFlagsRules.rank(language,preferred);}
  /** 音轨已是偏好语言时不必再挂同语言字幕；外语或未知则需要。 */
- static boolean needed(String pref,String audioLang){if(pref==null||pref.equals("off"))return false;if(pref.equals("zho")&&(audioLang.equals("zh")||audioLang.equals("yue")))return false;if(pref.equals("eng")&&audioLang.equals("en"))return false;return true;}
+ static boolean needed(String pref,String audioLang){return com.guocheng.mediapocket.trackflags.TrackFlagsRules.needed(pref,audioLang);}
  /** 偏好音轨，否则从片名里认国语/粤语/英语。字幕行里的「简体/中字」不算音轨。 */
- static String audioLanguage(String text,String audioPref){if("zh".equals(audioPref)||"yue".equals(audioPref)||"en".equals(audioPref))return audioPref;String n=" "+(text==null?"":text.toLowerCase(Locale.ROOT))+" ";boolean zh=n.contains("国语")||n.contains("普通话")||n.contains("中配")||n.contains("mandarin");boolean yue=n.contains("粤语")||n.contains("cantonese");boolean en=n.contains("english")||n.contains(" eng ")||n.contains("英语");if((zh||yue)&&!en)return yue&&!zh?"yue":"zh";if(en)return "en";return "unknown";}
- static String observedAudio(String name){if(name==null||name.isEmpty())return "unknown";String n=name.toLowerCase(Locale.ROOT);if(n.contains("粤")||n.contains("cantonese")||PlaybackPrefs.has(n,"yue"))return "yue";String k=script(name);if(k.equals("hans")||k.equals("hant")||k.equals("zh"))return "zh";if(k.equals("en"))return "en";if(n.contains("japan")||n.contains("日本")||n.contains("korean")||n.contains("韩")||n.contains("french")||n.contains("法语")||PlaybackPrefs.has(n,"jpn")||PlaybackPrefs.has(n,"kor"))return "other";return "unknown";}
+ static String audioLanguage(String text,String audioPref){return com.guocheng.mediapocket.trackaudio.TrackAudioRules.audioLanguage(text,audioPref);}
+ static String observedAudio(String name){return com.guocheng.mediapocket.trackaudio.TrackAudioRules.observedAudio(name);}
  /** 音轨列表已经出现时，以真实音轨为准；偏好语言在列表里就按偏好，否则看当前轨。 */
- static String resolveAudio(String hinted,String audioPref,String[] names,int[] ids,int current){if(names!=null&&audioPref!=null&&!audioPref.equals("auto")){for(String name:names)if(name!=null&&PlaybackPrefs.matches(name.toLowerCase(Locale.ROOT),audioPref))return audioPref.equals("en")?"en":audioPref.equals("yue")?"yue":"zh";}if(names!=null&&ids!=null)for(int i=0;i<Math.min(names.length,ids.length);i++)if(ids[i]==current){String o=observedAudio(names[i]);if(!o.equals("unknown"))return o;}return hinted==null?"unknown":hinted;}
+ static String resolveAudio(String hinted,String audioPref,String[] names,int[] ids,int current){return com.guocheng.mediapocket.trackaudio.TrackAudioRules.resolveAudio(hinted,audioPref,names,ids,current);}
  /** Stremio 标题/简介里按出现顺序抽出的字幕语言，同字形只留第一次。 */
- static String[] languages(String text){if(text==null||text.isEmpty())return new String[0];Matcher m=LANGS.matcher(text);ArrayList<String> out=new ArrayList<>(),seen=new ArrayList<>();while(m.find()){String token=m.group(),k=script(token);if(k.equals("other")||k.equals("off")||seen.contains(k))continue;seen.add(k);out.add(token);}return out.toArray(new String[0]);}
+ static String[] languages(String text){return com.guocheng.mediapocket.tracklangs.TrackLangsRules.languages(text);}
  /**
   * 返回应选下标。DISABLE 表示关掉字幕（偏好关闭，或音轨已是偏好语言）。
   * UNCHANGED 表示没有更合适的中/英轨，保留播放器现状。
   * titleLangs 与「Track 1」这类无名轨数量一致时，按标题顺序对上。
   */
- static String[] mapped(String[] labels,String[] titleLangs){String[] use=new String[labels.length];int unnamed=0;for(int i=0;i<labels.length;i++){use[i]=labels[i]==null?"":labels[i];if("other".equals(script(use[i]))&&!commentary(use[i]))unnamed++;}if(titleLangs!=null&&unnamed>0&&unnamed==titleLangs.length){int t=0;for(int i=0;i<use.length;i++)if("other".equals(script(labels[i]==null?"":labels[i]))&&!commentary(labels[i]))use[i]=titleLangs[t++];}return use;}
- static int pick(String[] labels,boolean[] embedded,String pref,String audioLang,String[] titleLangs){if(labels==null||"off".equals(pref))return DISABLE;String[] use=mapped(labels,titleLangs);if(!needed(pref,audioLang==null?"unknown":audioLang))return DISABLE;int best=-1,bestScore=0;for(int i=0;i<use.length;i++){int s=score(use[i],pref);if(s<0)continue;if(embedded!=null&&i<embedded.length&&embedded[i])s+=15;if(s>bestScore){bestScore=s;best=i;}}return best>=0?best:UNCHANGED;}
+ static String[] mapped(String[] labels,String[] titleLangs){return com.guocheng.mediapocket.trackflags.TrackFlagsRules.mapped(labels,titleLangs);}
+ static int pick(String[] labels,boolean[] embedded,String pref,String audioLang,String[] titleLangs){return com.guocheng.mediapocket.trackflags.TrackFlagsRules.pick(labels,embedded,pref,audioLang,titleLangs);}
  static final class Sub {final String label;final int id;final JSONObject external;Sub(String label,int id,JSONObject external){this.label=label;this.id=id;this.external=external;}boolean embedded(){return external==null;}}
  /** 片源里已经写明的字幕：SourceTracks 内嵌轨，以及 StreamSubtitles 外挂地址。 */
  static ArrayList<Sub> listed(JSONObject stream){ArrayList<Sub> out=new ArrayList<>();if(stream==null)return out;JSONObject tracks=stream.optJSONObject("mp.tracks");JSONArray emb=tracks==null?null:tracks.optJSONArray("subtitles");if(emb!=null)for(int i=0;i<emb.length();i++){JSONObject item=emb.optJSONObject(i);if(item!=null)out.add(new Sub(item.optString("label"),item.optInt("id",-1),null));}JSONArray ext=stream.optJSONArray("subtitles");if(ext!=null)for(int i=0;i<ext.length();i++){JSONObject item=ext.optJSONObject(i);if(item!=null&&!item.optString("url").isEmpty())out.add(new Sub((item.optString("lang")+" "+item.optString("name")).trim(),-1,item));}return out;}

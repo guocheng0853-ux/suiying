@@ -1,0 +1,33 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\ff",
+  "unit": "portables/cache-blob/com/guocheng/mediapocket/cacheblob/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "cacheblob-rs",
+  "exports": [
+    {
+      "name": "isBlob",
+      "file": "portables/cache-blob/com/guocheng/mediapocket/cacheblob/CacheBlobRules.java",
+      "line": 7,
+      "params": [
+        {
+          "name": "key",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.cacheblob.CacheBlobRules.isBlob(String key)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

@@ -1,0 +1,764 @@
+{"fn":"withClient","args":["HELLO","ab","İstanbulsrc/a/b.ts"],"ok":"ab"}
+{"fn":"withClient","args":["src/a/b.ts","HELLO","{name} has {count} items"],"ok":"HELLO"}
+{"fn":"withClient","args":[".leading./x/**/*.json","tab\tseparated","hello"],"ok":"tab\tseparated"}
+{"fn":"withClient","args":["./x/**/*.json","","a:b:c"],"ok":""}
+{"fn":"withClient","args":["hello world","﻿bom","abc"],"ok":"﻿bom"}
+{"fn":"withClient","args":["a..b","","  padded  "],"ok":""}
+{"fn":"withClient","args":["ab","ns:key.path","ns:key.pathé"],"ok":"ns:key.path"}
+{"fn":"withClient","args":["ns:key.path","HELLO","straße"],"ok":"HELLO"}
+{"fn":"withClient","args":["a","Hello World","abc"],"ok":"Hello World"}
+{"fn":"withClient","args":["tab\tseparated","﻿bom","trailing."],"ok":"﻿bom"}
+{"fn":"withClient","args":["é","./x/**/*.json",""],"ok":"./x/**/*.json"}
+{"fn":"withClient","args":["a","straße","hello world"],"ok":"straße"}
+{"fn":"withClient","args":["é","emoji \ud83d\udc4d\ud83c\udffd mix","́"],"ok":"emoji \ud83d\udc4d\ud83c\udffd mix"}
+{"fn":"withClient","args":["ns:key.path","a","line1\nline2"],"ok":"a"}
+{"fn":"withClient","args":[".leading","{name} has {count} itemsünïcödé","abc"],"ok":"{name} has {count} itemsünïcödé"}
+{"fn":"withClient","args":["a:b:c","./x/**/*.json","Hello World"],"ok":"./x/**/*.json"}
+{"fn":"withClient","args":["hello world","straße{name} has {count} items","ns:key.path"],"ok":"straße{name} has {count} items"}
+{"fn":"withClient","args":["ab","ΣΊΣΥΦΟΣ","trailing."],"ok":"ΣΊΣΥΦΟΣ"}
+{"fn":"withClient","args":["ünïcödé","tab\tseparated:","\ud83d\ude00a\ud83d\ude00b\ud83d\ude00c"],"ok":"tab\tseparated:"}
+{"fn":"withClient","args":["İstanbul","{name} has {count} items","./x/**/*.json"],"ok":"{name} has {count} items"}
+{"fn":"withClient","args":["\ud83d\ude00","emoji \ud83d\udc4d\ud83c\udffd mix","src/a/b.ts"],"ok":"emoji \ud83d\udc4d\ud83c\udffd mix"}
+{"fn":"withClient","args":["İstanbulabc","","{name} has {count} items"],"ok":""}
+{"fn":"withClient","args":["emoji \ud83d\udc4d\ud83c\udffd mixkey_name-1","{name} has {count} items","Hello World"],"ok":"{name} has {count} items"}
+{"fn":"withClient","args":["tab\tseparated日本語のテキスト","a\ud83d\ude00","\ud83d\ude00"],"ok":"a\ud83d\ude00"}
+{"fn":"withClient","args":[".leading",".leading","ns:key.path"],"ok":".leading"}
+{"fn":"withClient","args":["","\ud83d\ude00","\ud83d\ude00"],"ok":"\ud83d\ude00"}
+{"fn":"withClient","args":["  padded  ","a.b.cab","src/a/b.ts"],"ok":"a.b.cab"}
+{"fn":"withClient","args":["  padded  ","line1\nline2é","key_name-1é"],"ok":"line1\nline2é"}
+{"fn":"withClient","args":["a","ΊΣΥΦΟ","  padded  ΣΊΣΥΦΟΣ"],"ok":"ΊΣΥΦΟ"}
+{"fn":"withClient","args":["ΣΊΣΥΦΟΣ",".leading","ΣΊΣΥΦΟΣ"],"ok":".leading"}
+{"fn":"withClient","args":["H","﻿bom","HELLO"],"ok":"﻿bom"}
+{"fn":"withClient","args":["İstanbulabc",".leading","hello"],"ok":".leading"}
+{"fn":"withClient","args":["{name} has {count} items","line1\nline2","key_name-1.leading"],"ok":"line1\nline2"}
+{"fn":"withClient","args":["İstanbul",":",":"],"ok":":"}
+{"fn":"withClient","args":["é./x/**/*.json","  padded  a",""],"ok":"  padded  a"}
+{"fn":"withClient","args":["a:b:c","line1\nline2","a..b"],"ok":"line1\nline2"}
+{"fn":"withClient","args":[".leading","ΣΊΣΥΦΟΣ","abİstanbul"],"ok":"ΣΊΣΥΦΟΣ"}
+{"fn":"withClient","args":["{name} has {count} items","﻿bom","om"],"ok":"﻿bom"}
+{"fn":"withClient","args":["{name} has {count} items","hello","HELLO"],"ok":"hello"}
+{"fn":"withClient","args":["  padded  ","src/a/b.tstab\tseparated","ns:key.path.leading"],"ok":"src/a/b.tstab\tseparated"}
+{"fn":"withClient","args":["tab\tseparated","ab","HELLO"],"ok":"ab"}
+{"fn":"withClient","args":["line1\nline2","a..b","tab\tseparatedtrailing."],"ok":"a..b"}
+{"fn":"withClient","args":["hello﻿bom","Hello World﻿bom",""],"ok":"Hello World﻿bom"}
+{"fn":"withClient","args":["straße","ünïcödéabc","{name} has {count} items"],"ok":"ünïcödéabc"}
+{"fn":"withClient","args":["a\ud83d\ude00b\ud83d\ude00c","key_name-1","﻿bom"],"ok":"key_name-1"}
+{"fn":"withClient","args":["./x/**/*.json","/x/**/*.j","emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":"/x/**/*.j"}
+{"fn":"withClient","args":[".le","Hello Worldkey_name-1",".leading"],"ok":"Hello Worldkey_name-1"}
+{"fn":"withClient","args":["日本語のテキスト","ße","straße"],"ok":"ße"}
+{"fn":"withClient","args":["line1\nline2","emoji \ud83d\udc4d\ud83c\udffd mix","./x/**/*.jsonΣΊΣΥΦΟΣ"],"ok":"emoji \ud83d\udc4d\ud83c\udffd mix"}
+{"fn":"withClient","args":["hello world","hello world","emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":"hello world"}
+{"fn":"withClient","args":["emoji \ud83d\udc4d\ud83c\udffd mix"," ","ΣΊΣΥΦΟΣ"],"ok":" "}
+{"fn":"withClient","args":["テキ","日本語のテキスト","  padded  "],"ok":"日本語のテキスト"}
+{"fn":"withClient","args":["HELLO","LO","Hello World"],"ok":"LO"}
+{"fn":"withClient","args":["a\ud83d\ude00b\ud83d\ude00c","tab\tseparated","ΣΊΣΥΦΟΣ"],"ok":"tab\tseparated"}
+{"fn":"withClient","args":["abc","c","a:b:c"],"ok":"c"}
+{"fn":"withClient","args":["﻿bom","a.b.c","a..b"],"ok":"a.b.c"}
+{"fn":"withClient","args":["key_name-1é","tab\tseparated","a:b:c"],"ok":"tab\tseparated"}
+{"fn":"withClient","args":["ame-","key_name-1","emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":"key_name-1"}
+{"fn":"withClient","args":["a","emoji \ud83d\udc4d\ud83c\udffd mix","é.leading"],"ok":"emoji \ud83d\udc4d\ud83c\udffd mix"}
+{"fn":"withClient","args":["tab\tseparated","src/a/b.ts","trailing."],"ok":"src/a/b.ts"}
+{"fn":"withClient","args":[":","ab","a\ud83d\ude00b\ud83d\ude00c"],"ok":"ab"}
+{"fn":"withClient","args":["unt} it","key_name-1","{name} has {count} items"],"ok":"key_name-1"}
+{"fn":"withClient","args":["L","﻿bom","hello"],"ok":"﻿bom"}
+{"fn":"withClient","args":["ab","hello world","a:b:c"],"ok":"hello world"}
+{"fn":"withClient","args":["","é","  padded  "],"ok":"é"}
+{"fn":"withClient","args":[".",".leading","trailing."],"ok":".leading"}
+{"fn":"withClient","args":["a\ud83d\ude00b\ud83d\ude00c","é","日本語のテキストhello"],"ok":"é"}
+{"fn":"withClient","args":["./x/**/*.json","Hello World","jso"],"ok":"Hello World"}
+{"fn":"withClient","args":["日本語のテキスト","語のテキスト","trailing."],"ok":"語のテキスト"}
+{"fn":"withClient","args":["\ud83d\ude00hello world","\ud83d\ude00","HELLO WOR"],"ok":"\ud83d\ude00"}
+{"fn":"withClient","args":["a","  padded  ",""],"ok":"  padded  "}
+{"fn":"withClient","args":["key_name-1","hello worldemoji \ud83d\udc4d\ud83c\udffd mix",".leading"],"ok":"hello worldemoji \ud83d\udc4d\ud83c\udffd mix"}
+{"fn":"withClient","args":["key_name-1","key_name-1","ünïcödéhello"],"ok":"key_name-1"}
+{"fn":"withClient","args":["Hello World","abc","ΣΊΣΥΦΟΣ"],"ok":"abc"}
+{"fn":"withClient","args":["hello worldİstanbul","*.js","./x/**/*.json"],"ok":"*.js"}
+{"fn":"withClient","args":["a\ud83d\ude00b\ud83d\ude00c","İstanbul","a.b.cline1\nline2"],"ok":"İstanbul"}
+{"fn":"withClient","args":["emoji \ud83d\udc4d\ud83c\udffd mix","key_name-1","a"],"ok":"key_name-1"}
+{"fn":"withClient","args":["é","HELLOa\ud83d\ude00b\ud83d\ude00c","emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":"HELLOa\ud83d\ude00b\ud83d\ude00c"}
+{"fn":"withClient","args":["ns:key.path","ünïcödé./x/**/*.json","HELLO"],"ok":"ünïcödé./x/**/*.json"}
+{"fn":"withClient","args":["iling.","Hello World","trailing."],"ok":"Hello World"}
+{"fn":"withClient","args":["héllo wörld","ab","İstanbulsrc/a/b.ts"],"ok":"ab"}
+{"fn":"withClient","args":["\ud83d\udc4d\ud83c\udffd thumbs","ab","İstanbulsrc/a/b.ts"],"ok":"ab"}
+{"fn":"withClient","args":["日本語","ab","İstanbulsrc/a/b.ts"],"ok":"ab"}
+{"fn":"withClient","args":["","ab","İstanbulsrc/a/b.ts"],"ok":"ab"}
+{"fn":"withClient","args":["é","ab","İstanbulsrc/a/b.ts"],"ok":"ab"}
+{"fn":"withClient","args":["İstanbul","ab","İstanbulsrc/a/b.ts"],"ok":"ab"}
+{"fn":"withClient","args":["straße","ab","İstanbulsrc/a/b.ts"],"ok":"ab"}
+{"fn":"withClient","args":["ılık ırmak","ab","İstanbulsrc/a/b.ts"],"ok":"ab"}
+{"fn":"withClient","args":["\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family","ab","İstanbulsrc/a/b.ts"],"ok":"ab"}
+{"fn":"withClient","args":["a b","ab","İstanbulsrc/a/b.ts"],"ok":"ab"}
+{"fn":"withClient","args":["ΣΊΣΥΦΟΣ","ab","İstanbulsrc/a/b.ts"],"ok":"ab"}
+{"fn":"withClient","args":["a\ud83d\ude00b","ab","İstanbulsrc/a/b.ts"],"ok":"ab"}
+{"fn":"withClient","args":["﻿bom","ab","İstanbulsrc/a/b.ts"],"ok":"ab"}
+{"fn":"withClient","args":["a²b x½ y①","ab","İstanbulsrc/a/b.ts"],"ok":"ab"}
+{"fn":"withClient","args":["aⅠb Ⅻ","ab","İstanbulsrc/a/b.ts"],"ok":"ab"}
+{"fn":"withClient","args":["a\ud801\udc00b \ud835\udc00bc","ab","İstanbulsrc/a/b.ts"],"ok":"ab"}
+{"fn":"withClient","args":["कि ٣٤","ab","İstanbulsrc/a/b.ts"],"ok":"ab"}
+{"fn":"withClient","args":["HELLO","héllo wörld","İstanbulsrc/a/b.ts"],"ok":"héllo wörld"}
+{"fn":"withClient","args":["HELLO","\ud83d\udc4d\ud83c\udffd thumbs","İstanbulsrc/a/b.ts"],"ok":"\ud83d\udc4d\ud83c\udffd thumbs"}
+{"fn":"withClient","args":["HELLO","日本語","İstanbulsrc/a/b.ts"],"ok":"日本語"}
+{"fn":"withClient","args":["HELLO","","İstanbulsrc/a/b.ts"],"ok":""}
+{"fn":"withClient","args":["HELLO","é","İstanbulsrc/a/b.ts"],"ok":"é"}
+{"fn":"withClient","args":["HELLO","İstanbul","İstanbulsrc/a/b.ts"],"ok":"İstanbul"}
+{"fn":"withClient","args":["HELLO","straße","İstanbulsrc/a/b.ts"],"ok":"straße"}
+{"fn":"withClient","args":["HELLO","ılık ırmak","İstanbulsrc/a/b.ts"],"ok":"ılık ırmak"}
+{"fn":"withClient","args":["HELLO","\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family","İstanbulsrc/a/b.ts"],"ok":"\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family"}
+{"fn":"withClient","args":["HELLO","a b","İstanbulsrc/a/b.ts"],"ok":"a b"}
+{"fn":"withClient","args":["HELLO","ΣΊΣΥΦΟΣ","İstanbulsrc/a/b.ts"],"ok":"ΣΊΣΥΦΟΣ"}
+{"fn":"withClient","args":["HELLO","a\ud83d\ude00b","İstanbulsrc/a/b.ts"],"ok":"a\ud83d\ude00b"}
+{"fn":"withClient","args":["HELLO","﻿bom","İstanbulsrc/a/b.ts"],"ok":"﻿bom"}
+{"fn":"withClient","args":["HELLO","a²b x½ y①","İstanbulsrc/a/b.ts"],"ok":"a²b x½ y①"}
+{"fn":"withClient","args":["HELLO","aⅠb Ⅻ","İstanbulsrc/a/b.ts"],"ok":"aⅠb Ⅻ"}
+{"fn":"withClient","args":["HELLO","a\ud801\udc00b \ud835\udc00bc","İstanbulsrc/a/b.ts"],"ok":"a\ud801\udc00b \ud835\udc00bc"}
+{"fn":"withClient","args":["HELLO","कि ٣٤","İstanbulsrc/a/b.ts"],"ok":"कि ٣٤"}
+{"fn":"withClient","args":["HELLO","ab","héllo wörld"],"ok":"ab"}
+{"fn":"withClient","args":["HELLO","ab","\ud83d\udc4d\ud83c\udffd thumbs"],"ok":"ab"}
+{"fn":"withClient","args":["HELLO","ab","日本語"],"ok":"ab"}
+{"fn":"withClient","args":["HELLO","ab",""],"ok":"ab"}
+{"fn":"withClient","args":["HELLO","ab","é"],"ok":"ab"}
+{"fn":"withClient","args":["HELLO","ab","İstanbul"],"ok":"ab"}
+{"fn":"withClient","args":["HELLO","ab","straße"],"ok":"ab"}
+{"fn":"withClient","args":["HELLO","ab","ılık ırmak"],"ok":"ab"}
+{"fn":"withClient","args":["HELLO","ab","\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family"],"ok":"ab"}
+{"fn":"withClient","args":["HELLO","ab","a b"],"ok":"ab"}
+{"fn":"withClient","args":["HELLO","ab","ΣΊΣΥΦΟΣ"],"ok":"ab"}
+{"fn":"withClient","args":["HELLO","ab","a\ud83d\ude00b"],"ok":"ab"}
+{"fn":"withClient","args":["HELLO","ab","﻿bom"],"ok":"ab"}
+{"fn":"withClient","args":["HELLO","ab","a²b x½ y①"],"ok":"ab"}
+{"fn":"withClient","args":["HELLO","ab","aⅠb Ⅻ"],"ok":"ab"}
+{"fn":"withClient","args":["HELLO","ab","a\ud801\udc00b \ud835\udc00bc"],"ok":"ab"}
+{"fn":"withClient","args":["HELLO","ab","कि ٣٤"],"ok":"ab"}
+{"fn":"server","args":["hello"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["ns:key.path"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["ab"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["a\ud83d\ude00b\ud83d\ude00c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["trailing.ns:key.path"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["  padded  trailing."],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["\ud83d\ude00"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["  padded  "],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["a"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["hello world﻿bom"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["ΣΊΣΥΦΟΣ"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["emoji \ud83d\udc4d\ud83c\udffd mix"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["./x/**/*.json"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["ünïcödé"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["key_name-1"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["abc"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["日本語のテキスト"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["HELLO"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["éΣΊΣΥΦΟΣ"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["a..b"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["﻿bom"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["ΣΊΣΥΦΟΣ\ud83d\ude00"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["a:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["{name} has {count} items"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"server","args":[".leading"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["a.b.c.leading"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["a.b.c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["trailing."],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["trailing.a.b.c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["./x/**/*.json.leading"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["straßea:b:c"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["{name} has {count} itemsemoji \ud83d\udc4d\ud83c\udffd mix"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["tab\tseparatedline1\nline2"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"server","args":[":"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["tab\tseparated"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["line1\nline2a.b.c"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["é"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["line1\nline2"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["a.b.cHello World"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["trailing.a\ud83d\ude00b\ud83d\ude00c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["İstanbul"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["ns:key.patha.b.c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["hello{name} has {count} items"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["  padded  HELLO"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["a\ud83d\ude00b\ud83d\ude00cabc"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["Hello World"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["\ud83d\ude00é"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["\ud83d\ude00İstanbul"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["a\ud83d\ude00b\ud83d\ude00c\ud83d\ude00"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["a.b.cİstanbul"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["hello worldünïcödé"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["{name} has {count} itemsa"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["日本語のテキスト﻿bom"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":[":emoji \ud83d\udc4d\ud83c\udffd mix"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["line1\nline2Hello World"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["ns:key.pathemoji \ud83d\udc4d\ud83c\udffd mix"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["hello world"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"server","args":[""],"error":"请填写服务器地址","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["a:b:cemoji \ud83d\udc4d\ud83c\udffd mix"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["key_name-1ab"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["a.b.c:"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"server","args":[".leadingé"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["abca.b.c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":[".leadinga"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["İstanbul﻿bom"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["hellotab\tseparated"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["a..ba..b"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["key_name-1a\ud83d\ude00b\ud83d\ude00c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["trailing.ab"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["ns:key.pathtrailing."],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["hellostraße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["trailing.Hello World"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["日本語のテキストa"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["aba"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["aabc"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["key_name-1:"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["a..b﻿bom"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["héllo wörld"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["\ud83d\udc4d\ud83c\udffd thumbs"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["日本語"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["ılık ırmak"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["a b"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["a\ud83d\ude00b"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["a²b x½ y①"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["aⅠb Ⅻ"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["a\ud801\udc00b \ud835\udc00bc"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["कि ٣٤"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"join","args":["src/a/b.ts","s"],"ok":"src/a/b.ts/s"}
+{"fn":"join","args":["emoji \ud83d\udc4d\ud83c\udffd mix","a:b:c"],"ok":"emoji \ud83d\udc4d\ud83c\udffd mix/a:b:c"}
+{"fn":"join","args":["astraße","{name} has {count} items"],"ok":"astraße/{name} has {count} items"}
+{"fn":"join","args":["﻿bom","HELLO"],"ok":"﻿bom/HELLO"}
+{"fn":"join","args":["é","́"],"ok":"é/́"}
+{"fn":"join","args":["hello worlda\ud83d\ude00b\ud83d\ude00c","straße"],"ok":"hello worlda\ud83d\ude00b\ud83d\ude00c/straße"}
+{"fn":"join","args":["İstanbul","\ud83d\ude00"],"ok":"İstanbul/\ud83d\ude00"}
+{"fn":"join","args":["key_name-1",":"],"ok":"key_name-1/:"}
+{"fn":"join","args":["line1\nline2",".leading"],"ok":"line1\nline2/.leading"}
+{"fn":"join","args":["./x/**/*.jsonab","﻿bom"],"ok":"./x/**/*.jsonab/﻿bom"}
+{"fn":"join","args":[":a",":a"],"ok":":a/:a"}
+{"fn":"join","args":["tab\tseparated","a..b"],"ok":"tab\tseparated/a..b"}
+{"fn":"join","args":["a..b","a"],"ok":"a..b/a"}
+{"fn":"join","args":["é","key_name-1"],"ok":"é/key_name-1"}
+{"fn":"join","args":[":","a.b.c"],"ok":":/a.b.c"}
+{"fn":"join","args":["b.","a.b.c"],"ok":"b./a.b.c"}
+{"fn":"join","args":["﻿bomHELLO","﻿bomkey_name-1"],"ok":"﻿bomHELLO/﻿bomkey_name-1"}
+{"fn":"join","args":["./x/**/*.json","HELLO"],"ok":"./x/**/*.json/HELLO"}
+{"fn":"join","args":["hello","a:b:c"],"ok":"hello/a:b:c"}
+{"fn":"join","args":["é.leading","trailing.a"],"ok":"é.leading/trailing.a"}
+{"fn":"join","args":["emoji \ud83d\udc4d\ud83c\udffd mix日本語のテキスト","key_name-1"],"ok":"emoji \ud83d\udc4d\ud83c\udffd mix日本語のテキスト/key_name-1"}
+{"fn":"join","args":["EL","helloa:b:c"],"ok":"EL/helloa:b:c"}
+{"fn":"join","args":["key_name-1","src/a/b.ts{name} has {count} items"],"ok":"key_name-1/src/a/b.ts{name} has {count} items"}
+{"fn":"join","args":["é","é"],"ok":"é/é"}
+{"fn":"join","args":["ns:key.path","ns:key.path"],"ok":"ns:key.path/ns:key.path"}
+{"fn":"join","args":["abcHello World","ΣΊΣΥΦΟΣ"],"ok":"abcHello World/ΣΊΣΥΦΟΣ"}
+{"fn":"join","args":["./x/**/*.json","tab\tseparated"],"ok":"./x/**/*.json/tab\tseparated"}
+{"fn":"join","args":["スト","日本語のテキスト"],"ok":"スト/日本語のテキスト"}
+{"fn":"join","args":["trailing.",":\ud83d\ude00"],"ok":"trailing./:\ud83d\ude00"}
+{"fn":"join","args":["straße",":\ud83d\ude00"],"ok":"straße/:\ud83d\ude00"}
+{"fn":"join","args":["HELLO","日本語のテキスト"],"ok":"HELLO/日本語のテキスト"}
+{"fn":"join","args":["T","tab\tseparated"],"ok":"T/tab\tseparated"}
+{"fn":"join","args":["CÖ","ünïcödé"],"ok":"CÖ/ünïcödé"}
+{"fn":"join","args":["﻿bom","ns:key.path"],"ok":"﻿bom/ns:key.path"}
+{"fn":"join","args":["abtrailing.","hello world"],"ok":"abtrailing./hello world"}
+{"fn":"join","args":["日本語のテキスト","ス"],"ok":"日本語のテキスト/ス"}
+{"fn":"join","args":["aemoji \ud83d\udc4d\ud83c\udffd mix","a\ud83d\ude00b\ud83d\ude00c"],"ok":"aemoji \ud83d\udc4d\ud83c\udffd mix/a\ud83d\ude00b\ud83d\ude00c"}
+{"fn":"join","args":["a.b.c","key_name-1"],"ok":"a.b.c/key_name-1"}
+{"fn":"join","args":["HELLO","Hello World"],"ok":"HELLO/Hello World"}
+{"fn":"join","args":["trailing.","a"],"ok":"trailing./a"}
+{"fn":"join","args":["src/a/b.ts","ΣΊΣΥΦΟΣ"],"ok":"src/a/b.ts/ΣΊΣΥΦΟΣ"}
+{"fn":"join","args":["  padded  ","ab"],"ok":"  padded  /ab"}
+{"fn":"join","args":["line1\nline2","line1\nl"],"ok":"line1\nline2/line1\nl"}
+{"fn":"join","args":["\ud83d\ude00","abtrailing."],"ok":"\ud83d\ude00/abtrailing."}
+{"fn":"join","args":[":","HELLO"],"ok":":/HELLO"}
+{"fn":"join","args":["\ud83d\ude00","\ud83d\ude00"],"ok":"\ud83d\ude00/\ud83d\ude00"}
+{"fn":"join","args":["\ud83d\ude00straße","ünïcödé"],"ok":"\ud83d\ude00straße/ünïcödé"}
+{"fn":"join","args":["a\ud83d\ude00b\ud83d\ude00c","a"],"ok":"a\ud83d\ude00b\ud83d\ude00c/a"}
+{"fn":"join","args":["a:b:c","İstanbul:"],"ok":"a:b:c/İstanbul:"}
+{"fn":"join","args":["hello world","a..b"],"ok":"hello world/a..b"}
+{"fn":"join","args":["src/a/b.ts","abcé"],"ok":"src/a/b.ts/abcé"}
+{"fn":"join","args":["Hello World","aba\ud83d\ude00b\ud83d\ude00c"],"ok":"Hello World/aba\ud83d\ude00b\ud83d\ude00c"}
+{"fn":"join","args":["ΣΊΣΥΦΟΣ","日本語のテキスト"],"ok":"ΣΊΣΥΦΟΣ/日本語のテキスト"}
+{"fn":"join","args":["hello","o"],"ok":"hello/o"}
+{"fn":"join","args":["src/a/b.ts","HELLO"],"ok":"src/a/b.ts/HELLO"}
+{"fn":"join","args":["a","  padded  "],"ok":"a/  padded  "}
+{"fn":"join","args":["a\ud83d\ude00b\ud83d\ude00c","\ud83d\ude00"],"ok":"a\ud83d\ude00b\ud83d\ude00c/\ud83d\ude00"}
+{"fn":"join","args":["ΣΊΣΥΦΟΣ","./x/**/*.jsonΣΊΣΥΦΟΣ"],"ok":"ΣΊΣΥΦΟΣ/./x/**/*.jsonΣΊΣΥΦΟΣ"}
+{"fn":"join","args":["İstanbulsrc/a/b.ts","a:b:c"],"ok":"İstanbulsrc/a/b.ts/a:b:c"}
+{"fn":"join","args":["hello world","straßetrailing."],"ok":"hello world/straßetrailing."}
+{"fn":"join","args":["{name} has {count} itemsa.b.c","hello"],"ok":"{name} has {count} itemsa.b.c/hello"}
+{"fn":"join","args":["\ud83d\ude00","日本語のテキストkey_name-1"],"ok":"\ud83d\ude00/日本語のテキストkey_name-1"}
+{"fn":"join","args":["﻿bom","straße"],"ok":"﻿bom/straße"}
+{"fn":"join","args":["日本語のテキストa","tab\tseparated"],"ok":"日本語のテキストa/tab\tseparated"}
+{"fn":"join","args":["ns:key.pathünïcödé",".leading"],"ok":"ns:key.pathünïcödé/.leading"}
+{"fn":"join","args":["","emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":"/emoji \ud83d\udc4d\ud83c\udffd mix"}
+{"fn":"join","args":["line1\nline2","src/a/b.ts"],"ok":"line1\nline2/src/a/b.ts"}
+{"fn":"join","args":["a\ud83d\ude00b\ud83d\ude00c","a:b:c"],"ok":"a\ud83d\ude00b\ud83d\ude00c/a:b:c"}
+{"fn":"join","args":["a:b:c","ΣΊΣΥΦΟΣ"],"ok":"a:b:c/ΣΊΣΥΦΟΣ"}
+{"fn":"join","args":["tab\tseparated","trailing."],"ok":"tab\tseparated/trailing."}
+{"fn":"join","args":["Hello World","emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":"Hello World/emoji \ud83d\udc4d\ud83c\udffd mix"}
+{"fn":"join","args":["é","ünïcödé"],"ok":"é/ünïcödé"}
+{"fn":"join","args":["a.b.c","c"],"ok":"a.b.c/c"}
+{"fn":"join","args":["hello world","日本語のテキスト"],"ok":"hello world/日本語のテキスト"}
+{"fn":"join","args":[":",":"],"ok":":/:"}
+{"fn":"join","args":["./x/**/*.json","straße"],"ok":"./x/**/*.json/straße"}
+{"fn":"join","args":["日本語のテキスト","本語のテキ"],"ok":"日本語のテキスト/本語のテキ"}
+{"fn":"join","args":["straßetrailing.","tab\tseparated"],"ok":"straßetrailing./tab\tseparated"}
+{"fn":"join","args":[":","src/a/b.ts"],"ok":":/src/a/b.ts"}
+{"fn":"join","args":["key_name-1","tab\tseparated"],"ok":"key_name-1/tab\tseparated"}
+{"fn":"join","args":["héllo wörld","s"],"ok":"héllo wörld/s"}
+{"fn":"join","args":["\ud83d\udc4d\ud83c\udffd thumbs","s"],"ok":"\ud83d\udc4d\ud83c\udffd thumbs/s"}
+{"fn":"join","args":["日本語","s"],"ok":"日本語/s"}
+{"fn":"join","args":["","s"],"ok":"/s"}
+{"fn":"join","args":["é","s"],"ok":"é/s"}
+{"fn":"join","args":["İstanbul","s"],"ok":"İstanbul/s"}
+{"fn":"join","args":["straße","s"],"ok":"straße/s"}
+{"fn":"join","args":["ılık ırmak","s"],"ok":"ılık ırmak/s"}
+{"fn":"join","args":["\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family","s"],"ok":"\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family/s"}
+{"fn":"join","args":["a b","s"],"ok":"a b/s"}
+{"fn":"join","args":["ΣΊΣΥΦΟΣ","s"],"ok":"ΣΊΣΥΦΟΣ/s"}
+{"fn":"join","args":["a\ud83d\ude00b","s"],"ok":"a\ud83d\ude00b/s"}
+{"fn":"join","args":["﻿bom","s"],"ok":"﻿bom/s"}
+{"fn":"join","args":["a²b x½ y①","s"],"ok":"a²b x½ y①/s"}
+{"fn":"join","args":["aⅠb Ⅻ","s"],"ok":"aⅠb Ⅻ/s"}
+{"fn":"join","args":["a\ud801\udc00b \ud835\udc00bc","s"],"ok":"a\ud801\udc00b \ud835\udc00bc/s"}
+{"fn":"join","args":["कि ٣٤","s"],"ok":"कि ٣٤/s"}
+{"fn":"join","args":["src/a/b.ts","héllo wörld"],"ok":"src/a/b.ts/héllo wörld"}
+{"fn":"join","args":["src/a/b.ts","\ud83d\udc4d\ud83c\udffd thumbs"],"ok":"src/a/b.ts/\ud83d\udc4d\ud83c\udffd thumbs"}
+{"fn":"join","args":["src/a/b.ts","日本語"],"ok":"src/a/b.ts/日本語"}
+{"fn":"join","args":["src/a/b.ts",""],"ok":"src/a/b.ts"}
+{"fn":"join","args":["src/a/b.ts","é"],"ok":"src/a/b.ts/é"}
+{"fn":"join","args":["src/a/b.ts","İstanbul"],"ok":"src/a/b.ts/İstanbul"}
+{"fn":"join","args":["src/a/b.ts","straße"],"ok":"src/a/b.ts/straße"}
+{"fn":"join","args":["src/a/b.ts","ılık ırmak"],"ok":"src/a/b.ts/ılık ırmak"}
+{"fn":"join","args":["src/a/b.ts","\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family"],"ok":"src/a/b.ts/\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family"}
+{"fn":"join","args":["src/a/b.ts","a b"],"ok":"src/a/b.ts/a b"}
+{"fn":"join","args":["src/a/b.ts","a\ud83d\ude00b"],"ok":"src/a/b.ts/a\ud83d\ude00b"}
+{"fn":"join","args":["src/a/b.ts","﻿bom"],"ok":"src/a/b.ts/﻿bom"}
+{"fn":"join","args":["src/a/b.ts","a²b x½ y①"],"ok":"src/a/b.ts/a²b x½ y①"}
+{"fn":"join","args":["src/a/b.ts","aⅠb Ⅻ"],"ok":"src/a/b.ts/aⅠb Ⅻ"}
+{"fn":"join","args":["src/a/b.ts","a\ud801\udc00b \ud835\udc00bc"],"ok":"src/a/b.ts/a\ud801\udc00b \ud835\udc00bc"}
+{"fn":"join","args":["src/a/b.ts","कि ٣٤"],"ok":"src/a/b.ts/कि ٣٤"}
+{"fn":"sameServer","args":["a..b","./x/**/*.json"],"ok":false}
+{"fn":"sameServer","args":["O","hello"],"ok":false}
+{"fn":"sameServer","args":["HELLO","line1\nline2emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":false}
+{"fn":"sameServer","args":["ünïcödé","{name} has {count} items"],"ok":false}
+{"fn":"sameServer","args":["a:b:c","ns:key.path"],"ok":false}
+{"fn":"sameServer","args":["straße","key_name-1"],"ok":false}
+{"fn":"sameServer","args":["é","tab\tseparated"],"ok":false}
+{"fn":"sameServer","args":["hello world","src/a/b.ts"],"ok":false}
+{"fn":"sameServer","args":[".b","a..b"],"ok":false}
+{"fn":"sameServer","args":["./x/**/*.json","straße"],"ok":false}
+{"fn":"sameServer","args":["İstanbul","bu"],"ok":false}
+{"fn":"sameServer","args":["a..b  padded  ","{name} has {count} itemstab\tseparated"],"ok":false}
+{"fn":"sameServer","args":["é","́"],"ok":false}
+{"fn":"sameServer","args":["﻿bomstraße","a..b"],"ok":false}
+{"fn":"sameServer","args":["C","a.b.c"],"ok":false}
+{"fn":"sameServer","args":["hello world","a.b.c"],"ok":false}
+{"fn":"sameServer","args":[":","aba\ud83d\ude00b\ud83d\ude00c"],"ok":false}
+{"fn":"sameServer","args":["HELLO","L"],"ok":false}
+{"fn":"sameServer","args":["astraße","\ud83d\ude00"],"ok":false}
+{"fn":"sameServer","args":["a:b:c","é"],"ok":false}
+{"fn":"sameServer","args":["abc","hello"],"ok":false}
+{"fn":"sameServer","args":["{name} has {count} items","HELLO"],"ok":false}
+{"fn":"sameServer","args":["a..b","ünïcödé"],"ok":false}
+{"fn":"sameServer","args":["hello world","ab"],"ok":false}
+{"fn":"sameServer","args":["﻿bom","src/a/b.ts"],"ok":false}
+{"fn":"sameServer","args":["a","tab\tseparated"],"ok":false}
+{"fn":"sameServer","args":["STAN","İstanbul"],"ok":false}
+{"fn":"sameServer","args":["a.b.c","hello world"],"ok":false}
+{"fn":"sameServer","args":["\ud83d\ude00ns:key.path","﻿bom"],"ok":false}
+{"fn":"sameServer","args":["helloHELLO","LL"],"ok":false}
+{"fn":"sameServer","args":["Hello World","日本語のテキスト"],"ok":false}
+{"fn":"sameServer","args":["trailing.",".leading"],"ok":false}
+{"fn":"sameServer","args":["日本語のテキスト","./x/**/*.json"],"ok":false}
+{"fn":"sameServer","args":["b.c","a.b.c"],"ok":false}
+{"fn":"sameServer","args":["日本語のテキスト","ス"],"ok":false}
+{"fn":"sameServer","args":["abc","Hello Worldé"],"ok":false}
+{"fn":"sameServer","args":["src/a/b.ts","b"],"ok":false}
+{"fn":"sameServer","args":["tab\tseparated","{name} has {count} items"],"ok":false}
+{"fn":"sameServer","args":["straße","hello"],"ok":false}
+{"fn":"sameServer","args":["","Hello World"],"ok":false}
+{"fn":"sameServer","args":["ab",":"],"ok":false}
+{"fn":"sameServer","args":["src/a/b.tsHello World","ünïcödé"],"ok":false}
+{"fn":"sameServer","args":["hello world","İstanbul"],"ok":false}
+{"fn":"sameServer","args":["ünïcödé","hello world"],"ok":false}
+{"fn":"sameServer","args":["ns:key.path",":"],"ok":false}
+{"fn":"sameServer","args":["ab./x/**/*.json","﻿bom"],"ok":false}
+{"fn":"sameServer","args":["Hello World","hello world"],"ok":false}
+{"fn":"sameServer","args":["ïcöd","ünïcödé"],"ok":false}
+{"fn":"sameServer","args":["line1\nline2İstanbul","﻿bom  padded  "],"ok":false}
+{"fn":"sameServer","args":["straße",":"],"ok":false}
+{"fn":"sameServer","args":["İstanbul","HELLO"],"ok":false}
+{"fn":"sameServer","args":["hello world","\ud83d\ude00"],"ok":false}
+{"fn":"sameServer","args":["straße","st"],"ok":false}
+{"fn":"sameServer","args":["key_name-1","Hello World"],"ok":false}
+{"fn":"sameServer","args":["aba.b.c","﻿bom"],"ok":false}
+{"fn":"sameServer","args":["a","日本語のテキスト"],"ok":false}
+{"fn":"sameServer","args":["HELLO","emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":false}
+{"fn":"sameServer","args":["\ud83d\ude00","emoji \ud83d\udc4d\ud83c\udffd mixhello world"],"ok":false}
+{"fn":"sameServer","args":["İstanbul","a\ud83d\ude00b\ud83d\ude00c"],"ok":false}
+{"fn":"sameServer","args":["","line1\nline2"],"ok":false}
+{"fn":"sameServer","args":["Hello World","a:b:cΣΊΣΥΦΟΣ"],"ok":false}
+{"fn":"sameServer","args":["src/a/b.tsa","ünïcödéa:b:c"],"ok":false}
+{"fn":"sameServer","args":["ns:key.path","tab\tseparated  padded  "],"ok":false}
+{"fn":"sameServer","args":["﻿bom","﻿bo"],"ok":false}
+{"fn":"sameServer","args":["\ud83d\ude00","é"],"ok":false}
+{"fn":"sameServer","args":["\ud83d\ude00","\ud83d\ude00"],"ok":false}
+{"fn":"sameServer","args":["  padded  ","src/a/b.ts"],"ok":false}
+{"fn":"sameServer","args":["./x/**/*.jsonns:key.path","emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":false}
+{"fn":"sameServer","args":["ns:key.path","ΣΊΣΥΦΟΣ"],"ok":false}
+{"fn":"sameServer","args":["HELLO","HELLOİstanbul"],"ok":false}
+{"fn":"sameServer","args":["  padded  ","é"],"ok":false}
+{"fn":"sameServer","args":[".leadinga..b","a:b:c"],"ok":false}
+{"fn":"sameServer","args":["ns:key.path  padded  ","ünïcödé"],"ok":false}
+{"fn":"sameServer","args":["c","abc"],"ok":false}
+{"fn":"sameServer","args":["hello","İstanbul"],"ok":false}
+{"fn":"sameServer","args":["a:b:c","İstanbul"],"ok":false}
+{"fn":"sameServer","args":["abc","tab\tseparated"],"ok":false}
+{"fn":"sameServer","args":["emoji \ud83d\udc4d\ud83c\udffd mixİstanbul","ünïcödé"],"ok":false}
+{"fn":"sameServer","args":["a..b","tab\tseparated"],"ok":false}
+{"fn":"sameServer","args":["語のテキス","a日本語のテキスト"],"ok":false}
+{"fn":"sameServer","args":["héllo wörld","./x/**/*.json"],"ok":false}
+{"fn":"sameServer","args":["\ud83d\udc4d\ud83c\udffd thumbs","./x/**/*.json"],"ok":false}
+{"fn":"sameServer","args":["日本語","./x/**/*.json"],"ok":false}
+{"fn":"sameServer","args":["","./x/**/*.json"],"ok":false}
+{"fn":"sameServer","args":["é","./x/**/*.json"],"ok":false}
+{"fn":"sameServer","args":["İstanbul","./x/**/*.json"],"ok":false}
+{"fn":"sameServer","args":["straße","./x/**/*.json"],"ok":false}
+{"fn":"sameServer","args":["ılık ırmak","./x/**/*.json"],"ok":false}
+{"fn":"sameServer","args":["\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family","./x/**/*.json"],"ok":false}
+{"fn":"sameServer","args":["a b","./x/**/*.json"],"ok":false}
+{"fn":"sameServer","args":["ΣΊΣΥΦΟΣ","./x/**/*.json"],"ok":false}
+{"fn":"sameServer","args":["a\ud83d\ude00b","./x/**/*.json"],"ok":false}
+{"fn":"sameServer","args":["﻿bom","./x/**/*.json"],"ok":false}
+{"fn":"sameServer","args":["a²b x½ y①","./x/**/*.json"],"ok":false}
+{"fn":"sameServer","args":["aⅠb Ⅻ","./x/**/*.json"],"ok":false}
+{"fn":"sameServer","args":["a\ud801\udc00b \ud835\udc00bc","./x/**/*.json"],"ok":false}
+{"fn":"sameServer","args":["कि ٣٤","./x/**/*.json"],"ok":false}
+{"fn":"sameServer","args":["a..b","héllo wörld"],"ok":false}
+{"fn":"sameServer","args":["a..b","\ud83d\udc4d\ud83c\udffd thumbs"],"ok":false}
+{"fn":"sameServer","args":["a..b","日本語"],"ok":false}
+{"fn":"sameServer","args":["a..b",""],"ok":false}
+{"fn":"sameServer","args":["a..b","é"],"ok":false}
+{"fn":"sameServer","args":["a..b","İstanbul"],"ok":false}
+{"fn":"sameServer","args":["a..b","straße"],"ok":false}
+{"fn":"sameServer","args":["a..b","ılık ırmak"],"ok":false}
+{"fn":"sameServer","args":["a..b","\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family"],"ok":false}
+{"fn":"sameServer","args":["a..b","a b"],"ok":false}
+{"fn":"sameServer","args":["a..b","ΣΊΣΥΦΟΣ"],"ok":false}
+{"fn":"sameServer","args":["a..b","a\ud83d\ude00b"],"ok":false}
+{"fn":"sameServer","args":["a..b","﻿bom"],"ok":false}
+{"fn":"sameServer","args":["a..b","a²b x½ y①"],"ok":false}
+{"fn":"sameServer","args":["a..b","aⅠb Ⅻ"],"ok":false}
+{"fn":"sameServer","args":["a..b","a\ud801\udc00b \ud835\udc00bc"],"ok":false}
+{"fn":"sameServer","args":["a..b","कि ٣٤"],"ok":false}
+{"fn":"keyed","args":["ünïcödé","ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix","a:b:c"],"ok":"ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix"}
+{"fn":"keyed","args":["ΣΊΣΥΦΟΣ","ab","ΣΊΣΥΦΟΣΣΊΣΥΦΟΣ"],"ok":"ab"}
+{"fn":"keyed","args":["a\ud83d\ude00b\ud83d\ude00c","HELLO","hello worldkey_name-1"],"ok":"HELLO"}
+{"fn":"keyed","args":[":","a:b:c","é"],"ok":"a:b:c"}
+{"fn":"keyed","args":["./x/**/*.json","**/*.js","a"],"ok":"**/*.js"}
+{"fn":"keyed","args":["key_name-1","ΣΊΣΥΦΟΣ","日本語のテキスト"],"ok":"ΣΊΣΥΦΟΣ"}
+{"fn":"keyed","args":["ab","emoji \ud83d\udc4d\ud83c\udffd mix","emoji \ud83d\udc4d\ud83c\udffd mixtab\tseparated"],"ok":"emoji \ud83d\udc4d\ud83c\udffd mix"}
+{"fn":"keyed","args":["ns:key.path","","a.b.c"],"ok":""}
+{"fn":"keyed","args":["a..b","trailing.","a:b:c"],"ok":"trailing."}
+{"fn":"keyed","args":["ab","a\ud83d\ude00b\ud83d\ude00cabc",".leading"],"ok":"a\ud83d\ude00b\ud83d\ude00cabc"}
+{"fn":"keyed","args":["./x/**/*.json","a\ud83d\ude00b\ud83d\ude00c","a./x/**/*.json"],"ok":"a\ud83d\ude00b\ud83d\ude00c"}
+{"fn":"keyed","args":["  padded  .leading","Hello World","日本語のテキスト"],"ok":"Hello World"}
+{"fn":"keyed","args":["Hello World","\ud83d\ude00a.b.c","HELLO"],"ok":"\ud83d\ude00a.b.c"}
+{"fn":"keyed","args":["hello world","tab\tseparated","a\ud83d\ude00b\ud83d\ude00c"],"ok":"tab\tseparated"}
+{"fn":"keyed","args":["straße","emoji \ud83d\udc4d\ud83c\udffd mix","a"],"ok":"emoji \ud83d\udc4d\ud83c\udffd mix"}
+{"fn":"keyed","args":["./x/**/*.json","İstanbul","abc"],"ok":"İstanbul"}
+{"fn":"keyed","args":["é","  padded  ﻿bom","HELLO"],"ok":"  padded  ﻿bom"}
+{"fn":"keyed","args":["./x/**/*.jsonabc","line1\nline2","straßehello"],"ok":"line1\nline2"}
+{"fn":"keyed","args":["trailing.","a:b:c","\ud83d\ude00"],"ok":"a:b:c"}
+{"fn":"keyed","args":["LLO","日本語のテキスト","HELLO"],"ok":"日本語のテキスト"}
+{"fn":"keyed","args":["﻿bomhello world","a.b.c",".leading"],"ok":"a.b.c"}
+{"fn":"keyed","args":["  padded  ","trailing.","  padded  "],"ok":"trailing."}
+{"fn":"keyed","args":["tab\tseparated","emoji \ud83d\udc4d\ud83c\udffd mixé","emoji \ud83d\udc4d\ud83c\udffd mix"],"ok":"emoji \ud83d\udc4d\ud83c\udffd mixé"}
+{"fn":"keyed","args":["日本語のテキスト","HELLOa..b","  padded  "],"ok":"HELLOa..b"}
+{"fn":"keyed","args":["ünïcödé","İstanbul","line1\nline2"],"ok":"İstanbul"}
+{"fn":"keyed","args":["hello worlda","tab\tseparated","world"],"ok":"tab\tseparated"}
+{"fn":"keyed","args":["İstanbul","﻿bom{name} has {count} items","日本語のテキスト"],"ok":"﻿bom{name} has {count} items"}
+{"fn":"keyed","args":[":","ns:key.path","src/a/b.ts"],"ok":"ns:key.path"}
+{"fn":"keyed","args":["﻿bom","\ud83d\ude00","trailing."],"ok":"\ud83d\ude00"}
+{"fn":"keyed","args":["ésrc/a/b.ts","ΣΊΣΥΦΟΣ.leading","a\ud83d\ude00b\ud83d\ude00c"],"ok":"ΣΊΣΥΦΟΣ.leading"}
+{"fn":"keyed","args":["straße","ΣΊΣΥΦΟΣ","straße./x/**/*.json"],"ok":"ΣΊΣΥΦΟΣ"}
+{"fn":"keyed","args":["abctrailing.","é","é"],"ok":"é"}
+{"fn":"keyed","args":["emoji \ud83d\udc4d\ud83c\udffd mix","a{name} has {count} items","hello"],"ok":"a{name} has {count} items"}
+{"fn":"keyed","args":["hello world",".leadinga.b.c","ΣΊΣΥΦΟΣ"],"ok":".leadinga.b.c"}
+{"fn":"keyed","args":["c","emoji \ud83d\udc4d\ud83c\udffd mix","a.b.c"],"ok":"emoji \ud83d\udc4d\ud83c\udffd mix"}
+{"fn":"keyed","args":["HELLO","İstanbul","a.b.c"],"ok":"İstanbul"}
+{"fn":"keyed","args":["straße","a\ud83d\ude00b\ud83d\ude00c","é"],"ok":"a\ud83d\ude00b\ud83d\ude00c"}
+{"fn":"keyed","args":["{name} has {count} items","lin","trailing."],"ok":"lin"}
+{"fn":"keyed","args":["İstanbul","ns:key.path","key_name-1"],"ok":"ns:key.path"}
+{"fn":"keyed","args":["trailing.","n","trailing."],"ok":"n"}
+{"fn":"keyed","args":["","é","a:b:c"],"ok":"é"}
+{"fn":"keyed","args":[".leading","src/a/b.ts","İstanbul"],"ok":"src/a/b.ts"}
+{"fn":"keyed","args":["﻿bom","\ud83d\ude00","\ud83d\ude00"],"ok":"\ud83d\ude00"}
+{"fn":"keyed","args":["a\ud83d\ude00b\ud83d\ude00c","trailing.","ünïcödé"],"ok":"trailing."}
+{"fn":"keyed","args":["",":","日本語のテキスト"],"ok":":"}
+{"fn":"keyed","args":["﻿bomemoji \ud83d\udc4d\ud83c\udffd mix","ünïcödé","ab"],"ok":"ünïcödé"}
+{"fn":"keyed","args":["  padded  :","{name} has {count} items","a:b:ca:b:c"],"ok":"{name} has {count} items"}
+{"fn":"keyed","args":["a..b","trailing.a.b.c","ns:key.path﻿bom"],"ok":"trailing.a.b.c"}
+{"fn":"keyed","args":["a","hello","hello world"],"ok":"hello"}
+{"fn":"keyed","args":["﻿bom","/","./x/**/*.json"],"ok":"/"}
+{"fn":"keyed","args":["emoji \ud83d\udc4d\ud83c\udffd mix","ΣΊΣΥΦΟΣ","İstanbul"],"ok":"ΣΊΣΥΦΟΣ"}
+{"fn":"keyed","args":["emoji \ud83d\udc4d\ud83c\udffd mix","ab","key_name-1"],"ok":"ab"}
+{"fn":"keyed","args":["a:b:c","a.b.cline1\nline2","a.b.c"],"ok":"a.b.cline1\nline2"}
+{"fn":"keyed","args":["tab\tseparated","tab\tse","Hello Worldsrc/a/b.ts"],"ok":"tab\tse"}
+{"fn":"keyed","args":["a.b.csrc/a/b.ts","B.CSRC/A/B","\ud83d\ude00"],"ok":"B.CSRC/A/B"}
+{"fn":"keyed","args":["ΣΊΣΥΦΟΣ","hello","hello"],"ok":"hello"}
+{"fn":"keyed","args":[":","İstanbul","straßens:key.path"],"ok":"İstanbul"}
+{"fn":"keyed","args":["ΣΥ","ΣΊΣΥΦΟΣ","a"],"ok":"ΣΊΣΥΦΟΣ"}
+{"fn":"keyed","args":[":","src/a/b.ts",":"],"ok":"src/a/b.ts"}
+{"fn":"keyed","args":["ns:key.path  padded  ",".leading","{name} has {count} items"],"ok":".leading"}
+{"fn":"keyed","args":["a","straße","src/a/b.ts"],"ok":"straße"}
+{"fn":"keyed","args":["HELLO","line1\nline2",".leading"],"ok":"line1\nline2"}
+{"fn":"keyed","args":["./x/**/*.json","﻿bom","ünïcödé"],"ok":"﻿bom"}
+{"fn":"keyed","args":["abc","hello worldhello world","hello"],"ok":"hello worldhello world"}
+{"fn":"keyed","args":["abc","HE","HELLOhello world"],"ok":"HE"}
+{"fn":"keyed","args":["HELLO","a","straße"],"ok":"a"}
+{"fn":"keyed","args":["ab","straße","a:b:c"],"ok":"straße"}
+{"fn":"keyed","args":["","ΣΊΣΥΦΟΣ","ΣΊΣΥ"],"ok":"ΣΊΣΥΦΟΣ"}
+{"fn":"keyed","args":["abc","ns:key.pathns:key.path","T"],"ok":"ns:key.pathns:key.path"}
+{"fn":"keyed","args":["./x/**/*.jsonabc","a.b.c","a.b.cİstanbul"],"ok":"a.b.c"}
+{"fn":"keyed","args":["./x/**/*.json","ELL","hello"],"ok":"ELL"}
+{"fn":"keyed","args":["{name} has {count} items","a:b:c","a:b:c"],"ok":"a:b:c"}
+{"fn":"keyed","args":["line1\nline2","İstanbul","a.b.c"],"ok":"İstanbul"}
+{"fn":"keyed","args":["abc",".leading","a\ud83d\ude00b\ud83d\ude00c.leading"],"ok":".leading"}
+{"fn":"keyed","args":["HELLO","a..b","a..b"],"ok":"a..b"}
+{"fn":"keyed","args":["-1","key_name-1","a:b:c"],"ok":"key_name-1"}
+{"fn":"keyed","args":["","{name} has {count} items","src/a/b.ts"],"ok":"{name} has {count} items"}
+{"fn":"keyed","args":["src/a/b.ts","a\ud83d\ude00b\ud83d\ude00cİstanbul","tab\tseparated"],"ok":"a\ud83d\ude00b\ud83d\ude00cİstanbul"}
+{"fn":"keyed","args":["{name} has {count} items","s {count} i","ΣΊΣΥΦΟΣ"],"ok":"s {count} i"}
+{"fn":"keyed","args":["abca.b.c","c","key_name-1"],"ok":"c"}
+{"fn":"keyed","args":["héllo wörld","ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix","a:b:c"],"ok":"ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix"}
+{"fn":"keyed","args":["\ud83d\udc4d\ud83c\udffd thumbs","ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix","a:b:c"],"ok":"ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix"}
+{"fn":"keyed","args":["日本語","ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix","a:b:c"],"ok":"ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix"}
+{"fn":"keyed","args":["","ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix","a:b:c"],"ok":"ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix"}
+{"fn":"keyed","args":["é","ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix","a:b:c"],"ok":"ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix"}
+{"fn":"keyed","args":["İstanbul","ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix","a:b:c"],"ok":"ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix"}
+{"fn":"keyed","args":["straße","ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix","a:b:c"],"ok":"ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix"}
+{"fn":"keyed","args":["ılık ırmak","ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix","a:b:c"],"ok":"ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix"}
+{"fn":"keyed","args":["\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family","ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix","a:b:c"],"ok":"ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix"}
+{"fn":"keyed","args":["a b","ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix","a:b:c"],"ok":"ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix"}
+{"fn":"keyed","args":["ΣΊΣΥΦΟΣ","ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix","a:b:c"],"ok":"ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix"}
+{"fn":"keyed","args":["a\ud83d\ude00b","ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix","a:b:c"],"ok":"ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix"}
+{"fn":"keyed","args":["﻿bom","ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix","a:b:c"],"ok":"ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix"}
+{"fn":"keyed","args":["a²b x½ y①","ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix","a:b:c"],"ok":"ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix"}
+{"fn":"keyed","args":["aⅠb Ⅻ","ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix","a:b:c"],"ok":"ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix"}
+{"fn":"keyed","args":["a\ud801\udc00b \ud835\udc00bc","ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix","a:b:c"],"ok":"ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix"}
+{"fn":"keyed","args":["कि ٣٤","ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix","a:b:c"],"ok":"ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix"}
+{"fn":"keyed","args":["ünïcödé","héllo wörld","a:b:c"],"ok":"héllo wörld"}
+{"fn":"keyed","args":["ünïcödé","\ud83d\udc4d\ud83c\udffd thumbs","a:b:c"],"ok":"\ud83d\udc4d\ud83c\udffd thumbs"}
+{"fn":"keyed","args":["ünïcödé","日本語","a:b:c"],"ok":"日本語"}
+{"fn":"keyed","args":["ünïcödé","","a:b:c"],"ok":""}
+{"fn":"keyed","args":["ünïcödé","é","a:b:c"],"ok":"é"}
+{"fn":"keyed","args":["ünïcödé","İstanbul","a:b:c"],"ok":"İstanbul"}
+{"fn":"keyed","args":["ünïcödé","straße","a:b:c"],"ok":"straße"}
+{"fn":"keyed","args":["ünïcödé","ılık ırmak","a:b:c"],"ok":"ılık ırmak"}
+{"fn":"keyed","args":["ünïcödé","\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family","a:b:c"],"ok":"\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family"}
+{"fn":"keyed","args":["ünïcödé","a b","a:b:c"],"ok":"a b"}
+{"fn":"keyed","args":["ünïcödé","ΣΊΣΥΦΟΣ","a:b:c"],"ok":"ΣΊΣΥΦΟΣ"}
+{"fn":"keyed","args":["ünïcödé","a\ud83d\ude00b","a:b:c"],"ok":"a\ud83d\ude00b"}
+{"fn":"keyed","args":["ünïcödé","﻿bom","a:b:c"],"ok":"﻿bom"}
+{"fn":"keyed","args":["ünïcödé","a²b x½ y①","a:b:c"],"ok":"a²b x½ y①"}
+{"fn":"keyed","args":["ünïcödé","aⅠb Ⅻ","a:b:c"],"ok":"aⅠb Ⅻ"}
+{"fn":"keyed","args":["ünïcödé","a\ud801\udc00b \ud835\udc00bc","a:b:c"],"ok":"a\ud801\udc00b \ud835\udc00bc"}
+{"fn":"keyed","args":["ünïcödé","कि ٣٤","a:b:c"],"ok":"कि ٣٤"}
+{"fn":"keyed","args":["ünïcödé","ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix","héllo wörld"],"ok":"ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix"}
+{"fn":"keyed","args":["ünïcödé","ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix","\ud83d\udc4d\ud83c\udffd thumbs"],"ok":"ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix"}
+{"fn":"keyed","args":["ünïcödé","ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix","日本語"],"ok":"ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix"}
+{"fn":"keyed","args":["ünïcödé","ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix",""],"ok":"ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix"}
+{"fn":"keyed","args":["ünïcödé","ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix","é"],"ok":"ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix"}
+{"fn":"keyed","args":["ünïcödé","ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix","İstanbul"],"ok":"ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix"}
+{"fn":"keyed","args":["ünïcödé","ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix","straße"],"ok":"ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix"}
+{"fn":"keyed","args":["ünïcödé","ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix","ılık ırmak"],"ok":"ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix"}
+{"fn":"keyed","args":["ünïcödé","ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix","\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family"],"ok":"ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix"}
+{"fn":"keyed","args":["ünïcödé","ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix","a b"],"ok":"ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix"}
+{"fn":"keyed","args":["ünïcödé","ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix","ΣΊΣΥΦΟΣ"],"ok":"ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix"}
+{"fn":"keyed","args":["ünïcödé","ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix","a\ud83d\ude00b"],"ok":"ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix"}
+{"fn":"keyed","args":["ünïcödé","ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix","﻿bom"],"ok":"ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix"}
+{"fn":"keyed","args":["ünïcödé","ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix","a²b x½ y①"],"ok":"ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix"}
+{"fn":"keyed","args":["ünïcödé","ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix","aⅠb Ⅻ"],"ok":"ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix"}
+{"fn":"keyed","args":["ünïcödé","ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix","a\ud801\udc00b \ud835\udc00bc"],"ok":"ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix"}
+{"fn":"keyed","args":["ünïcödé","ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix","कि ٣٤"],"ok":"ΣΊΣΥΦΟΣemoji \ud83d\udc4d\ud83c\udffd mix"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b",".leadingHello World","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["line1\nline2","tab\tseparated","line1\nline2","HELLO",-2147483648,0,"Hello World"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["a\ud83d\ude00b\ud83d\ude00cemoji \ud83d\udc4d\ud83c\udffd mix","a\ud83d\ude00b\ud83d\ude00c","a\ud83d\ude00b\ud83d\ude00c",":",0,100,"a:b:c"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["ns:key.path","é","ünïcödé","src/a/b.ts",-2147483648,-100,"İstanbulline1\nline2"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["HELLO","é","key_name-1","ünïcödé",100,-2147483648,"İstanbulHELLO"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":[".leading",".leading","emoji \ud83d\udc4d\ud83c\udffd mix","{name} has {count} items.leading",-100,1,"ns:key.path"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["﻿bom","ΣΊΣΥΦΟΣ","hello world","src/a/b.ts",0,2,"key_name-1"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["src/a/b.ts","key_name-1src/a/b.ts","key_name-1trailing.","a.b.c",2,1,"b."],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["é","emoji \ud83d\udc4d\ud83c\udffd mix",".leading","Hello World",-100,-100,"e"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["src/a/b.ts","ünïcödé","ünïcödé","\ud83d\ude00",42,255,"nï"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["{name} has {count} items",".leading","İstanbul","tab\tseparated﻿bom",1,255,"{name} has {count} ite"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["abc","日本語のテキスト","straße.leading","straße",7,2147483647,"bc"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["arat",".leading","tab\tseparatedsrc/a/b.ts","line1\nline2",0,0,"{name} has {count} items"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["{name} has {count} items","key_name-1line1\nline2","line1\nline2","straße",2,-100,"HELLO"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["HELLO","a..b","ΣΊΣΥΦΟΣ",".leading",100,255,"hello worldtrailing."],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["a\ud83d\ude00b\ud83d\ude00c","﻿bom","a..b","hello",42,255,"src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["a\ud83d\ude00b\ud83d\ude00cab","ello","hello","HELLO",7,7,"key_name-1"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":[":","hello","./x/**/*.json","atrailing.",0,7,"a:b:c"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["日本語のテキスト","a.b.c","straße","straße{name} has {count} items",42,255,":"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["emoji \ud83d\udc4d\ud83c\udffd mixa\ud83d\ude00b\ud83d\ude00c","tab\tseparated","L","Hello World",-1,2,"日本語のテキスト"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["a..b","a:b:c","é","line1\nline2",7,255,"trailing."],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["﻿bom","ab","a","ünïcödé",-2147483648,2147483647,"hello world"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["a.b.c",".leading","straße","TR",-2147483648,-1,"emoji \ud83d\udc4d\ud83c\udffd mix"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["ünïcödé","stra","straße","HELLO",100,1,"HELLO"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["  padded  ","B","ab","ΣΊΣΥΦΟΣa\ud83d\ude00b\ud83d\ude00c",2147483647,-2147483648,"line1\nline2"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["-","key_name-1İstanbul","ns:key.path","日本語のテキストhello",100,-1,"ΣΊΣΥΦΟΣ"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","﻿bom","a:","  padded  ",-2147483648,42,"key_name-1"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":[":","a..b","a﻿bom",":",42,255,"HELLO"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["é",":","Hello World","\ud83d\ude00",2147483647,1,"a\ud83d\ude00b\ud83d\ude00c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["straße","hello","éé","﻿bom",2147483647,0,"é"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["key_name-1日本語のテキスト","hello","{name} has {count} items","日本語のテキスト",2,7,"a..b"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["abc","a:b:c","ab","hello",-1,1,"a.b.c{name} has {count} items"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["emoji \ud83d\udc4d\ud83c\udffd mix","a:b:c","a:b:c","a..b",100,-2147483648,"Hello Worlda\ud83d\ude00b\ud83d\ude00c"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["emoji \ud83d\udc4d\ud83c\udffd mix","ünïcödé","E","line1\nline2",7,255,"é"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["a\ud83d\ude00b\ud83d\ude00c",":","\ud83d\ude00B\ud83d\ude00C","  padded  ",7,2,"ΣΊΣΥΦΟΣHELLO"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["emoji \ud83d\udc4d\ud83c\udffd mix","İstanbul","Hello World","./x/**/*.json",0,255,"LO "],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":[".leadingİstanbul","a.b.ca","Hello World","hellostraße",255,1,"line1\nline2"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["ns:key.path","hello","a\ud83d\ude00b\ud83d\ude00c",":",255,1,"key_name-1İstanbul"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["a.b.ctrailing.","a\ud83d\ude00b\ud83d\ude00c","a:b:c",".leading",7,1,"a\ud83d\ude00b\ud83d\ude00c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["a:b:c",".leading","a\ud83d\ude00b\ud83d\ude00c","a..b",255,2,""],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["hello world","a..b","ns:key.path","HELLO",7,2,"line1\nline2İstanbul"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["ΥΦ","İstanbul","{name} has {count} items","a\ud83d\ude00b\ud83d\ude00c",42,255,"ΣΊΣΥΦΟΣ"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["a..b","","\ud83d\ude00","straßeemoji \ud83d\udc4d\ud83c\udffd mix",2147483647,-100,"ab"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["straße","ns:key.path","tab\tseparated","a",0,0,"ns:key.path"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["emoji \ud83d\udc4d\ud83c\udffd mix","hello world","hello","a.b.c",7,1,"İstanbul"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["{name} has {count} items","ns:key.pathΣΊΣΥΦΟΣ","hello","﻿bomns:key.path",1,-2147483648,"trailing."],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["{name} has {count} items","abcHELLO","é","key_name-1",-1,100,".leading"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["ns:key.path","key_name-1","  padded  .leading","  padded  ",2,-1,".leading"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["tab\tseparated","{name} has {count} items","emoji \ud83d\udc4d\ud83c\udffd mix",".leading",100,42,"ab"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["HELLO","","日本語のテキスト","straße",42,-100,"src/a/b.ts"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["hello world","ab","tab\tseparated","hello",1,255,"a"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["C","a","a\ud83d\ude00b\ud83d\ude00c","a:b:c",0,1,"a..b{name} has {count} items"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["tab\tseparated","ΣΊΣΥΦΟΣhello","a:b:c","é",255,100,"straße"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["./x/**/*.jsontab\tseparated","\ud83d\ude00","LLOAB","hello",2,-1,"HELLOab"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["Hello World","﻿bom","ΣΊΣΥΦΟΣ","﻿bomabc",2,2147483647,"emoji \ud83d\udc4d\ud83c\udffd mixa\ud83d\ude00b\ud83d\ude00c"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":[".leading","a.b.c","helloa.b.c",":",2,-100,"hello"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["./x/**/*.jsona\ud83d\ude00b\ud83d\ude00c","ab",":","ünïcödé",7,7,"ab"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["hello w","hello world","hello:","日本語のテキスト",2147483647,-1,"src/a/b.tsa..b"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["line1\nline2","﻿bom","Hello World","ns:key.path",2,2147483647,"trailing.  padded  "],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["a\ud83d\ude00b\ud83d\ude00c","a\ud83d\ude00b\ud83d\ude00c","tab\tseparated","B\ud83d\ude00C",-2147483648,7,"日本語のテキスト"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","ΣΊΣΥΦΟΣ","日本語のテキスト","a\ud83d\ude00b\ud83d\ude00c",-1,1,"a\ud83d\ude00b\ud83d\ude00c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["日本語のテキスト","日本語のテキスト","ΣΊΣΥΦΟΣ",".leading",7,0,"hello"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":[":","Hello World﻿bom","a","ab",7,2147483647,"ünïcödé"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":[".","abc","trailing.","trailing.",2147483647,100,"./x/**/*.json"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["straße./x/**/*.json","",":straße","a:b:csrc/a/b.ts",2147483647,-2147483648,".leading"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["./x/**/*.json","{name} has {count} items","hello world","{NAME} HAS ",7,42,"a:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["{name} has {count} items","\ud83d\ude00İstanbul","ns:key.path","a:b:c",100,-2147483648,"abhello"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["héllo wörld","a..b",".leadingHello World","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\udc4d\ud83c\udffd thumbs","a..b",".leadingHello World","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["日本語","a..b",".leadingHello World","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["","a..b",".leadingHello World","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"请填写服务器地址","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["é","a..b",".leadingHello World","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["İstanbul","a..b",".leadingHello World","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["straße","a..b",".leadingHello World","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["ılık ırmak","a..b",".leadingHello World","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family","a..b",".leadingHello World","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["a b","a..b",".leadingHello World","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["ΣΊΣΥΦΟΣ","a..b",".leadingHello World","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["a\ud83d\ude00b","a..b",".leadingHello World","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["﻿bom","a..b",".leadingHello World","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["a²b x½ y①","a..b",".leadingHello World","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["aⅠb Ⅻ","a..b",".leadingHello World","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["a\ud801\udc00b \ud835\udc00bc","a..b",".leadingHello World","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["कि ٣٤","a..b",".leadingHello World","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","héllo wörld",".leadingHello World","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","\ud83d\udc4d\ud83c\udffd thumbs",".leadingHello World","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","日本語",".leadingHello World","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","",".leadingHello World","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","é",".leadingHello World","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","İstanbul",".leadingHello World","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","straße",".leadingHello World","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","ılık ırmak",".leadingHello World","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family",".leadingHello World","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a b",".leadingHello World","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","ΣΊΣΥΦΟΣ",".leadingHello World","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a\ud83d\ude00b",".leadingHello World","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","﻿bom",".leadingHello World","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a²b x½ y①",".leadingHello World","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","aⅠb Ⅻ",".leadingHello World","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a\ud801\udc00b \ud835\udc00bc",".leadingHello World","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","कि ٣٤",".leadingHello World","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b","héllo wörld","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b","\ud83d\udc4d\ud83c\udffd thumbs","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b","日本語","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b","","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b","é","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b","İstanbul","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b","straße","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b","ılık ırmak","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b","\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b","a b","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b","ΣΊΣΥΦΟΣ","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b","a\ud83d\ude00b","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b","﻿bom","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b","a²b x½ y①","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b","aⅠb Ⅻ","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b","a\ud801\udc00b \ud835\udc00bc","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b","कि ٣٤","ünïcödé",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b",".leadingHello World","héllo wörld",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b",".leadingHello World","\ud83d\udc4d\ud83c\udffd thumbs",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b",".leadingHello World","日本語",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b",".leadingHello World","",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b",".leadingHello World","é",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b",".leadingHello World","İstanbul",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b",".leadingHello World","straße",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b",".leadingHello World","ılık ırmak",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b",".leadingHello World","\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b",".leadingHello World","a b",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b",".leadingHello World","ΣΊΣΥΦΟΣ",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b",".leadingHello World","a\ud83d\ude00b",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b",".leadingHello World","﻿bom",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b",".leadingHello World","a²b x½ y①",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b",".leadingHello World","aⅠb Ⅻ",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b",".leadingHello World","a\ud801\udc00b \ud835\udc00bc",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b",".leadingHello World","कि ٣٤",-2147483648,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b",".leadingHello World","ünïcödé",-7,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b",".leadingHello World","ünïcödé",-1,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b",".leadingHello World","ünïcödé",0,42,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b",".leadingHello World","ünïcödé",-2147483648,-7,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b",".leadingHello World","ünïcödé",-2147483648,-1,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b",".leadingHello World","ünïcödé",-2147483648,0,"ns:key.patha:b:c"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b",".leadingHello World","ünïcödé",-2147483648,42,"héllo wörld"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b",".leadingHello World","ünïcödé",-2147483648,42,"\ud83d\udc4d\ud83c\udffd thumbs"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b",".leadingHello World","ünïcödé",-2147483648,42,"日本語"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b",".leadingHello World","ünïcödé",-2147483648,42,""],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b",".leadingHello World","ünïcödé",-2147483648,42,"é"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b",".leadingHello World","ünïcödé",-2147483648,42,"İstanbul"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b",".leadingHello World","ünïcödé",-2147483648,42,"straße"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b",".leadingHello World","ünïcödé",-2147483648,42,"ılık ırmak"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b",".leadingHello World","ünïcödé",-2147483648,42,"\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b",".leadingHello World","ünïcödé",-2147483648,42,"a b"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b",".leadingHello World","ünïcödé",-2147483648,42,"ΣΊΣΥΦΟΣ"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b",".leadingHello World","ünïcödé",-2147483648,42,"a\ud83d\ude00b"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b",".leadingHello World","ünïcödé",-2147483648,42,"﻿bom"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b",".leadingHello World","ünïcödé",-2147483648,42,"a²b x½ y①"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b",".leadingHello World","ünïcödé",-2147483648,42,"aⅠb Ⅻ"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b",".leadingHello World","ünïcödé",-2147483648,42,"a\ud801\udc00b \ud835\udc00bc"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"imageUrl","args":["\ud83d\ude00","a..b",".leadingHello World","ünïcödé",-2147483648,42,"कि ٣٤"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["https://emby.example.com:8096/"],"ok":"https://emby.example.com:8096"}
+{"fn":"server","args":["http://192.168.1.8:8096"],"ok":"http://192.168.1.8:8096"}
+{"fn":"server","args":["https://emby.example.com/emby/"],"ok":"https://emby.example.com/emby"}
+{"fn":"server","args":["ftp://bad.example"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"server","args":[""],"error":"请填写服务器地址","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["https://user:pass@emby.example.com"],"error":"请不要把账号写在地址里，填写下方的用户名和密码","error_type":"IllegalArgumentException"}
+{"fn":"server","args":["not-a-url"],"error":"服务器地址需要以 http:// 或 https:// 开头","error_type":"IllegalArgumentException"}
+{"fn":"join","args":["https://emby.example.com:8096","/Items/1"],"ok":"https://emby.example.com:8096/Items/1"}
+{"fn":"join","args":["https://emby.example.com:8096","Items/1"],"ok":"https://emby.example.com:8096/Items/1"}
+{"fn":"join","args":["https://emby.example.com:8096","https://cdn.example/a"],"ok":"https://cdn.example/a"}
+{"fn":"join","args":["https://emby.example.com:8096",""],"ok":"https://emby.example.com:8096"}
+{"fn":"sameServer","args":["https://emby.example.com:8096","https://emby.example.com:8096/Items/1"],"ok":true}
+{"fn":"sameServer","args":["https://emby.example.com:8096","https://cdn.example/x"],"ok":false}
+{"fn":"sameServer","args":["https://emby.example.com:8096","/relative"],"ok":true}
+{"fn":"sameServer","args":["https://emby.example.com","https://emby.example.com:443/a"],"ok":true}
+{"fn":"sameServer","args":["bad","https://x"],"ok":false}
+{"fn":"withClient","args":["https://emby.example.com:8096","https://emby.example.com:8096/stream","Emby"],"ok":"https://emby.example.com:8096/stream?X-Emby-Client=Emby"}
+{"fn":"withClient","args":["https://emby.example.com:8096","https://emby.example.com:8096/stream?x=1","Emby"],"ok":"https://emby.example.com:8096/stream?x=1&X-Emby-Client=Emby"}
+{"fn":"withClient","args":["https://emby.example.com:8096","https://emby.example.com:8096/stream","MediaPocket"],"ok":"https://emby.example.com:8096/stream"}
+{"fn":"withClient","args":["https://emby.example.com:8096","https://cdn.example/stream","Emby"],"ok":"https://cdn.example/stream"}
+{"fn":"withClient","args":["https://emby.example.com:8096","https://emby.example.com:8096/s?X-Emby-Client=Emby","Emby"],"ok":"https://emby.example.com:8096/s?X-Emby-Client=Emby"}
+{"fn":"keyed","args":["https://emby.example.com:8096","https://emby.example.com:8096/Items/1","tok"],"ok":"https://emby.example.com:8096/Items/1?api_key=tok"}
+{"fn":"keyed","args":["https://emby.example.com:8096","https://cdn.example/x","tok"],"ok":"https://cdn.example/x"}
+{"fn":"imageUrl","args":["https://emby.example.com:8096","abc","Primary","tok",320,0,"tag1"],"ok":"https://emby.example.com:8096/Items/abc/Images/Primary?maxWidth=400&quality=90&tag=tag1&api_key=tok"}
+{"fn":"imageUrl","args":["https://emby.example.com:8096","abc","","tok",50,200,""],"ok":"https://emby.example.com:8096/Items/abc/Images/Primary?maxWidth=100&quality=90&maxHeight=200&api_key=tok"}
+{"fn":"imageUrl","args":["https://emby.example.com:8096","id with space","Backdrop","t k",1280,720,"tg"],"ok":"https://emby.example.com:8096/Items/id+with+space/Images/Backdrop?maxWidth=1300&quality=90&maxHeight=800&tag=tg&api_key=t+k"}

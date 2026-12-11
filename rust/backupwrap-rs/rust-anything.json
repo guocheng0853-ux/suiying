@@ -1,0 +1,500 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\bw",
+  "unit": "portables/backup-wrap/com/guocheng/mediapocket/backupwrap/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "backupwrap-rs",
+  "exports": [
+    {
+      "name": "jsonEscape",
+      "file": "portables/backup-wrap/com/guocheng/mediapocket/backupwrap/BackupWrapRules.java",
+      "line": 23,
+      "params": [
+        {
+          "name": "s",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.backupwrap.BackupWrapRules.jsonEscape(String s)"
+    },
+    {
+      "name": "encode",
+      "file": "portables/backup-wrap/com/guocheng/mediapocket/backupwrap/BackupWrapRules.java",
+      "line": 95,
+      "params": [
+        {
+          "name": "keys",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "values",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "withSecrets",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "secretKeys",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "secretFields",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.backupwrap.BackupWrapRules.encode(String[] keys, String[] values, boolean withSecrets, String[] secretKeys, String[] secretFields)"
+    },
+    {
+      "name": "skip",
+      "file": "portables/backup-wrap/com/guocheng/mediapocket/backupwrap/BackupWrapRules.java",
+      "line": 137,
+      "params": [
+        {
+          "name": "key",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.backupwrap.BackupWrapRules.skip(String key)"
+    },
+    {
+      "name": "includeKey",
+      "file": "portables/backup-wrap/com/guocheng/mediapocket/backupwrap/BackupWrapRules.java",
+      "line": 148,
+      "params": [
+        {
+          "name": "withSecrets",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "secretKey",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "keyDirty",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.backupwrap.BackupWrapRules.includeKey(boolean withSecrets, boolean secretKey, boolean keyDirty)"
+    },
+    {
+      "name": "secretKey",
+      "file": "portables/backup-wrap/com/guocheng/mediapocket/backupwrap/BackupWrapRules.java",
+      "line": 154,
+      "params": [
+        {
+          "name": "key",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.backupwrap.BackupWrapRules.secretKey(String key)"
+    },
+    {
+      "name": "secretField",
+      "file": "portables/backup-wrap/com/guocheng/mediapocket/backupwrap/BackupWrapRules.java",
+      "line": 168,
+      "params": [
+        {
+          "name": "k",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.backupwrap.BackupWrapRules.secretField(String k)"
+    },
+    {
+      "name": "scrubText",
+      "file": "portables/backup-wrap/com/guocheng/mediapocket/backupwrap/BackupWrapRules.java",
+      "line": 179,
+      "params": [
+        {
+          "name": "s",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.backupwrap.BackupWrapRules.scrubText(String s)"
+    },
+    {
+      "name": "wrap",
+      "file": "portables/backup-wrap/com/guocheng/mediapocket/backupwrap/BackupWrapRules.java",
+      "line": 260,
+      "params": [
+        {
+          "name": "version",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "created",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "withSecrets",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "prefsJson",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.backupwrap.BackupWrapRules.wrap(String version, long created, boolean withSecrets, String prefsJson)"
+    },
+    {
+      "name": "sealed",
+      "file": "portables/backup-wrap/com/guocheng/mediapocket/backupwrap/BackupWrapRules.java",
+      "line": 276,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.backupwrap.BackupWrapRules.sealed(String text)"
+    },
+    {
+      "name": "sealJson",
+      "file": "portables/backup-wrap/com/guocheng/mediapocket/backupwrap/BackupWrapRules.java",
+      "line": 287,
+      "params": [
+        {
+          "name": "b64Salt",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "b64Iv",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "b64Data",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "iter",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.backupwrap.BackupWrapRules.sealJson(String b64Salt, String b64Iv, String b64Data, int iter)"
+    },
+    {
+      "name": "parseSealedJson",
+      "file": "portables/backup-wrap/com/guocheng/mediapocket/backupwrap/BackupWrapRules.java",
+      "line": 302,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String[]",
+      "prototype": "com.guocheng.mediapocket.backupwrap.BackupWrapRules.parseSealedJson(String text)"
+    },
+    {
+      "name": "sealPasswordFault",
+      "file": "portables/backup-wrap/com/guocheng/mediapocket/backupwrap/BackupWrapRules.java",
+      "line": 353,
+      "params": [
+        {
+          "name": "password",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.backupwrap.BackupWrapRules.sealPasswordFault(String password)"
+    },
+    {
+      "name": "unsealPasswordFault",
+      "file": "portables/backup-wrap/com/guocheng/mediapocket/backupwrap/BackupWrapRules.java",
+      "line": 358,
+      "params": [
+        {
+          "name": "password",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.backupwrap.BackupWrapRules.unsealPasswordFault(String password)"
+    },
+    {
+      "name": "sealIterFault",
+      "file": "portables/backup-wrap/com/guocheng/mediapocket/backupwrap/BackupWrapRules.java",
+      "line": 363,
+      "params": [
+        {
+          "name": "iter",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.backupwrap.BackupWrapRules.sealIterFault(int iter)"
+    },
+    {
+      "name": "b64Encode",
+      "file": "portables/backup-wrap/com/guocheng/mediapocket/backupwrap/BackupWrapRules.java",
+      "line": 370,
+      "params": [
+        {
+          "name": "s",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.backupwrap.BackupWrapRules.b64Encode(String s)"
+    },
+    {
+      "name": "b64EncodeBytes",
+      "file": "portables/backup-wrap/com/guocheng/mediapocket/backupwrap/BackupWrapRules.java",
+      "line": 375,
+      "params": [
+        {
+          "name": "b",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "byte[]"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.backupwrap.BackupWrapRules.b64EncodeBytes(byte[] b)"
+    },
+    {
+      "name": "b64Decode",
+      "file": "portables/backup-wrap/com/guocheng/mediapocket/backupwrap/BackupWrapRules.java",
+      "line": 380,
+      "params": [
+        {
+          "name": "s",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "byte[]",
+      "prototype": "com.guocheng.mediapocket.backupwrap.BackupWrapRules.b64Decode(String s)"
+    },
+    {
+      "name": "fileName",
+      "file": "portables/backup-wrap/com/guocheng/mediapocket/backupwrap/BackupWrapRules.java",
+      "line": 391,
+      "params": [
+        {
+          "name": "version",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "now",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.backupwrap.BackupWrapRules.fileName(String version, long now)"
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "jsonObject",
+      "file": "portables/backup-wrap/com/guocheng/mediapocket/backupwrap/BackupWrapRules.java",
+      "line": 59,
+      "reason": "is variadic"
+    },
+    {
+      "name": "jsonArray",
+      "file": "portables/backup-wrap/com/guocheng/mediapocket/backupwrap/BackupWrapRules.java",
+      "line": 72,
+      "reason": "is variadic"
+    },
+    {
+      "name": "jsonValue",
+      "file": "portables/backup-wrap/com/guocheng/mediapocket/backupwrap/BackupWrapRules.java",
+      "line": 84,
+      "reason": "takes or returns `Object`: values of any type"
+    }
+  ]
+}

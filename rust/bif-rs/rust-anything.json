@@ -1,0 +1,166 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\bi",
+  "unit": "portables/bif/com/guocheng/mediapocket/bif/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "bif-rs",
+  "exports": [
+    {
+      "name": "u32",
+      "file": "portables/bif/com/guocheng/mediapocket/bif/BifIndexRules.java",
+      "line": 14,
+      "params": [
+        {
+          "name": "d",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "byte[]"
+        },
+        {
+          "name": "at",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.bif.BifIndexRules.u32(byte[] d, int at)"
+    },
+    {
+      "name": "parseOk",
+      "file": "portables/bif/com/guocheng/mediapocket/bif/BifIndexRules.java",
+      "line": 21,
+      "params": [
+        {
+          "name": "file",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "byte[]"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.bif.BifIndexRules.parseOk(byte[] file)"
+    },
+    {
+      "name": "parseTimes",
+      "file": "portables/bif/com/guocheng/mediapocket/bif/BifIndexRules.java",
+      "line": 26,
+      "params": [
+        {
+          "name": "file",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "byte[]"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "long[]",
+      "prototype": "com.guocheng.mediapocket.bif.BifIndexRules.parseTimes(byte[] file)"
+    },
+    {
+      "name": "parseOffsets",
+      "file": "portables/bif/com/guocheng/mediapocket/bif/BifIndexRules.java",
+      "line": 32,
+      "params": [
+        {
+          "name": "file",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "byte[]"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int[]",
+      "prototype": "com.guocheng.mediapocket.bif.BifIndexRules.parseOffsets(byte[] file)"
+    },
+    {
+      "name": "nearest",
+      "file": "portables/bif/com/guocheng/mediapocket/bif/BifIndexRules.java",
+      "line": 37,
+      "params": [
+        {
+          "name": "timeMs",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "long[]"
+        },
+        {
+          "name": "atMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.bif.BifIndexRules.nearest(long[] timeMs, long atMs)"
+    },
+    {
+      "name": "jpeg",
+      "file": "portables/bif/com/guocheng/mediapocket/bif/BifIndexRules.java",
+      "line": 50,
+      "params": [
+        {
+          "name": "file",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "byte[]"
+        },
+        {
+          "name": "offset",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "int[]"
+        },
+        {
+          "name": "index",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "byte[]",
+      "prototype": "com.guocheng.mediapocket.bif.BifIndexRules.jpeg(byte[] file, int[] offset, int index)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

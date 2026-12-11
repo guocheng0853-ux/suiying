@@ -1,0 +1,131 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\bs",
+  "unit": "portables/backup-summary/com/guocheng/mediapocket/backupsummary/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "backupsummary-rs",
+  "exports": [
+    {
+      "name": "cellArrayLen",
+      "file": "portables/backup-summary/com/guocheng/mediapocket/backupsummary/BackupSummaryRules.java",
+      "line": 13,
+      "params": [
+        {
+          "name": "cellV",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.backupsummary.BackupSummaryRules.cellArrayLen(String cellV)"
+    },
+    {
+      "name": "openError",
+      "file": "portables/backup-summary/com/guocheng/mediapocket/backupsummary/BackupSummaryRules.java",
+      "line": 28,
+      "params": [
+        {
+          "name": "app",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "hasPrefs",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "format",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "maxFormat",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.backupsummary.BackupSummaryRules.openError(String app, boolean hasPrefs, int format, int maxFormat)"
+    },
+    {
+      "name": "summary",
+      "file": "portables/backup-summary/com/guocheng/mediapocket/backupsummary/BackupSummaryRules.java",
+      "line": 34,
+      "params": [
+        {
+          "name": "version",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "keys",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "favorites",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "history",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "embyServers",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "secrets",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.backupsummary.BackupSummaryRules.summary(String version, int keys, int favorites, int history, int embyServers, boolean secrets)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

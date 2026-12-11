@@ -1,0 +1,61 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\ns",
+  "unit": "portables/secondary-headers/com/guocheng/mediapocket/secondaryheaders/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "secondaryheaders-rs",
+  "exports": [
+    {
+      "name": "canonical",
+      "file": "portables/secondary-headers/com/guocheng/mediapocket/secondaryheaders/SecondaryHeadersRules.java",
+      "line": 13,
+      "params": [
+        {
+          "name": "key",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.secondaryheaders.SecondaryHeadersRules.canonical(String key)"
+    },
+    {
+      "name": "keep",
+      "file": "portables/secondary-headers/com/guocheng/mediapocket/secondaryheaders/SecondaryHeadersRules.java",
+      "line": 22,
+      "params": [
+        {
+          "name": "key",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "value",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.secondaryheaders.SecondaryHeadersRules.keep(String key, String value)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

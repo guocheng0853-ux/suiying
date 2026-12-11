@@ -1,0 +1,691 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\ec",
+  "unit": "portables/emby-cue/com/guocheng/mediapocket/embycue/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "embycue-rs",
+  "exports": [
+    {
+      "name": "skipMode",
+      "file": "portables/emby-cue/com/guocheng/mediapocket/embycue/EmbyCueRules.java",
+      "line": 32,
+      "params": [
+        {
+          "name": "raw",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embycue.EmbyCueRules.skipMode(String raw)"
+    },
+    {
+      "name": "isMarker",
+      "file": "portables/emby-cue/com/guocheng/mediapocket/embycue/EmbyCueRules.java",
+      "line": 38,
+      "params": [
+        {
+          "name": "marker",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.embycue.EmbyCueRules.isMarker(String marker)"
+    },
+    {
+      "name": "anySpan",
+      "file": "portables/emby-cue/com/guocheng/mediapocket/embycue/EmbyCueRules.java",
+      "line": 44,
+      "params": [
+        {
+          "name": "introStart",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "creditsStart",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.embycue.EmbyCueRules.anySpan(long introStart, long creditsStart)"
+    },
+    {
+      "name": "prefer",
+      "file": "portables/emby-cue/com/guocheng/mediapocket/embycue/EmbyCueRules.java",
+      "line": 49,
+      "params": [
+        {
+          "name": "introStart",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "introEnd",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "creditsStart",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "manualStart",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "manualEnd",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "long[]",
+      "prototype": "com.guocheng.mediapocket.embycue.EmbyCueRules.prefer(long introStart, long introEnd, long creditsStart, long manualStart, long manualEnd)"
+    },
+    {
+      "name": "introLeft",
+      "file": "portables/emby-cue/com/guocheng/mediapocket/embycue/EmbyCueRules.java",
+      "line": 61,
+      "params": [
+        {
+          "name": "shownAtMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "nowMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.embycue.EmbyCueRules.introLeft(long shownAtMs, long nowMs)"
+    },
+    {
+      "name": "introCountdown",
+      "file": "portables/emby-cue/com/guocheng/mediapocket/embycue/EmbyCueRules.java",
+      "line": 68,
+      "params": [
+        {
+          "name": "seconds",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embycue.EmbyCueRules.introCountdown(int seconds)"
+    },
+    {
+      "name": "stepSubtitleOffset",
+      "file": "portables/emby-cue/com/guocheng/mediapocket/embycue/EmbyCueRules.java",
+      "line": 72,
+      "params": [
+        {
+          "name": "currentMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "direction",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.embycue.EmbyCueRules.stepSubtitleOffset(int currentMs, int direction)"
+    },
+    {
+      "name": "skipToMs",
+      "file": "portables/emby-cue/com/guocheng/mediapocket/embycue/EmbyCueRules.java",
+      "line": 82,
+      "params": [
+        {
+          "name": "introStart",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "introEnd",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "creditsStart",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "posMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "durMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "mode",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "long",
+      "prototype": "com.guocheng.mediapocket.embycue.EmbyCueRules.skipToMs(long introStart, long introEnd, long creditsStart, long posMs, long durMs, String mode)"
+    },
+    {
+      "name": "skipText",
+      "file": "portables/emby-cue/com/guocheng/mediapocket/embycue/EmbyCueRules.java",
+      "line": 98,
+      "params": [
+        {
+          "name": "introStart",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "introEnd",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "creditsStart",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "posMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "durMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embycue.EmbyCueRules.skipText(long introStart, long introEnd, long creditsStart, long posMs, long durMs)"
+    },
+    {
+      "name": "showChapterMarks",
+      "file": "portables/emby-cue/com/guocheng/mediapocket/embycue/EmbyCueRules.java",
+      "line": 113,
+      "params": [
+        {
+          "name": "controlsShown",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "seekShown",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "duration",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "hasMarkers",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.embycue.EmbyCueRules.showChapterMarks(boolean controlsShown, boolean seekShown, int duration, boolean hasMarkers)"
+    },
+    {
+      "name": "showSkipButton",
+      "file": "portables/emby-cue/com/guocheng/mediapocket/embycue/EmbyCueRules.java",
+      "line": 122,
+      "params": [
+        {
+          "name": "mode",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "textEmpty",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "controlsOn",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "visibleMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.embycue.EmbyCueRules.showSkipButton(String mode, boolean textEmpty, boolean controlsOn, long visibleMs)"
+    },
+    {
+      "name": "nextDue",
+      "file": "portables/emby-cue/com/guocheng/mediapocket/embycue/EmbyCueRules.java",
+      "line": 129,
+      "params": [
+        {
+          "name": "enabled",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "hasNext",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "cancelled",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "posMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "durMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "creditsStartMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.embycue.EmbyCueRules.nextDue(boolean enabled, boolean hasNext, boolean cancelled, long posMs, long durMs, long creditsStartMs)"
+    },
+    {
+      "name": "countdownSeconds",
+      "file": "portables/emby-cue/com/guocheng/mediapocket/embycue/EmbyCueRules.java",
+      "line": 142,
+      "params": [
+        {
+          "name": "elapsedMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.embycue.EmbyCueRules.countdownSeconds(long elapsedMs)"
+    },
+    {
+      "name": "playLabel",
+      "file": "portables/emby-cue/com/guocheng/mediapocket/embycue/EmbyCueRules.java",
+      "line": 147,
+      "params": [
+        {
+          "name": "resumeMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embycue.EmbyCueRules.playLabel(long resumeMs)"
+    },
+    {
+      "name": "fileName",
+      "file": "portables/emby-cue/com/guocheng/mediapocket/embycue/EmbyCueRules.java",
+      "line": 155,
+      "params": [
+        {
+          "name": "path",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embycue.EmbyCueRules.fileName(String path)"
+    },
+    {
+      "name": "episodePageDone",
+      "file": "portables/emby-cue/com/guocheng/mediapocket/embycue/EmbyCueRules.java",
+      "line": 163,
+      "params": [
+        {
+          "name": "start",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "pageCount",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "limit",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "total",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.embycue.EmbyCueRules.episodePageDone(int start, int pageCount, int limit, int total)"
+    },
+    {
+      "name": "mark",
+      "file": "portables/emby-cue/com/guocheng/mediapocket/embycue/EmbyCueRules.java",
+      "line": 168,
+      "params": [
+        {
+          "name": "startMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "durMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "float",
+      "prototype": "com.guocheng.mediapocket.embycue.EmbyCueRules.mark(long startMs, long durMs)"
+    },
+    {
+      "name": "episodesPath",
+      "file": "portables/emby-cue/com/guocheng/mediapocket/embycue/EmbyCueRules.java",
+      "line": 174,
+      "params": [
+        {
+          "name": "userId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "seriesId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "seasonId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "start",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "limit",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embycue.EmbyCueRules.episodesPath(String userId, String seriesId, String seasonId, int start, int limit)"
+    },
+    {
+      "name": "libraryPath",
+      "file": "portables/emby-cue/com/guocheng/mediapocket/embycue/EmbyCueRules.java",
+      "line": 191,
+      "params": [
+        {
+          "name": "userId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "parentId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "types",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "start",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "genre",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "favorite",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embycue.EmbyCueRules.libraryPath(String userId, String parentId, String types, int start, String genre, boolean favorite)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

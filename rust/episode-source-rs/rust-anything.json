@@ -1,0 +1,117 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\ep",
+  "unit": "portables/episode-source/com/guocheng/mediapocket/episodesource/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "episode-source-rs",
+  "exports": [
+    {
+      "name": "key",
+      "file": "portables/episode-source/com/guocheng/mediapocket/episodesource/EpisodeSourceRules.java",
+      "line": 14,
+      "params": [
+        {
+          "name": "infoHash",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "fileIdx",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "url",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "externalUrl",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.episodesource.EpisodeSourceRules.key(String infoHash, int fileIdx, String url, String externalUrl)"
+    },
+    {
+      "name": "windowX",
+      "file": "portables/episode-source/com/guocheng/mediapocket/episodesource/EpisodeSourceRules.java",
+      "line": 22,
+      "params": [
+        {
+          "name": "screenW",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "panelW",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "edge",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.episodesource.EpisodeSourceRules.windowX(int screenW, int panelW, int edge)"
+    },
+    {
+      "name": "detail",
+      "file": "portables/episode-source/com/guocheng/mediapocket/episodesource/EpisodeSourceRules.java",
+      "line": 28,
+      "params": [
+        {
+          "name": "tags",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "addon",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.episodesource.EpisodeSourceRules.detail(String[] tags, String addon)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

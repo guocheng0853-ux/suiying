@@ -1,0 +1,124 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\sc",
+  "unit": "portables/scene/com/guocheng/mediapocket/scene/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "scene-rs",
+  "exports": [
+    {
+      "name": "progress",
+      "file": "portables/scene/com/guocheng/mediapocket/scene/SceneRules.java",
+      "line": 10,
+      "params": [
+        {
+          "name": "offset",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "width",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "float",
+      "prototype": "com.guocheng.mediapocket.scene.SceneRules.progress(float offset, int width)"
+    },
+    {
+      "name": "fade",
+      "file": "portables/scene/com/guocheng/mediapocket/scene/SceneRules.java",
+      "line": 14,
+      "params": [
+        {
+          "name": "progress",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "float",
+      "prototype": "com.guocheng.mediapocket.scene.SceneRules.fade(float progress)"
+    },
+    {
+      "name": "blend",
+      "file": "portables/scene/com/guocheng/mediapocket/scene/SceneRules.java",
+      "line": 19,
+      "params": [
+        {
+          "name": "from",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "to",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "progress",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.scene.SceneRules.blend(int from, int to, float progress)"
+    },
+    {
+      "name": "tone",
+      "file": "portables/scene/com/guocheng/mediapocket/scene/SceneRules.java",
+      "line": 27,
+      "params": [
+        {
+          "name": "average",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "light",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.scene.SceneRules.tone(int average, boolean light)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

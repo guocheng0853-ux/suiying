@@ -50,7 +50,7 @@ final class FollowUp {
    }catch(Throwable ignored){}}
   if(!updates.isEmpty())notifyUpdates(c,updates);return updates.size();}
 
- static void notifyUpdates(Context c,List<String[]> updates){try{String[] text=FollowRules.notice(updates);if(text==null)return;NotificationManager nm=(NotificationManager)c.getSystemService(Context.NOTIFICATION_SERVICE);if(nm==null)return;
+ static void notifyUpdates(Context c,List<String[]> updates){try{String[] text=FollowRules.notice(updates);if(text==null||text.length==0)return;NotificationManager nm=(NotificationManager)c.getSystemService(Context.NOTIFICATION_SERVICE);if(nm==null)return;
   if(Build.VERSION.SDK_INT>=26)nm.createNotificationChannel(new NotificationChannel(CHANNEL,"追剧更新",NotificationManager.IMPORTANCE_DEFAULT));
   Intent open=new Intent(c,ScrapedMainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TOP);
   PendingIntent pi=PendingIntent.getActivity(c,NOTE_ID,open,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);

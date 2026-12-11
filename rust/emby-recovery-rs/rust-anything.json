@@ -1,0 +1,229 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\ec",
+  "unit": "portables/emby-recovery/com/guocheng/mediapocket/embyrecovery/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "emby-recovery-rs",
+  "exports": [
+    {
+      "name": "eligible",
+      "file": "portables/emby-recovery/com/guocheng/mediapocket/embyrecovery/EmbyRecoveryRules.java",
+      "line": 13,
+      "params": [
+        {
+          "name": "enabled",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "emby",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "failure",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "active",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "blocked",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "count",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "raw",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.embyrecovery.EmbyRecoveryRules.eligible(boolean enabled, boolean emby, boolean failure, boolean active, boolean blocked, int count, String raw)"
+    },
+    {
+      "name": "carry",
+      "file": "portables/emby-recovery/com/guocheng/mediapocket/embyrecovery/EmbyRecoveryRules.java",
+      "line": 39,
+      "params": [
+        {
+          "name": "replace",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "previous",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "next",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "count",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.embyrecovery.EmbyRecoveryRules.carry(boolean replace, String previous, String next, int count)"
+    },
+    {
+      "name": "afterCancel",
+      "file": "portables/emby-recovery/com/guocheng/mediapocket/embyrecovery/EmbyRecoveryRules.java",
+      "line": 45,
+      "params": [
+        {
+          "name": "pending",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "interrupted",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "count",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.embyrecovery.EmbyRecoveryRules.afterCancel(boolean pending, boolean interrupted, int count)"
+    },
+    {
+      "name": "keepMedia3",
+      "file": "portables/emby-recovery/com/guocheng/mediapocket/embyrecovery/EmbyRecoveryRules.java",
+      "line": 49,
+      "params": [
+        {
+          "name": "inMedia3",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "replace",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "current",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "next",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.embyrecovery.EmbyRecoveryRules.keepMedia3(boolean inMedia3, boolean replace, String current, String next)"
+    },
+    {
+      "name": "resume",
+      "file": "portables/emby-recovery/com/guocheng/mediapocket/embyrecovery/EmbyRecoveryRules.java",
+      "line": 58,
+      "params": [
+        {
+          "name": "current",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "retained",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "initial",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.embyrecovery.EmbyRecoveryRules.resume(int current, long retained, long initial)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

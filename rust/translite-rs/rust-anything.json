@@ -1,0 +1,54 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\la",
+  "unit": "portables/trans-lite/com/guocheng/mediapocket/translite/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "translite-rs",
+  "exports": [
+    {
+      "name": "s2t",
+      "file": "portables/trans-lite/com/guocheng/mediapocket/translite/TransLiteRules.java",
+      "line": 11,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.translite.TransLiteRules.s2t(String text)"
+    },
+    {
+      "name": "t2s",
+      "file": "portables/trans-lite/com/guocheng/mediapocket/translite/TransLiteRules.java",
+      "line": 22,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.translite.TransLiteRules.t2s(String text)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

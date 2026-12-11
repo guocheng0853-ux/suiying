@@ -1,0 +1,33 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\fc",
+  "unit": "portables/playback-mime/com/guocheng/mediapocket/playbackmime/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "playbackmime-rs",
+  "exports": [
+    {
+      "name": "mime",
+      "file": "portables/playback-mime/com/guocheng/mediapocket/playbackmime/PlaybackMimeRules.java",
+      "line": 9,
+      "params": [
+        {
+          "name": "codec",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.playbackmime.PlaybackMimeRules.mime(String codec)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

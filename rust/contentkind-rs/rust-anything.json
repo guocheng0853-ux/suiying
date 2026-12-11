@@ -1,0 +1,33 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../../portables/content-kind",
+  "unit": "com/guocheng/mediapocket/contentkind/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "contentkind-rs",
+  "exports": [
+    {
+      "name": "kind",
+      "file": "com/guocheng/mediapocket/contentkind/ContentKindRules.java",
+      "line": 14,
+      "params": [
+        {
+          "name": "bytes",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "byte[]"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.contentkind.ContentKindRules.kind(byte[] bytes)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

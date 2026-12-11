@@ -1,0 +1,54 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\ev",
+  "unit": "portables/emby-cue-heroes/com/guocheng/mediapocket/embycueheroes/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "embycueheroes-rs",
+  "exports": [
+    {
+      "name": "pickHeroIds",
+      "file": "portables/emby-cue-heroes/com/guocheng/mediapocket/embycueheroes/EmbyCueHeroesRules.java",
+      "line": 10,
+      "params": [
+        {
+          "name": "resumeIds",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "resumeHasBackdrop",
+          "ts_type": "boolean[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean[]"
+        },
+        {
+          "name": "latestIds",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "latestHasBackdrop",
+          "ts_type": "boolean[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean[]"
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String[]",
+      "prototype": "com.guocheng.mediapocket.embycueheroes.EmbyCueHeroesRules.pickHeroIds(String[] resumeIds, boolean[] resumeHasBackdrop, String[] latestIds, boolean[] latestHasBackdrop)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

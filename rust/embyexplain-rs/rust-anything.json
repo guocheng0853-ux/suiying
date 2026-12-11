@@ -1,0 +1,103 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\ey",
+  "unit": "portables/emby-explain/com/guocheng/mediapocket/embyexplain/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "embyexplain-rs",
+  "exports": [
+    {
+      "name": "clientNotice",
+      "file": "portables/emby-explain/com/guocheng/mediapocket/embyexplain/EmbyExplainRules.java",
+      "line": 15,
+      "params": [
+        {
+          "name": "raw",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embyexplain.EmbyExplainRules.clientNotice(String raw)"
+    },
+    {
+      "name": "explain",
+      "file": "portables/emby-explain/com/guocheng/mediapocket/embyexplain/EmbyExplainRules.java",
+      "line": 40,
+      "params": [
+        {
+          "name": "isNull",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "illegalArg",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "illegalMsg",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "timeout",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "unknownHost",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "connect",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "ssl",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "message",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embyexplain.EmbyExplainRules.explain(boolean isNull, boolean illegalArg, String illegalMsg, boolean timeout, boolean unknownHost, boolean connect, boolean ssl, String message)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

@@ -1,0 +1,89 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\ex",
+  "unit": "portables/external-player/com/guocheng/mediapocket/externalplayer/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "external-player-rs",
+  "exports": [
+    {
+      "name": "sensitive",
+      "file": "portables/external-player/com/guocheng/mediapocket/externalplayer/ExternalPlayerRules.java",
+      "line": 13,
+      "params": [
+        {
+          "name": "name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.externalplayer.ExternalPlayerRules.sensitive(String name)"
+    },
+    {
+      "name": "sanitize",
+      "file": "portables/external-player/com/guocheng/mediapocket/externalplayer/ExternalPlayerRules.java",
+      "line": 32,
+      "params": [
+        {
+          "name": "keys",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "values",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String[]",
+      "prototype": "com.guocheng.mediapocket.externalplayer.ExternalPlayerRules.sanitize(String[] keys, String[] values)"
+    },
+    {
+      "name": "pairs",
+      "file": "portables/external-player/com/guocheng/mediapocket/externalplayer/ExternalPlayerRules.java",
+      "line": 48,
+      "params": [
+        {
+          "name": "keys",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "values",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String[]",
+      "prototype": "com.guocheng.mediapocket.externalplayer.ExternalPlayerRules.pairs(String[] keys, String[] values)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

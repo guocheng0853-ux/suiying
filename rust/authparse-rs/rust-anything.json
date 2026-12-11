@@ -1,0 +1,54 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\ap",
+  "unit": "portables/auth-parse/com/guocheng/mediapocket/authparse/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "authparse-rs",
+  "exports": [
+    {
+      "name": "parseDigestFlat",
+      "file": "portables/auth-parse/com/guocheng/mediapocket/authparse/AuthParseRules.java",
+      "line": 20,
+      "params": [
+        {
+          "name": "header",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String[]",
+      "prototype": "com.guocheng.mediapocket.authparse.AuthParseRules.parseDigestFlat(String header)"
+    },
+    {
+      "name": "parseDigest",
+      "file": "portables/auth-parse/com/guocheng/mediapocket/authparse/AuthParseRules.java",
+      "line": 36,
+      "params": [
+        {
+          "name": "header",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "Record<string, string>",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "Map<String, String>",
+      "prototype": "com.guocheng.mediapocket.authparse.AuthParseRules.parseDigest(String header)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

@@ -1,27 +1,77 @@
 package com.guocheng.mediapocket;
-/** Tablet and caption spacing. No Android types, so JVM tests can lock the numbers. */
+
+/**
+ * 纸面布局门面。纯逻辑在 {@link com.guocheng.mediapocket.paperlayout.PaperLayoutRules}（rust-anything
+ * 可移植单元）。
+ */
 final class PaperLayoutRules {
- private PaperLayoutRules(){}
- /** sw600dp, same cutoff as a smallest-width resource qualifier. */
- static final int TABLET_SW=600;
- static final float TABLET_LANDSCAPE_HERO=0.40f;
- static boolean tablet(int smallestWidthDp){return smallestWidthDp>=TABLET_SW;}
- /** Phone portrait keeps the short fade. Phone landscape keeps the taller overlay fade. Tablets use a short one. */
- static int fadeSpanDp(boolean tablet,boolean textBelow){if(tablet)return 64;return textBelow?90:180;}
- /** Portrait, and tablet landscape, stack the title under the artwork. Phone landscape still overlays it. */
- static boolean stackCaptionBelow(boolean wide,boolean tablet){return !wide||tablet;}
- static int sectionSp(boolean tablet){return tablet?25:22;}
- static int posterSp(boolean tablet){return tablet?15:13;}
- static int resumeSp(boolean tablet){return tablet?16:14;}
- static int factsSp(boolean tablet){return tablet?14:13;}
- static int synopsisSp(boolean tablet){return tablet?15:13;}
- static int kickerBottomDp(boolean tablet){return tablet?1:2;}
- static int captionTopDp(boolean tablet){return tablet?2:2;}
- static int metaTopDp(boolean tablet){return tablet?1:2;}
- static int synopsisTopDp(boolean tablet){return tablet?2:4;}
- static int actionsTopDp(boolean tablet){return tablet?6:8;}
- static int dotsTopDp(boolean tablet){return tablet?4:6;}
- static int buttonHeightDp(boolean tablet){return Ui.TOUCH;}
- /** Assumed caption block when sizing the portrait hero so the next row still fits. */
- static int captionReserveDp(){return 200;}
+  private PaperLayoutRules() {}
+
+  static final int TABLET_SW = com.guocheng.mediapocket.paperlayout.PaperLayoutRules.TABLET_SW;
+  static final float TABLET_LANDSCAPE_HERO =
+      com.guocheng.mediapocket.paperlayout.PaperLayoutRules.TABLET_LANDSCAPE_HERO;
+
+  static boolean tablet(int smallestWidthDp) {
+    return com.guocheng.mediapocket.paperlayout.PaperLayoutRules.tablet(smallestWidthDp);
+  }
+
+  static int fadeSpanDp(boolean tablet, boolean textBelow) {
+    return com.guocheng.mediapocket.paperlayout.PaperLayoutRules.fadeSpanDp(tablet, textBelow);
+  }
+
+  static boolean stackCaptionBelow(boolean wide, boolean tablet) {
+    return com.guocheng.mediapocket.paperlayout.PaperLayoutRules.stackCaptionBelow(wide, tablet);
+  }
+
+  static int sectionSp(boolean tablet) {
+    return com.guocheng.mediapocket.paperlayout.PaperLayoutRules.sectionSp(tablet);
+  }
+
+  static int posterSp(boolean tablet) {
+    return com.guocheng.mediapocket.paperlayout.PaperLayoutRules.posterSp(tablet);
+  }
+
+  static int resumeSp(boolean tablet) {
+    return com.guocheng.mediapocket.paperlayout.PaperLayoutRules.resumeSp(tablet);
+  }
+
+  static int factsSp(boolean tablet) {
+    return com.guocheng.mediapocket.paperlayout.PaperLayoutRules.factsSp(tablet);
+  }
+
+  static int synopsisSp(boolean tablet) {
+    return com.guocheng.mediapocket.paperlayout.PaperLayoutRules.synopsisSp(tablet);
+  }
+
+  static int kickerBottomDp(boolean tablet) {
+    return com.guocheng.mediapocket.paperlayout.PaperLayoutRules.kickerBottomDp(tablet);
+  }
+
+  static int captionTopDp(boolean tablet) {
+    return com.guocheng.mediapocket.paperlayout.PaperLayoutRules.captionTopDp(tablet);
+  }
+
+  static int metaTopDp(boolean tablet) {
+    return com.guocheng.mediapocket.paperlayout.PaperLayoutRules.metaTopDp(tablet);
+  }
+
+  static int synopsisTopDp(boolean tablet) {
+    return com.guocheng.mediapocket.paperlayout.PaperLayoutRules.synopsisTopDp(tablet);
+  }
+
+  static int actionsTopDp(boolean tablet) {
+    return com.guocheng.mediapocket.paperlayout.PaperLayoutRules.actionsTopDp(tablet);
+  }
+
+  static int dotsTopDp(boolean tablet) {
+    return com.guocheng.mediapocket.paperlayout.PaperLayoutRules.dotsTopDp(tablet);
+  }
+
+  static int buttonHeightDp(boolean tablet) {
+    return com.guocheng.mediapocket.paperlayout.PaperLayoutRules.buttonHeightDp(tablet);
+  }
+
+  static int captionReserveDp() {
+    return com.guocheng.mediapocket.paperlayout.PaperLayoutRules.captionReserveDp();
+  }
 }

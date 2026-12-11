@@ -26,106 +26,79 @@ final class EmbyApi {
  }
  /** 登录前不含 Token。值里的引号和换行去掉，避免把请求头拆开。 */
  static String authorization(String device,String deviceId,String version,String token){return authorization(CLIENT,device,deviceId,version,token);}
- static String authorization(String client,String device,String deviceId,String version,String token){
-  String name=clean(client);if(name.isEmpty())name=CLIENT;
-  StringBuilder h=new StringBuilder("MediaBrowser Client=\"").append(name).append("\", Device=\"").append(clean(device)).append("\", DeviceId=\"").append(clean(deviceId)).append("\", Version=\"").append(clean(version==null||version.isEmpty()?VERSION:version)).append("\"");
-  if(token!=null&&!token.trim().isEmpty())h.append(", Token=\"").append(token.trim().replace("\"","").replace("\r","").replace("\n","")).append("\"");
-  return h.toString();
- }
+ static String authorization(String client,String device,String deviceId,String version,String token){return com.guocheng.mediapocket.embypath.EmbyPathRules.authorization(client,device,deviceId,version,token);}
  /** 已保存的服务器沿用上次被接受的名称；没有则仍是 MediaPocket。 */
- static String clientOf(JSONObject server){String name=server==null?"":clean(server.optString("client"));return name.isEmpty()?CLIENT:name;}
+ static String clientOf(JSONObject server){return com.guocheng.mediapocket.embyseries.EmbySeriesRules.clientOf(server==null?"":server.optString("client"));}
  /**
   * 明文 403，且正文在说客户端不被允许。401 是密码错误。JSON 错误体不是这种拒绝，不因此换名称。
   */
- static boolean clientRejected(int code,String body){
-  if(code!=403)return false;
-  String text=body==null?"":body.trim();
-  if(text.isEmpty()||text.startsWith("{")||text.startsWith("["))return false;
-  return text.contains("客户端")||text.toLowerCase(Locale.ROOT).contains("client");
- }
+ static boolean clientRejected(int code,String body){return com.guocheng.mediapocket.embytext.EmbyTextRules.clientRejected(code,body);}
  /** 已经是官方名称就返回空，调用方不得再重试。 */
- static String nextClient(String current){String name=clean(current);if(name.isEmpty())name=CLIENT;return OFFICIAL_CLIENT.equals(name)?"":OFFICIAL_CLIENT;}
+ static String nextClient(String current){return com.guocheng.mediapocket.embytext.EmbyTextRules.nextClient(current);}
  /**
   * 登录结果。200 保留当前名称；401 不重试；只有客户端拒绝且还没用官方名称时，才换 Emby 再试一次。
   * alreadyRetried 为真时不再给第二次机会。error 不含密码和令牌。
   */
  static AuthAttempt authAttempt(String client,int code,String body,boolean alreadyRetried){
-  String name=clean(client);if(name.isEmpty())name=CLIENT;
-  if(code>=200&&code<300)return new AuthAttempt(name,false,null);
-  if(code==401)return new AuthAttempt(name,false,"HTTP 401");
-  if(!alreadyRetried&&clientRejected(code,body)){String next=nextClient(name);if(!next.isEmpty())return new AuthAttempt(next,true,null);}
-  if(clientRejected(code,body))return new AuthAttempt(name,false,CLIENT_ERROR+(body==null?"":body));
-  return new AuthAttempt(name,false,"HTTP "+code);
+  String[] r=com.guocheng.mediapocket.embyauth.EmbyAuthRules.authAttempt(client,code,body,alreadyRetried);
+  String err=r[2]==null||r[2].isEmpty()?null:r[2];
+  return new AuthAttempt(r[0],"1".equals(r[1]),err);
  }
  /** 给界面的客户端拒绝文案。正文不可读时用固定短句，并去掉疑似令牌。 */
- static String clientNotice(String raw){
-  String text=raw==null?"":raw.replace('\r',' ').replace('\n',' ').trim();
-  text=text.replaceAll("(?i)access[_ ]?token[=:]\\S+","").replaceAll("\\b[0-9a-fA-F]{20,}\\b","…").trim();
-  boolean named=text.contains("客户端")||text.toLowerCase(Locale.ROOT).contains("client");
-  if(text.isEmpty()||!named||text.length()>80||text.indexOf('<')>=0||text.indexOf('{')>=0)return "服务器不允许这个客户端";
-  return text;
- }
+ static String clientNotice(String raw){return com.guocheng.mediapocket.embytext.EmbyTextRules.clientNotice(raw);}
  /** 直链不带令牌头。改用官方名称的服务器要在地址上标明客户端，否则取流同样被拒绝。 */
- static String withClient(String base,String url,String client){
-  if(url==null||url.isEmpty())return url==null?"":url;
-  if(!OFFICIAL_CLIENT.equals(clean(client)))return url;
-  if(!sameServer(base,url))return url;
-  if(url.toLowerCase(Locale.ROOT).contains("x-emby-client="))return url;
-  return url+(url.contains("?")?"&":"?")+"X-Emby-Client="+enc(OFFICIAL_CLIENT);
- }
- static String clean(String v){return v==null?"":v.replace("\"","").replace("\r","").replace("\n","").replace(",","").trim();}
+ static String withClient(String base,String url,String client){return com.guocheng.mediapocket.embyuri.EmbyUriRules.withClient(base,url,client);}
+ static String clean(String v){return com.guocheng.mediapocket.embytext.EmbyTextRules.clean(v);}
  /** 保留 http/https、端口和路径前缀，去掉末尾斜杠、账号和片段。没写端口时 https 用 443、http 用 80。 */
- static String server(String raw){
-  if(raw==null||raw.trim().isEmpty())throw new IllegalArgumentException("请填写服务器地址");
-  String s=raw.trim();while(s.endsWith("/"))s=s.substring(0,s.length()-1);
-  URI u;try{u=new URI(s);}catch(Exception e){throw new IllegalArgumentException("服务器地址无效，请填写以 http:// 或 https:// 开头的地址（可带端口）");}
-  String scheme=u.getScheme();
-  if(scheme==null||!(scheme.equalsIgnoreCase("http")||scheme.equalsIgnoreCase("https")))throw new IllegalArgumentException("服务器地址需要以 http:// 或 https:// 开头");
-  if(u.getHost()==null||u.getHost().isEmpty())throw new IllegalArgumentException("服务器地址缺少主机名");
-  if(u.getUserInfo()!=null)throw new IllegalArgumentException("请不要把账号写在地址里，填写下方的用户名和密码");
-  String path=u.getRawPath()==null?"":u.getRawPath();while(path.endsWith("/")&&path.length()>1)path=path.substring(0,path.length()-1);if("/".equals(path))path="";
-  try{return new URI(scheme.toLowerCase(Locale.ROOT),null,u.getHost(),u.getPort(),path.isEmpty()?null:path,null,null).toASCIIString();}
-  catch(Exception e){throw new IllegalArgumentException("服务器地址无效，请检查端口和主机名");}
- }
- static String join(String base,String path){if(path==null||path.isEmpty())return base;if(path.startsWith("http://")||path.startsWith("https://"))return path;return base+(path.startsWith("/")?path:"/"+path);}
- static String authenticateUrl(String base){return join(server(base),"/Users/AuthenticateByName");}
+ static String server(String raw){return com.guocheng.mediapocket.embyuri.EmbyUriRules.server(raw);}
+ static String join(String base,String path){return com.guocheng.mediapocket.embyuri.EmbyUriRules.join(base,path);}
+ static String authenticateUrl(String base){return com.guocheng.mediapocket.embystream.EmbyStreamRules.authenticateUrl(base);}
  static JSONObject authenticateBody(String username,String password)throws JSONException{String pw=password==null?"":password;return new JSONObject().put("Username",username==null?"":username).put("Pw",pw).put("Password",pw);}
  /** 新服务器允许空密码，原样放进 Pw。编辑时输入为空则沿用已保存的密码。 */
- static String loginPassword(boolean editing,String typed,String saved){String pw=typed==null?"":typed;if(editing&&pw.isEmpty())return saved==null?"":saved;return pw;}
- static String passwordHint(boolean editing){return editing?"密码（留空则不修改）":"密码（没有可留空）";}
- static String serverHint(){return "服务器地址，含 http:// 或 https://，端口可省略";}
- static String enc(String s){try{return URLEncoder.encode(s==null?"":s,"UTF-8");}catch(Exception e){return "";}}
- static String withKey(String url,String token){if(url==null||url.isEmpty()||token==null||token.isEmpty())return url==null?"":url;if(url.toLowerCase(Locale.ROOT).contains("api_key="))return url;return url+(url.contains("?")?"&":"?")+"api_key="+enc(token);}
+ static String loginPassword(boolean editing,String typed,String saved){return com.guocheng.mediapocket.embytext.EmbyTextRules.loginPassword(editing,typed,saved);}
+ static String passwordHint(boolean editing){return com.guocheng.mediapocket.embytext.EmbyTextRules.passwordHint(editing);}
+ static String serverHint(){return com.guocheng.mediapocket.embytext.EmbyTextRules.serverHint();}
+ static String enc(String s){return com.guocheng.mediapocket.embytext.EmbyTextRules.enc(s);}
+ static String withKey(String url,String token){return com.guocheng.mediapocket.embytext.EmbyTextRules.withKey(url,token);}
  /** 地址指向 Emby 服务器本身吗？外部主机（.strm 远程地址、网盘直链）不能带 api_key，否则令牌会发给别人。 */
- static boolean sameServer(String base,String url){try{URI b=new URI(server(base)),u=new URI(url);if(u.getHost()==null)return true;return u.getHost().equalsIgnoreCase(b.getHost())&&port(u)==port(b);}catch(Exception e){return false;}}
- static int port(URI u){if(u.getPort()>0)return u.getPort();return "https".equalsIgnoreCase(u.getScheme())?443:80;}
+ static boolean sameServer(String base,String url){return com.guocheng.mediapocket.embyuri.EmbyUriRules.sameServer(base,url);}
  /** 只给本服务器地址加 api_key。 */
- static String keyed(String base,String url,String token){return sameServer(base,url)?withKey(url,token):url;}
+ static String keyed(String base,String url,String token){return com.guocheng.mediapocket.embyuri.EmbyUriRules.keyed(base,url,token);}
  /** 宽高向上取整到 100 的倍数，同一张图更容易命中缓存。0 或负数按 100。 */
- static int roundUp100(int px){if(px<=0)return 100;int m=px%100;return m==0?px:px+(100-m);}
- static String imageUrl(String base,String itemId,String kind,String token,int maxWidth,String tag){return imageUrl(base,itemId,kind,token,maxWidth,0,tag);}
- static String imageUrl(String base,String itemId,String kind,String token,int maxWidth,int maxHeight,String tag){
-  String k=kind==null||kind.isEmpty()?"Primary":kind;
-  String q="/Items/"+enc(itemId)+"/Images/"+enc(k)+"?maxWidth="+roundUp100(Math.max(100,maxWidth))+"&quality=90";
-  if(maxHeight>0)q+="&maxHeight="+roundUp100(maxHeight);
-  if(tag!=null&&!tag.isEmpty())q+="&tag="+enc(tag);
-  return withKey(join(server(base),q),token);
- }
+ static int roundUp100(int px){return com.guocheng.mediapocket.embytext.EmbyTextRules.roundUp100(px);}
+ static String imageUrl(String base,String itemId,String kind,String token,int maxWidth,String tag){return com.guocheng.mediapocket.embyuri.EmbyUriRules.imageUrl(base,itemId,kind,token,maxWidth,tag);}
+ static String imageUrl(String base,String itemId,String kind,String token,int maxWidth,int maxHeight,String tag){return com.guocheng.mediapocket.embyuri.EmbyUriRules.imageUrl(base,itemId,kind,token,maxWidth,maxHeight,tag);}
  /** 缺图时换条目或换类型。Primary → SeriesPrimary → PrimaryImageItemId；Backdrop → ParentBackdrop；Logo → ParentLogo。 */
  static final class ImageRef {final String itemId,kind,tag;ImageRef(String itemId,String kind,String tag){this.itemId=itemId==null?"":itemId;this.kind=kind==null?"Primary":kind;this.tag=tag==null?"":tag;}}
  static ImageRef fallbackImage(JSONObject item,String kind){
   String id=item==null?"":item.optString("Id");JSONObject tags=item==null?null:item.optJSONObject("ImageTags");String want=kind==null||kind.isEmpty()?"Primary":kind;
-  // 0.1.182：Emby 实际返回的是顶层的 SeriesPrimaryImageTag、数组 ParentBackdropImageTags、ParentThumbItemId/Tag；
-  // 原来只认 ImageTags.SeriesPrimary 和单数 ParentBackdropImageTag，单集没有剧照时详情页主视觉整块是黑的。
   String series=item==null?"":item.optString("SeriesId");
-  if("Primary".equals(want)){String tag=tags==null?"":tags.optString("Primary");if(!tag.isEmpty())return new ImageRef(id,"Primary",tag);String sp=item==null?"":item.optString("SeriesPrimaryImageTag");if(!sp.isEmpty()&&!series.isEmpty())return new ImageRef(series,"Primary",sp);String legacy=tags==null?"":tags.optString("SeriesPrimary");if(!legacy.isEmpty())return new ImageRef(id,"SeriesPrimary",legacy);String pid=item==null?"":item.optString("PrimaryImageItemId");if(!pid.isEmpty())return new ImageRef(pid,"Primary",item.optString("PrimaryImageTag"));if(!series.isEmpty())return new ImageRef(series,"Primary","");return new ImageRef(id,"Primary","");}
-  if("Backdrop".equals(want)){String tag=backdropTag(item);if(!tag.isEmpty())return new ImageRef(id,"Backdrop",tag);String parent=item==null?"":item.optString("ParentBackdropItemId");if(!parent.isEmpty()){JSONArray pt=item.optJSONArray("ParentBackdropImageTags");String ptag=pt!=null&&pt.length()>0?pt.optString(0):item.optString("ParentBackdropImageTag");return new ImageRef(parent,"Backdrop",ptag);}
-   String thumb=item==null?"":item.optString("ParentThumbItemId");if(!thumb.isEmpty())return new ImageRef(thumb,"Thumb",item.optString("ParentThumbImageTag"));return new ImageRef(id,"Backdrop","");}
-  if("Logo".equals(want)){String tag=tags==null?"":tags.optString("Logo");if(!tag.isEmpty())return new ImageRef(id,"Logo",tag);String parent=item==null?"":item.optString("ParentLogoItemId");if(!parent.isEmpty())return new ImageRef(parent,"Logo",item.optString("ParentLogoImageTag"));return new ImageRef(id,"Logo","");}
-  return new ImageRef(id,want,tags==null?"":tags.optString(want));
+  JSONArray pt=item==null?null:item.optJSONArray("ParentBackdropImageTags");
+  String[] r=com.guocheng.mediapocket.embyimageref.EmbyImageRefRules.fallbackImage(
+   id,want,
+   tags==null?"":tags.optString("Primary"),
+   tags==null?"":tags.optString("SeriesPrimary"),
+   tags==null?"":tags.optString("Logo"),
+   tags==null?"":tags.optString(want),
+   series,
+   item==null?"":item.optString("SeriesPrimaryImageTag"),
+   item==null?"":item.optString("PrimaryImageItemId"),
+   item==null?"":item.optString("PrimaryImageTag"),
+   backdropTag(item),
+   item==null?"":item.optString("ParentBackdropItemId"),
+   pt!=null&&pt.length()>0?pt.optString(0):"",
+   item==null?"":item.optString("ParentBackdropImageTag"),
+   item==null?"":item.optString("ParentThumbItemId"),
+   item==null?"":item.optString("ParentThumbImageTag"),
+   item==null?"":item.optString("ParentLogoItemId"),
+   item==null?"":item.optString("ParentLogoImageTag"));
+  return new ImageRef(r[0],r[1],r[2]);
  }
  /** 没有 tag 的单集 Primary / Backdrop 不放进链：服务器会去抽帧，失败就是 500，瓦片留黑。系列 Primary 是静态文件，可以不带 tag。 */
- static void addImage(ArrayList<String> urls,String url){if(url!=null&&!url.isEmpty()&&!urls.contains(url))urls.add(url);}
+ static void addImage(ArrayList<String> urls,String url){
+  String[] next=com.guocheng.mediapocket.embyimageref.EmbyImageRefRules.addImage(urls==null?new String[0]:urls.toArray(new String[0]),url);
+  if(urls==null)return;urls.clear();for(String u:next)urls.add(u);
+ }
  /**
   * 选集瓦片：Thumb（有 tag）→ Primary（有 tag）→ SeriesPrimary（有 tag）→ 系列 Primary（SeriesId）。
   * 不走 ThumbnailSet。
@@ -153,41 +126,39 @@ final class EmbyApi {
   if(!urls.isEmpty()){String seriesId=ep.optString("SeriesId");if(!seriesId.isEmpty())addImage(urls,imageUrl(base,seriesId,"Primary",token,width,""));}
   return urls.toArray(new String[0]);
  }
- static String thumbnailSetPath(String itemId,String mediaSourceId,int width){String q="/Items/"+enc(itemId)+"/ThumbnailSet?Width="+roundUp100(Math.max(100,width));if(mediaSourceId!=null&&!mediaSourceId.isEmpty())q+="&MediaSourceId="+enc(mediaSourceId);return q;}
- static long[] thumbnailTicks(JSONArray items){if(items==null||items.length()==0)return new long[0];long[] raw=new long[items.length()];int n=0;for(int i=0;i<items.length();i++){JSONObject o=items.optJSONObject(i);if(o==null||!o.has("PositionTicks"))continue;raw[n++]=o.optLong("PositionTicks");}if(n==raw.length)return raw;long[] out=new long[n];System.arraycopy(raw,0,out,0,n);return out;}
- static String[] thumbnailTags(JSONArray items){if(items==null||items.length()==0)return new String[0];ArrayList<String> list=new ArrayList<>();for(int i=0;i<items.length();i++){JSONObject o=items.optJSONObject(i);if(o==null||!o.has("PositionTicks"))continue;list.add(o.optString("ImageTag"));}return list.toArray(new String[0]);}
+ static String thumbnailSetPath(String itemId,String mediaSourceId,int width){return com.guocheng.mediapocket.embypath.EmbyPathRules.thumbnailSetPath(itemId,mediaSourceId,width);}
+ static long[] thumbnailTicks(JSONArray items){
+  if(items==null||items.length()==0)return new long[0];
+  boolean[] has=new boolean[items.length()];long[] ticks=new long[items.length()];
+  for(int i=0;i<items.length();i++){JSONObject o=items.optJSONObject(i);has[i]=o!=null&&o.has("PositionTicks");ticks[i]=has[i]?o.optLong("PositionTicks"):0L;}
+  return com.guocheng.mediapocket.embythumb.EmbyThumbRules.thumbnailTicks(has,ticks);
+ }
+ static String[] thumbnailTags(JSONArray items){
+  if(items==null||items.length()==0)return new String[0];
+  boolean[] has=new boolean[items.length()];String[] tags=new String[items.length()];
+  for(int i=0;i<items.length();i++){JSONObject o=items.optJSONObject(i);has[i]=o!=null&&o.has("PositionTicks");tags[i]=o==null?"":o.optString("ImageTag");}
+  return com.guocheng.mediapocket.embythumb.EmbyThumbRules.thumbnailTags(has,tags);
+ }
  /** 二分查找不超过目标时刻的最后一张。没有则 -1。调用方应传入按时间升序的刻度。 */
- static int thumbnailIndex(long[] ticks,long target){if(ticks==null||ticks.length==0)return -1;int lo=0,hi=ticks.length-1,ans=-1;while(lo<=hi){int mid=(lo+hi)>>>1;if(ticks[mid]<=target){ans=mid;lo=mid+1;}else hi=mid-1;}return ans;}
- static String thumbnailImageUrl(String base,String itemId,String token,long positionTicks,String mediaSourceId,String tag){
-  String q="/Items/"+enc(itemId)+"/Images/Thumbnail?quality=90&PositionTicks="+Math.max(0L,positionTicks);
-  if(mediaSourceId!=null&&!mediaSourceId.isEmpty())q+="&MediaSourceId="+enc(mediaSourceId);
-  if(tag!=null&&!tag.isEmpty())q+="&tag="+enc(tag);
-  return withKey(join(server(base),q),token);
- }
+ static int thumbnailIndex(long[] ticks,long target){return com.guocheng.mediapocket.embypath.EmbyPathRules.thumbnailIndex(ticks,target);}
+ static String thumbnailImageUrl(String base,String itemId,String token,long positionTicks,String mediaSourceId,String tag){return com.guocheng.mediapocket.embystream.EmbyStreamRules.thumbnailImageUrl(base,itemId,token,positionTicks,mediaSourceId,tag);}
  /** 进度上报去重键：会话、是否暂停、位置刻度。三者都相同就不再发。 */
- static String progressKey(String session,boolean paused,long positionTicks){return (session==null?"":session)+"|"+paused+"|"+Math.max(0L,positionTicks);}
- static boolean sameProgress(String previous,String next){return next!=null&&next.equals(previous);}
+ static String progressKey(String session,boolean paused,long positionTicks){return com.guocheng.mediapocket.embytext.EmbyTextRules.progressKey(session,paused,positionTicks);}
+ static boolean sameProgress(String previous,String next){return com.guocheng.mediapocket.embytext.EmbyTextRules.sameProgress(previous,next);}
  static String hideResumePath(String userId,String itemId){return hideResumePath(userId,itemId,true);}
- static String hideResumePath(String userId,String itemId,boolean hide){return "/Users/"+enc(userId)+"/Items/"+enc(itemId)+"/HideFromResume?Hide="+(hide?"true":"false");}
- static String chapterImage(String base,String itemId,int index,String token,String tag){
-  String q="/Items/"+enc(itemId)+"/Images/Chapter/"+Math.max(0,index)+"?maxWidth=320&quality=80";
-  if(tag!=null&&!tag.isEmpty())q+="&tag="+enc(tag);
-  return withKey(join(server(base),q),token);
- }
- static String bifPath(String itemId,String mediaSourceId){String q="/Videos/"+enc(itemId)+"/index.bif?width=320";if(mediaSourceId!=null&&!mediaSourceId.isEmpty())q+="&mediaSourceId="+enc(mediaSourceId);return q;}
- static long msToTicks(long ms){if(ms<=0)return 0L;if(ms>Long.MAX_VALUE/TICKS_PER_MS)return Long.MAX_VALUE;return ms*TICKS_PER_MS;}
- static long ticksToMs(long ticks){if(ticks<=0)return 0L;return ticks/TICKS_PER_MS;}
- static boolean played(long positionTicks,long runtimeTicks){if(positionTicks<=0||runtimeTicks<=0)return false;if(runtimeTicks-positionTicks<=PLAYED_TAIL_TICKS)return true;return positionTicks*100L>=runtimeTicks*90L;}
+ static String hideResumePath(String userId,String itemId,boolean hide){return com.guocheng.mediapocket.embypath.EmbyPathRules.hideResumePath(userId,itemId,hide);}
+ static String chapterImage(String base,String itemId,int index,String token,String tag){return com.guocheng.mediapocket.embystream.EmbyStreamRules.chapterImage(base,itemId,index,token,tag);}
+ static String bifPath(String itemId,String mediaSourceId){return com.guocheng.mediapocket.embypath.EmbyPathRules.bifPath(itemId,mediaSourceId);}
+ static long msToTicks(long ms){return com.guocheng.mediapocket.embytext.EmbyTextRules.msToTicks(ms);}
+ static long ticksToMs(long ticks){return com.guocheng.mediapocket.embytext.EmbyTextRules.ticksToMs(ticks);}
+ static boolean played(long positionTicks,long runtimeTicks){return com.guocheng.mediapocket.embytext.EmbyTextRules.played(positionTicks,runtimeTicks);}
  /**
   * 0.1.106 转码兜底地址：让服务器转成 H.264 + AAC 的 HLS（手机一定能解）。直放失败、自动换源时作为第二个片源。
   * 码率上限 20 Mbps、最长边 1920；字幕不烧进画面（字幕仍走外挂）。需要服务器给这个用户开了「允许转码」。
   */
  static String transcodeUrl(String base,String itemId,String mediaSourceId,String playSessionId,String token,String deviceId){
-  StringBuilder q=new StringBuilder("/Videos/").append(enc(itemId)).append("/master.m3u8?VideoCodec=h264&AudioCodec=aac&MaxStreamingBitrate=20000000&VideoBitrate=18000000&AudioBitrate=192000&MaxWidth=1920&TranscodingMaxAudioChannels=2&SegmentContainer=ts&MinSegments=1&BreakOnNonKeyFrames=True&SubtitleMethod=External");
-  if(mediaSourceId!=null&&!mediaSourceId.isEmpty())q.append("&MediaSourceId=").append(enc(mediaSourceId));
-  q.append("&PlaySessionId=").append(enc(playSessionId==null||playSessionId.isEmpty()?"suiying-"+System.currentTimeMillis():playSessionId+"-tc"));
-  if(deviceId!=null&&!deviceId.isEmpty())q.append("&DeviceId=").append(enc(deviceId));
-  return withKey(join(server(base),q.toString()),token);
+  String q=com.guocheng.mediapocket.embytranscode.EmbyTranscodeRules.transcodeQuery(itemId,mediaSourceId,playSessionId,deviceId,System.currentTimeMillis());
+  return withKey(join(server(base),q),token);
  }
  /** 在直放片源后面接一个转码片源（同一集、同一进度）；已经是转码的就不加。 */
  static JSONArray withTranscode(JSONObject stream,String base,String token,String deviceId)throws JSONException{
@@ -195,13 +166,8 @@ final class EmbyApi {
   JSONObject t=new JSONObject(stream.toString());t.put("url",transcodeUrl(base,stream.optString("emby.item"),stream.optString("emby.mediaSource"),stream.optString("emby.playSession"),token,deviceId));
   t.put("title","Emby 服务器转码（兼容模式）").put("emby.direct",false).put("emby.transcodeFallback",true);out.put(t);return out;
  }
- static String directUrl(String base,String itemId,String mediaSourceId,String playSessionId,String token){
-  StringBuilder q=new StringBuilder("/Videos/").append(enc(itemId)).append("/stream?static=true");
-  if(mediaSourceId!=null&&!mediaSourceId.isEmpty())q.append("&MediaSourceId=").append(enc(mediaSourceId));
-  if(playSessionId!=null&&!playSessionId.isEmpty())q.append("&PlaySessionId=").append(enc(playSessionId));
-  return withKey(join(server(base),q.toString()),token);
- }
- static boolean staticUrl(String url){return url!=null&&url.toLowerCase(Locale.ROOT).contains("static=true");}
+ static String directUrl(String base,String itemId,String mediaSourceId,String playSessionId,String token){return com.guocheng.mediapocket.embystream.EmbyStreamRules.directUrl(base,itemId,mediaSourceId,playSessionId,token);}
+ static boolean staticUrl(String url){return com.guocheng.mediapocket.embytext.EmbyTextRules.staticUrl(url);}
  /** 优先 static=true 直连；没有可直连的源时用服务器给的转码地址。mediaSourceId 非空时只使用这一版。 */
  static Choice select(String base,String itemId,String token,JSONObject info)throws JSONException{return select(base,itemId,token,info,null);}
  static Choice select(String base,String itemId,String token,JSONObject info,String mediaSourceId)throws JSONException{return select(base,itemId,token,info,mediaSourceId,CLIENT);}
@@ -226,16 +192,14 @@ final class EmbyApi {
   return new Choice(withClient(base,url,client),isDirect,chosen.optString("Id"),play,subs,audio(chosen));
  }
  static String explicitStatic(String base,JSONObject source,String token,String playSessionId){
-  String raw=source.optString("DirectStreamUrl");
-  if(raw.isEmpty()){String path=source.optString("Path");if(path.startsWith("http://")||path.startsWith("https://"))raw=path;}
+  String raw=com.guocheng.mediapocket.embystaticurl.EmbyStaticUrlRules.pickDirectRaw(source.optString("DirectStreamUrl"),source.optString("Path"));
   if(raw.isEmpty())return null;
   String abs=join(server(base),raw);if(!sameServer(base,abs))return null;
   String url=withKey(abs,token);
-  if(!staticUrl(url))url+=(url.contains("?")?"&":"?")+"static=true";
-  if(playSessionId!=null&&!playSessionId.isEmpty()&&!url.toLowerCase(Locale.ROOT).contains("playsessionid="))url+="&PlaySessionId="+enc(playSessionId);
-  return url;
+  url=com.guocheng.mediapocket.embystaticurl.EmbyStaticUrlRules.ensureStatic(url);
+  return com.guocheng.mediapocket.embystaticurl.EmbyStaticUrlRules.withPlaySession(url,playSessionId);
  }
- static String subtitleExt(String codec){String c=codec==null?"":codec.toLowerCase(Locale.ROOT);if(c.contains("ass")||c.equals("ssa"))return "ass";if(c.contains("vtt"))return "vtt";return "srt";}
+ static String subtitleExt(String codec){return com.guocheng.mediapocket.embytext.EmbyTextRules.subtitleExt(codec);}
  static JSONArray subtitles(String base,String itemId,String token,String play,JSONObject source)throws JSONException{
   JSONArray out=new JSONArray(),streams=source.optJSONArray("MediaStreams");String media=source.optString("Id");
   for(int i=0;streams!=null&&i<streams.length();i++){JSONObject s=streams.optJSONObject(i);if(s==null||!"Subtitle".equalsIgnoreCase(s.optString("Type")))continue;
@@ -246,8 +210,7 @@ final class EmbyApi {
    String url=own?withKey(abs,token):abs;
    if(own&&play!=null&&!play.isEmpty()&&!url.toLowerCase(Locale.ROOT).contains("playsessionid="))url+=(url.contains("?")?"&":"?")+"PlaySessionId="+enc(play);
    boolean external=s.optBoolean("IsExternal")||"External".equalsIgnoreCase(s.optString("DeliveryMethod"));
-   String name=s.optString("DisplayTitle",s.optString("Language","字幕"));if(name.isEmpty())name=external?"外挂字幕":"内嵌字幕";
-   name=name+(external?" · 外挂":" · 内嵌");
+   String name=com.guocheng.mediapocket.embysubtitlelabel.EmbySubtitleLabelRules.subtitleLabel(s.optString("DisplayTitle",s.optString("Language","字幕")),external);
    out.put(new JSONObject().put("url",url).put("lang",s.optString("Language")).put("name",name).put("external",external).put("index",index).put("codec",s.optString("Codec")).put("forced",s.optBoolean("IsForced")).put("isDefault",s.optBoolean("IsDefault")));
   }
   return out;
@@ -255,8 +218,8 @@ final class EmbyApi {
  static JSONArray audio(JSONObject source)throws JSONException{
   JSONArray out=new JSONArray(),streams=source.optJSONArray("MediaStreams");
   for(int i=0;streams!=null&&i<streams.length();i++){JSONObject s=streams.optJSONObject(i);if(s==null||!"Audio".equalsIgnoreCase(s.optString("Type")))continue;
-   String label=s.optString("DisplayTitle",s.optString("Language","音轨"));int ch=s.optInt("Channels",0);if(ch>0)label=label+" · "+ch+"声道";
-   String codec=s.optString("Codec");if(!codec.isEmpty())label=label+" · "+codec.toUpperCase(Locale.ROOT);
+   int ch=s.optInt("Channels",0);String codec=s.optString("Codec");
+   String label=com.guocheng.mediapocket.embyaudiolabel.EmbyAudioLabelRules.audioLabel(s.optString("DisplayTitle"),s.optString("Language"),ch,codec);
    out.put(new JSONObject().put("id",s.optInt("Index",i)).put("index",s.optInt("Index",i)).put("label",label).put("language",s.optString("Language")).put("codec",codec).put("channels",ch).put("isDefault",s.optBoolean("IsDefault")).put("ordinal",out.length()));
   }
   return out;
@@ -280,14 +243,14 @@ final class EmbyApi {
  static JSONObject sessionBody(String itemId,String mediaSourceId,String playSessionId,long positionTicks,boolean paused,boolean direct)throws JSONException{
   return new JSONObject().put("ItemId",itemId).put("MediaSourceId",mediaSourceId==null?"":mediaSourceId).put("PlaySessionId",playSessionId==null?"":playSessionId).put("PositionTicks",Math.max(0L,positionTicks)).put("IsPaused",paused).put("CanSeek",true).put("PlayMethod",direct?"DirectStream":"Transcode");
  }
- static String watchId(String serverId,String itemId){return "emby:"+serverId+":"+itemId;}
- static boolean isEmbyId(String id){return id!=null&&id.startsWith("emby:")&&id.split(":").length>=3;}
- static String itemOf(String watchId){if(!isEmbyId(watchId))return "";String[] p=watchId.split(":",3);return p.length<3?"":p[2];}
- static String serverOf(String watchId){if(!isEmbyId(watchId))return "";String[] p=watchId.split(":",3);return p.length<3?"":p[1];}
- static String runtimeLabel(long ticks){long min=ticksToMs(ticks)/60000L;if(min<=0)return "";long h=min/60,m=min%60;return h>0?(m>0?h+"h "+m+"m":h+"h"):min+" min";}
- static String rating(JSONObject item){if(item==null||!item.has("CommunityRating")||item.isNull("CommunityRating"))return "";double v=item.optDouble("CommunityRating",0);if(v<=0)return "";return String.format(Locale.ROOT,"%.1f",v);}
- static String primaryTag(JSONObject item){JSONObject tags=item==null?null:item.optJSONObject("ImageTags");return tags==null?"":tags.optString("Primary");}
- static String backdropTag(JSONObject item){if(item==null)return "";JSONArray tags=item.optJSONArray("BackdropImageTags");if(tags!=null&&tags.length()>0)return tags.optString(0);return "";}
+ static String watchId(String serverId,String itemId){return com.guocheng.mediapocket.embyid.EmbyIdRules.watchId(serverId,itemId);}
+ static boolean isEmbyId(String id){return com.guocheng.mediapocket.embyid.EmbyIdRules.isEmbyId(id);}
+ static String itemOf(String watchId){return com.guocheng.mediapocket.embyid.EmbyIdRules.itemOf(watchId);}
+ static String serverOf(String watchId){return com.guocheng.mediapocket.embyid.EmbyIdRules.serverOf(watchId);}
+ static String runtimeLabel(long ticks){return com.guocheng.mediapocket.embypath.EmbyPathRules.runtimeLabel(ticks);}
+ static String rating(JSONObject item){boolean has=item!=null&&item.has("CommunityRating")&&!item.isNull("CommunityRating");return com.guocheng.mediapocket.embylabel.EmbyLabelRules.rating(has,has?item.optDouble("CommunityRating",0):0);}
+ static String primaryTag(JSONObject item){JSONObject tags=item==null?null:item.optJSONObject("ImageTags");return com.guocheng.mediapocket.embytags.EmbyTagsRules.primaryTag(tags==null?"":tags.optString("Primary"));}
+ static String backdropTag(JSONObject item){if(item==null)return "";JSONArray tags=item.optJSONArray("BackdropImageTags");return com.guocheng.mediapocket.embytags.EmbyTagsRules.backdropTag(tags!=null&&tags.length()>0?tags.optString(0):"");}
  static JSONObject meta(JSONObject server,JSONObject item)throws JSONException{
   String base=server.optString("url"),token=server.optString("token"),sid=server.optString("id"),itemId=item.optString("Id");
   String type=item.optString("Type"),media="Episode".equals(type)||"Series".equals(type)||"Season".equals(type)?"series":"movie";
@@ -307,7 +270,12 @@ final class EmbyApi {
   if(user!=null&&user.optBoolean("Played"))m.put("emby.played",true);
   return m;
  }
- static String line(JSONObject item){if(item==null)return "";if("Episode".equals(item.optString("Type"))){int s=item.optInt("ParentIndexNumber",0),e=item.optInt("IndexNumber",0);String ep=s>0&&e>0?"S"+s+"E"+e:"";String title=item.optString("Name");String series=item.optString("SeriesName");if(!ep.isEmpty()&&!title.isEmpty())return ep+" · "+title;if(!ep.isEmpty())return ep;if(!series.isEmpty())return series;}JSONObject user=item.optJSONObject("UserData");if(user!=null&&user.optLong("PlaybackPositionTicks")>0)return "续播";return "";}
+ static String line(JSONObject item){
+  if(item==null)return "";
+  JSONObject user=item.optJSONObject("UserData");
+  long ticks=user==null?0L:user.optLong("PlaybackPositionTicks");
+  return com.guocheng.mediapocket.embylabel.EmbyLabelRules.line(item.optString("Type"),item.optInt("ParentIndexNumber",0),item.optInt("IndexNumber",0),item.optString("Name"),item.optString("SeriesName"),ticks);
+ }
  static JSONArray videos(JSONObject server,JSONArray episodes)throws JSONException{
   JSONArray out=new JSONArray();
   for(int i=0;episodes!=null&&i<episodes.length()&&i<3000;i++){JSONObject ep=episodes.optJSONObject(i);if(ep==null||ep.optString("Id").isEmpty())continue;
@@ -324,29 +292,19 @@ final class EmbyApi {
    .put("mp.tracks",new JSONObject().put("audio",audio).put("subtitles",new JSONArray()))
    .put("emby.server",server.optString("id")).put("emby.item",itemId).put("emby.mediaSource",choice.mediaSourceId).put("emby.playSession",choice.playSessionId).put("emby.direct",choice.direct).put("emby.resumeMs",Math.max(0L,resumeMs));
  }
- static boolean library(JSONObject view){if(view==null)return false;String t=view.optString("CollectionType"),name=view.optString("Name");if(AggregateRules.blockedLibrary(t,name))return false;if(t.isEmpty())return true;if(t.equals("movies")||t.equals("tvshows")||t.equals("homevideos")||t.equals("boxsets")||t.equals("folders")||t.equals("mixed"))return true;String blob=t+" "+name;return AggregateRules.animeText(blob)||AggregateRules.docText(blob);}
+ static boolean library(JSONObject view){if(view==null)return false;String t=view.optString("CollectionType"),name=view.optString("Name");if(AggregateRules.blockedLibrary(t,name))return false;if(com.guocheng.mediapocket.embylabel.EmbyLabelRules.libraryTypeOk(t))return true;String blob=t+" "+name;return AggregateRules.animeText(blob)||AggregateRules.docText(blob);}
  /** 0.1.121 服务器错误正文里给人看的那句话：JSON 取 Message / message / error，HTML / 纯文本去标签；去掉网址和疑似令牌，最多 80 字。 */
- static String serverReason(String body){if(body==null)return "";String t=body.trim();if(t.isEmpty())return "";
-  try{if(t.startsWith("{")){JSONObject o=new JSONObject(t);for(String k:new String[]{"Message","message","error","Error","detail","title"}){String v=o.optString(k);if(!v.isEmpty()){t=v;break;}}}}catch(Exception ignored){}
-  t=t.replaceAll("(?s)<(script|style)[^>]*>.*?</\\1>"," ").replaceAll("<[^>]+>"," ").replaceAll("(?i)https?://\\S+","[地址]").replaceAll("[A-Za-z0-9_\\-]{24,}","[已隐藏]").replaceAll("\\s+"," ").trim();
-  if(t.startsWith("{")||t.startsWith("["))return "";return t.length()>80?t.substring(0,80)+"…":t;}
- static boolean conflict(Throwable e){return e!=null&&e.getMessage()!=null&&e.getMessage().startsWith("HTTP 409");}
+ static String serverReason(String body){return com.guocheng.mediapocket.embyreason.EmbyReasonRules.serverReason(body);}
+ static boolean conflict(Throwable e){return com.guocheng.mediapocket.embylabel.EmbyLabelRules.conflict(e==null?null:e.getMessage());}
  static String explain(Throwable e){
-  if(e==null)return "未知错误";
-  if(e instanceof IllegalArgumentException&&e.getMessage()!=null&&!e.getMessage().isEmpty())return e.getMessage();
+  if(e==null)return com.guocheng.mediapocket.embyexplain.EmbyExplainRules.explain(true,false,"",false,false,false,false,"");
+  boolean illegal=e instanceof IllegalArgumentException&&e.getMessage()!=null&&!e.getMessage().isEmpty();
   Throwable c=e;while(c.getCause()!=null&&c.getCause()!=c)c=c.getCause();
   String m=c.getMessage()==null?"":c.getMessage();
-  if(c instanceof SocketTimeoutException||e instanceof SocketTimeoutException)return "连接服务器超时，请稍后重试";
-  if(c instanceof UnknownHostException||e instanceof UnknownHostException)return "找不到服务器，请检查地址是否正确";
-  if(c instanceof ConnectException||e instanceof ConnectException)return "无法连接服务器，请检查地址、端口和网络";
-  if(c instanceof javax.net.ssl.SSLException||e instanceof javax.net.ssl.SSLException)return "安全连接失败，请检查 https 证书或改用 http";
-  if(m.startsWith("HTTP 401"))return "用户名或密码不正确";
-  if(m.startsWith(CLIENT_ERROR))return clientNotice(m.substring(CLIENT_ERROR.length()));
-  if(m.startsWith("HTTP 403"))return "服务器拒绝访问，请检查账号权限";
-  if(m.startsWith("HTTP 404"))return "服务器没有这个接口，请确认地址指向 Emby";
-  if(m.startsWith("HTTP 409"))return "服务器拒绝了这次播放（HTTP 409"+(m.length()>8?"，服务器说："+m.substring(9).trim():"")+"）。共享服务器常限制同时播放的路数或设备数：关掉其他正在播的设备，等一两分钟再试。";
-  if(m.startsWith("HTTP "))return "服务器返回错误（"+m+"）";
-  if(m.contains("账号")||m.contains("地址")||m.contains("播放"))return m;
-  return "无法完成请求，请检查网络后重试";
+  boolean timeout=c instanceof SocketTimeoutException||e instanceof SocketTimeoutException;
+  boolean host=c instanceof UnknownHostException||e instanceof UnknownHostException;
+  boolean connect=c instanceof ConnectException||e instanceof ConnectException;
+  boolean ssl=c instanceof javax.net.ssl.SSLException||e instanceof javax.net.ssl.SSLException;
+  return com.guocheng.mediapocket.embyexplain.EmbyExplainRules.explain(false,illegal,illegal?e.getMessage():"",timeout,host,connect,ssl,m);
  }
 }

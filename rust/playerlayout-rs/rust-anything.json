@@ -1,0 +1,390 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\lm",
+  "unit": "portables/player-layout/com/guocheng/mediapocket/playerlayout/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "playerlayout-rs",
+  "exports": [
+    {
+      "name": "dp",
+      "file": "portables/player-layout/com/guocheng/mediapocket/playerlayout/PlayerLayoutMetricsRules.java",
+      "line": 51,
+      "params": [
+        {
+          "name": "density",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "v",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.playerlayout.PlayerLayoutMetricsRules.dp(float density, int v)"
+    },
+    {
+      "name": "episodeLinePx",
+      "file": "portables/player-layout/com/guocheng/mediapocket/playerlayout/PlayerLayoutMetricsRules.java",
+      "line": 56,
+      "params": [
+        {
+          "name": "density",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.playerlayout.PlayerLayoutMetricsRules.episodeLinePx(float density)"
+    },
+    {
+      "name": "statusY",
+      "file": "portables/player-layout/com/guocheng/mediapocket/playerlayout/PlayerLayoutMetricsRules.java",
+      "line": 61,
+      "params": [
+        {
+          "name": "density",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "cutT",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.playerlayout.PlayerLayoutMetricsRules.statusY(float density, int cutT)"
+    },
+    {
+      "name": "statusH",
+      "file": "portables/player-layout/com/guocheng/mediapocket/playerlayout/PlayerLayoutMetricsRules.java",
+      "line": 65,
+      "params": [
+        {
+          "name": "density",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.playerlayout.PlayerLayoutMetricsRules.statusH(float density)"
+    },
+    {
+      "name": "topY",
+      "file": "portables/player-layout/com/guocheng/mediapocket/playerlayout/PlayerLayoutMetricsRules.java",
+      "line": 69,
+      "params": [
+        {
+          "name": "density",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "cutT",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.playerlayout.PlayerLayoutMetricsRules.topY(float density, int cutT)"
+    },
+    {
+      "name": "topBarBottom",
+      "file": "portables/player-layout/com/guocheng/mediapocket/playerlayout/PlayerLayoutMetricsRules.java",
+      "line": 73,
+      "params": [
+        {
+          "name": "density",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "cutT",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.playerlayout.PlayerLayoutMetricsRules.topBarBottom(float density, int cutT)"
+    },
+    {
+      "name": "bottomPad",
+      "file": "portables/player-layout/com/guocheng/mediapocket/playerlayout/PlayerLayoutMetricsRules.java",
+      "line": 77,
+      "params": [
+        {
+          "name": "density",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "cutB",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.playerlayout.PlayerLayoutMetricsRules.bottomPad(float density, int cutB)"
+    },
+    {
+      "name": "bottomBarTop",
+      "file": "portables/player-layout/com/guocheng/mediapocket/playerlayout/PlayerLayoutMetricsRules.java",
+      "line": 81,
+      "params": [
+        {
+          "name": "height",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "density",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "cutB",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.playerlayout.PlayerLayoutMetricsRules.bottomBarTop(int height, float density, int cutB)"
+    },
+    {
+      "name": "sideMargin",
+      "file": "portables/player-layout/com/guocheng/mediapocket/playerlayout/PlayerLayoutMetricsRules.java",
+      "line": 87,
+      "params": [
+        {
+          "name": "density",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "cutLeft",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "cutRight",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.playerlayout.PlayerLayoutMetricsRules.sideMargin(float density, int cutLeft, int cutRight)"
+    },
+    {
+      "name": "measureFlat",
+      "file": "portables/player-layout/com/guocheng/mediapocket/playerlayout/PlayerLayoutMetricsRules.java",
+      "line": 106,
+      "params": [
+        {
+          "name": "width",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "height",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "density",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "cutL",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "cutT",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "cutR",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "cutB",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "prevOn",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "nextOn",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "episodesOn",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "dragging",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "topBottom",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "bottomTop",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "timePx",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "statusPx",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "decoderPx",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int[]",
+      "prototype": "com.guocheng.mediapocket.playerlayout.PlayerLayoutMetricsRules.measureFlat(int width, int height, float density, int cutL, int cutT, int cutR, int cutB, boolean prevOn, boolean nextOn, boolean episodesOn, boolean dragging, int topBottom, int bottomTop, int timePx, int statusPx, int decoderPx)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

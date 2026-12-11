@@ -1,0 +1,124 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\lh",
+  "unit": "portables/level-hud/com/guocheng/mediapocket/levelhud/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "levelhud-rs",
+  "exports": [
+    {
+      "name": "top",
+      "file": "portables/level-hud/com/guocheng/mediapocket/levelhud/LevelHudMetricsRules.java",
+      "line": 27,
+      "params": [
+        {
+          "name": "density",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "cutTop",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "portrait",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.levelhud.LevelHudMetricsRules.top(float density, int cutTop, boolean portrait)"
+    },
+    {
+      "name": "side",
+      "file": "portables/level-hud/com/guocheng/mediapocket/levelhud/LevelHudMetricsRules.java",
+      "line": 32,
+      "params": [
+        {
+          "name": "density",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "cut",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.levelhud.LevelHudMetricsRules.side(float density, int cut)"
+    },
+    {
+      "name": "x",
+      "file": "portables/level-hud/com/guocheng/mediapocket/levelhud/LevelHudMetricsRules.java",
+      "line": 38,
+      "params": [
+        {
+          "name": "hostW",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "pillW",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "density",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "cutL",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "cutR",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.levelhud.LevelHudMetricsRules.x(int hostW, int pillW, float density, int cutL, int cutR)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

@@ -1,0 +1,84 @@
+{"fn":"jsonEscape","args":[""]}
+{"fn":"jsonEscape","args":["hello"]}
+{"fn":"jsonEscape","args":["hello \"world\""]}
+{"fn":"jsonEscape","args":["\n\t\r\b\f"]}
+{"fn":"jsonEscape","args":["中文"]}
+{"fn":"jsonEscape","args":["😀🎉"]}
+{"fn":"jsonEscape","args":["\u0000\u001f"]}
+{"fn":"skip","args":[""]}
+{"fn":"skip","args":["fusion.catalog"]}
+{"fn":"skip","args":["fusion.catalog.something"]}
+{"fn":"skip","args":["fusion.home:test"]}
+{"fn":"skip","args":["cinema.catalog.test"]}
+{"fn":"skip","args":["normal.key"]}
+{"fn":"skip","args":["emby.deviceId"]}
+{"fn":"includeKey","args":[true, true, true]}
+{"fn":"includeKey","args":[true, false, true]}
+{"fn":"includeKey","args":[false, true, false]}
+{"fn":"includeKey","args":[false, false, true]}
+{"fn":"includeKey","args":[false, true, true]}
+{"fn":"includeKey","args":[false, false, false]}
+{"fn":"secretKey","args":[""]}
+{"fn":"secretKey","args":["token"]}
+{"fn":"secretKey","args":["accessToken"]}
+{"fn":"secretKey","args":["password"]}
+{"fn":"secretKey","args":["api_key"]}
+{"fn":"secretKey","args":["normalKey"]}
+{"fn":"secretKey","args":["myKey"]}
+{"fn":"secretKey","args":["TOKEN"]}
+{"fn":"secretKey","args":["secret.field"]}
+{"fn":"secretField","args":[""]}
+{"fn":"secretField","args":["token"]}
+{"fn":"secretField","args":["password"]}
+{"fn":"secretField","args":["apikey"]}
+{"fn":"secretField","args":["normal"]}
+{"fn":"secretField","args":["cookie"]}
+{"fn":"scrubText","args":[""]}
+{"fn":"scrubText","args":["no urls here"]}
+{"fn":"scrubText","args":["visit https://example.com/path"]}
+{"fn":"scrubText","args":["https://user:pass@example.com"]}
+{"fn":"scrubText","args":["https://example.com?token=abc&key=123"]}
+{"fn":"scrubText","args":["https://example.com/d/token123/next"]}
+{"fn":"scrubText","args":["中文 https://example.com"]}
+{"fn":"wrap","args":["1.0", 1234567890, true, "{}"]}
+{"fn":"wrap","args":["", 0, false, "{\"data\":{}}"]}
+{"fn":"wrap","args":["2.5.1", 1700000000000, true, "{\"settings\":{\"theme\":\"dark\"}}"]}
+{"fn":"sealed","args":[""]}
+{"fn":"sealed","args":["{}"]}
+{"fn":"sealed","args":["{\"sealed\":true}"]}
+{"fn":"sealed","args":["{\"sealed\":false}"]}
+{"fn":"sealed","args":["not json"]}
+{"fn":"sealJson","args":["c2FsdA==", "aXY=", "ZGF0YQ==", 210000]}
+{"fn":"sealJson","args":["", "", "", 0]}
+{"fn":"parseSealedJson","args":["{}"]}
+{"fn":"parseSealedJson","args":["{\"sealed\":true,\"salt\":\"c2FsdA==\",\"iv\":\"aXY=\",\"data\":\"ZGF0YQ==\",\"iter\":210000}"]}
+{"fn":"parseSealedJson","args":["{\"sealed\":true,\"salt\":\"\",\"iv\":\"\",\"data\":\"\",\"iter\":1000}"]}
+{"fn":"sealPasswordFault","args":[""]}
+{"fn":"sealPasswordFault","args":["123"]}
+{"fn":"sealPasswordFault","args":["1234"]}
+{"fn":"sealPasswordFault","args":["中文密码"]}
+{"fn":"unsealPasswordFault","args":[""]}
+{"fn":"unsealPasswordFault","args":["password"]}
+{"fn":"sealIterFault","args":[0]}
+{"fn":"sealIterFault","args":[500]}
+{"fn":"sealIterFault","args":[1000]}
+{"fn":"sealIterFault","args":[2000000]}
+{"fn":"sealIterFault","args":[2000001]}
+{"fn":"b64Encode","args":[""]}
+{"fn":"b64Encode","args":["hello"]}
+{"fn":"b64Encode","args":["中文"]}
+{"fn":"b64Encode","args":["😀"]}
+{"fn":"b64EncodeBytes","args":[[104, 101, 108, 108, 111]]}
+{"fn":"b64EncodeBytes","args":[[]]}
+{"fn":"b64EncodeBytes","args":[[-1, -2, -3]]}
+{"fn":"b64Decode","args":[""]}
+{"fn":"b64Decode","args":["aGVsbG8="]}
+{"fn":"b64Decode","args":["invalid"]}
+{"fn":"fileName","args":["1.0", 1234567890]}
+{"fn":"fileName","args":["", 0]}
+{"fn":"fileName","args":["test", -9223372036854775808]}
+{"fn":"encode","args":[[], [], false, [], []]}
+{"fn":"encode","args":[["key1", "key2"], ["\"value1\"", "123"], false, ["token"], ["password"]]}
+{"fn":"encode","args":[["token"], ["\"secret\""], false, ["token"], ["password"]]}
+{"fn":"encode","args":[["fusion.catalog"], ["\"value\""], false, [], []]}
+{"fn":"encode","args":[["password"], ["\"pwd\""], true, [], []]}

@@ -1,0 +1,40 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\en",
+  "unit": "portables/emby-spans/com/guocheng/mediapocket/embyspans/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "embyspans-rs",
+  "exports": [
+    {
+      "name": "spansFromMarkers",
+      "file": "portables/emby-spans/com/guocheng/mediapocket/embyspans/EmbySpansRules.java",
+      "line": 10,
+      "params": [
+        {
+          "name": "markerTypes",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "startMs",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "long[]"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "long[]",
+      "prototype": "com.guocheng.mediapocket.embyspans.EmbySpansRules.spansFromMarkers(String[] markerTypes, long[] startMs)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

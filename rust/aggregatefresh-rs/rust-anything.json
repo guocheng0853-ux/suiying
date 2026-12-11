@@ -1,0 +1,33 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\aq",
+  "unit": "portables/aggregate-fresh/com/guocheng/mediapocket/aggregatefresh/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "aggregatefresh-rs",
+  "exports": [
+    {
+      "name": "allFresh",
+      "file": "portables/aggregate-fresh/com/guocheng/mediapocket/aggregatefresh/AggregateFreshRules.java",
+      "line": 7,
+      "params": [
+        {
+          "name": "fresh",
+          "ts_type": "boolean[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean[]"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.aggregatefresh.AggregateFreshRules.allFresh(boolean[] fresh)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

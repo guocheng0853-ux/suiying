@@ -1,0 +1,24 @@
+{"fn":"host","args":[null]}
+{"fn":"host","args":[""]}
+{"fn":"host","args":["http://cdn.example/a.m3u8"]}
+{"fn":"host","args":["https://用户.example/x"]}
+{"fn":"host","args":["not a url"]}
+{"fn":"host","args":["http://127.0.0.1:8080/path"]}
+{"fn":"host","args":["file:///tmp/x"]}
+{"fn":"host","args":["http://[::1]/"]}
+{"fn":"host","args":["http://"]}
+{"fn":"host","args":["https://cdn.example:443"]}
+{"fn":"reason","args":["timeout","SocketTimeoutException",null]}
+{"fn":"reason","args":["dns","UnknownHostException","cdn.example"]}
+{"fn":"reason","args":["ssl","SSLHandshakeException","PKIX path"]}
+{"fn":"reason","args":["connect","ConnectException","Connection refused"]}
+{"fn":"reason","args":["other","IOException",null]}
+{"fn":"reason","args":["other","IOException","fetch https://cdn.example/a failed"]}
+{"fn":"reason","args":["other","IOException","see http://x and https://y/z"]}
+{"fn":"reason","args":["other","RuntimeException","plain"]}
+{"fn":"reason","args":["timeout","SocketTimeoutException","ignored https://x"]}
+{"fn":"reason","args":[null,"IOException","https://x"]}
+{"fn":"reason","args":["other",null,null]}
+{"fn":"reason","args":["other","IOException","http://中文.example/a"]}
+{"fn":"reason","args":["ssl","SSLException",null]}
+{"fn":"reason","args":["connect","ConnectException",null]}

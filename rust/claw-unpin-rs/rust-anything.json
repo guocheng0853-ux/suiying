@@ -1,0 +1,40 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\cu",
+  "unit": "portables/claw-unpin/com/guocheng/mediapocket/clawunpin/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "claw-unpin-rs",
+  "exports": [
+    {
+      "name": "isBundled",
+      "file": "portables/claw-unpin/com/guocheng/mediapocket/clawunpin/ClawUnpinRules.java",
+      "line": 9,
+      "params": [
+        {
+          "name": "base",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "id",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.clawunpin.ClawUnpinRules.isBundled(String base, String id)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

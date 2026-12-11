@@ -1,0 +1,397 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\pg",
+  "unit": "portables/player-glass/com/guocheng/mediapocket/playerglass/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "player-glass-rs",
+  "exports": [
+    {
+      "name": "speedAccent",
+      "file": "portables/player-glass/com/guocheng/mediapocket/playerglass/PlayerGlassRules.java",
+      "line": 32,
+      "params": [
+        {
+          "name": "speed",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.playerglass.PlayerGlassRules.speedAccent(float speed)"
+    },
+    {
+      "name": "remaining",
+      "file": "portables/player-glass/com/guocheng/mediapocket/playerglass/PlayerGlassRules.java",
+      "line": 40,
+      "params": [
+        {
+          "name": "posMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "durMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "speed",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "nowMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "zoneId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.playerglass.PlayerGlassRules.remaining(long posMs, long durMs, float speed, long nowMs, String zoneId)"
+    },
+    {
+      "name": "seekKeysOn",
+      "file": "portables/player-glass/com/guocheng/mediapocket/playerglass/PlayerGlassRules.java",
+      "line": 61,
+      "params": [
+        {
+          "name": "nowMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "untilMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.playerglass.PlayerGlassRules.seekKeysOn(long nowMs, long untilMs)"
+    },
+    {
+      "name": "showsOnBar",
+      "file": "portables/player-glass/com/guocheng/mediapocket/playerglass/PlayerGlassRules.java",
+      "line": 66,
+      "params": [
+        {
+          "name": "action",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.playerglass.PlayerGlassRules.showsOnBar(String action)"
+    },
+    {
+      "name": "tuckedInMore",
+      "file": "portables/player-glass/com/guocheng/mediapocket/playerglass/PlayerGlassRules.java",
+      "line": 75,
+      "params": [
+        {
+          "name": "action",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.playerglass.PlayerGlassRules.tuckedInMore(String action)"
+    },
+    {
+      "name": "clockText",
+      "file": "portables/player-glass/com/guocheng/mediapocket/playerglass/PlayerGlassRules.java",
+      "line": 83,
+      "params": [
+        {
+          "name": "ms",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.playerglass.PlayerGlassRules.clockText(long ms)"
+    },
+    {
+      "name": "minus",
+      "file": "portables/player-glass/com/guocheng/mediapocket/playerglass/PlayerGlassRules.java",
+      "line": 90,
+      "params": [
+        {
+          "name": "posMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "durMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.playerglass.PlayerGlassRules.minus(long posMs, long durMs)"
+    },
+    {
+      "name": "channel",
+      "file": "portables/player-glass/com/guocheng/mediapocket/playerglass/PlayerGlassRules.java",
+      "line": 95,
+      "params": [
+        {
+          "name": "c",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "double",
+      "prototype": "com.guocheng.mediapocket.playerglass.PlayerGlassRules.channel(int c)"
+    },
+    {
+      "name": "luminance",
+      "file": "portables/player-glass/com/guocheng/mediapocket/playerglass/PlayerGlassRules.java",
+      "line": 100,
+      "params": [
+        {
+          "name": "rgb",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "double",
+      "prototype": "com.guocheng.mediapocket.playerglass.PlayerGlassRules.luminance(int rgb)"
+    },
+    {
+      "name": "contrast",
+      "file": "portables/player-glass/com/guocheng/mediapocket/playerglass/PlayerGlassRules.java",
+      "line": 104,
+      "params": [
+        {
+          "name": "fg",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "bg",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "double",
+      "prototype": "com.guocheng.mediapocket.playerglass.PlayerGlassRules.contrast(int fg, int bg)"
+    },
+    {
+      "name": "composite",
+      "file": "portables/player-glass/com/guocheng/mediapocket/playerglass/PlayerGlassRules.java",
+      "line": 111,
+      "params": [
+        {
+          "name": "alpha",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "sceneLuma",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.playerglass.PlayerGlassRules.composite(int alpha, int sceneLuma)"
+    },
+    {
+      "name": "glassAlpha",
+      "file": "portables/player-glass/com/guocheng/mediapocket/playerglass/PlayerGlassRules.java",
+      "line": 122,
+      "params": [
+        {
+          "name": "sceneLuma",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "fg",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.playerglass.PlayerGlassRules.glassAlpha(int sceneLuma, int fg)"
+    },
+    {
+      "name": "glassColor",
+      "file": "portables/player-glass/com/guocheng/mediapocket/playerglass/PlayerGlassRules.java",
+      "line": 133,
+      "params": [
+        {
+          "name": "alpha",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.playerglass.PlayerGlassRules.glassColor(int alpha)"
+    },
+    {
+      "name": "panelAlpha",
+      "file": "portables/player-glass/com/guocheng/mediapocket/playerglass/PlayerGlassRules.java",
+      "line": 138,
+      "params": [
+        {
+          "name": "sceneLuma",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "gold",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.playerglass.PlayerGlassRules.panelAlpha(int sceneLuma, boolean gold)"
+    },
+    {
+      "name": "playbackAccent",
+      "file": "portables/player-glass/com/guocheng/mediapocket/playerglass/PlayerGlassRules.java",
+      "line": 146,
+      "params": [
+        {
+          "name": "gold",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.playerglass.PlayerGlassRules.playbackAccent(boolean gold)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

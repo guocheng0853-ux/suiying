@@ -1,0 +1,103 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\b2",
+  "unit": "portables/backup-json/com/guocheng/mediapocket/backupjson/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "backupjson-rs",
+  "exports": [
+    {
+      "name": "secretField",
+      "file": "portables/backup-json/com/guocheng/mediapocket/backupjson/BackupJsonRules.java",
+      "line": 36,
+      "params": [
+        {
+          "name": "k",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.backupjson.BackupJsonRules.secretField(String k)"
+    },
+    {
+      "name": "stripJson",
+      "file": "portables/backup-json/com/guocheng/mediapocket/backupjson/BackupJsonRules.java",
+      "line": 136,
+      "params": [
+        {
+          "name": "s",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.backupjson.BackupJsonRules.stripJson(String s)"
+    },
+    {
+      "name": "mergeSecrets",
+      "file": "portables/backup-json/com/guocheng/mediapocket/backupjson/BackupJsonRules.java",
+      "line": 168,
+      "params": [
+        {
+          "name": "incoming",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "current",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.backupjson.BackupJsonRules.mergeSecrets(String incoming, String current)"
+    },
+    {
+      "name": "sealed",
+      "file": "portables/backup-json/com/guocheng/mediapocket/backupjson/BackupJsonRules.java",
+      "line": 209,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.backupjson.BackupJsonRules.sealed(String text)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

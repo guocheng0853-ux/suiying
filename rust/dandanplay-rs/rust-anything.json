@@ -1,0 +1,327 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\dd",
+  "unit": "portables/dandanplay/com/guocheng/mediapocket/dandanplay/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "dandanplay-rs",
+  "exports": [
+    {
+      "name": "ready",
+      "file": "portables/dandanplay/com/guocheng/mediapocket/dandanplay/DanDanPlayRules.java",
+      "line": 22,
+      "params": [
+        {
+          "name": "appId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "secret",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.dandanplay.DanDanPlayRules.ready(String appId, String secret)"
+    },
+    {
+      "name": "reason",
+      "file": "portables/dandanplay/com/guocheng/mediapocket/dandanplay/DanDanPlayRules.java",
+      "line": 26,
+      "params": [
+        {
+          "name": "appId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "secret",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.dandanplay.DanDanPlayRules.reason(String appId, String secret)"
+    },
+    {
+      "name": "signature",
+      "file": "portables/dandanplay/com/guocheng/mediapocket/dandanplay/DanDanPlayRules.java",
+      "line": 35,
+      "params": [
+        {
+          "name": "appId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "timestamp",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "path",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "secret",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.dandanplay.DanDanPlayRules.signature(String appId, long timestamp, String path, String secret)"
+    },
+    {
+      "name": "pathOnly",
+      "file": "portables/dandanplay/com/guocheng/mediapocket/dandanplay/DanDanPlayRules.java",
+      "line": 50,
+      "params": [
+        {
+          "name": "path",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.dandanplay.DanDanPlayRules.pathOnly(String path)"
+    },
+    {
+      "name": "url",
+      "file": "portables/dandanplay/com/guocheng/mediapocket/dandanplay/DanDanPlayRules.java",
+      "line": 58,
+      "params": [
+        {
+          "name": "raw",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.dandanplay.DanDanPlayRules.url(String raw)"
+    },
+    {
+      "name": "searchQuery",
+      "file": "portables/dandanplay/com/guocheng/mediapocket/dandanplay/DanDanPlayRules.java",
+      "line": 66,
+      "params": [
+        {
+          "name": "anime",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "episode",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.dandanplay.DanDanPlayRules.searchQuery(String anime, int episode)"
+    },
+    {
+      "name": "animeQuery",
+      "file": "portables/dandanplay/com/guocheng/mediapocket/dandanplay/DanDanPlayRules.java",
+      "line": 73,
+      "params": [
+        {
+          "name": "animeId",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.dandanplay.DanDanPlayRules.animeQuery(long animeId)"
+    },
+    {
+      "name": "commentQuery",
+      "file": "portables/dandanplay/com/guocheng/mediapocket/dandanplay/DanDanPlayRules.java",
+      "line": 77,
+      "params": [
+        {
+          "name": "episodeId",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.dandanplay.DanDanPlayRules.commentQuery(long episodeId)"
+    },
+    {
+      "name": "comment",
+      "file": "portables/dandanplay/com/guocheng/mediapocket/dandanplay/DanDanPlayRules.java",
+      "line": 82,
+      "params": [
+        {
+          "name": "p",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "shiftMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String[]",
+      "prototype": "com.guocheng.mediapocket.dandanplay.DanDanPlayRules.comment(String p, String text, long shiftMs)"
+    },
+    {
+      "name": "fileName",
+      "file": "portables/dandanplay/com/guocheng/mediapocket/dandanplay/DanDanPlayRules.java",
+      "line": 108,
+      "params": [
+        {
+          "name": "url",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "title",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.dandanplay.DanDanPlayRules.fileName(String url, String title)"
+    },
+    {
+      "name": "failure",
+      "file": "portables/dandanplay/com/guocheng/mediapocket/dandanplay/DanDanPlayRules.java",
+      "line": 125,
+      "params": [
+        {
+          "name": "errorMessage",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "error",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "success",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "status",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.dandanplay.DanDanPlayRules.failure(String errorMessage, String error, boolean success, int status)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

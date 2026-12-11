@@ -1,0 +1,152 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\b64",
+  "unit": "portables/catvod-b64/com/guocheng/mediapocket/catvodb64/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "catvodb64-rs",
+  "exports": [
+    {
+      "name": "encode",
+      "file": "portables/catvod-b64/com/guocheng/mediapocket/catvodb64/CatvodB64Rules.java",
+      "line": 19,
+      "params": [
+        {
+          "name": "s",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "flags",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.catvodb64.CatvodB64Rules.encode(String s, int flags)"
+    },
+    {
+      "name": "encodeBytes",
+      "file": "portables/catvod-b64/com/guocheng/mediapocket/catvodb64/CatvodB64Rules.java",
+      "line": 24,
+      "params": [
+        {
+          "name": "bytes",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "byte[]"
+        },
+        {
+          "name": "flags",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.catvodb64.CatvodB64Rules.encodeBytes(byte[] bytes, int flags)"
+    },
+    {
+      "name": "decodeUtf8",
+      "file": "portables/catvod-b64/com/guocheng/mediapocket/catvodb64/CatvodB64Rules.java",
+      "line": 29,
+      "params": [
+        {
+          "name": "s",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "flags",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.catvodb64.CatvodB64Rules.decodeUtf8(String s, int flags)"
+    },
+    {
+      "name": "decodeInts",
+      "file": "portables/catvod-b64/com/guocheng/mediapocket/catvodb64/CatvodB64Rules.java",
+      "line": 34,
+      "params": [
+        {
+          "name": "s",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "flags",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int[]",
+      "prototype": "com.guocheng.mediapocket.catvodb64.CatvodB64Rules.decodeInts(String s, int flags)"
+    },
+    {
+      "name": "decode",
+      "file": "portables/catvod-b64/com/guocheng/mediapocket/catvodb64/CatvodB64Rules.java",
+      "line": 41,
+      "params": [
+        {
+          "name": "s",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "flags",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "byte[]",
+      "prototype": "com.guocheng.mediapocket.catvodb64.CatvodB64Rules.decode(String s, int flags)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

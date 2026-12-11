@@ -56,7 +56,15 @@ final class PlayerOverlay {
  }
  /** 必须是 Button：底座只把 Button / SeekBar 的点击交出来，TextView 会被手势层吃掉。宽高都大于 0，并且可点、可聚焦。 */
  static Button decoderChip(Activity a,LinearLayout top){View found=findTag(top,"mp-decoder");Button chip=found instanceof Button?(Button)found:null;if(chip==null){if(found!=null&&found.getParent() instanceof ViewGroup)((ViewGroup)found.getParent()).removeView(found);chip=new Button(a);chip.setTag("mp-decoder");chip.setText("HW+");chip.setTextColor(0xffffffff);}chip.setAllCaps(false);chip.setTextSize(PlayerLayoutMetrics.DECODER_SP);chip.setTypeface(android.graphics.Typeface.SANS_SERIF);chip.setTextColor(PlayerGlassRules.REMAIN_TEXT);chip.setGravity(Gravity.CENTER);chip.setIncludeFontPadding(false);chip.setPadding(dp(a,PlayerLayoutMetrics.DECODER_PAD_DP),0,dp(a,PlayerLayoutMetrics.DECODER_PAD_DP),0);chip.setMinWidth(dp(a,48));chip.setMinimumWidth(dp(a,48));chip.setMinHeight(dp(a,PlayerLayoutMetrics.TOP_H_DP));chip.setMinimumHeight(dp(a,PlayerLayoutMetrics.TOP_H_DP));chip.setClickable(true);chip.setFocusable(true);chip.setFocusableInTouchMode(true);chip.setStateListAnimator(null);chip.setBackground(ripple(a));chip.setContentDescription("视频解码");chip.setOnClickListener(v->toggleDecoder(a));chip.setOnLongClickListener(v->{decodePicker(a);return true;});return chip;}
- static void hideChromeNoise(Activity a){LinearLayout top=bar(a,"top");if(top==null)return;for(int i=0;i<top.getChildCount();i++){View v=top.getChildAt(i);String blob=desc(v)+text(v);if(blob.contains("旋转")||desc(v).equals("视频")||text(v).equals("视频"))v.setVisibility(View.GONE);}}
+ static void hideChromeNoise(Activity a){LinearLayout top=bar(a,"top");if(top!=null)for(int i=0;i<top.getChildCount();i++){View v=top.getChildAt(i);String blob=desc(v)+text(v);if(blob.contains("旋转")||desc(v).equals("视频")||text(v).equals("视频"))v.setVisibility(View.GONE);}
+  // 底座 state 行（「播放源 / 准备连接 / VLC 缓冲…」）每拍会被底座重新设成 VISIBLE；只 GONE 不够，必须拆掉。
+  buryState(a);
+  LinearLayout bottom=bar(a,"bottom");if(bottom==null)return;for(int i=bottom.getChildCount()-1;i>=0;i--){View v=bottom.getChildAt(i);if(v instanceof ViewGroup){hideNoiseDeep((ViewGroup)v);continue;}if(!(v instanceof TextView)||v instanceof Button)continue;if(isOurs(v))continue;if(!noiseText(text(v)))continue;bury(v);}}
+ static boolean isOurs(View v){Object tag=v.getTag();return tag instanceof String&&((String)tag).startsWith("mp-");}
+ static boolean noiseText(String blob){return com.guocheng.mediapocket.playernoise.PlayerNoiseRules.noiseText(blob);}
+ static void hideNoiseDeep(ViewGroup g){for(int i=g.getChildCount()-1;i>=0;i--){View v=g.getChildAt(i);if(v instanceof ViewGroup){hideNoiseDeep((ViewGroup)v);continue;}if(!(v instanceof TextView)||v instanceof Button||isOurs(v)||!noiseText(text(v)))continue;bury(v);}}
+ static void buryState(Activity a){Object raw=OnlineSubtitleSearch.field(a,"state");if(raw instanceof View)bury((View)raw);}
+ static void bury(View v){if(v==null)return;v.setVisibility(View.GONE);v.setAlpha(0f);ViewGroup.LayoutParams lp=v.getLayoutParams();if(lp!=null){lp.width=0;lp.height=0;v.setLayoutParams(lp);}if(v.getParent() instanceof ViewGroup)((ViewGroup)v.getParent()).removeView(v);}
  static void fit(Activity a,Button b,int kind,String description){b.setText("");b.setAllCaps(false);b.setContentDescription(description);if(description!=null&&!description.isEmpty())b.setTooltipText(description);b.setMinWidth(0);b.setMinimumWidth(0);b.setMinHeight(0);b.setMinimumHeight(0);b.setBackground(ripple(a));paint(a,b,kind);slot(a,b,PlayerLayoutMetrics.TOUCH_DP);}
  static void slot(Activity a,View v,int widthDp){if(v==null)return;int h=dp(a,PlayerLayoutMetrics.TOP_H_DP);LinearLayout.LayoutParams l=v.getLayoutParams() instanceof LinearLayout.LayoutParams?(LinearLayout.LayoutParams)v.getLayoutParams():new LinearLayout.LayoutParams(-2,h);l.height=h;l.width=widthDp<=0?LinearLayout.LayoutParams.WRAP_CONTENT:dp(a,widthDp);l.gravity=Gravity.CENTER_VERTICAL;l.leftMargin=dp(a,PlayerLayoutMetrics.TOP_GAP_DP);l.rightMargin=0;l.topMargin=0;l.bottomMargin=0;v.setLayoutParams(l);}
  static void bottom(Activity a){LinearLayout bottom=bar(a,"bottom");if(bottom==null)return;bottom.setOrientation(LinearLayout.VERTICAL);
@@ -82,16 +90,25 @@ final class PlayerOverlay {
   */
  static final int R_SERIF=0x7f0c0141;
  static void appleBottom(Activity a,LinearLayout bottom){
+  JSONObject meta=meta(a);String id=id(a);boolean isSeries=PlaybackReviewRules.series(meta,type(a));
   LinearLayout epRow=findTag(bottom,"mp-episode-row"),time=timeRow(bottom),transport=findTag(bottom,"mp-transport");if(epRow==null||time==null)return;
   ViewGroup.LayoutParams el=epRow.getLayoutParams();if(el!=null&&el.height!=ViewGroup.LayoutParams.WRAP_CONTENT){el.height=ViewGroup.LayoutParams.WRAP_CONTENT;epRow.setLayoutParams(el);}epRow.setMinimumHeight(dp(a,Ui.TOUCH));
   TextView remain=findTag(epRow,"mp-remain");if(remain!=null)remain.setVisibility(View.GONE);
   TextView line=findTag(epRow,"mp-episode");if(line!=null&&!"serif".equals(line.getTag(R_SERIF))){line.setTag(R_SERIF,"serif");line.setTypeface(CinemaTheme.paperTitle(a));line.setTextSize(Ui.SECTION);}if(line!=null&&line.getLayoutParams() instanceof LinearLayout.LayoutParams){LinearLayout.LayoutParams l=(LinearLayout.LayoutParams)line.getLayoutParams();if(l.height!=ViewGroup.LayoutParams.WRAP_CONTENT){l.height=ViewGroup.LayoutParams.WRAP_CONTENT;l.gravity=Gravity.CENTER_VERTICAL;line.setLayoutParams(l);}}
-  TextView series=findTag(bottom,"mp-series");if(series==null){series=label(a,Ui.SMALL);series.setTag("mp-series");series.setTextColor(0xCCFFFFFF);series.setIncludeFontPadding(false);bottom.addView(series,Math.max(0,bottom.indexOfChild(epRow)),new LinearLayout.LayoutParams(-1,-2));}
+  TextView seriesView=findTag(bottom,"mp-series");if(seriesView==null){seriesView=label(a,Ui.SMALL);seriesView.setTag("mp-series");seriesView.setTextColor(0xCCFFFFFF);seriesView.setIncludeFontPadding(false);bottom.addView(seriesView,Math.max(0,bottom.indexOfChild(epRow)),new LinearLayout.LayoutParams(-1,-2));}
   LinearLayout actions=findTag(epRow,"mp-actions");if(actions==null){actions=new LinearLayout(a);actions.setTag("mp-actions");actions.setGravity(Gravity.CENTER_VERTICAL|Gravity.END);epRow.addView(actions,new LinearLayout.LayoutParams(-2,dp(a,Ui.TOUCH)));}
   for(int i=0;i<3;i++){final String action=PlayerOverlayRules.bottomAction(i);if(findTag(bottom,"mp-slot-"+action)!=null)continue;int kind=PlayerOverlayRules.AUDIO.equals(action)?PlayerIcons.NOTE:PlayerOverlayRules.SUBTITLE.equals(action)?PlayerIcons.CC:PlayerIcons.LIST;String description=PlayerOverlayRules.AUDIO.equals(action)?"音轨":PlayerOverlayRules.SUBTITLE.equals(action)?"字幕":"选集";Button b=icon(a,kind,description,v->dispatch(a,action));b.setTag("mp-slot-"+action);actions.addView(b);}
-  // 0.1.151：字幕、音轨、选集、下一集、倍速；上一集收进选集面板
-  View prevKey=findTag(bottom,"mp-prev");if(prevKey!=null&&prevKey.getParent()==actions){actions.removeView(prevKey);LinearLayout tr=findTag(bottom,"mp-transport");if(tr!=null)tr.addView(prevKey,0);}
-  String[] order={"mp-slot-"+PlayerOverlayRules.SUBTITLE,"mp-slot-"+PlayerOverlayRules.AUDIO,"mp-slot-"+PlayerOverlayRules.EPISODES,"mp-next","mp-fixed-rate"};
+  // 0.1.293：上一集、字幕、音轨、选集、下一集、倍速；上下集在有邻居集时显示
+  View prevKey=findTag(bottom,"mp-prev");
+  if(prevKey!=null){
+    boolean showPrev=isSeries&&PlayerOverlayRules.neighbor(meta,id,-1)!=null;
+    show(prevKey,showPrev);
+    if(prevKey.getParent()!=actions){
+      if(prevKey.getParent() instanceof ViewGroup)((ViewGroup)prevKey.getParent()).removeView(prevKey);
+      actions.addView(prevKey,0);
+    }
+  }
+  String[] order={"mp-prev","mp-slot-"+PlayerOverlayRules.SUBTITLE,"mp-slot-"+PlayerOverlayRules.AUDIO,"mp-slot-"+PlayerOverlayRules.EPISODES,"mp-next","mp-fixed-rate"};
   for(int i=0;i<order.length;i++){View v=findTag(bottom,order[i]);if(v==null)continue;boolean rate="mp-fixed-rate".equals(order[i]);int want=0;for(int k=0;k<i;k++){View before=findTag(bottom,order[k]);if(before!=null&&before.getParent()==actions)want++;}if(v.getParent()!=actions||actions.indexOfChild(v)!=want){if(v.getParent() instanceof ViewGroup)((ViewGroup)v.getParent()).removeView(v);actions.addView(v,Math.min(want,actions.getChildCount()));}
    LinearLayout.LayoutParams p=v.getLayoutParams() instanceof LinearLayout.LayoutParams?(LinearLayout.LayoutParams)v.getLayoutParams():new LinearLayout.LayoutParams(-2,-2);int s=dp(a,Ui.TOUCH);p.width=rate?ViewGroup.LayoutParams.WRAP_CONTENT:s;p.height=s;p.leftMargin=i==0?0:dp(a,Ui.S1);p.rightMargin=0;p.gravity=Gravity.CENTER_VERTICAL;v.setLayoutParams(p);if(!rate&&v instanceof Button)PlayerGlass.centerIcon(a,(Button)v,s);if(rate&&v instanceof Button){((Button)v).setPadding(dp(a,Ui.S2),0,0,0);((Button)v).setTextSize(Ui.SMALL);}}
   if(actions.getChildCount()>0&&actions.indexOfChild(findTag(bottom,"mp-fixed-rate"))!=actions.getChildCount()-1){View r=findTag(bottom,"mp-fixed-rate");if(r!=null){actions.removeView(r);actions.addView(r);}}
@@ -162,8 +179,8 @@ final class PlayerOverlay {
  }
  static void paintFixedSpeed(Activity a){Button rate=findTag(bar(a,"bottom"),"mp-fixed-rate");if(rate==null)return;String label=PlayerOverlayRules.speedPill(PlaybackPrefs.speed(a.getSharedPreferences("data",0))).replace("x","×");if(!label.equals(text(rate)))rate.setText(label);rate.setTextColor(PlayerGlassRules.speedAccent(PlaybackPrefs.speed(a.getSharedPreferences("data",0)))?PlayerTheme.playbackAccent(CinemaTheme.gold(a)):PlayerGlassRules.QUIET_TEXT);rate.setContentDescription("播放速度 "+label);}
  static void transport(Activity a){LinearLayout bottom=bar(a,"bottom");if(bottom==null)return;JSONObject meta=meta(a);String id=id(a);boolean series=PlaybackReviewRules.series(meta,type(a));
-  show(findTag(bottom,"mp-prev"),false);// 0.1.151：上一集在选集面板里
-  show(findTag(bottom,"mp-next"),series&&PlayerOverlayRules.showNeighbor(PlayerOverlayRules.neighbor(meta,id,1)));
+  show(findTag(bottom,"mp-prev"),series&&PlayerOverlayRules.neighbor(meta,id,-1)!=null);
+  show(findTag(bottom,"mp-next"),series&&PlayerOverlayRules.neighbor(meta,id,1)!=null);
   show(findTag(bottom,"mp-play"),false);// 播放 / 暂停在画面正中
   Button play=findTag(bottom,"mp-play");if(play==null)return;boolean on=playing(a);if(!Boolean.valueOf(on).equals(PLAYING.get(play))){PLAYING.put(play,on);paint(a,play,on?PlayerIcons.PAUSE:PlayerIcons.PLAY);play.setContentDescription(on?"暂停":"播放");}
  }
@@ -225,7 +242,7 @@ final class PlayerOverlay {
  static void status(Activity a){
   boolean premature=PlaybackRepair.premature(a);
   Object raw=OnlineSubtitleSearch.field(a,"state");String message=raw instanceof TextView?text((TextView)raw):"";
-  if(raw instanceof View)((View)raw).setVisibility(View.GONE);
+  if(raw instanceof View)bury((View)raw);
   boolean rendered=Boolean.TRUE.equals(OnlineSubtitleSearch.field(a,"rendered")),terminal=Boolean.TRUE.equals(OnlineSubtitleSearch.field(a,"terminal"));
   boolean failure=PlaybackReviewRules.failure(rendered,terminal,message,premature);
   boolean covered=PlayerSidePanel.open(a)||CinemaMenu.isOpen(a)||PlayerGestures.locked(a)||(Build.VERSION.SDK_INT>=24&&a.isInPictureInPictureMode());
@@ -273,6 +290,8 @@ final class PlayerOverlay {
   TextView pct=label(a,PlayerLayoutMetrics.STATUS_SP);pct.setTag("mp-status-pct");pct.setShadowLayer(dp(a,4),0,0,0xcc000000);box.addView(pct);
   root.addView(box,new FrameLayout.LayoutParams(-2,-2,Gravity.TOP|Gravity.END));}return box;}
  static void pad(Activity a){LinearLayout top=bar(a,"top"),bottom=bar(a,"bottom");int[] cut=chromeInsets(a,root(a));float density=a.getResources().getDisplayMetrics().density;int side=PlayerLayoutMetrics.sideMargin(density,cut[0],cut[2]),topPad=PlayerLayoutMetrics.topY(density,cut[1]),bottomPad=PlayerLayoutMetrics.bottomPad(density,cut[3]);
+  // 平板沉浸后系统仍可能报 taskbar inset，再垫一层会在进度条下空出一条黑灰带。
+  int sw=a.getResources().getConfiguration().smallestScreenWidthDp;if(VideoFullscreenRules.tablet(sw))bottomPad=dp(a,PlayerLayoutMetrics.BOTTOM_PAD_DP);
   if(top!=null)top.setPadding(side,topPad,side,dp(a,PlayerLayoutMetrics.TOP_BOTTOM_PAD_DP));if(bottom!=null){bottom.setPadding(side,dp(a,PlayerLayoutMetrics.BOTTOM_TOP_PAD_DP),side,bottomPad);PlayerGlass.panel(a,bottom,side,bottomPad);}
   placeSides(a,side,side);
  }

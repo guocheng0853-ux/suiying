@@ -1,0 +1,89 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\eh",
+  "unit": "portables/emby-cue-home/com/guocheng/mediapocket/embycuehome/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "embycuehome-rs",
+  "exports": [
+    {
+      "name": "sectionKey",
+      "file": "portables/emby-cue-home/com/guocheng/mediapocket/embycuehome/EmbyCueHomeRules.java",
+      "line": 17,
+      "params": [
+        {
+          "name": "typeIsNumber",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "typeNum",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "type",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "section",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "id",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embycuehome.EmbyCueHomeRules.sectionKey(boolean typeIsNumber, int typeNum, String type, String section, String name, String id)"
+    },
+    {
+      "name": "homeOrder",
+      "file": "portables/emby-cue-home/com/guocheng/mediapocket/embycuehome/EmbyCueHomeRules.java",
+      "line": 38,
+      "params": [
+        {
+          "name": "keys",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String[]",
+      "prototype": "com.guocheng.mediapocket.embycuehome.EmbyCueHomeRules.homeOrder(String[] keys)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

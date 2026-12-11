@@ -1,0 +1,68 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\eo",
+  "unit": "portables/emby-series/com/guocheng/mediapocket/embyseries/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "embyseries-rs",
+  "exports": [
+    {
+      "name": "clientOf",
+      "file": "portables/emby-series/com/guocheng/mediapocket/embyseries/EmbySeriesRules.java",
+      "line": 19,
+      "params": [
+        {
+          "name": "savedClient",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embyseries.EmbySeriesRules.clientOf(String savedClient)"
+    },
+    {
+      "name": "seriesKey",
+      "file": "portables/emby-series/com/guocheng/mediapocket/embyseries/EmbySeriesRules.java",
+      "line": 28,
+      "params": [
+        {
+          "name": "embySeries",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "fusionTitle",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "overlaySeries",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embyseries.EmbySeriesRules.seriesKey(String embySeries, String fusionTitle, String overlaySeries)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

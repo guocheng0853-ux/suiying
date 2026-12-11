@@ -1,0 +1,166 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\ca",
+  "unit": "portables/carousel/com/guocheng/mediapocket/carousel/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "carousel-rs",
+  "exports": [
+    {
+      "name": "target",
+      "file": "portables/carousel/com/guocheng/mediapocket/carousel/CarouselRules.java",
+      "line": 7,
+      "params": [
+        {
+          "name": "offset",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "velocity",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "width",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "minimumVelocity",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.carousel.CarouselRules.target(float offset, float velocity, int width, int minimumVelocity)"
+    },
+    {
+      "name": "index",
+      "file": "portables/carousel/com/guocheng/mediapocket/carousel/CarouselRules.java",
+      "line": 15,
+      "params": [
+        {
+          "name": "current",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "step",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "count",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.carousel.CarouselRules.index(int current, int step, int count)"
+    },
+    {
+      "name": "duration",
+      "file": "portables/carousel/com/guocheng/mediapocket/carousel/CarouselRules.java",
+      "line": 21,
+      "params": [
+        {
+          "name": "from",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "to",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "width",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "velocity",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.carousel.CarouselRules.duration(float from, float to, int width, float velocity)"
+    },
+    {
+      "name": "horizontal",
+      "file": "portables/carousel/com/guocheng/mediapocket/carousel/CarouselRules.java",
+      "line": 30,
+      "params": [
+        {
+          "name": "x",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "y",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "slop",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.carousel.CarouselRules.horizontal(float x, float y, int slop)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

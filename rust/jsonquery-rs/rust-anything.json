@@ -1,0 +1,243 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\la",
+  "unit": "portables/json-query/com/guocheng/mediapocket/jsonquery/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "jsonquery-rs",
+  "exports": [
+    {
+      "name": "isObj",
+      "file": "portables/json-query/com/guocheng/mediapocket/jsonquery/JsonQueryRules.java",
+      "line": 11,
+      "params": [
+        {
+          "name": "json",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.jsonquery.JsonQueryRules.isObj(String json)"
+    },
+    {
+      "name": "isArray",
+      "file": "portables/json-query/com/guocheng/mediapocket/jsonquery/JsonQueryRules.java",
+      "line": 18,
+      "params": [
+        {
+          "name": "json",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.jsonquery.JsonQueryRules.isArray(String json)"
+    },
+    {
+      "name": "isEmpty",
+      "file": "portables/json-query/com/guocheng/mediapocket/jsonquery/JsonQueryRules.java",
+      "line": 25,
+      "params": [
+        {
+          "name": "json",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "key",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.jsonquery.JsonQueryRules.isEmpty(String json, String key)"
+    },
+    {
+      "name": "safeString",
+      "file": "portables/json-query/com/guocheng/mediapocket/jsonquery/JsonQueryRules.java",
+      "line": 35,
+      "params": [
+        {
+          "name": "json",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "key",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.jsonquery.JsonQueryRules.safeString(String json, String key)"
+    },
+    {
+      "name": "safeListString",
+      "file": "portables/json-query/com/guocheng/mediapocket/jsonquery/JsonQueryRules.java",
+      "line": 45,
+      "params": [
+        {
+          "name": "json",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "key",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.jsonquery.JsonQueryRules.safeListString(String json, String key)"
+    },
+    {
+      "name": "toMap",
+      "file": "portables/json-query/com/guocheng/mediapocket/jsonquery/JsonQueryRules.java",
+      "line": 55,
+      "params": [
+        {
+          "name": "json",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.jsonquery.JsonQueryRules.toMap(String json)"
+    },
+    {
+      "name": "safeListElement",
+      "file": "portables/json-query/com/guocheng/mediapocket/jsonquery/JsonQueryRules.java",
+      "line": 65,
+      "params": [
+        {
+          "name": "json",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "key",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "index",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.jsonquery.JsonQueryRules.safeListElement(String json, String key, int index)"
+    },
+    {
+      "name": "safeObject",
+      "file": "portables/json-query/com/guocheng/mediapocket/jsonquery/JsonQueryRules.java",
+      "line": 75,
+      "params": [
+        {
+          "name": "json",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "key",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.jsonquery.JsonQueryRules.safeObject(String json, String key)"
+    },
+    {
+      "name": "parseJson",
+      "file": "portables/json-query/com/guocheng/mediapocket/jsonquery/JsonQueryRules.java",
+      "line": 85,
+      "params": [
+        {
+          "name": "json",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.jsonquery.JsonQueryRules.parseJson(String json)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

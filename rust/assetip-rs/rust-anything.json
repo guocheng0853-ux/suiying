@@ -1,0 +1,82 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\as",
+  "unit": "portables/asset-ip/com/guocheng/mediapocket/assetip/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "assetip-rs",
+  "exports": [
+    {
+      "name": "stripAssets",
+      "file": "portables/asset-ip/com/guocheng/mediapocket/assetip/AssetIpRules.java",
+      "line": 12,
+      "params": [
+        {
+          "name": "fileName",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.assetip.AssetIpRules.stripAssets(String fileName)"
+    },
+    {
+      "name": "formatIpv4",
+      "file": "portables/asset-ip/com/guocheng/mediapocket/assetip/AssetIpRules.java",
+      "line": 21,
+      "params": [
+        {
+          "name": "ip",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.assetip.AssetIpRules.formatIpv4(int ip)"
+    },
+    {
+      "name": "ifaceMatch",
+      "file": "portables/asset-ip/com/guocheng/mediapocket/assetip/AssetIpRules.java",
+      "line": 28,
+      "params": [
+        {
+          "name": "nifName",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "keyword",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.assetip.AssetIpRules.ifaceMatch(String nifName, String keyword)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

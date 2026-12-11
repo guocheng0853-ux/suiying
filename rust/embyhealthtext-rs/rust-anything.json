@@ -1,0 +1,54 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\ht",
+  "unit": "portables/emby-health-text/com/guocheng/mediapocket/embyhealthtext/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "embyhealthtext-rs",
+  "exports": [
+    {
+      "name": "httpReason",
+      "file": "portables/emby-health-text/com/guocheng/mediapocket/embyhealthtext/EmbyHealthTextRules.java",
+      "line": 12,
+      "params": [
+        {
+          "name": "code",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embyhealthtext.EmbyHealthTextRules.httpReason(int code)"
+    },
+    {
+      "name": "stateName",
+      "file": "portables/emby-health-text/com/guocheng/mediapocket/embyhealthtext/EmbyHealthTextRules.java",
+      "line": 22,
+      "params": [
+        {
+          "name": "s",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embyhealthtext.EmbyHealthTextRules.stateName(int s)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

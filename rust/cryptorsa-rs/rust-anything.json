@@ -1,0 +1,75 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\rm",
+  "unit": "portables/crypto-rsa/com/guocheng/mediapocket/cryptorsa/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "cryptorsa-rs",
+  "exports": [
+    {
+      "name": "rsaTransformation",
+      "file": "portables/crypto-rsa/com/guocheng/mediapocket/cryptorsa/CryptoRsaRules.java",
+      "line": 12,
+      "params": [
+        {
+          "name": "mode",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.cryptorsa.CryptoRsaRules.rsaTransformation(String mode)"
+    },
+    {
+      "name": "rsaPaddingOverhead",
+      "file": "portables/crypto-rsa/com/guocheng/mediapocket/cryptorsa/CryptoRsaRules.java",
+      "line": 17,
+      "params": [
+        {
+          "name": "mode",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.cryptorsa.CryptoRsaRules.rsaPaddingOverhead(String mode)"
+    },
+    {
+      "name": "rsaModeFlat",
+      "file": "portables/crypto-rsa/com/guocheng/mediapocket/cryptorsa/CryptoRsaRules.java",
+      "line": 22,
+      "params": [
+        {
+          "name": "mode",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String[]",
+      "prototype": "com.guocheng.mediapocket.cryptorsa.CryptoRsaRules.rsaModeFlat(String mode)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

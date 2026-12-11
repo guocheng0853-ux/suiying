@@ -1,0 +1,208 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\sv",
+  "unit": "portables/subtitle-vlc/com/guocheng/mediapocket/subtitlevlc/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "subtitle-vlc-rs",
+  "exports": [
+    {
+      "name": "options",
+      "file": "portables/subtitle-vlc/com/guocheng/mediapocket/subtitlevlc/SubtitleVlcRules.java",
+      "line": 13,
+      "params": [
+        {
+          "name": "sizeIndex",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "look",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "colorRgb24",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "bold",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "liftDp",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String[]",
+      "prototype": "com.guocheng.mediapocket.subtitlevlc.SubtitleVlcRules.options(int sizeIndex, String look, int colorRgb24, boolean bold, int liftDp)"
+    },
+    {
+      "name": "global",
+      "file": "portables/subtitle-vlc/com/guocheng/mediapocket/subtitlevlc/SubtitleVlcRules.java",
+      "line": 38,
+      "params": [
+        {
+          "name": "sizeIndex",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "look",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "colorRgb24",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "bold",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "liftDp",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String[]",
+      "prototype": "com.guocheng.mediapocket.subtitlevlc.SubtitleVlcRules.global(int sizeIndex, String look, int colorRgb24, boolean bold, int liftDp)"
+    },
+    {
+      "name": "media",
+      "file": "portables/subtitle-vlc/com/guocheng/mediapocket/subtitlevlc/SubtitleVlcRules.java",
+      "line": 45,
+      "params": [
+        {
+          "name": "sizeIndex",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "look",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "colorRgb24",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "bold",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "liftDp",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String[]",
+      "prototype": "com.guocheng.mediapocket.subtitlevlc.SubtitleVlcRules.media(int sizeIndex, String look, int colorRgb24, boolean bold, int liftDp)"
+    },
+    {
+      "name": "signature",
+      "file": "portables/subtitle-vlc/com/guocheng/mediapocket/subtitlevlc/SubtitleVlcRules.java",
+      "line": 52,
+      "params": [
+        {
+          "name": "sizeIndex",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "look",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "colorRgb24",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "bold",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "liftDp",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.subtitlevlc.SubtitleVlcRules.signature(int sizeIndex, String look, int colorRgb24, boolean bold, int liftDp)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

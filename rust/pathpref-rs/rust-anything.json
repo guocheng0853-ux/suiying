@@ -1,0 +1,88 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\Users\\李俊飞\\Documents\\ChatGPT\\suiying\\.worktrees\\rust-anything-whole-app-26d5\\portables\\path-pref",
+  "unit": "com/guocheng/mediapocket/pathpref/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "pathpref-rs",
+  "exports": [
+    {
+      "name": "wallName",
+      "file": "com/guocheng/mediapocket/pathpref/PathPrefRules.java",
+      "line": 10,
+      "params": [
+        {
+          "name": "index",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.pathpref.PathPrefRules.wallName(int index)"
+    },
+    {
+      "name": "wallCacheName",
+      "file": "com/guocheng/mediapocket/pathpref/PathPrefRules.java",
+      "line": 15,
+      "params": [],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.pathpref.PathPrefRules.wallCacheName()"
+    },
+    {
+      "name": "numberIsFloat",
+      "file": "com/guocheng/mediapocket/pathpref/PathPrefRules.java",
+      "line": 23,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.pathpref.PathPrefRules.numberIsFloat(String text)"
+    },
+    {
+      "name": "numberKind",
+      "file": "com/guocheng/mediapocket/pathpref/PathPrefRules.java",
+      "line": 29,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.pathpref.PathPrefRules.numberKind(String text)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

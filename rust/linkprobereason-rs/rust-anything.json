@@ -1,0 +1,68 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../../portables/link-probe-reason",
+  "unit": "com/guocheng/mediapocket/linkprobereason/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "linkprobereason-rs",
+  "exports": [
+    {
+      "name": "host",
+      "file": "portables/link-probe-reason/com/guocheng/mediapocket/linkprobereason/LinkProbeReasonRules.java",
+      "line": 15,
+      "params": [
+        {
+          "name": "url",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.linkprobereason.LinkProbeReasonRules.host(String url)"
+    },
+    {
+      "name": "reason",
+      "file": "portables/link-probe-reason/com/guocheng/mediapocket/linkprobereason/LinkProbeReasonRules.java",
+      "line": 27,
+      "params": [
+        {
+          "name": "category",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "leafSimpleName",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "message",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.linkprobereason.LinkProbeReasonRules.reason(String category, String leafSimpleName, String message)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

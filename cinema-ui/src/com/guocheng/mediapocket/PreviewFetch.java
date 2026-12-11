@@ -9,7 +9,7 @@ final class PreviewFetch {
  static final BifCache MEMORY=new BifCache();
  private PreviewFetch(){}
  static void evict(){MEMORY.clear();}
- static String key(String sid,String item,String media){return (sid==null?"":sid)+"|"+(item==null?"":item)+"|"+(media==null?"":media);}
+ static String key(String sid,String item,String media){return com.guocheng.mediapocket.previewfetchkey.PreviewFetchKeyRules.key(sid,item,media);}
  static File bifFile(Context c,String sid,String item,String media){File dir=new File(c.getCacheDir(),"emby-bif");return new File(dir,EmbyPlayerUi.safe(sid)+"-"+EmbyPlayerUi.safe(item)+"-"+EmbyPlayerUi.safe(media)+".bif");}
  /** 可在预览线程里直接调用。缓存损坏或写到一半的文件会删掉再下一次。 */
  static BifIndex fetchBif(Context c,JSONObject server,String sid,String item,String media){

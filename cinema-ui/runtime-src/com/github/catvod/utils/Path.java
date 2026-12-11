@@ -30,11 +30,24 @@ public class Path {
     }
 
     public static boolean exists(String path) {
-        return new File(path.replace("file://", "")).exists();
+        try {
+            Class<?> c = Class.forName("com.guocheng.mediapocket.subtitlestore.SubtitleStoreRules");
+            path = (String) c.getMethod("stripFileUri", String.class).invoke(null, path);
+        } catch (Throwable e) {
+            path = path.replace("file://", "");
+        }
+        return new File(path).exists();
     }
 
     public static boolean exists(File file) {
-        return file != null && file.exists() && file.length() > 0;
+        if (file == null || !file.exists()) return false;
+        long length = file.length();
+        try {
+            if (LocalRules.NON_EMPTY != null) return (Boolean) LocalRules.NON_EMPTY.invoke(null, true, length);
+        } catch (ReflectiveOperationException | LinkageError e) {
+            // Use the same length predicate when the bridge is unavailable.
+        }
+        return length > 0;
     }
 
     public static File root() {
@@ -66,11 +79,25 @@ public class Path {
     }
 
     public static File wall(int index) {
-        return files("wallpaper_" + index);
+        String name;
+        try {
+            Class<?> c = Class.forName("com.guocheng.mediapocket.pathpref.PathPrefRules");
+            name = (String) c.getMethod("wallName", int.class).invoke(null, index);
+        } catch (Throwable e) {
+            name = "wallpaper_" + index;
+        }
+        return files(name);
     }
 
     public static File wallCache() {
-        return files("wallpaper_cache");
+        String name;
+        try {
+            Class<?> c = Class.forName("com.guocheng.mediapocket.pathpref.PathPrefRules");
+            name = (String) c.getMethod("wallCacheName").invoke(null);
+        } catch (Throwable e) {
+            name = "wallpaper_cache";
+        }
+        return files(name);
     }
 
     public static File so() {
@@ -154,9 +181,22 @@ public class Path {
     }
 
     public static File local(String path) {
-        path = path.replace("file:/", "");
+        try {
+            path = LocalRules.STRIP == null ? stripLocalFallback(path) : (String) LocalRules.STRIP.invoke(null, path);
+        } catch (ReflectiveOperationException | LinkageError e) {
+            path = stripLocalFallback(path);
+        }
         File file = new File(root(), path);
         return file.exists() ? file : new File(path);
+    }
+
+    private static String stripLocalFallback(String path) {
+        try {
+            Class<?> c = Class.forName("com.guocheng.mediapocket.subtitlestore.SubtitleStoreRules");
+            return (String) c.getMethod("stripFileSlash", String.class).invoke(null, path);
+        } catch (Throwable e) {
+            return path.replace("file:/", "");
+        }
     }
 
     public static String read(File file) {
@@ -265,11 +305,42 @@ public class Path {
     }
 
     public static void sort(File[] files) {
-        Arrays.sort(files, (o1, o2) -> {
-            if (o1.isDirectory() && o2.isFile()) return -1;
-            if (o1.isFile() && o2.isDirectory()) return 1;
-            return o1.getName().compareToIgnoreCase(o2.getName());
-        });
+        Arrays.sort(files, Path::compareLocalFiles);
+    }
+
+    private static int compareLocalFiles(File first, File second) {
+        boolean directoryBeforeFile = first.isDirectory() && second.isFile();
+        boolean fileAfterDirectory = !directoryBeforeFile && first.isFile() && second.isDirectory();
+        boolean mixed = directoryBeforeFile || fileAfterDirectory;
+        String firstName = mixed ? "" : first.getName();
+        String secondName = mixed ? "" : second.getName();
+        try {
+            if (LocalRules.COMPARE != null && firstName != null && secondName != null) {
+                int order = (Integer) LocalRules.COMPARE.invoke(
+                        null, directoryBeforeFile, fileAfterDirectory, firstName, secondName);
+                if (order != Integer.MIN_VALUE) return order;
+            }
+        } catch (ReflectiveOperationException | LinkageError e) {
+            // Fall back to the original File comparator when the bridge is unavailable.
+        }
+        if (directoryBeforeFile) return -1;
+        if (fileAfterDirectory) return 1;
+        return firstName.compareToIgnoreCase(secondName);
+    }
+
+    private static final class LocalRules {
+        static final java.lang.reflect.Method NON_EMPTY = method("existsNonEmpty", boolean.class, long.class);
+        static final java.lang.reflect.Method STRIP = method("stripFileSlash", String.class);
+        static final java.lang.reflect.Method COMPARE = method(
+                "sortCompare", boolean.class, boolean.class, String.class, String.class);
+
+        private static java.lang.reflect.Method method(String name, Class<?>... types) {
+            try {
+                return Class.forName("com.guocheng.mediapocket.pathlocal.PathLocalRules").getMethod(name, types);
+            } catch (ReflectiveOperationException | LinkageError e) {
+                return null;
+            }
+        }
     }
 
     public static List<File> list(File dir) {

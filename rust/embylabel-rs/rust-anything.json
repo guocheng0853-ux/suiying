@@ -1,0 +1,138 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\eb",
+  "unit": "portables/emby-label/com/guocheng/mediapocket/embylabel/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "embylabel-rs",
+  "exports": [
+    {
+      "name": "rating",
+      "file": "portables/emby-label/com/guocheng/mediapocket/embylabel/EmbyLabelRules.java",
+      "line": 13,
+      "params": [
+        {
+          "name": "hasValue",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "value",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "double"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embylabel.EmbyLabelRules.rating(boolean hasValue, double value)"
+    },
+    {
+      "name": "line",
+      "file": "portables/emby-label/com/guocheng/mediapocket/embylabel/EmbyLabelRules.java",
+      "line": 18,
+      "params": [
+        {
+          "name": "type",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "season",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "episode",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "title",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "series",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "playbackPositionTicks",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embylabel.EmbyLabelRules.line(String type, int season, int episode, String title, String series, long playbackPositionTicks)"
+    },
+    {
+      "name": "libraryTypeOk",
+      "file": "portables/emby-label/com/guocheng/mediapocket/embylabel/EmbyLabelRules.java",
+      "line": 42,
+      "params": [
+        {
+          "name": "type",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.embylabel.EmbyLabelRules.libraryTypeOk(String type)"
+    },
+    {
+      "name": "conflict",
+      "file": "portables/emby-label/com/guocheng/mediapocket/embylabel/EmbyLabelRules.java",
+      "line": 52,
+      "params": [
+        {
+          "name": "message",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.embylabel.EmbyLabelRules.conflict(String message)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

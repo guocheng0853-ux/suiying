@@ -11,7 +11,7 @@ public final class HeaderRoute {
  static volatile Server server;
  /** 多线程加速开关（设置页同步；默认开）。 */
  public static volatile boolean accelerate=true;
- static boolean isLoopback(String host){if(host==null)return true;String h=host.toLowerCase(Locale.ROOT);return h.equals("localhost")||h.startsWith("127.")||h.equals("[::1]")||h.equals("::1")||h.equals("0.0.0.0");}
+ static boolean isLoopback(String host){return com.guocheng.mediapocket.headerroute.HeaderRouteRules.isLoopback(host);}
  private HeaderRoute(){}
 
  /** 由主 DEX 的 VlcPlayback.setSource 调用；任何异常都退回原地址，绝不阻断原播放流程。 */
@@ -33,19 +33,15 @@ public final class HeaderRoute {
   try{for(Map.Entry<String,String> e:canonical(headers).entrySet())if(e.getKey().equals("User-Agent")||e.getKey().equals("Referer"))out.put(e.getKey(),e.getValue());}catch(Throwable ignored){}
   return out;
  }
- static boolean needsProxy(Map<String,String> canonical){for(String k:canonical.keySet())if(!k.equals("User-Agent")&&!k.equals("Referer"))return true;return false;}
+ static boolean needsProxy(Map<String,String> canonical){return com.guocheng.mediapocket.headerroute.HeaderRouteRules.needsProxy(canonical.keySet().toArray(new String[0]));}
  static boolean isProxied(String url){Server s=server;return s!=null&&url.startsWith(s.prefix());}
  /** 统一键名；拒绝含换行的键值（防止请求头注入）；去掉由连接本身决定的逐跳头。 */
  static LinkedHashMap<String,String> canonical(Map<String,String> in){
+  String[] keys=new String[in.size()],values=new String[in.size()];int i=0;
+  for(Map.Entry<String,String> e:in.entrySet()){keys[i]=e.getKey();values[i]=e.getValue();i++;}
+  String[] flat=com.guocheng.mediapocket.headerroute.HeaderRouteRules.canonical(keys,values);
   LinkedHashMap<String,String> out=new LinkedHashMap<>();
-  for(Map.Entry<String,String> e:in.entrySet()){
-   String k=e.getKey()==null?"":e.getKey().trim(),v=e.getValue()==null?"":e.getValue().trim();
-   if(k.isEmpty()||v.isEmpty()||k.matches(".*[\\r\\n:].*")||v.matches("(?s).*[\\r\\n].*"))continue;
-   String lower=k.toLowerCase(Locale.ROOT);
-   if(lower.equals("user-agent"))k="User-Agent";else if(lower.equals("referer")||lower.equals("referrer"))k="Referer";else if(lower.equals("cookie"))k="Cookie";else if(lower.equals("origin"))k="Origin";
-   if(Arrays.asList("host","content-length","connection","range","transfer-encoding","accept-encoding","keep-alive","upgrade","te").contains(lower))continue;
-   out.put(k,v);
-  }
+  for(int j=0;j+1<flat.length;j+=2)out.put(flat[j],flat[j+1]);
   return out;
  }
  static synchronized Server start()throws IOException{Server s=server;if(s==null||s.socket.isClosed()){s=new Server();server=s;}return s;}
@@ -64,9 +60,9 @@ public final class HeaderRoute {
    String encoded=Base64Url.encode(target.getBytes(StandardCharsets.UTF_8));
    return prefix()+id+"/"+encoded+"/"+tail(target);
   }
-  static String digest(String s){try{byte[] d=java.security.MessageDigest.getInstance("SHA-256").digest(s.getBytes(StandardCharsets.UTF_8));StringBuilder b=new StringBuilder();for(int i=0;i<10;i++)b.append(String.format(Locale.ROOT,"%02x",d[i]));return b.toString();}catch(Exception e){return Integer.toHexString(s.hashCode());}}
+  static String digest(String s){return com.guocheng.mediapocket.headerroutedigest.HeaderRouteDigestRules.digest(s);}
   /** 保留原文件名的扩展名，帮助 VLC 选择解复用器。 */
-  static String tail(String target){try{String p=new URI(target).getPath();if(p!=null){String n=p.substring(p.lastIndexOf('/')+1).replaceAll("[^A-Za-z0-9._-]","");if(!n.isEmpty())return n.length()>60?n.substring(n.length()-60):n;}}catch(Exception ignored){}return "media";}
+  static String tail(String target){return com.guocheng.mediapocket.headerroute.HeaderRouteRules.tail(target);}
   void loop(){while(!socket.isClosed()){try{Socket c=socket.accept();try{pool.execute(()->serve(c));}catch(RejectedExecutionException busy){close(c);}}catch(IOException e){if(socket.isClosed())return;}}}
   static void close(Closeable c){try{c.close();}catch(Exception ignored){}}
   void serve(Socket client){
@@ -168,6 +164,6 @@ public final class HeaderRoute {
  }
  /** 媒体首字节识别，供代理与 LinkProbe 共用。 */
  static final class Sniff {
-  static boolean isPlaylist(byte[] b,int n){int i=0;if(n>=3&&(b[0]&0xff)==0xEF&&(b[1]&0xff)==0xBB&&(b[2]&0xff)==0xBF)i=3;while(i<n&&(b[i]==' '||b[i]=='\r'||b[i]=='\n'||b[i]=='\t'))i++;return n-i>=7&&new String(b,i,7,StandardCharsets.ISO_8859_1).equals("#EXTM3U");}
+  static boolean isPlaylist(byte[] b,int n){return com.guocheng.mediapocket.headerroute.HeaderRouteRules.isPlaylist(b,n);}
  }
 }

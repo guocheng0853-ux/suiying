@@ -1,0 +1,145 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\Users\\李俊飞\\Documents\\ChatGPT\\suiying\\.worktrees\\rust-anything-whole-app-26d5",
+  "unit": "portables/buffer/com/guocheng/mediapocket/buffer/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "buffer-rs",
+  "exports": [
+    {
+      "name": "byteAt",
+      "file": "portables/buffer/com/guocheng/mediapocket/buffer/BufferRules.java",
+      "line": 26,
+      "params": [
+        {
+          "name": "posMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "durMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "fileSize",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "long",
+      "prototype": "com.guocheng.mediapocket.buffer.BufferRules.byteAt(long posMs, long durMs, long fileSize)"
+    },
+    {
+      "name": "contiguousEndPieces",
+      "file": "portables/buffer/com/guocheng/mediapocket/buffer/BufferRules.java",
+      "line": 54,
+      "params": [
+        {
+          "name": "fileOffset",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "fileSize",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "pieceSize",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "fromByte",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "have",
+          "ts_type": "boolean[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean[]"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "long",
+      "prototype": "com.guocheng.mediapocket.buffer.BufferRules.contiguousEndPieces(long fileOffset, long fileSize, int pieceSize, long fromByte, boolean[] have)"
+    },
+    {
+      "name": "secondary",
+      "file": "portables/buffer/com/guocheng/mediapocket/buffer/BufferRules.java",
+      "line": 65,
+      "params": [
+        {
+          "name": "bufferedByte",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "fileSize",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "max",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "progress",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.buffer.BufferRules.secondary(long bufferedByte, long fileSize, int max, int progress)"
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "contiguousEnd",
+      "file": "portables/buffer/com/guocheng/mediapocket/buffer/BufferRules.java",
+      "line": 35,
+      "reason": "Keep callback form in Java; Rust ports contiguousEndPieces"
+    }
+  ]
+}

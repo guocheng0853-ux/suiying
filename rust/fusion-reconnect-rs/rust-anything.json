@@ -1,0 +1,346 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\fr",
+  "unit": "portables/fusion-reconnect/com/guocheng/mediapocket/fusionreconnect/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "fusion-reconnect-rs",
+  "exports": [
+    {
+      "name": "route",
+      "file": "portables/fusion-reconnect/com/guocheng/mediapocket/fusionreconnect/FusionReconnectRules.java",
+      "line": 15,
+      "params": [
+        {
+          "name": "config",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "site",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "flag",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "value",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "embyItem",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.fusionreconnect.FusionReconnectRules.route(String config, String site, String flag, String value, String embyItem)"
+    },
+    {
+      "name": "usable",
+      "file": "portables/fusion-reconnect/com/guocheng/mediapocket/fusionreconnect/FusionReconnectRules.java",
+      "line": 26,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.fusionreconnect.FusionReconnectRules.usable(String value)"
+    },
+    {
+      "name": "playedMs",
+      "file": "portables/fusion-reconnect/com/guocheng/mediapocket/fusionreconnect/FusionReconnectRules.java",
+      "line": 31,
+      "params": [
+        {
+          "name": "resumePos",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "lastPos",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "long",
+      "prototype": "com.guocheng.mediapocket.fusionreconnect.FusionReconnectRules.playedMs(long resumePos, long lastPos)"
+    },
+    {
+      "name": "holdOff",
+      "file": "portables/fusion-reconnect/com/guocheng/mediapocket/fusionreconnect/FusionReconnectRules.java",
+      "line": 35,
+      "params": [
+        {
+          "name": "nowMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "graceUntilMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.fusionreconnect.FusionReconnectRules.holdOff(long nowMs, long graceUntilMs)"
+    },
+    {
+      "name": "eligible",
+      "file": "portables/fusion-reconnect/com/guocheng/mediapocket/fusionreconnect/FusionReconnectRules.java",
+      "line": 39,
+      "params": [
+        {
+          "name": "enabled",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "route",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "failure",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "active",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "blocked",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "total",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.fusionreconnect.FusionReconnectRules.eligible(boolean enabled, boolean route, boolean failure, boolean active, boolean blocked, int total)"
+    },
+    {
+      "name": "next",
+      "file": "portables/fusion-reconnect/com/guocheng/mediapocket/fusionreconnect/FusionReconnectRules.java",
+      "line": 44,
+      "params": [
+        {
+          "name": "same",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "altTried",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "altCount",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "total",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.fusionreconnect.FusionReconnectRules.next(int same, int altTried, int altCount, int total)"
+    },
+    {
+      "name": "settled",
+      "file": "portables/fusion-reconnect/com/guocheng/mediapocket/fusionreconnect/FusionReconnectRules.java",
+      "line": 51,
+      "params": [
+        {
+          "name": "positionMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "attemptPositionMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.fusionreconnect.FusionReconnectRules.settled(long positionMs, long attemptPositionMs)"
+    },
+    {
+      "name": "title",
+      "file": "portables/fusion-reconnect/com/guocheng/mediapocket/fusionreconnect/FusionReconnectRules.java",
+      "line": 55,
+      "params": [],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.fusionreconnect.FusionReconnectRules.title()"
+    },
+    {
+      "name": "hint",
+      "file": "portables/fusion-reconnect/com/guocheng/mediapocket/fusionreconnect/FusionReconnectRules.java",
+      "line": 59,
+      "params": [
+        {
+          "name": "step",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "same",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "flag",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.fusionreconnect.FusionReconnectRules.hint(int step, int same, String flag)"
+    },
+    {
+      "name": "resumed",
+      "file": "portables/fusion-reconnect/com/guocheng/mediapocket/fusionreconnect/FusionReconnectRules.java",
+      "line": 68,
+      "params": [
+        {
+          "name": "mmss",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.fusionreconnect.FusionReconnectRules.resumed(String mmss)"
+    },
+    {
+      "name": "exhausted",
+      "file": "portables/fusion-reconnect/com/guocheng/mediapocket/fusionreconnect/FusionReconnectRules.java",
+      "line": 72,
+      "params": [],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.fusionreconnect.FusionReconnectRules.exhausted()"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

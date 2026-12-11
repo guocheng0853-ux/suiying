@@ -1,0 +1,96 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\sh",
+  "unit": "portables/speed-hold/com/guocheng/mediapocket/speedhold/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "speedhold-rs",
+  "exports": [
+    {
+      "name": "clampRate",
+      "file": "portables/speed-hold/com/guocheng/mediapocket/speedhold/SpeedHoldRules.java",
+      "line": 14,
+      "params": [
+        {
+          "name": "v",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "float",
+      "prototype": "com.guocheng.mediapocket.speedhold.SpeedHoldRules.clampRate(float v)"
+    },
+    {
+      "name": "tuned",
+      "file": "portables/speed-hold/com/guocheng/mediapocket/speedhold/SpeedHoldRules.java",
+      "line": 21,
+      "params": [
+        {
+          "name": "dx",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "width",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "deadPx",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "base",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "float",
+      "prototype": "com.guocheng.mediapocket.speedhold.SpeedHoldRules.tuned(float dx, float width, float deadPx, float base)"
+    },
+    {
+      "name": "capsule",
+      "file": "portables/speed-hold/com/guocheng/mediapocket/speedhold/SpeedHoldRules.java",
+      "line": 30,
+      "params": [
+        {
+          "name": "rate",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.speedhold.SpeedHoldRules.capsule(float rate)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

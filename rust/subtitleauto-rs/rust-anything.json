@@ -1,0 +1,257 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\af",
+  "unit": "portables/subtitle-auto/com/guocheng/mediapocket/subtitleauto/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "subtitleauto-rs",
+  "exports": [
+    {
+      "name": "forced",
+      "file": "portables/subtitle-auto/com/guocheng/mediapocket/subtitleauto/SubtitleAutoRules.java",
+      "line": 11,
+      "params": [
+        {
+          "name": "n",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.subtitleauto.SubtitleAutoRules.forced(String n)"
+    },
+    {
+      "name": "sparse",
+      "file": "portables/subtitle-auto/com/guocheng/mediapocket/subtitleauto/SubtitleAutoRules.java",
+      "line": 16,
+      "params": [
+        {
+          "name": "n",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.subtitleauto.SubtitleAutoRules.sparse(String n)"
+    },
+    {
+      "name": "markedDefault",
+      "file": "portables/subtitle-auto/com/guocheng/mediapocket/subtitleauto/SubtitleAutoRules.java",
+      "line": 25,
+      "params": [
+        {
+          "name": "n",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.subtitleauto.SubtitleAutoRules.markedDefault(String n)"
+    },
+    {
+      "name": "secondaryUrl",
+      "file": "portables/subtitle-auto/com/guocheng/mediapocket/subtitleauto/SubtitleAutoRules.java",
+      "line": 30,
+      "params": [
+        {
+          "name": "url",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.subtitleauto.SubtitleAutoRules.secondaryUrl(String url)"
+    },
+    {
+      "name": "secondaryLocal",
+      "file": "portables/subtitle-auto/com/guocheng/mediapocket/subtitleauto/SubtitleAutoRules.java",
+      "line": 36,
+      "params": [
+        {
+          "name": "url",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.subtitleauto.SubtitleAutoRules.secondaryLocal(String url)"
+    },
+    {
+      "name": "media3Label",
+      "file": "portables/subtitle-auto/com/guocheng/mediapocket/subtitleauto/SubtitleAutoRules.java",
+      "line": 42,
+      "params": [
+        {
+          "name": "label",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "language",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "codec",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.subtitleauto.SubtitleAutoRules.media3Label(String label, String language, String codec)"
+    },
+    {
+      "name": "alreadySpu",
+      "file": "portables/subtitle-auto/com/guocheng/mediapocket/subtitleauto/SubtitleAutoRules.java",
+      "line": 53,
+      "params": [
+        {
+          "name": "current",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "target",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.subtitleauto.SubtitleAutoRules.alreadySpu(int current, int target)"
+    },
+    {
+      "name": "takeSearchedSubtitle",
+      "file": "portables/subtitle-auto/com/guocheng/mediapocket/subtitleauto/SubtitleAutoRules.java",
+      "line": 57,
+      "params": [
+        {
+          "name": "userChose",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "currentSpu",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "cuesVisible",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "held",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "embeddedOn",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.subtitleauto.SubtitleAutoRules.takeSearchedSubtitle(boolean userChose, int currentSpu, boolean cuesVisible, boolean held, boolean embeddedOn)"
+    },
+    {
+      "name": "addonQueryId",
+      "file": "portables/subtitle-auto/com/guocheng/mediapocket/subtitleauto/SubtitleAutoRules.java",
+      "line": 66,
+      "params": [
+        {
+          "name": "id",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "type",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.subtitleauto.SubtitleAutoRules.addonQueryId(String id, String type)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

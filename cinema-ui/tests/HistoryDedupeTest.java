@@ -19,6 +19,10 @@ public class HistoryDedupeTest {
   check(d.getJSONObject(4).getString("id").equals("tt123"),"stremio id dedup");
   check(d.getJSONObject(5).getString("fusion.site").equals("site2"),"same vod_id on another site is a different entry");
   check(HomeRules.dedupeHistory(null).length()==0,"null safe");
+  JSONArray stripped=HomeRules.withoutEmby(h);
+  check(stripped.length()==5,"withoutEmby drops emby rows, got "+stripped.length());
+  for(int i=0;i<stripped.length();i++)check(!stripped.getJSONObject(i).has("emby.server")&&!EmbyApi.isEmbyId(stripped.getJSONObject(i).optString("id")),"no emby left");
+  check(HomeRules.withoutEmby(null).length()==0,"withoutEmby null safe");
   System.out.println("PASS: continue-watching keeps one entry per title (TVBox config+site+vod_id, Emby series/item, else id), newest first.");
  }
 }

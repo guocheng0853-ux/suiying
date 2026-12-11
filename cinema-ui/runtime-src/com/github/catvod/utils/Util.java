@@ -22,7 +22,12 @@ public class Util {
     public static final int URL_SAFE = Base64.DEFAULT | Base64.URL_SAFE | Base64.NO_WRAP;
 
     public static String base64(String s) {
-        return base64(s.getBytes());
+        try {
+            Class<?> c = Class.forName("com.guocheng.mediapocket.catvodb64.CatvodB64Rules");
+            return (String) c.getMethod("encode", String.class, int.class).invoke(null, s, Base64.DEFAULT | Base64.NO_WRAP);
+        } catch (Throwable e) {
+            return base64(s.getBytes());
+        }
     }
 
     public static String base64(byte[] bytes) {
@@ -30,7 +35,12 @@ public class Util {
     }
 
     public static String base64(String s, int flags) {
-        return base64(s.getBytes(), flags);
+        try {
+            Class<?> c = Class.forName("com.guocheng.mediapocket.catvodb64.CatvodB64Rules");
+            return (String) c.getMethod("encode", String.class, int.class).invoke(null, s, flags);
+        } catch (Throwable e) {
+            return base64(s.getBytes(), flags);
+        }
     }
 
     public static String base64(byte[] bytes, int flags) {
@@ -42,20 +52,39 @@ public class Util {
     }
 
     public static byte[] decode(String s, int flags) {
-        return Base64.decode(s, flags);
+        try {
+            Class<?> c = Class.forName("com.guocheng.mediapocket.catvodb64.CatvodB64Rules");
+            return (byte[]) c.getMethod("decode", String.class, int.class).invoke(null, s, flags);
+        } catch (Throwable e) {
+            Throwable cause = e instanceof java.lang.reflect.InvocationTargetException && e.getCause() != null ? e.getCause() : e;
+            if (cause instanceof RuntimeException) throw (RuntimeException) cause;
+            return Base64.decode(s, flags);
+        }
     }
 
     public static byte[] hex2byte(String s) {
-        byte[] bytes = new byte[s.length() / 2];
-        for (int i = 0; i < bytes.length; i++) bytes[i] = Integer.valueOf(s.substring(i * 2, i * 2 + 2), 16).byteValue();
-        return bytes;
+        try {
+            Class<?> c = Class.forName("com.guocheng.mediapocket.catvodutil.CatvodUtilRules");
+            return (byte[]) c.getMethod("hex2byte", String.class).invoke(null, s);
+        } catch (Throwable e) {
+            Throwable cause = e instanceof java.lang.reflect.InvocationTargetException && e.getCause() != null ? e.getCause() : e;
+            if (cause instanceof RuntimeException) throw (RuntimeException) cause;
+            byte[] bytes = new byte[s.length() / 2];
+            for (int i = 0; i < bytes.length; i++) bytes[i] = Integer.valueOf(s.substring(i * 2, i * 2 + 2), 16).byteValue();
+            return bytes;
+        }
     }
 
     public static boolean containOrMatch(String text, String regex) {
         try {
-            return text.contains(regex) || text.matches(regex);
-        } catch (Exception e) {
-            return false;
+            Class<?> c = Class.forName("com.guocheng.mediapocket.catvodutil.CatvodUtilRules");
+            return (Boolean) c.getMethod("containOrMatch", String.class, String.class).invoke(null, text, regex);
+        } catch (Throwable e) {
+            try {
+                return text.contains(regex) || text.matches(regex);
+            } catch (Exception ex) {
+                return false;
+            }
         }
     }
 
@@ -64,8 +93,15 @@ public class Util {
     }
 
     public static String substring(String text, int num) {
-        if (text != null && text.length() > num) return text.substring(0, text.length() - num);
-        return text;
+        try {
+            Class<?> c = Class.forName("com.guocheng.mediapocket.catvodutil.CatvodUtilRules");
+            return (String) c.getMethod("chop", String.class, int.class).invoke(null, text, num);
+        } catch (Throwable e) {
+            Throwable cause = e instanceof java.lang.reflect.InvocationTargetException && e.getCause() != null ? e.getCause() : e;
+            if (cause instanceof RuntimeException) throw (RuntimeException) cause;
+            if (text != null && text.length() > num) return text.substring(0, text.length() - num);
+            return text;
+        }
     }
 
     public static String getIp() {
@@ -85,13 +121,24 @@ public class Util {
     private static String getWifiAddress() {
         WifiManager manager = (WifiManager) Init.context().getApplicationContext().getSystemService(Context.WIFI_SERVICE);
         int ip = manager.getConnectionInfo().getIpAddress();
-        return ip == 0 ? "" : String.format(Locale.getDefault(), "%d.%d.%d.%d", ip & 0xFF, (ip >> 8) & 0xFF, (ip >> 16) & 0xFF, (ip >> 24) & 0xFF);
+        try {
+            Class<?> c = Class.forName("com.guocheng.mediapocket.assetip.AssetIpRules");
+            return (String) c.getMethod("formatIpv4", int.class).invoke(null, ip);
+        } catch (Throwable e) {
+            return ip == 0 ? "" : String.format(Locale.getDefault(), "%d.%d.%d.%d", ip & 0xFF, (ip >> 8) & 0xFF, (ip >> 16) & 0xFF, (ip >> 24) & 0xFF);
+        }
     }
 
     private static String getHostAddress(String keyword) throws SocketException {
         for (Enumeration<NetworkInterface> en = NetworkInterface.getNetworkInterfaces(); en.hasMoreElements(); ) {
             NetworkInterface nif = en.nextElement();
-            if (!keyword.isEmpty() && !nif.getName().startsWith(keyword)) continue;
+            try {
+                Class<?> c = Class.forName("com.guocheng.mediapocket.assetip.AssetIpRules");
+                boolean match = (Boolean) c.getMethod("ifaceMatch", String.class, String.class).invoke(null, nif.getName(), keyword);
+                if (!match) continue;
+            } catch (Throwable e) {
+                if (!keyword.isEmpty() && !nif.getName().startsWith(keyword)) continue;
+            }
             for (Enumeration<InetAddress> addresses = nif.getInetAddresses(); addresses.hasMoreElements(); ) {
                 InetAddress addr = addresses.nextElement();
                 if (!addr.isLoopbackAddress() && addr instanceof Inet4Address) {

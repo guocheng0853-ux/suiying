@@ -1,0 +1,110 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\sa",
+  "unit": "portables/poster-sample/com/guocheng/mediapocket/postersample/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "postersample-rs",
+  "exports": [
+    {
+      "name": "trimDue",
+      "file": "portables/poster-sample/com/guocheng/mediapocket/postersample/PosterSampleRules.java",
+      "line": 10,
+      "params": [
+        {
+          "name": "nowMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "nextMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.postersample.PosterSampleRules.trimDue(long nowMs, long nextMs)"
+    },
+    {
+      "name": "sampleSize",
+      "file": "portables/poster-sample/com/guocheng/mediapocket/postersample/PosterSampleRules.java",
+      "line": 18,
+      "params": [
+        {
+          "name": "sourceWidth",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "targetWidth",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.postersample.PosterSampleRules.sampleSize(int sourceWidth, int targetWidth)"
+    },
+    {
+      "name": "cacheBytes",
+      "file": "portables/poster-sample/com/guocheng/mediapocket/postersample/PosterSampleRules.java",
+      "line": 26,
+      "params": [
+        {
+          "name": "maxMemory",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.postersample.PosterSampleRules.cacheBytes(long maxMemory)"
+    },
+    {
+      "name": "backdropWidth",
+      "file": "portables/poster-sample/com/guocheng/mediapocket/postersample/PosterSampleRules.java",
+      "line": 35,
+      "params": [
+        {
+          "name": "screenWidth",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.postersample.PosterSampleRules.backdropWidth(int screenWidth)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

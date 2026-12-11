@@ -1,0 +1,257 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\pr",
+  "unit": "portables/playback-review/com/guocheng/mediapocket/playbackreview/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "playback-review-rs",
+  "exports": [
+    {
+      "name": "series",
+      "file": "portables/playback-review/com/guocheng/mediapocket/playbackreview/PlaybackReviewRules.java",
+      "line": 19,
+      "params": [
+        {
+          "name": "explicit",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.playbackreview.PlaybackReviewRules.series(String explicit)"
+    },
+    {
+      "name": "listTitle",
+      "file": "portables/playback-review/com/guocheng/mediapocket/playbackreview/PlaybackReviewRules.java",
+      "line": 26,
+      "params": [
+        {
+          "name": "series",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.playbackreview.PlaybackReviewRules.listTitle(boolean series)"
+    },
+    {
+      "name": "count",
+      "file": "portables/playback-review/com/guocheng/mediapocket/playbackreview/PlaybackReviewRules.java",
+      "line": 30,
+      "params": [
+        {
+          "name": "series",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "n",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.playbackreview.PlaybackReviewRules.count(boolean series, int n)"
+    },
+    {
+      "name": "version",
+      "file": "portables/playback-review/com/guocheng/mediapocket/playbackreview/PlaybackReviewRules.java",
+      "line": 35,
+      "params": [
+        {
+          "name": "title",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "resolution",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "quality",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.playbackreview.PlaybackReviewRules.version(String title, String name, String resolution, String quality)"
+    },
+    {
+      "name": "failure",
+      "file": "portables/playback-review/com/guocheng/mediapocket/playbackreview/PlaybackReviewRules.java",
+      "line": 50,
+      "params": [
+        {
+          "name": "rendered",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "terminal",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "raw",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "premature",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.playbackreview.PlaybackReviewRules.failure(boolean rendered, boolean terminal, String raw, boolean premature)"
+    },
+    {
+      "name": "feedbackVisible",
+      "file": "portables/playback-review/com/guocheng/mediapocket/playbackreview/PlaybackReviewRules.java",
+      "line": 61,
+      "params": [
+        {
+          "name": "covered",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "failure",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "rendered",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "terminal",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "raw",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.playbackreview.PlaybackReviewRules.feedbackVisible(boolean covered, boolean failure, boolean rendered, boolean terminal, String raw)"
+    },
+    {
+      "name": "failureMessage",
+      "file": "portables/playback-review/com/guocheng/mediapocket/playbackreview/PlaybackReviewRules.java",
+      "line": 67,
+      "params": [
+        {
+          "name": "raw",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.playbackreview.PlaybackReviewRules.failureMessage(String raw)"
+    },
+    {
+      "name": "loading",
+      "file": "portables/playback-review/com/guocheng/mediapocket/playbackreview/PlaybackReviewRules.java",
+      "line": 73,
+      "params": [
+        {
+          "name": "raw",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.playbackreview.PlaybackReviewRules.loading(String raw)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

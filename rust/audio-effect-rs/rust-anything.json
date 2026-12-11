@@ -1,0 +1,152 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\ae",
+  "unit": "portables/audio-effect/com/guocheng/mediapocket/audioeffect/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "audio-effect-rs",
+  "exports": [
+    {
+      "name": "chinese",
+      "file": "portables/audio-effect/com/guocheng/mediapocket/audioeffect/AudioEffectRules.java",
+      "line": 65,
+      "params": [
+        {
+          "name": "english",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.audioeffect.AudioEffectRules.chinese(String english)"
+    },
+    {
+      "name": "normalize",
+      "file": "portables/audio-effect/com/guocheng/mediapocket/audioeffect/AudioEffectRules.java",
+      "line": 71,
+      "params": [
+        {
+          "name": "saved",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.audioeffect.AudioEffectRules.normalize(String saved)"
+    },
+    {
+      "name": "presetIndex",
+      "file": "portables/audio-effect/com/guocheng/mediapocket/audioeffect/AudioEffectRules.java",
+      "line": 84,
+      "params": [
+        {
+          "name": "saved",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.audioeffect.AudioEffectRules.presetIndex(String saved)"
+    },
+    {
+      "name": "curve",
+      "file": "portables/audio-effect/com/guocheng/mediapocket/audioeffect/AudioEffectRules.java",
+      "line": 90,
+      "params": [
+        {
+          "name": "saved",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "bands",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "number[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "float[]",
+      "prototype": "com.guocheng.mediapocket.audioeffect.AudioEffectRules.curve(String saved, int bands)"
+    },
+    {
+      "name": "label",
+      "file": "portables/audio-effect/com/guocheng/mediapocket/audioeffect/AudioEffectRules.java",
+      "line": 126,
+      "params": [
+        {
+          "name": "saved",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "presetName",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.audioeffect.AudioEffectRules.label(String saved, String presetName)"
+    },
+    {
+      "name": "hint",
+      "file": "portables/audio-effect/com/guocheng/mediapocket/audioeffect/AudioEffectRules.java",
+      "line": 140,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.audioeffect.AudioEffectRules.hint(String value)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

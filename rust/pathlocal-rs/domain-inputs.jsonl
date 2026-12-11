@@ -1,0 +1,15 @@
+{"fn":"existsNonEmpty","args":[true,0]}
+{"fn":"existsNonEmpty","args":[false,1024]}
+{"fn":"existsNonEmpty","args":[true,1]}
+{"fn":"existsNonEmpty","args":[true,-1]}
+{"fn":"stripFileSlash","args":["file:///storage/emulated/0/file:/movie.srt"]}
+{"fn":"stripFileSlash","args":["FILE:/path"]}
+{"fn":"stripFileSlash","args":["file://"]}
+{"fn":"sortCompare","args":[true,false,"Z","a"]}
+{"fn":"sortCompare","args":[false,true,"A","z"]}
+{"fn":"sortCompare","args":[false,false,"Movie.SRT","movie.srt"]}
+{"fn":"sortCompare","args":[false,false,"a_","AB"]}
+{"fn":"sortCompare","args":[false,false,"a","AA"]}
+{"fn":"sortCompare","args":[false,false,"é","e"]}
+{"fn":"sortCompare","args":[false,false,"İ","i"]}
+{"fn":"sortCompare","args":[false,false,"😀","a"]}

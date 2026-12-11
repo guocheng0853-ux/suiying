@@ -1,0 +1,124 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\an",
+  "unit": "portables/auto-next/com/guocheng/mediapocket/autonext/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "auto-next-rs",
+  "exports": [
+    {
+      "name": "lead",
+      "file": "portables/auto-next/com/guocheng/mediapocket/autonext/AutoNextRules.java",
+      "line": 12,
+      "params": [
+        {
+          "name": "saved",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.autonext.AutoNextRules.lead(int saved)"
+    },
+    {
+      "name": "offer",
+      "file": "portables/auto-next/com/guocheng/mediapocket/autonext/AutoNextRules.java",
+      "line": 17,
+      "params": [
+        {
+          "name": "enabled",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "series",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "hasNext",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "cancelled",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "ended",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "posMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "durMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "leadMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.autonext.AutoNextRules.offer(boolean enabled, boolean series, boolean hasNext, boolean cancelled, boolean ended, int posMs, int durMs, int leadMs)"
+    },
+    {
+      "name": "secondsLeft",
+      "file": "portables/auto-next/com/guocheng/mediapocket/autonext/AutoNextRules.java",
+      "line": 32,
+      "params": [
+        {
+          "name": "elapsedMs",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.autonext.AutoNextRules.secondsLeft(long elapsedMs)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

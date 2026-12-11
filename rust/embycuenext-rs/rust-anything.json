@@ -1,0 +1,40 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\eq",
+  "unit": "portables/emby-cue-next/com/guocheng/mediapocket/embycuenext/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "embycuenext-rs",
+  "exports": [
+    {
+      "name": "withoutResume",
+      "file": "portables/emby-cue-next/com/guocheng/mediapocket/embycuenext/EmbyCueNextRules.java",
+      "line": 10,
+      "params": [
+        {
+          "name": "resumeIds",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "nextIds",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String[]",
+      "prototype": "com.guocheng.mediapocket.embycuenext.EmbyCueNextRules.withoutResume(String[] resumeIds, String[] nextIds)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

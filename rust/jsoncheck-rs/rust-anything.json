@@ -1,0 +1,54 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\jc",
+  "unit": "portables/json-check/com/guocheng/mediapocket/jsoncheck/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "jsoncheck-rs",
+  "exports": [
+    {
+      "name": "isObj",
+      "file": "portables/json-check/com/guocheng/mediapocket/jsoncheck/JsonCheckRules.java",
+      "line": 10,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.jsoncheck.JsonCheckRules.isObj(String text)"
+    },
+    {
+      "name": "isArray",
+      "file": "portables/json-check/com/guocheng/mediapocket/jsoncheck/JsonCheckRules.java",
+      "line": 20,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.jsoncheck.JsonCheckRules.isArray(String text)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

@@ -4,6 +4,13 @@ import android.text.TextUtils;
 
 import androidx.annotation.Nullable;
 
+import java.lang.reflect.Method;
+
+/**
+ * RFC-3986 relative URI resolution. {@link #resolve} prefers the Rust JNI port in the UI dex
+ * ({@code com.guocheng.mediapocket.uriutil.UriUtilRules}) via reflection — runtime-src cannot
+ * compile against that package — and falls back to the Java body below.
+ */
 public final class UriUtil {
 
     private static final int INDEX_COUNT = 4;
@@ -12,7 +19,31 @@ public final class UriUtil {
     private static final int QUERY = 2;
     private static final int FRAGMENT = 3;
 
+    private static final Method RESOLVE_RS;
+
+    static {
+        Method m = null;
+        try {
+            m =
+                    Class.forName("com.guocheng.mediapocket.uriutil.UriUtilRules")
+                            .getMethod("resolve", String.class, String.class);
+        } catch (Throwable ignored) {
+        }
+        RESOLVE_RS = m;
+    }
+
     public static String resolve(@Nullable String baseUri, @Nullable String referenceUri) {
+        if (RESOLVE_RS != null) {
+            try {
+                return (String) RESOLVE_RS.invoke(null, baseUri, referenceUri);
+            } catch (Throwable ignored) {
+                // fall through to Java
+            }
+        }
+        return resolveJava(baseUri, referenceUri);
+    }
+
+    private static String resolveJava(@Nullable String baseUri, @Nullable String referenceUri) {
         StringBuilder uri = new StringBuilder();
         baseUri = baseUri == null ? "" : baseUri;
         referenceUri = referenceUri == null ? "" : referenceUri;
@@ -38,9 +69,11 @@ public final class UriUtil {
             uri.append(baseUri, 0, baseIndices[PATH]).append(referenceUri);
             return removeDotSegments(uri, baseIndices[PATH], baseIndices[PATH] + refIndices[QUERY]);
         }
-        if (baseIndices[SCHEME_COLON] + 2 < baseIndices[PATH] && baseIndices[PATH] == baseIndices[QUERY]) {
+        if (baseIndices[SCHEME_COLON] + 2 < baseIndices[PATH]
+                && baseIndices[PATH] == baseIndices[QUERY]) {
             uri.append(baseUri, 0, baseIndices[PATH]).append('/').append(referenceUri);
-            return removeDotSegments(uri, baseIndices[PATH], baseIndices[PATH] + refIndices[QUERY] + 1);
+            return removeDotSegments(
+                    uri, baseIndices[PATH], baseIndices[PATH] + refIndices[QUERY] + 1);
         } else {
             int lastSlashIndex = baseUri.lastIndexOf('/', baseIndices[QUERY] - 1);
             int baseLimit = lastSlashIndex == -1 ? baseIndices[PATH] : lastSlashIndex + 1;
@@ -72,7 +105,9 @@ public final class UriUtil {
                 uri.delete(segmentStart, nextSegmentStart);
                 limit -= nextSegmentStart - segmentStart;
                 i = segmentStart;
-            } else if (i == segmentStart + 2 && uri.charAt(segmentStart) == '.' && uri.charAt(segmentStart + 1) == '.') {
+            } else if (i == segmentStart + 2
+                    && uri.charAt(segmentStart) == '.'
+                    && uri.charAt(segmentStart + 1) == '.') {
                 int prevSegmentStart = uri.lastIndexOf("/", segmentStart - 2) + 1;
                 int removeFrom = Math.max(prevSegmentStart, offset);
                 uri.delete(removeFrom, nextSegmentStart);
@@ -110,7 +145,11 @@ public final class UriUtil {
         if (schemeIndex > schemeIndexLimit) {
             schemeIndex = -1;
         }
-        boolean hasAuthority = schemeIndex + 2 < queryIndex && uriString.length() > schemeIndex + 2 && uriString.charAt(schemeIndex + 1) == '/' && uriString.charAt(schemeIndex + 2) == '/';
+        boolean hasAuthority =
+                schemeIndex + 2 < queryIndex
+                        && uriString.length() > schemeIndex + 2
+                        && uriString.charAt(schemeIndex + 1) == '/'
+                        && uriString.charAt(schemeIndex + 2) == '/';
         int pathIndex;
         if (hasAuthority) {
             pathIndex = uriString.indexOf('/', schemeIndex + 3);

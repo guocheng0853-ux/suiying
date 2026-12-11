@@ -1,0 +1,194 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\fp",
+  "unit": "portables/fusion-playback/com/guocheng/mediapocket/fusionplayback/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "fusion-playback-rs",
+  "exports": [
+    {
+      "name": "episodeKey",
+      "file": "portables/fusion-playback/com/guocheng/mediapocket/fusionplayback/FusionPlaybackRules.java",
+      "line": 26,
+      "params": [
+        {
+          "name": "name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.fusionplayback.FusionPlaybackRules.episodeKey(String name)"
+    },
+    {
+      "name": "sameFilm",
+      "file": "portables/fusion-playback/com/guocheng/mediapocket/fusionplayback/FusionPlaybackRules.java",
+      "line": 37,
+      "params": [
+        {
+          "name": "candidateKey",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "candidateYear",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "wantedKey",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "wantedYear",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.fusionplayback.FusionPlaybackRules.sameFilm(String candidateKey, String candidateYear, String wantedKey, String wantedYear)"
+    },
+    {
+      "name": "number",
+      "file": "portables/fusion-playback/com/guocheng/mediapocket/fusionplayback/FusionPlaybackRules.java",
+      "line": 47,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.fusionplayback.FusionPlaybackRules.number(String text)"
+    },
+    {
+      "name": "episode",
+      "file": "portables/fusion-playback/com/guocheng/mediapocket/fusionplayback/FusionPlaybackRules.java",
+      "line": 75,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "context",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int[]",
+      "prototype": "com.guocheng.mediapocket.fusionplayback.FusionPlaybackRules.episode(String text, String context)"
+    },
+    {
+      "name": "sameEpisode",
+      "file": "portables/fusion-playback/com/guocheng/mediapocket/fusionplayback/FusionPlaybackRules.java",
+      "line": 86,
+      "params": [
+        {
+          "name": "wanted",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "candidate",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "flag",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.fusionplayback.FusionPlaybackRules.sameEpisode(String wanted, String candidate, String flag)"
+    },
+    {
+      "name": "differentEpisode",
+      "file": "portables/fusion-playback/com/guocheng/mediapocket/fusionplayback/FusionPlaybackRules.java",
+      "line": 93,
+      "params": [
+        {
+          "name": "wanted",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "candidate",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "flag",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.fusionplayback.FusionPlaybackRules.differentEpisode(String wanted, String candidate, String flag)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

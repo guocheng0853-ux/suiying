@@ -1,0 +1,68 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\am",
+  "unit": "portables/playback-match/com/guocheng/mediapocket/playbackmatch/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "playbackmatch-rs",
+  "exports": [
+    {
+      "name": "has",
+      "file": "portables/playback-match/com/guocheng/mediapocket/playbackmatch/PlaybackMatchRules.java",
+      "line": 11,
+      "params": [
+        {
+          "name": "n",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "code",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.playbackmatch.PlaybackMatchRules.has(String n, String code)"
+    },
+    {
+      "name": "matches",
+      "file": "portables/playback-match/com/guocheng/mediapocket/playbackmatch/PlaybackMatchRules.java",
+      "line": 19,
+      "params": [
+        {
+          "name": "n",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "pref",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.playbackmatch.PlaybackMatchRules.matches(String n, String pref)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

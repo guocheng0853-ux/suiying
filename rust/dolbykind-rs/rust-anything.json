@@ -1,0 +1,96 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\dk",
+  "unit": "portables/dolby-kind/com/guocheng/mediapocket/dolbykind/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "dolbykind-rs",
+  "exports": [
+    {
+      "name": "kind",
+      "file": "portables/dolby-kind/com/guocheng/mediapocket/dolbykind/DolbyKindRules.java",
+      "line": 41,
+      "params": [
+        {
+          "name": "hasVideo",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "dvProfile",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "videoRangeType",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "extendedVideoType",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "subBlob",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "displayTitle",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "title",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "videoRange",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "sourceName",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "path",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.dolbykind.DolbyKindRules.kind(boolean hasVideo, int dvProfile, String videoRangeType, String extendedVideoType, String subBlob, String displayTitle, String title, String videoRange, String sourceName, String path)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

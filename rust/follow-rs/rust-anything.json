@@ -1,0 +1,159 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\fo",
+  "unit": "portables/follow/com/guocheng/mediapocket/follow/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "follow-rs",
+  "exports": [
+    {
+      "name": "fusionCount",
+      "file": "portables/follow/com/guocheng/mediapocket/follow/FollowRules.java",
+      "line": 55,
+      "params": [
+        {
+          "name": "playUrl",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.follow.FollowRules.fusionCount(String playUrl)"
+    },
+    {
+      "name": "fusionLatest",
+      "file": "portables/follow/com/guocheng/mediapocket/follow/FollowRules.java",
+      "line": 67,
+      "params": [
+        {
+          "name": "playUrl",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.follow.FollowRules.fusionLatest(String playUrl)"
+    },
+    {
+      "name": "notice",
+      "file": "portables/follow/com/guocheng/mediapocket/follow/FollowRules.java",
+      "line": 135,
+      "params": [
+        {
+          "name": "updates",
+          "ts_type": "string[][]",
+          "optional": false,
+          "rest": false,
+          "native_type": "List<String[]>"
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String[]",
+      "prototype": "com.guocheng.mediapocket.follow.FollowRules.notice(List<String[]> updates)"
+    },
+    {
+      "name": "due",
+      "file": "portables/follow/com/guocheng/mediapocket/follow/FollowRules.java",
+      "line": 151,
+      "params": [
+        {
+          "name": "last",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "now",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "hours",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "boolean",
+      "prototype": "com.guocheng.mediapocket.follow.FollowRules.due(long last, long now, int hours)"
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "favoriteEntry",
+      "file": "portables/follow/com/guocheng/mediapocket/follow/FollowRules.java",
+      "line": 15,
+      "reason": "uses the class `JSONObject`"
+    },
+    {
+      "name": "contains",
+      "file": "portables/follow/com/guocheng/mediapocket/follow/FollowRules.java",
+      "line": 25,
+      "reason": "uses the class `JSONArray`"
+    },
+    {
+      "name": "toggle",
+      "file": "portables/follow/com/guocheng/mediapocket/follow/FollowRules.java",
+      "line": 35,
+      "reason": "uses the class `JSONArray`"
+    },
+    {
+      "name": "trackable",
+      "file": "portables/follow/com/guocheng/mediapocket/follow/FollowRules.java",
+      "line": 48,
+      "reason": "uses the class `JSONObject`"
+    },
+    {
+      "name": "record",
+      "file": "portables/follow/com/guocheng/mediapocket/follow/FollowRules.java",
+      "line": 83,
+      "reason": "uses the class `JSONObject`"
+    },
+    {
+      "name": "hasNew",
+      "file": "portables/follow/com/guocheng/mediapocket/follow/FollowRules.java",
+      "line": 106,
+      "reason": "uses the class `JSONObject`"
+    },
+    {
+      "name": "newCount",
+      "file": "portables/follow/com/guocheng/mediapocket/follow/FollowRules.java",
+      "line": 111,
+      "reason": "uses the class `JSONObject`"
+    },
+    {
+      "name": "seen",
+      "file": "portables/follow/com/guocheng/mediapocket/follow/FollowRules.java",
+      "line": 117,
+      "reason": "uses the class `JSONObject`"
+    }
+  ]
+}

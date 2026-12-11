@@ -71,13 +71,13 @@ final class TvPosterImages {
       try{loadPoster(v.getContext(),v,next,remain,Integer.parseInt(fb[0][1]));}catch(Exception ignored){v.setContentDescription(status);}}
      else v.setContentDescription(status);}}}});
  }
- static String reason(Exception e){if(e instanceof SocketTimeoutException)return "连接或读取超时";if(e instanceof UnknownHostException)return "域名解析失败";if(e instanceof javax.net.ssl.SSLException)return "TLS连接失败";String s=e.getMessage();return s!=null&&(s.matches("HTTP [0-9]{3}")||s.equals("返回内容不是图片")||s.equals("图片解码失败"))?s:e.getClass().getSimpleName();}
+ static String reason(Exception e){String kind=e instanceof SocketTimeoutException?"timeout":e instanceof UnknownHostException?"dns":e instanceof javax.net.ssl.SSLException?"ssl":"other";return com.guocheng.mediapocket.posterreason.PosterReasonRules.reason(kind,e.getMessage(),e.getClass().getSimpleName());}
  static void record(String raw,String result){String host=raw.isEmpty()?"目录数据":"内嵌图片";try{String url=TvPosterRules.parse(raw).url;if(!url.isEmpty()&&!url.startsWith("data:"))host=new URI(url).getHost();}catch(Exception ignored){}lastStatus=String.valueOf(host)+"："+result;REPORT.remove(lastStatus);REPORT.addFirst(lastStatus);while(REPORT.size()>20)REPORT.pollLast();}
  static String diagnostic(){StringBuilder text=new StringBuilder();for(String line:REPORT)text.append(line).append('\n');return text.length()==0?lastStatus:text.toString();}
  static void clearDisk(Context c){MEMORY.evictAll();File[] files=directory(c).listFiles((d,n)->n.endsWith(".img"));if(files!=null)for(File f:files)f.delete();}
  static long diskSize(Context c){long size=0;File[] files=directory(c).listFiles((d,n)->n.endsWith(".img"));if(files!=null)for(File f:files)size+=f.length();return size;}
  static byte[] read(InputStream stream,int limit)throws Exception{return CoverFiles.read(stream,limit);}
- static String hash(String s){try{byte[] bytes=MessageDigest.getInstance("SHA-256").digest(s.getBytes("UTF-8"));StringBuilder out=new StringBuilder();for(byte b:bytes)out.append(String.format(Locale.ROOT,"%02x",b&255));return out.toString();}catch(Exception e){return String.valueOf(s.hashCode());}}
+ static String hash(String s){return com.guocheng.mediapocket.sha256hex.Sha256HexRules.hex(s);}
  /**
   * 0.1.182：清理磁盘缓存最多每 {@link PosterSample#TRIM_GAP_MS} 做一次。原来每加载一张图（包括命中磁盘缓存的）都要把缓存目录
   * 列一遍、对最多 800 个文件逐个取大小；首页一屏几十张海报就是几万次文件状态查询，全压在 4 个图片线程上，拖慢后面的海报。
