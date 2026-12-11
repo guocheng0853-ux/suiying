@@ -1,0 +1,124 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\rr",
+  "unit": "portables/fusion-rerooutes/com/guocheng/mediapocket/fusionrerooutes/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "fusionrerooutes-rs",
+  "exports": [
+    {
+      "name": "sameDetailRoutes",
+      "file": "portables/fusion-rerooutes/com/guocheng/mediapocket/fusionrerooutes/FusionRerooutesRules.java",
+      "line": 30,
+      "params": [
+        {
+          "name": "choices",
+          "ts_type": "string[][]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[][]"
+        },
+        {
+          "name": "wanted",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "title",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "episodic",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        }
+      ],
+      "returns": "string[][]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String[][]",
+      "prototype": "com.guocheng.mediapocket.fusionrerooutes.FusionRerooutesRules.sameDetailRoutes(String[][] choices, String wanted, String title, boolean episodic)"
+    },
+    {
+      "name": "refreshSameRoute",
+      "file": "portables/fusion-rerooutes/com/guocheng/mediapocket/fusionrerooutes/FusionRerooutesRules.java",
+      "line": 61,
+      "params": [
+        {
+          "name": "flag",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "value",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "refreshed",
+          "ts_type": "string[][]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[][]"
+        }
+      ],
+      "returns": "string[][]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String[][]",
+      "prototype": "com.guocheng.mediapocket.fusionrerooutes.FusionRerooutesRules.refreshSameRoute(String flag, String name, String value, String[][] refreshed)"
+    },
+    {
+      "name": "alternatives",
+      "file": "portables/fusion-rerooutes/com/guocheng/mediapocket/fusionrerooutes/FusionRerooutesRules.java",
+      "line": 80,
+      "params": [
+        {
+          "name": "refreshed",
+          "ts_type": "string[][]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[][]"
+        },
+        {
+          "name": "currentFlag",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string[][]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String[][]",
+      "prototype": "com.guocheng.mediapocket.fusionrerooutes.FusionRerooutesRules.alternatives(String[][] refreshed, String currentFlag)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

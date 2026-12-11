@@ -5,7 +5,7 @@ import java.util.*;
 /**
  * 影视仓开播失败或中途断流后的自动重连。不依赖 Android。
  * 标量逻辑走 {@link com.guocheng.mediapocket.fusionreconnect.FusionReconnectRules}（JNI）；
- * Route 列表辅助仍留 Java。
+ * Route 列表辅助走 {@link com.guocheng.mediapocket.fusionrerooutes.FusionRerooutesRules}。
  */
 final class FusionReconnectRules {
   private FusionReconnectRules() {}
@@ -29,22 +29,9 @@ final class FusionReconnectRules {
 
   static List<FusionPlaybackRules.Route> sameDetailRoutes(
       List<FusionPlaybackRules.Route> choices, String wanted, String title, boolean episodic) {
-    if (!episodic) return choices;
-    ArrayList<FusionPlaybackRules.Route> out = new ArrayList<>();
-    FusionPlaybackRules.Episode expected = FusionPlaybackRules.episode(wanted, "");
-    for (FusionPlaybackRules.Route route : choices) {
-      FusionPlaybackRules.Episode actual =
-          FusionPlaybackRules.episode(route.name, route.flag + " " + title);
-      if (expected.season >= 0 && actual.season >= 0 && expected.season != actual.season) continue;
-      if (expected.number > 0 && actual.number > 0) {
-        if (expected.number == actual.number) out.add(route);
-      } else if (!wanted.isEmpty()
-          && FusionPlaybackRules.episodeKey(wanted)
-              .equals(FusionPlaybackRules.episodeKey(route.name))) {
-        out.add(route);
-      }
-    }
-    return out;
+    return toRoutes(
+        com.guocheng.mediapocket.fusionrerooutes.FusionRerooutesRules.sameDetailRoutes(
+            fromRoutes(choices), wanted, title, episodic));
   }
 
   static String routeKey(FusionPlaybackRules.Route route) {
@@ -53,27 +40,37 @@ final class FusionReconnectRules {
 
   static FusionPlaybackRules.Route refreshSameRoute(
       FusionPlaybackRules.Route original, List<FusionPlaybackRules.Route> refreshed) {
-    FusionPlaybackRules.Route match = null;
-    for (FusionPlaybackRules.Route candidate : refreshed) {
-      if (!original.flag.equals(candidate.flag)
-          || !com.guocheng.mediapocket.fusionreconnect.FusionReconnectRules.usable(candidate.value))
-        continue;
-      if (match != null && !match.value.equals(candidate.value)) return original;
-      match = candidate;
-    }
-    return match == null ? original : match;
+    String[][] rows =
+        com.guocheng.mediapocket.fusionrerooutes.FusionRerooutesRules.refreshSameRoute(
+            original.flag, original.name, original.value, fromRoutes(refreshed));
+    if (rows == null || rows.length == 0 || rows[0] == null || rows[0].length < 3)
+      return original;
+    return new FusionPlaybackRules.Route(rows[0][0], rows[0][1], rows[0][2]);
   }
 
   static List<FusionPlaybackRules.Route> alternatives(
       List<FusionPlaybackRules.Route> refreshed, String currentFlag) {
+    return toRoutes(
+        com.guocheng.mediapocket.fusionrerooutes.FusionRerooutesRules.alternatives(
+            fromRoutes(refreshed), currentFlag));
+  }
+
+  private static String[][] fromRoutes(List<FusionPlaybackRules.Route> routes) {
+    if (routes == null) return new String[0][];
+    String[][] out = new String[routes.size()][];
+    for (int i = 0; i < routes.size(); i++) {
+      FusionPlaybackRules.Route r = routes.get(i);
+      out[i] = new String[] {r.flag, r.name, r.value};
+    }
+    return out;
+  }
+
+  private static List<FusionPlaybackRules.Route> toRoutes(String[][] rows) {
     ArrayList<FusionPlaybackRules.Route> out = new ArrayList<>();
-    Set<String> seen = new HashSet<>();
-    for (FusionPlaybackRules.Route candidate : refreshed) {
-      if (currentFlag.equals(candidate.flag)
-          || !com.guocheng.mediapocket.fusionreconnect.FusionReconnectRules.usable(candidate.value)
-          || !seen.add(routeKey(candidate))) continue;
-      out.add(candidate);
-      if (out.size() == ALT_MAX) break;
+    if (rows == null) return out;
+    for (String[] row : rows) {
+      if (row == null || row.length < 3) continue;
+      out.add(new FusionPlaybackRules.Route(row[0], row[1], row[2]));
     }
     return out;
   }
