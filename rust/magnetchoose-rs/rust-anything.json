@@ -1,0 +1,54 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\mc",
+  "unit": "portables/magnet-choose/com/guocheng/mediapocket/magnetchoose/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "magnetchoose-rs",
+  "exports": [
+    {
+      "name": "choose",
+      "file": "portables/magnet-choose/com/guocheng/mediapocket/magnetchoose/MagnetChooseRules.java",
+      "line": 31,
+      "params": [
+        {
+          "name": "paths",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        },
+        {
+          "name": "sizes",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "long[]"
+        },
+        {
+          "name": "episode",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "context",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "com.guocheng.mediapocket.magnetchoose.MagnetChooseRules.choose(String[] paths, long[] sizes, String episode, String context)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}
