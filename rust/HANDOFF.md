@@ -32,7 +32,7 @@
 | versionName / versionCode | `0.1.299` / `298` |
 | 包名 | `com.guocheng.mediapocket.next` |
 | 最新 APK | `C:\mp\deliverables\MediaPocket-0.1.299-arm64.apk`（旧包已清，腾盘；需要回退可从 Git 历史/再打包） |
-| 已安装设备 | `cf1de64e` → 0.1.299；`11a279bc` 暂不装（用户带走手机） |
+| 已安装设备 | `cf1de64e` / `11a279bc` → 0.1.299 |
 | Rust crate 数 | **187**（`rust/*-rs`） |
 | portables 数 | 177（`portables/*`） |
 | JNI 桥 `*RsNative.java` | **187** |
