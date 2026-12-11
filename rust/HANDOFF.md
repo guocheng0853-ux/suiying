@@ -1,6 +1,6 @@
 # Handoff — 随影（MediaPocket）整体项目：Rust 迁移 · 交接给 WorkBuddy
 
-更新：2026-12-11 · 当前停在 **`0.1.297` / versionCode `296`**（CI Gate 全绿后同步 cryptocodec/authdigest/translite `.so`；0.1.295 源码入库 / 0.1.296 CI 卫生为文档轮）
+更新：2026-12-11 · 当前停在 **`0.1.298` / versionCode `297`**（清单核对补 `jsonquery`；0.1.297 已同步 cryptocodec/authdigest/translite）
 接手后先读本文，再读 `rust/DECISIONS.md`（ADR-001…010）、`rust/MAP.md`（每个单元的状态表）、`rust/GLOSSARY.md`。技能：`C:\Users\李俊飞\.codex\skills\rust-anything\SKILL.md`；MCP 命名空间 `user-rust-anything`（本机实践里 MCP 的 Android build 不稳，交叉编译一律直接 `cargo`）。
 
 ---
@@ -8,13 +8,13 @@
 ## 0. 先看这三件事
 
 1. **分支已推到 GitHub，`.so` 走 Git LFS。**
-   - 分支 `cursor/rust-anything-whole-app-26d5`；设备目标 0.1.297；Rust Gate run `48601313316` 187/187 绿。
-   - PR #61：`https://github.com/guocheng0853-ux/suiying/pull/61`（标题已改为 0.1.294 收尾线；产物已到 0.1.297）。
-   - `.gitattributes` 跟踪 `cinema-ui/runtime-native/**/*.so` → LFS；三个 ABI 各约 **186** 个 `lib*_rs.so`（补 `cryptocodec` / `authdigest` / `translite`）。
+   - 分支 `cursor/rust-anything-whole-app-26d5`；设备目标 **0.1.298**；Rust Gate 已 187/187 绿（含 push `48609040459` / PR `48609060039`）。
+   - PR #61：`https://github.com/guocheng0853-ux/suiying/pull/61`（标题/正文对齐到 0.1.298 收尾）。
+   - `.gitattributes` 跟踪 `cinema-ui/runtime-native/**/*.so` → LFS；三个 ABI 各 **187** 个 `lib*_rs.so`，与 `*RsNative.java`（187）一一对应（归一化下划线后核对；曾缺 `jsonquery`，0.1.298 已补）。
    - `.so` 可由 GitHub Actions CI 构建后同步；APK 打包与装机仍在本机跑。本机缺 MSVC `link.exe`，交叉编译以 CI 产物为准。
    - **不要** `git add -A`：会碰到 `signing.jks`、`fusion-default.json`（已在 `.gitignore`）。提交按组：crates/portables → cinema-ui 壳/版本 → docs → `.so`（LFS）。
 2. **这个项目不是“整个 App 重写成 Rust”**：是把可移植的纯逻辑一块块搬进 Rust，用 JNI 装进现有 APK。UI、VLC、jlibtorrent、`base.apk` 都不动（ADR-001/002/007）。
-3. **最近几轮没有跑完整本地 `gate`**（本机缺 `link.exe`）；CI Gate 已对 187 crate 跑 fmt + Android 交叉编译。
+3. **本地完整 `gate` 仍受限**（本机缺 `link.exe`）；以 CI Gate（fmt + Android 交叉编译）为准。
 
 ---
 
@@ -29,15 +29,21 @@
 
 | 项 | 值 |
 |---|---|
-| versionName / versionCode | `0.1.297` / `296` |
+| versionName / versionCode | `0.1.298` / `297` |
 | 包名 | `com.guocheng.mediapocket.next` |
-| 最新 APK | `C:\mp\deliverables\MediaPocket-0.1.297-arm64.apk`（另保留 0.1.278–0.1.294 作回退） |
-| 已安装设备 | 目标 `cf1de64e` / `11a279bc` → 0.1.297（装机见本轮） |
+| 最新 APK | `C:\mp\deliverables\MediaPocket-0.1.298-arm64.apk`（另保留 0.1.278–0.1.297 作回退） |
+| 已安装设备 | `cf1de64e` / `11a279bc` → 0.1.298 |
 | Rust crate 数 | **187**（`rust/*-rs`） |
 | portables 数 | 177（`portables/*`） |
-| JNI 桥 `*RsNative.java` | 183+ |
-| `.so` 数 | arm64-v8a / armeabi-v7a / x86_64 各约 **186** |
+| JNI 桥 `*RsNative.java` | **187** |
+| `.so` 数 | arm64-v8a / armeabi-v7a / x86_64 各 **187** |
 | 分支 | `cursor/rust-anything-whole-app-26d5`（工作树：`C:\Users\李俊飞\Documents\ChatGPT\suiying\.worktrees\rust-anything-whole-app-26d5`） |
+
+### 0.1.298 这一轮（清单核对）
+
+- 归一化比对 `*RsNative` ↔ `lib*_rs.so`：三 ABI 集合一致；唯一真缺口 **`jsonquery`**（有壳 / 有 crate / Gate 绿，但 `runtime-native` 缺 `.so`）。已从 CI 产物补三 ABI。
+- 其余「缺 `.so` / 孤儿 `.so`」均为命名风格（`audioeffect` ↔ `audio_effect`），`loadLibrary` 与文件名一致，不算缺口。
+- 文档 / PR #61 正文对齐到 0.1.298。
 
 ### 0.1.297 这一轮（CI 绿 + 补 native）
 
@@ -400,7 +406,7 @@ C 盘空间：今天清理后约 14–15GB 空闲。已清理：`C:\ra\*\rust\*\
 4. ~~**Backup 的 `wrap`**，以及 `seal/unseal` 里的 JSON 与口令检查（仍在 Java）。加解密核心已在 0.1.289 → `backupseal-rs`。~~ ✅ **0.1.292 完成**：`backupwrap-rs` + `BackupWrapRules` 壳 + Facade 全面委托。
 5. ~~**`cinema-ui/runtime-src/**`（TVBox 运行时）**里的纯逻辑。**~~ ✅ **抽查 0.1.296**：utils 层（Util/UriUtil/Trans/Crypto/Auth/Json/Path）已基本接到既有 `*-rs`；剩 Prefers/Shell/Asset/net/crawler 偏 Android·IO·网络。若再迁，先点具体类，不要整包开干。
 6. ~~**仓库外 crate 源码**：约 90 个已发布的 `lib*_rs.so` 对应 crate 只在本机 `C:\ra\<xx>\rust\`，不在 `rust/`。~~ ✅ **0.1.295**：对照 183 个已发布 `.so`，缺源码的只剩 5 个，已入库（`backupjson` / `catvodb64` / `playbackpick` / `sidecarheaders` / `trickplaypick`）；其余此前已在 `rust/`。
-7. **入库的若干 `.cargo/config.toml` 仍写着失效的 `R:/toolchains/...`**。本机交叉编译可用环境变量覆盖：
+7. **入库的若干 `.cargo/config.toml` 仍写着失效的 `R:/toolchains/...`**。本机交叉编译可用环境变量覆盖，或以 CI 产物为准：
    ```
    $env:CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER='…\aarch64-linux-android26-clang.cmd'
    $env:CARGO_TARGET_ARMV7_LINUX_ANDROIDEABI_LINKER='…\armv7a-linux-androideabi26-clang.cmd'
@@ -408,7 +414,7 @@ C 盘空间：今天清理后约 14–15GB 空闲。已清理：`C:\ra\*\rust\*\
    ```
    （完整 NDK 路径见 §5。）改仓库里的 config 要先问用户。
 
-可选收尾：补 `gate`；`rust-anything report`；修 PR #61 标题。
+可选收尾：装 VS Build Tools 以便本机交叉编译；对热点 crate 跑 `rust-anything report`；合并 PR #61。
 
 ## 9. 约定
 

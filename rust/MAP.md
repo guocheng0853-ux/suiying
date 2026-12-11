@@ -207,6 +207,8 @@ See `DECISIONS.md` (ADR-001 … ADR-007).
 | BackupRules.seal / unseal cipher core (via `portables/backup-seal`) | diff 150/150 + JNI in APK (0.1.289) | `BackupsealRsNative` + `libbackupseal_rs.so`; PBKDF2-HMAC-SHA256 + AES-GCM, ciphertext‖tag; JSON, password checks and the "密码不对" wrapper stay Java; odd IV / short input on decrypt map to one `IllegalStateException` (user sees the same message); on-device check 14/14 on both devices |
 | BackupWrapRules wrap/seal JSON + password checks + Base64 + fileName (via `portables/backup-wrap`) | diff 3626/3626 + JNI in APK (0.1.292) | `BackupwrapRsNative` + `libbackupwrap_rs.so`; `encode`/`wrap`/`sealJson`/`parseSealedJson`/`b64Encode`/`b64EncodeBytes`/`b64Decode`/`sealPasswordFault`/`unsealPasswordFault`/`sealIterFault`/`scrubText`/`scrubUrl`/`fileName`; `b64Decode` lenient padding/trailing bits matches Java `Base64.getDecoder()`; `scrubUrl` = userinfo strip + path segment `REDACTED` + query param filter; Facade `BackupRules` fully delegates to new shell |
 | Source ingest: backupjson / catvodb64 / playbackpick / sidecarheaders / trickplaypick | sources into `rust/` (0.1.295, no APK bump) | Already shipped as `lib*_rs.so` × 3; crates were only under `C:\ra\…`; copied without `target`/`.rust-anything`/`jniLibs`; gate matrix +5 → 187 |
+| CI green + missing natives: cryptocodec / authdigest / translite | `.so` × 3 in APK (0.1.297) | Gate 187/187; rsa stub matches Java `""`; translite phf_codegen 0.11 + dedupe keys |
+| Inventory: JsonqueryRsNative had no `libjsonquery_rs.so` | `.so` × 3 in APK (0.1.298) | Normalized `*RsNative`↔`lib*_rs.so` = 187/187 per ABI; only real gap was jsonquery |
 | MagnetFiles.choose matching (via `portables/magnet-pick`) | diff 455/455 + JNI in APK (0.1.288) | `MagnetpickRsNative` + `libmagnetpick_rs.so`; split path, VIDEO regex and episode parse (`FusionPlaybackRules.episode`) stay in Java; Rust does the number/season match and the largest-size pick, with Java `ArrayIndexOutOfBoundsException` messages for short arrays |
 | EmbyPlayerUi.safe (via `portables/emby-safe`) | diff 239/239 + JNI in APK (0.1.281) | `EmbysafeRsNative` + `libembysafe_rs.so`; null → `"x"` in the shell |
 | WhisperClient.trim / jobUrl / srtUrl / statusLabel (via `portables/whisper-client`) | diff 896/896 + JNI in APK (0.1.281) | `WhisperclientRsNative` + `libwhisperclient_rs.so`; null handling in the shell |
@@ -221,17 +223,16 @@ See `DECISIONS.md` (ADR-001 … ADR-007).
 - Whether QuickJS spider host ever moves, or only config/verify stays Rust
 
 ## Next
-1. 0.1.291: Downloaded all 519 CI artifacts (173 crates × 3 ABIs) from workflow run 48107536120, synced to `C:/mp/cinema-ui/runtime-native/`, bumped version to `0.1.291` / `292`, built `MediaPocket-0.1.291-arm64.apk`, installed on both `cf1de64e` and `11a279bc` (both verified versionName=0.1.291). See `HANDOFF.md`.
-2. 0.1.290 filled the 29 missing armeabi-v7a / x86_64 `.so` files (three ABIs now 182 each); APK installed on both devices (`versionName=0.1.290`). Branch pushed to `origin` at `27a06d9`, LFS for all runtime-native `.so`. See `HANDOFF.md`. Earlier: 0.1.289 (BackupRules.seal/unseal cipher core via `backupseal-rs`; on-device 14/14). Earlier: 0.1.288 (MagnetFiles.packLikely name check + MagnetFiles.choose matching; on-device 18/18). Earlier: 0.1.287 (HomeNavBar.blend + SubtitleStyle.index wiring). Earlier: 0.1.286 (DlnaClient.didl + TorrentProviders.episode + AggregateHome.allFresh). Earlier: 0.1.285 (PlayerOverlay.noiseText + PreviewFetch.key + PlaybackOrientation.forVideo; SubtitleHttp.credential delegates to RequestHeaders). Earlier: 0.1.284 (TvSupport.clock + TvSpiderDispatch.emptySearch + EmbyHealthCheck httpReason/stateName), 0.1.283 (whisper host class + poster reason + cache isBlob). Source through 0.1.280 is committed locally and not pushed; later rounds and the new `.so` files are still uncommitted. See `HANDOFF.md`.
-2. Android NDK linker under SDK `ndk/27.2.12479018/...` (R: drive gone).
-3. Next leftovers: EmbyCue versions/intro JSON, backup wrap (AES core done in 0.1.289), runtime-src helpers…
-3. Optional null `long[]` JNI: invoke with `Object.class` then convert (TypeRef<long[]> mismatches on null)
-7. Java `(?i)\b` without UNICODE_CHARACTER_CLASS: use `(?i)(^|[^A-Za-z0-9_])` (avoid `(?-u)` + `\s` UTF-8 errors)
-3. Keep packaging via `cinema-ui/build/build_win.py` on Windows; host builds via `C:\ra\build-host.cmd`; Android via cargo and the SDK NDK `clang.cmd` linkers (MCP android build strips `.cmd`)
-4. Java `String.format("%.1f", float)` Infinity/large: use Java-style Infinity + f64 Display+".0" for |v|≥1e16
-5. Java Pattern `\p{Cntrl}` without UNICODE_CHARACTER_CLASS = ASCII controls only (`\x00-\x1F\x7F`)
-6. Java int overflow on layout math: use i32 wrapping + `java_round_f32` (Infinity→MAX)
-8. Do not `refresh` after replacing a full `port.rs` that adds exports — re-bridge then copy port+cases (refresh can drop new exports).
+1. **Done through 0.1.298**: Gate 187/187 green; natives inventory matched (`*RsNative` ↔ `lib*_rs.so` = 187 per ABI); devices on `versionName=0.1.298`. See `HANDOFF.md` §2 / §8.
+2. Leftovers (thin / skip-biased): `EmbyClient.host`; MagnetFiles half (JSON/path/VIDEO); TVBox Prefers/Shell/net; optional VS Build Tools for local Android link; merge PR #61.
+3. Android NDK linker under SDK `ndk/27.2.12479018/...` (R: drive gone). Prefer CI artifacts when host lacks `link.exe`.
+4. Optional null `long[]` JNI: invoke with `Object.class` then convert (TypeRef<long[]> mismatches on null).
+5. Java `(?i)\b` without UNICODE_CHARACTER_CLASS: use `(?i)(^|[^A-Za-z0-9_])` (avoid `(?-u)` + `\s` UTF-8 errors).
+6. Keep packaging via `cinema-ui/build/build_win.py` on Windows; host builds via `C:\ra\build-host.cmd`; Android via cargo and the SDK NDK `clang.cmd` linkers (MCP android build strips `.cmd`).
+7. Java `String.format("%.1f", float)` Infinity/large: use Java-style Infinity + f64 Display+".0" for |v|≥1e16.
+8. Java Pattern `\p{Cntrl}` without UNICODE_CHARACTER_CLASS = ASCII controls only (`\x00-\x1F\x7F`).
+9. Java int overflow on layout math: use i32 wrapping + `java_round_f32` (Infinity→MAX).
+10. Do not `refresh` after replacing a full `port.rs` that adds exports — re-bridge then copy port+cases (refresh can drop new exports).
 
 ## Migration notes (handy fixes found along the way)
 - Host build: put `[build] target-dir = "C:/ra-target/<crate>"` + `linker = "rust-lld"` in `.cargo/config.toml`; use `C:\ra\build-host.cmd` (clears `RUSTFLAGS=-fuse-ld=lld`).
