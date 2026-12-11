@@ -225,7 +225,7 @@ See `DECISIONS.md` (ADR-001 … ADR-007).
 
 ## Next
 1. **Done through 0.1.299**: `magnetpack-rs.sharedHash` host 186/186 + 3 ABI `.so`; local VS Build Tools host/Android link works. See `HANDOFF.md` §2 / §8.
-2. Leftovers (thin / skip-biased): `EmbyClient.host`; MagnetFiles `choose` path/VIDEO; TVBox Prefers/Shell/net; merge PR #61.
+2. Leftovers (thin / skip-biased): `EmbyClient.host`; MagnetFiles `choose` path/VIDEO; TVBox Prefers/Shell/net; merge PR #61 after 0.1.299 Gate green (phone install deferred).
 3. Android NDK linker under SDK `ndk/27.2.12479018/...` (`magnetpack-rs` config fixed). Host needs `LIB` = MSVC + ucrt + um.
 4. Optional null `long[]` JNI: invoke with `Object.class` then convert (TypeRef<long[]> mismatches on null).
 5. Java `(?i)\b` without UNICODE_CHARACTER_CLASS: use `(?i)(^|[^A-Za-z0-9_])` (avoid `(?-u)` + `\s` UTF-8 errors).
