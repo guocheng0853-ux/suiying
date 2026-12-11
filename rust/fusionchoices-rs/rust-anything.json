@@ -1,0 +1,54 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\fc",
+  "unit": "portables/fusion-choices/com/guocheng/mediapocket/fusionchoices/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "fusionchoices-rs",
+  "exports": [
+    {
+      "name": "episodeChoices",
+      "file": "portables/fusion-choices/com/guocheng/mediapocket/fusionchoices/FusionChoicesRules.java",
+      "line": 31,
+      "params": [
+        {
+          "name": "flagText",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "groupText",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "playingId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "playingName",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string[][]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String[][]",
+      "prototype": "com.guocheng.mediapocket.fusionchoices.FusionChoicesRules.episodeChoices(String flagText, String groupText, String playingId, String playingName)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

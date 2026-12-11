@@ -3,7 +3,7 @@ package com.guocheng.mediapocket;
 import java.util.*;
 import org.json.*;
 
-/** 影视仓播放规则。可移植子集走 JNI；routeList/alternatives 走 fusionroutes-rs。 */
+/** 影视仓播放规则。可移植子集走 JNI；routeList/alternatives→fusionroutes；episodeChoices→fusionchoices。 */
 final class FusionPlaybackRules {
   private FusionPlaybackRules() {}
 
@@ -92,36 +92,25 @@ final class FusionPlaybackRules {
   static JSONArray episodeChoices(
       String flagText, String groupText, String playingId, String playingName) {
     JSONArray out = new JSONArray();
-    HashSet<String> seen = new HashSet<>();
-    if (flagText == null) flagText = "";
-    if (groupText == null) groupText = "";
-    String[] flags = flagText.split("\\$\\$\\$", -1), groups = groupText.split("\\$\\$\\$", -1);
-    String playing = playingName == null ? "" : episodeKey(playingName);
+    String[][] rows =
+        com.guocheng.mediapocket.fusionchoices.FusionChoicesRules.episodeChoices(
+            flagText, groupText, playingId, playingName);
+    if (rows == null) return out;
     try {
-      for (int g = 0; g < groups.length; g++)
-        for (String encoded : groups[g].split("#")) {
-          String[] ep = encoded.split("\\$", 2);
-          if (ep.length < 2 || ep[1].isEmpty()) continue;
-          String flag = g < flags.length ? flags[g] : "线路 " + (g + 1);
-          String key = episodeKey(ep[0]);
-          if (key.isEmpty() || !seen.add(key)) continue;
-          Episode parsed = episode(ep[0], flag);
-          String id = "tv:" + key;
-          if (!playing.isEmpty() && playing.equals(key) && playingId != null && !playingId.isEmpty())
-            id = playingId;
-          JSONObject row =
-              new JSONObject()
-                  .put("id", id)
-                  .put("title", ep[0])
-                  .put("fusion.flag", flag)
-                  .put("fusion.value", ep[1])
-                  .put("fusion.name", ep[0]);
-          if (parsed.season >= 0) row.put("season", parsed.season);
-          if (parsed.number > 0) row.put("episode", parsed.number);
-          out.put(row);
-          if (out.length() >= 3000) return out;
-        }
-    } catch (JSONException ignored) {
+      for (String[] row : rows) {
+        if (row == null || row.length < 7) continue;
+        JSONObject obj =
+            new JSONObject()
+                .put("id", row[0])
+                .put("title", row[1])
+                .put("fusion.flag", row[2])
+                .put("fusion.value", row[3])
+                .put("fusion.name", row[4]);
+        if (row[5] != null && !row[5].isEmpty()) obj.put("season", Integer.parseInt(row[5]));
+        if (row[6] != null && !row[6].isEmpty()) obj.put("episode", Integer.parseInt(row[6]));
+        out.put(obj);
+      }
+    } catch (JSONException | NumberFormatException ignored) {
     }
     return out;
   }

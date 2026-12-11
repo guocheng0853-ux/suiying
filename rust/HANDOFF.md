@@ -1,6 +1,6 @@
 # Handoff — 随影（MediaPocket）整体项目：Rust 迁移 · 交接给 WorkBuddy
 
-更新：2026-12-11 · 当前停在 **`0.1.301` / versionCode `300`**（`FusionPlaybackRules.routeList/alternatives` → `fusionroutes-rs`；PR #68 已合入 main）
+更新：2026-12-11 · 当前停在 **`0.1.302` / versionCode `301`**（`FusionPlaybackRules.episodeChoices` → `fusionchoices-rs`；PR #69 已合入 main）
 接手后先读本文，再读 `rust/DECISIONS.md`（ADR-001…010）、`rust/MAP.md`（每个单元的状态表）、`rust/GLOSSARY.md`。技能：`C:\Users\李俊飞\.codex\skills\rust-anything\SKILL.md`；MCP 命名空间 `user-rust-anything`（本机实践里 MCP 的 Android build 不稳，交叉编译一律直接 `cargo`）。
 
 ---
@@ -8,8 +8,8 @@
 ## 0. 先看这三件事
 
 1. **分支已推到 GitHub，`.so` 走 Git LFS。**
-   - 分支 `cursor/rust-anything-whole-app-26d5`；设备目标 **0.1.301**；PR #68 已合入 main（`dca215d`）。
-   - `.gitattributes` 跟踪 `cinema-ui/runtime-native/**/*.so` → LFS；三个 ABI 各 **189** 个 `lib*_rs.so`（含 `magnetchoose` / `fusionroutes`），与 `*RsNative.java` 对齐。
+   - 分支 `cursor/rust-anything-whole-app-26d5`；设备目标 **0.1.302**；PR #69 已合入 main（`b21687b`）。
+   - `.gitattributes` 跟踪 `cinema-ui/runtime-native/**/*.so` → LFS；三个 ABI 各 **190** 个 `lib*_rs.so`（含 `fusionchoices`），与 `*RsNative.java` 对齐。
    - 本机已装 VS 2022 Build Tools + Windows SDK `um\x64`（含 `DbgHelp.Lib`）；host `cargo build` / 三 ABI 交叉编译可用。仍可用 CI 产物。
    - **不要** `git add -A`：会碰到 `signing.jks`、`fusion-default.json`（已在 `.gitignore`）。提交按组：crates/portables → cinema-ui 壳/版本 → docs → `.so`（LFS）。
 2. **这个项目不是“整个 App 重写成 Rust”**：是把可移植的纯逻辑一块块搬进 Rust，用 JNI 装进现有 APK。UI、VLC、jlibtorrent、`base.apk` 都不动（ADR-001/002/007）。
@@ -28,20 +28,25 @@
 
 | 项 | 值 |
 |---|---|
-| versionName / versionCode | `0.1.301` / `300` |
+| versionName / versionCode | `0.1.302` / `301` |
 | 包名 | `com.guocheng.mediapocket.next` |
-| 最新 APK | `C:\mp\deliverables\MediaPocket-0.1.301-arm64.apk` |
-| 已安装设备 | `cf1de64e` / `11a279bc` → 0.1.301 |
-| Rust crate 数 | **189**（`rust/*-rs`） |
-| portables 数 | 179（`portables/*`） |
-| JNI 桥 `*RsNative.java` | **189** |
-| `.so` 数 | arm64-v8a / armeabi-v7a / x86_64 各 **189** |
+| 最新 APK | `C:\mp\deliverables\MediaPocket-0.1.302-arm64.apk` |
+| 已安装设备 | `cf1de64e` / `11a279bc` → 0.1.302 |
+| Rust crate 数 | **190**（`rust/*-rs`） |
+| portables 数 | 180（`portables/*`） |
+| JNI 桥 `*RsNative.java` | **190** |
+| `.so` 数 | arm64-v8a / armeabi-v7a / x86_64 各 **190** |
 | 分支 | `cursor/rust-anything-whole-app-26d5`（工作树：`C:\Users\李俊飞\Documents\ChatGPT\suiying\.worktrees\rust-anything-whole-app-26d5`） |
+
+### 0.1.302 这一轮（Fusion episodeChoices）
+
+- 新增 `fusionchoices-rs`：`episodeChoices`；host diff **321/321**；返回 `String[][]`（id/title/flag/value/name/season/episode），Facade 组装 `JSONArray`。
+- Gate 矩阵 +1 → 190。纯逻辑薄候选基本清空（`EmbyClient.host` / MagnetFiles.select / Prefers·Shell 仍 skip）。
 
 ### 0.1.301 这一轮（Fusion routes）
 
 - 新增 `fusionroutes-rs`：`routeList` / `alternatives`；host diff **436/436**；返回 `String[][]`（flag/name/value）。
-- Facade `FusionPlaybackRules` 委托；Gate 矩阵 +1 → 189。`episodeChoices`（org.json）仍留 Java。
+- Facade `FusionPlaybackRules` 委托；Gate 矩阵 +1 → 189；PR #69 已合入 main（`b21687b`）。
 
 ### 0.1.300 这一轮（MagnetFiles.choose）
 
