@@ -70,6 +70,10 @@ fn dispatch(name: &str, args: &[Value]) -> Result<Value, String> {
             let out = port::pack_name(arg(args, 0)?)?;
             Ok(serde_json::to_value(out).map_err(|e| e.to_string())?)
         }
+        "sharedHash" => {
+            let out = port::shared_hash(arg(args, 0)?, arg(args, 1)?)?;
+            Ok(serde_json::to_value(out).map_err(|e| e.to_string())?)
+        }
         _ => Err(format!("no function `{name}`")),
     }
 }
@@ -257,6 +261,31 @@ pub extern "system" fn Java_rustanything_MagnetpackRsNative_n_1packName<'local>(
         return 0;
     };
     match run(|| port::pack_name(magnet_name)) {
+        Ok(out) => jni::sys::jboolean::from(out),
+        Err(message) => {
+            report(&mut env, &slot, &message);
+            0
+        }
+    }
+}
+
+/// `com.guocheng.mediapocket.magnetpack.MagnetPackRules.sharedHash(String infoHash, String vodPlayUrl)`: typed, no JSON.
+// SAFETY: the JNI symbol of `rustanything.MagnetpackRsNative.n_sharedHash`; nothing else defines it.
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_rustanything_MagnetpackRsNative_n_1sharedHash<'local>(
+    mut env: jni::JNIEnv<'local>,
+    _class: jni::objects::JClass<'local>,
+    info_hash: jni::objects::JString<'local>,
+    vod_play_url: jni::objects::JString<'local>,
+    slot: jni::objects::JObjectArray<'local>,
+) -> jni::sys::jboolean {
+    let Some(info_hash) = string_arg(&mut env, &info_hash) else {
+        return 0;
+    };
+    let Some(vod_play_url) = string_arg(&mut env, &vod_play_url) else {
+        return 0;
+    };
+    match run(|| port::shared_hash(info_hash, vod_play_url)) {
         Ok(out) => jni::sys::jboolean::from(out),
         Err(message) => {
             report(&mut env, &slot, &message);

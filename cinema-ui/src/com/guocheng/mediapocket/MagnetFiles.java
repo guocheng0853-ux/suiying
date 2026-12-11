@@ -13,9 +13,7 @@ final class MagnetFiles {
  static boolean packLikely(String infoHash,String magnetName,JSONObject detail){
   if(magnetName!=null&&com.guocheng.mediapocket.magnetpack.MagnetPackRules.packName(magnetName))return true;
   if(detail==null||infoHash==null||infoHash.isEmpty())return false;
-  int same=0;
-  for(String group:detail.optString("vod_play_url").split("\\$\\$\\$",-1))for(String item:group.split("#")){String[] ep=item.split("\\$",2);if(ep.length<2)continue;MagnetLinks.Info m=MagnetLinks.parse(ep[1]);if(m!=null&&infoHash.equalsIgnoreCase(m.infoHash)&&++same>=2)return true;}
-  return false;
+  return com.guocheng.mediapocket.magnetpack.MagnetPackRules.sharedHash(infoHash,detail.optString("vod_play_url"));
  }
  /**
   * 按集号挑文件：只看视频文件；季号两边都明确时必须相同。多个命中（如样片）取最大的；没有命中返回 -1。

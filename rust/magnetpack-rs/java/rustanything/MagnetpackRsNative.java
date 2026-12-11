@@ -20,11 +20,23 @@ public final class MagnetpackRsNative {
 
     // Typed methods: primitives and strings cross JNI directly, without JSON.
     public static native boolean n_packName(String magnetName, String[] slot);
+    public static native boolean n_sharedHash(String infoHash, String vodPlayUrl, String[] slot);
 
     public static boolean call_packName(String magnetName) {
         try {
             String[] slot = RustAnythingError.slot();
             boolean out = n_packName(magnetName, slot);
+            RustAnythingError.check(slot);
+            return out;
+        } catch (RustAnythingError e) {
+            throw e.real();
+        }
+    }
+
+    public static boolean call_sharedHash(String infoHash, String vodPlayUrl) {
+        try {
+            String[] slot = RustAnythingError.slot();
+            boolean out = n_sharedHash(infoHash, vodPlayUrl, slot);
             RustAnythingError.check(slot);
             return out;
         } catch (RustAnythingError e) {

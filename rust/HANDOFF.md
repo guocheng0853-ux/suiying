@@ -1,6 +1,6 @@
 # Handoff — 随影（MediaPocket）整体项目：Rust 迁移 · 交接给 WorkBuddy
 
-更新：2026-12-11 · 当前停在 **`0.1.298` / versionCode `297`**（清单核对补 `jsonquery`；0.1.297 已同步 cryptocodec/authdigest/translite）
+更新：2026-12-11 · 当前停在 **`0.1.299` / versionCode `298`**（`MagnetFiles.sharedHash` 进 `magnetpack-rs`；本机 VS Build Tools host/Android link 已通）
 接手后先读本文，再读 `rust/DECISIONS.md`（ADR-001…010）、`rust/MAP.md`（每个单元的状态表）、`rust/GLOSSARY.md`。技能：`C:\Users\李俊飞\.codex\skills\rust-anything\SKILL.md`；MCP 命名空间 `user-rust-anything`（本机实践里 MCP 的 Android build 不稳，交叉编译一律直接 `cargo`）。
 
 ---
@@ -8,13 +8,13 @@
 ## 0. 先看这三件事
 
 1. **分支已推到 GitHub，`.so` 走 Git LFS。**
-   - 分支 `cursor/rust-anything-whole-app-26d5`；设备目标 **0.1.298**；Rust Gate 已 187/187 绿（含 push `48609040459` / PR `48609060039`）。
-   - PR #61：`https://github.com/guocheng0853-ux/suiying/pull/61`（标题/正文对齐到 0.1.298 收尾）。
-   - `.gitattributes` 跟踪 `cinema-ui/runtime-native/**/*.so` → LFS；三个 ABI 各 **187** 个 `lib*_rs.so`，与 `*RsNative.java`（187）一一对应（归一化下划线后核对；曾缺 `jsonquery`，0.1.298 已补）。
-   - `.so` 可由 GitHub Actions CI 构建后同步；APK 打包与装机仍在本机跑。本机缺 MSVC `link.exe`，交叉编译以 CI 产物为准。
+   - 分支 `cursor/rust-anything-whole-app-26d5`；设备目标 **0.1.299**；Rust Gate 此前 187/187 绿（含 push `48609040459` / PR `48609060039`）。
+   - PR #61：`https://github.com/guocheng0853-ux/suiying/pull/61`。
+   - `.gitattributes` 跟踪 `cinema-ui/runtime-native/**/*.so` → LFS；三个 ABI 各 **187** 个 `lib*_rs.so`，与 `*RsNative.java`（187）一一对应。
+   - 本机已装 VS 2022 Build Tools + Windows SDK `um\x64`（含 `DbgHelp.Lib`）；host `cargo build` / 三 ABI 交叉编译可用。仍可用 CI 产物。
    - **不要** `git add -A`：会碰到 `signing.jks`、`fusion-default.json`（已在 `.gitignore`）。提交按组：crates/portables → cinema-ui 壳/版本 → docs → `.so`（LFS）。
 2. **这个项目不是“整个 App 重写成 Rust”**：是把可移植的纯逻辑一块块搬进 Rust，用 JNI 装进现有 APK。UI、VLC、jlibtorrent、`base.apk` 都不动（ADR-001/002/007）。
-3. **本地完整 `gate` 仍受限**（本机缺 `link.exe`）；以 CI Gate（fmt + Android 交叉编译）为准。
+3. **本地 host link 已通**（`LIB` 需含 MSVC `lib\x64` + SDK `ucrt\x64` + `um\x64`）；完整 `gate` 仍以 CI 为准更稳。
 
 ---
 
@@ -29,15 +29,22 @@
 
 | 项 | 值 |
 |---|---|
-| versionName / versionCode | `0.1.298` / `297` |
+| versionName / versionCode | `0.1.299` / `298` |
 | 包名 | `com.guocheng.mediapocket.next` |
-| 最新 APK | `C:\mp\deliverables\MediaPocket-0.1.298-arm64.apk`（另保留 0.1.278–0.1.297 作回退） |
-| 已安装设备 | `cf1de64e` / `11a279bc` → 0.1.298 |
+| 最新 APK | `C:\mp\deliverables\MediaPocket-0.1.299-arm64.apk`（另保留 0.1.278–0.1.298 作回退） |
+| 已安装设备 | `cf1de64e` → 0.1.299；`11a279bc` 当时未连上 |
 | Rust crate 数 | **187**（`rust/*-rs`） |
 | portables 数 | 177（`portables/*`） |
 | JNI 桥 `*RsNative.java` | **187** |
 | `.so` 数 | arm64-v8a / armeabi-v7a / x86_64 各 **187** |
 | 分支 | `cursor/rust-anything-whole-app-26d5`（工作树：`C:\Users\李俊飞\Documents\ChatGPT\suiying\.worktrees\rust-anything-whole-app-26d5`） |
+
+### 0.1.299 这一轮（MagnetFiles.sharedHash + 本机工具链）
+
+- `magnetpack-rs` 新增 `sharedHash`（`packLikely` 同哈希两集半边）；host diff **186/186**；三 ABI `.so` 含 `n_sharedHash`，已同步 `cinema-ui/runtime-native` 与 `C:\mp`。
+- Java 壳：`MagnetPackRules.sharedHash` → `MagnetpackRsNative.call_sharedHash`；`MagnetFiles` 已委托。
+- 环境：VS 2022 Build Tools `link.exe` + Windows SDK `Lib\10.0.26100.0\um\x64`（补齐后 host link 过）；`magnetpack-rs/.cargo/config.toml` NDK 从 `???` 改成本机 `ndk/27.2.12479018`。
+- 薄候选再确认仍 skip：`EmbyClient.host`（URI + 空退回）；TVBox `Prefers`（SharedPreferences）；`Shell.exec`（`Runtime.exec`）。`MagnetFiles.choose` 的路径/`VIDEO` 半边仍留 Java。
 
 ### 0.1.298 这一轮（清单核对）
 
@@ -172,6 +179,7 @@
 | 改动 | 迁到 | diff |
 |---|---|---|
 | `MagnetFiles.packLikely` 的磁力名判断（`PACK` 正则：`S01` / `S01-S03` / `complete` / `season N` / `全集` / `合集` / `N-M集`；Java 的 `\b`、`\s`、`\d`、`.`、`(?i)` 都改写成显式字符类，`\b` 按 JDK 17 的 `_` 或 `isLetterOrDigit`） | `magnetpack-rs` | 568/568 |
+| `MagnetFiles.packLikely` 同哈希两集（`sharedHash`） | `magnetpack-rs` | 186/186（含 packName；0.1.299） |
 | `MagnetFiles.choose` 的匹配部分（集号、季号比较，多个命中取最大的；只有一个视频文件返回 -1） | `magnetpick-rs` | 455/455 |
 
 - 留在 Java 的：`packLikely` 里"详情里两集指向同一哈希"那一半（要 JSON 和 `MagnetLinks.parse`）；`choose` 里的路径切分、`VIDEO` 后缀判断、`FusionPlaybackRules.episode` 解析（后者本身已经是 JNI）。
@@ -400,21 +408,15 @@ C 盘空间：今天清理后约 14–15GB 空闲。已清理：`C:\ra\*\rust\*\
 
 候选已经偏薄。0.1.281–0.1.289 迁完了一大批纯逻辑；0.1.290 补齐了 ABI。下面这些还在：
 
-1. **`EmbyClient.host(String)`**：`URI.getHost` 仍留 Java，取出之后几乎没有逻辑——收益很小，可跳过。
+1. **`EmbyClient.host(String)`**：再确认仍 skip——`URI.getHost` + 空/异常退回原串，不值得单独 JNI。
 2. ~~**`EmbyCue` 本地片头表**：`readIntro` / `writeIntro` / `clearIntro`（要自己处理 JSON；`JSONObject.toString` 的键序是 HashMap 序，难证明）。~~ ✅ **0.1.294 完成**：`embycue-rs` 新增三函数，`preserve_order` + `float_roundtrip` 对齐键序，binary wire 消除 null 歧义。
-3. **`MagnetFiles.packLikely` 的"同哈希两集"半边**、`choose` 的路径/`VIDEO` 半边：要 JSON / 路径 / 已迁的 episode 解析，留在 Java。
+3. ~~**`MagnetFiles.packLikely` 的"同哈希两集"半边**~~ ✅ **0.1.299**：`magnetpack-rs.sharedHash`，host diff 186/186。**`choose` 的路径/`VIDEO` 半边**仍留 Java（路径拆分 + VIDEO 正则 + episode 已在别的 crate）。
 4. ~~**Backup 的 `wrap`**，以及 `seal/unseal` 里的 JSON 与口令检查（仍在 Java）。加解密核心已在 0.1.289 → `backupseal-rs`。~~ ✅ **0.1.292 完成**：`backupwrap-rs` + `BackupWrapRules` 壳 + Facade 全面委托。
-5. ~~**`cinema-ui/runtime-src/**`（TVBox 运行时）**里的纯逻辑。**~~ ✅ **抽查 0.1.296**：utils 层（Util/UriUtil/Trans/Crypto/Auth/Json/Path）已基本接到既有 `*-rs`；剩 Prefers/Shell/Asset/net/crawler 偏 Android·IO·网络。若再迁，先点具体类，不要整包开干。
+5. ~~**`cinema-ui/runtime-src/**`（TVBox 运行时）**里的纯逻辑。**~~ ✅ **抽查 0.1.296 / 再确认 0.1.299**：utils 已接；`Prefers`→SharedPreferences、`Shell.exec`→`Runtime.exec`，继续 skip。
 6. ~~**仓库外 crate 源码**：约 90 个已发布的 `lib*_rs.so` 对应 crate 只在本机 `C:\ra\<xx>\rust\`，不在 `rust/`。~~ ✅ **0.1.295**：对照 183 个已发布 `.so`，缺源码的只剩 5 个，已入库（`backupjson` / `catvodb64` / `playbackpick` / `sidecarheaders` / `trickplaypick`）；其余此前已在 `rust/`。
-7. **入库的若干 `.cargo/config.toml` 仍写着失效的 `R:/toolchains/...`**。本机交叉编译可用环境变量覆盖，或以 CI 产物为准：
-   ```
-   $env:CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER='…\aarch64-linux-android26-clang.cmd'
-   $env:CARGO_TARGET_ARMV7_LINUX_ANDROIDEABI_LINKER='…\armv7a-linux-androideabi26-clang.cmd'
-   $env:CARGO_TARGET_X86_64_LINUX_ANDROID_LINKER='…\x86_64-linux-android26-clang.cmd'
-   ```
-   （完整 NDK 路径见 §5。）改仓库里的 config 要先问用户。
+7. ~~**失效 `R:/toolchains` / `???` NDK 路径**~~ ✅ **0.1.299**：worktree 里仅 `magnetpack-rs/.cargo/config.toml` 仍坏，已改成本机 NDK 27；host 用 VS `LIB=msvc;ucrt;um`。
 
-可选收尾：装 VS Build Tools 以便本机交叉编译；对热点 crate 跑 `rust-anything report`；合并 PR #61。
+可选收尾：装机验证 0.1.299；对热点 crate 跑 `rust-anything report`；合并 PR #61。
 
 ## 9. 约定
 

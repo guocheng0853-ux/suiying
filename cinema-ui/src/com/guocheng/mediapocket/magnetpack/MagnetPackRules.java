@@ -8,4 +8,10 @@ public final class MagnetPackRules {
     if (magnetName == null) throw new NullPointerException();
     return rustanything.MagnetpackRsNative.call_packName(magnetName);
   }
+
+  public static boolean sharedHash(String infoHash, String vodPlayUrl) {
+    if (infoHash == null) throw new NullPointerException();
+    return rustanything.MagnetpackRsNative.call_sharedHash(
+        infoHash, vodPlayUrl == null ? "" : vodPlayUrl);
+  }
 }

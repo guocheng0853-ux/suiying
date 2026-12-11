@@ -9,4 +9,10 @@ public final class MagnetPackRules {
     public static boolean packName(String magnetName) {
         return rustanything.MagnetpackRsNative.call_packName(magnetName);
     }
+
+    /** The Rust port of `com.guocheng.mediapocket.magnetpack.MagnetPackRules.sharedHash(String infoHash, String vodPlayUrl)` (`portables/magnet-pack/com/guocheng/mediapocket/magnetpack/MagnetPackRules.java:27`). */
+    @SuppressWarnings("unchecked")
+    public static boolean sharedHash(String infoHash, String vodPlayUrl) {
+        return rustanything.MagnetpackRsNative.call_sharedHash(infoHash, vodPlayUrl);
+    }
 }
