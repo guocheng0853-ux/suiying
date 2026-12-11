@@ -204,7 +204,8 @@ See `DECISIONS.md` (ADR-001 … ADR-007).
 | HomeNavBar.blend (via `portables/home-nav-blend`) | diff 211/211 + JNI in APK (0.1.287) | `HomenavblendRsNative` + `libhomenavblend_rs.so`; per-channel ARGB lerp, `t` clamped, Java `Math.round(float)` ported (NaN→0, inf/clamp) |
 | SubtitleStyle.index (wired to `SubtitlePrefsRules.index`) | wiring only, no new crate (0.1.287) | Java keeps `v==null → def` guard so null never matches an empty entry |
 | MagnetFiles.packLikely name check (via `portables/magnet-pack`) | diff 568/568 + JNI in APK (0.1.288) | `MagnetpackRsNative` + `libmagnetpack_rs.so`; Java `\b`/`\s`/`\d`/`.`/`(?i)` written as explicit classes (`\b` = `_` or `\p{L}\p{Nd}`, JDK 17 semantics) |
-| MagnetFiles.packLikely sharedHash (via `portables/magnet-pack`) | diff 186/186 + JNI in APK (0.1.299) | same crate: `n_sharedHash`; ≥2 `vod_play_url` episodes share infoHash; path/VIDEO half of `choose` still Java |
+| MagnetFiles.packLikely sharedHash (via `portables/magnet-pack`) | diff 186/186 + JNI in APK (0.1.299) | same crate: `n_sharedHash`; ≥2 `vod_play_url` episodes share infoHash |
+| MagnetFiles.choose (via `portables/magnet-choose`) | diff 151/151 + JNI in APK (0.1.300) | `MagnetchooseRsNative` + `libmagnetchoose_rs.so`; VIDEO + path split + episode + pick; `select`/jlibtorrent stays Java |
 | BackupRules.seal / unseal cipher core (via `portables/backup-seal`) | diff 150/150 + JNI in APK (0.1.289) | `BackupsealRsNative` + `libbackupseal_rs.so`; PBKDF2-HMAC-SHA256 + AES-GCM, ciphertext‖tag; JSON, password checks and the "密码不对" wrapper stay Java; odd IV / short input on decrypt map to one `IllegalStateException` (user sees the same message); on-device check 14/14 on both devices |
 | BackupWrapRules wrap/seal JSON + password checks + Base64 + fileName (via `portables/backup-wrap`) | diff 3626/3626 + JNI in APK (0.1.292) | `BackupwrapRsNative` + `libbackupwrap_rs.so`; `encode`/`wrap`/`sealJson`/`parseSealedJson`/`b64Encode`/`b64EncodeBytes`/`b64Decode`/`sealPasswordFault`/`unsealPasswordFault`/`sealIterFault`/`scrubText`/`scrubUrl`/`fileName`; `b64Decode` lenient padding/trailing bits matches Java `Base64.getDecoder()`; `scrubUrl` = userinfo strip + path segment `REDACTED` + query param filter; Facade `BackupRules` fully delegates to new shell |
 | Source ingest: backupjson / catvodb64 / playbackpick / sidecarheaders / trickplaypick | sources into `rust/` (0.1.295, no APK bump) | Already shipped as `lib*_rs.so` × 3; crates were only under `C:\ra\…`; copied without `target`/`.rust-anything`/`jniLibs`; gate matrix +5 → 187 |
@@ -224,8 +225,8 @@ See `DECISIONS.md` (ADR-001 … ADR-007).
 - Whether QuickJS spider host ever moves, or only config/verify stays Rust
 
 ## Next
-1. **Done through 0.1.299**: `magnetpack-rs.sharedHash` host 186/186 + 3 ABI `.so`; local VS Build Tools host/Android link works. See `HANDOFF.md` §2 / §8.
-2. Leftovers (thin / skip-biased): `EmbyClient.host`; MagnetFiles `choose` path/VIDEO; TVBox Prefers/Shell/net; merge PR #61 after 0.1.299 Gate green.
+1. **Done through 0.1.300**: `magnetchoose-rs` host 151/151; PR #61 merged to main. See `HANDOFF.md` §2 / §8.
+2. Leftovers (thin / skip-biased): `EmbyClient.host`; MagnetFiles `select` (jlibtorrent); TVBox Prefers/Shell/net; optional `FusionPlaybackRules.routeList`/`alternatives`.
 3. Android NDK linker under SDK `ndk/27.2.12479018/...` (`magnetpack-rs` config fixed). Host needs `LIB` = MSVC + ucrt + um.
 4. Optional null `long[]` JNI: invoke with `Object.class` then convert (TypeRef<long[]> mismatches on null).
 5. Java `(?i)\b` without UNICODE_CHARACTER_CLASS: use `(?i)(^|[^A-Za-z0-9_])` (avoid `(?-u)` + `\s` UTF-8 errors).

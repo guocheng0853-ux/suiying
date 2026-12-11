@@ -20,17 +20,7 @@ final class MagnetFiles {
   * 只有一个视频文件时返回 -1（原行为已经正确）。
   */
  static int choose(String[] paths,long[] sizes,String episode,String context){
-  if(paths==null||paths.length==0)return -1;
-  FusionPlaybackRules.Episode want=FusionPlaybackRules.episode(episode==null?"":episode,context==null?"":context);
-  int n=paths.length;boolean[] video=new boolean[n];int[] num=new int[n],season=new int[n];long[] size=new long[n];
-  for(int i=0;i<n;i++){
-   String path=paths[i]==null?"":paths[i];if(!VIDEO.matcher(path).find())continue;video[i]=true;
-   String name=path.substring(Math.max(path.lastIndexOf('/'),path.lastIndexOf('\\'))+1);
-   String folder=path.length()>name.length()?path.substring(0,path.length()-name.length()):"";
-   FusionPlaybackRules.Episode got=FusionPlaybackRules.episode(name,folder);
-   num[i]=got.number;season[i]=got.season;size[i]=sizes!=null&&i<sizes.length?sizes[i]:0;
-  }
-  return com.guocheng.mediapocket.magnetpick.MagnetPickRules.pick(video,num,season,size,want.number,want.season);
+  return com.guocheng.mediapocket.magnetchoose.MagnetChooseRules.choose(paths,sizes,episode,context);
  }
  /** 在后台线程调用：像合集且没有 fileIdx 时取元数据并写入 fileIdx。返回说明文字（用于状态/记录），不改则返回空串。 */
  static String select(JSONObject stream,String episode,String context,JSONObject detail,int timeoutSec,File cacheDir){

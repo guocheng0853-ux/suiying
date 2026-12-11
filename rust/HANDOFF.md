@@ -1,6 +1,6 @@
 # Handoff — 随影（MediaPocket）整体项目：Rust 迁移 · 交接给 WorkBuddy
 
-更新：2026-12-11 · 当前停在 **`0.1.299` / versionCode `298`**（`MagnetFiles.sharedHash` 进 `magnetpack-rs`；本机 VS Build Tools host/Android link 已通）
+更新：2026-12-11 · 当前停在 **`0.1.300` / versionCode `299`**（`MagnetFiles.choose` → `magnetchoose-rs`；PR #61 已合入 main）
 接手后先读本文，再读 `rust/DECISIONS.md`（ADR-001…010）、`rust/MAP.md`（每个单元的状态表）、`rust/GLOSSARY.md`。技能：`C:\Users\李俊飞\.codex\skills\rust-anything\SKILL.md`；MCP 命名空间 `user-rust-anything`（本机实践里 MCP 的 Android build 不稳，交叉编译一律直接 `cargo`）。
 
 ---
@@ -8,9 +8,8 @@
 ## 0. 先看这三件事
 
 1. **分支已推到 GitHub，`.so` 走 Git LFS。**
-   - 分支 `cursor/rust-anything-whole-app-26d5`；设备目标 **0.1.299**；Rust Gate 此前 187/187 绿（含 push `48609040459` / PR `48609060039`）。
-   - PR #61：`https://github.com/guocheng0853-ux/suiying/pull/61`。
-   - `.gitattributes` 跟踪 `cinema-ui/runtime-native/**/*.so` → LFS；三个 ABI 各 **187** 个 `lib*_rs.so`，与 `*RsNative.java`（187）一一对应。
+   - 分支 `cursor/rust-anything-whole-app-26d5`；设备目标 **0.1.300**；PR #61 已合入 main（`c2272a2`）。
+   - `.gitattributes` 跟踪 `cinema-ui/runtime-native/**/*.so` → LFS；三个 ABI 各 **188** 个 `lib*_rs.so`（含新建 `magnetchoose`），与 `*RsNative.java` 对齐。
    - 本机已装 VS 2022 Build Tools + Windows SDK `um\x64`（含 `DbgHelp.Lib`）；host `cargo build` / 三 ABI 交叉编译可用。仍可用 CI 产物。
    - **不要** `git add -A`：会碰到 `signing.jks`、`fusion-default.json`（已在 `.gitignore`）。提交按组：crates/portables → cinema-ui 壳/版本 → docs → `.so`（LFS）。
 2. **这个项目不是“整个 App 重写成 Rust”**：是把可移植的纯逻辑一块块搬进 Rust，用 JNI 装进现有 APK。UI、VLC、jlibtorrent、`base.apk` 都不动（ADR-001/002/007）。
@@ -29,22 +28,27 @@
 
 | 项 | 值 |
 |---|---|
-| versionName / versionCode | `0.1.299` / `298` |
+| versionName / versionCode | `0.1.300` / `299` |
 | 包名 | `com.guocheng.mediapocket.next` |
-| 最新 APK | `C:\mp\deliverables\MediaPocket-0.1.299-arm64.apk`（旧包已清，腾盘；需要回退可从 Git 历史/再打包） |
-| 已安装设备 | `cf1de64e` / `11a279bc` → 0.1.299 |
-| Rust crate 数 | **187**（`rust/*-rs`） |
-| portables 数 | 177（`portables/*`） |
-| JNI 桥 `*RsNative.java` | **187** |
-| `.so` 数 | arm64-v8a / armeabi-v7a / x86_64 各 **187** |
+| 最新 APK | `C:\mp\deliverables\MediaPocket-0.1.300-arm64.apk` |
+| 已安装设备 | `cf1de64e` → 0.1.300；`11a279bc` 当时未连 |
+| Rust crate 数 | **188**（`rust/*-rs`） |
+| portables 数 | 178（`portables/*`） |
+| JNI 桥 `*RsNative.java` | **188** |
+| `.so` 数 | arm64-v8a / armeabi-v7a / x86_64 各 **188** |
 | 分支 | `cursor/rust-anything-whole-app-26d5`（工作树：`C:\Users\李俊飞\Documents\ChatGPT\suiying\.worktrees\rust-anything-whole-app-26d5`） |
+
+### 0.1.300 这一轮（MagnetFiles.choose）
+
+- 新增 `magnetchoose-rs`：VIDEO 过滤 + 路径拆分 + episode 解析 + pick；host diff **151/151**；三 ABI `.so` 已同步。
+- `MagnetFiles.choose` 委托 `MagnetChooseRules` → `MagnetchooseRsNative`；Gate 矩阵 +1 → 188。
+- `magnetpack-rs` report：186/186，几何均值约 1.4x（`sharedHash` 3.8x）。
 
 ### 0.1.299 这一轮（MagnetFiles.sharedHash + 本机工具链）
 
-- `magnetpack-rs` 新增 `sharedHash`（`packLikely` 同哈希两集半边）；host diff **186/186**；三 ABI `.so` 含 `n_sharedHash`，已同步 `cinema-ui/runtime-native` 与 `C:\mp`。
-- Java 壳：`MagnetPackRules.sharedHash` → `MagnetpackRsNative.call_sharedHash`；`MagnetFiles` 已委托。
-- 环境：VS 2022 Build Tools `link.exe` + Windows SDK `Lib\10.0.26100.0\um\x64`（补齐后 host link 过）；`magnetpack-rs/.cargo/config.toml` NDK 从 `???` 改成本机 `ndk/27.2.12479018`。
-- 薄候选再确认仍 skip：`EmbyClient.host`（URI + 空退回）；TVBox `Prefers`（SharedPreferences）；`Shell.exec`（`Runtime.exec`）。`MagnetFiles.choose` 的路径/`VIDEO` 半边仍留 Java。
+- `magnetpack-rs` 新增 `sharedHash`；host diff **186/186**；PR #61 已合入 main（`c2272a2`）。
+- 环境：VS 2022 Build Tools + Windows SDK `um\x64`；NDK config 修好。
+- 薄候选仍 skip：`EmbyClient.host`；TVBox `Prefers`/`Shell`。
 
 ### 0.1.298 这一轮（清单核对）
 
@@ -410,13 +414,13 @@ C 盘空间：今天清理后约 14–15GB 空闲。已清理：`C:\ra\*\rust\*\
 
 1. **`EmbyClient.host(String)`**：再确认仍 skip——`URI.getHost` + 空/异常退回原串，不值得单独 JNI。
 2. ~~**`EmbyCue` 本地片头表**：`readIntro` / `writeIntro` / `clearIntro`（要自己处理 JSON；`JSONObject.toString` 的键序是 HashMap 序，难证明）。~~ ✅ **0.1.294 完成**：`embycue-rs` 新增三函数，`preserve_order` + `float_roundtrip` 对齐键序，binary wire 消除 null 歧义。
-3. ~~**`MagnetFiles.packLikely` 的"同哈希两集"半边**~~ ✅ **0.1.299**：`magnetpack-rs.sharedHash`，host diff 186/186。**`choose` 的路径/`VIDEO` 半边**仍留 Java（路径拆分 + VIDEO 正则 + episode 已在别的 crate）。
+3. ~~**`MagnetFiles.packLikely` 的"同哈希两集"半边**~~ ✅ **0.1.299**；~~**`choose` 整段**~~ ✅ **0.1.300**：`magnetchoose-rs`，host diff 151/151。`select`（jlibtorrent 取元数据）仍留 Java。
 4. ~~**Backup 的 `wrap`**，以及 `seal/unseal` 里的 JSON 与口令检查（仍在 Java）。加解密核心已在 0.1.289 → `backupseal-rs`。~~ ✅ **0.1.292 完成**：`backupwrap-rs` + `BackupWrapRules` 壳 + Facade 全面委托。
 5. ~~**`cinema-ui/runtime-src/**`（TVBox 运行时）**里的纯逻辑。**~~ ✅ **抽查 0.1.296 / 再确认 0.1.299**：utils 已接；`Prefers`→SharedPreferences、`Shell.exec`→`Runtime.exec`，继续 skip。
 6. ~~**仓库外 crate 源码**：约 90 个已发布的 `lib*_rs.so` 对应 crate 只在本机 `C:\ra\<xx>\rust\`，不在 `rust/`。~~ ✅ **0.1.295**：对照 183 个已发布 `.so`，缺源码的只剩 5 个，已入库（`backupjson` / `catvodb64` / `playbackpick` / `sidecarheaders` / `trickplaypick`）；其余此前已在 `rust/`。
 7. ~~**失效 `R:/toolchains` / `???` NDK 路径**~~ ✅ **0.1.299**：worktree 里仅 `magnetpack-rs/.cargo/config.toml` 仍坏，已改成本机 NDK 27；host 用 VS `LIB=msvc;ucrt;um`。
 
-可选收尾：装机验证 0.1.299；对热点 crate 跑 `rust-anything report`；合并 PR #61。
+可选收尾：~~装机验证 0.1.299~~ ✅；~~合并 PR #61~~ ✅（`c2272a2` 已入 main）；`magnetpack-rs` report 已出（186/186，~1.4x）；进行中：`MagnetFiles.choose` → `magnetchoose-rs`。
 
 ## 9. 约定
 
