@@ -3,7 +3,7 @@ package com.guocheng.mediapocket;
 import java.util.*;
 import org.json.*;
 
-/** 影视仓播放规则。可移植子集走 JNI；路线列表仍留 Java。 */
+/** 影视仓播放规则。可移植子集走 JNI；routeList/alternatives 走 fusionroutes-rs。 */
 final class FusionPlaybackRules {
   private FusionPlaybackRules() {}
 
@@ -66,38 +66,25 @@ final class FusionPlaybackRules {
       boolean episodic,
       boolean confirmedOnly,
       String title) {
-    ArrayList<Route> out = new ArrayList<>();
-    String[] flags = flagText.split("\\$\\$\\$", -1), groups = groupText.split("\\$\\$\\$", -1);
-    for (int g = 0; g < groups.length; g++)
-      for (String encoded : groups[g].split("#")) {
-        String[] ep = encoded.split("\\$", 2);
-        if (ep.length < 2 || ep[1].isEmpty()) continue;
-        String flag = g < flags.length ? flags[g] : "线路 " + (g + 1);
-        if (episodic && confirmedOnly && !sameEpisode(wanted, ep[0], flag + " " + title)) continue;
-        out.add(new Route(flag, ep[0], ep[1]));
-        if (out.size() >= 1000) return out;
-      }
-    return out;
+    return toRoutes(
+        com.guocheng.mediapocket.fusionroutes.FusionRoutesRules.routeList(
+            flagText, groupText, wanted, episodic, confirmedOnly, title));
   }
 
   static List<Route> alternatives(
       String flags, String groups, String selectedName, String selectedValue) {
+    return toRoutes(
+        com.guocheng.mediapocket.fusionroutes.FusionRoutesRules.alternatives(
+            flags, groups, selectedName, selectedValue));
+  }
+
+  private static List<Route> toRoutes(String[][] rows) {
     ArrayList<Route> out = new ArrayList<>();
-    HashSet<String> seen = new HashSet<>();
-    seen.add(selectedValue);
-    String key = episodeKey(selectedName);
-    String[] names = flags.split("\\$\\$\\$", -1), lines = groups.split("\\$\\$\\$", -1);
-    for (int g = 0; g < lines.length && out.size() < 3; g++)
-      for (String item : lines[g].split("#")) {
-        String[] ep = item.split("\\$", 2);
-        if (ep.length == 2
-            && !ep[1].isEmpty()
-            && !key.isEmpty()
-            && key.equals(episodeKey(ep[0]))
-            && seen.add(ep[1]))
-          out.add(new Route(g < names.length ? names[g] : "线路 " + (g + 1), ep[0], ep[1]));
-        if (out.size() >= 3) break;
-      }
+    if (rows == null) return out;
+    for (String[] row : rows) {
+      if (row == null || row.length < 3) continue;
+      out.add(new Route(row[0], row[1], row[2]));
+    }
     return out;
   }
 

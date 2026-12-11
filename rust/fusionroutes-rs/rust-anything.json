@@ -1,0 +1,110 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\fr",
+  "unit": "portables/fusion-routes/com/guocheng/mediapocket/fusionroutes/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "fusionroutes-rs",
+  "exports": [
+    {
+      "name": "routeList",
+      "file": "portables/fusion-routes/com/guocheng/mediapocket/fusionroutes/FusionRoutesRules.java",
+      "line": 28,
+      "params": [
+        {
+          "name": "flagText",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "groupText",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "wanted",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "episodic",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "confirmedOnly",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "boolean"
+        },
+        {
+          "name": "title",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string[][]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String[][]",
+      "prototype": "com.guocheng.mediapocket.fusionroutes.FusionRoutesRules.routeList(String flagText, String groupText, String wanted, boolean episodic, boolean confirmedOnly, String title)"
+    },
+    {
+      "name": "alternatives",
+      "file": "portables/fusion-routes/com/guocheng/mediapocket/fusionroutes/FusionRoutesRules.java",
+      "line": 54,
+      "params": [
+        {
+          "name": "flags",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "groups",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "selectedName",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "selectedValue",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string[][]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String[][]",
+      "prototype": "com.guocheng.mediapocket.fusionroutes.FusionRoutesRules.alternatives(String flags, String groups, String selectedName, String selectedValue)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}
