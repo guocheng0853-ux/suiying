@@ -116,9 +116,9 @@ final class PosterDetail {
   GradientDrawable box=new GradientDrawable();box.setColor(0x00000000);box.setCornerRadius(dp(a,8));box.setStroke(Math.max(1,dp(a,1)),CinemaTheme.GOLD);input.setBackground(box);input.setPadding(dp(a,12),0,dp(a,12),0);
   LinearLayout.LayoutParams ip=new LinearLayout.LayoutParams(-1,dp(a,48));ip.topMargin=dp(a,12);card.addView(input,ip);
   LinearLayout actions=new LinearLayout(a);actions.setGravity(Gravity.END|Gravity.CENTER_VERTICAL);
-  TextView cancel=text(a,"取消",15,CinemaTheme.SOFT);cancel.setGravity(Gravity.CENTER);cancel.setPadding(dp(a,12),0,dp(a,12),0);CinemaControls.action(cancel,"取消");cancel.setOnClickListener(v->d.dismiss());actions.addView(cancel,new LinearLayout.LayoutParams(-2,dp(a,44)));
+  TextView cancel=text(a,"取消",15,CinemaTheme.SOFT);cancel.setGravity(Gravity.CENTER);cancel.setPadding(dp(a,12),0,dp(a,12),0);CinemaControls.action(cancel,"取消");cancel.setOnClickListener(v->d.dismiss());actions.addView(cancel,new LinearLayout.LayoutParams(-2,dp(a,Ui.TOUCH)));
   TextView ok=text(a,"确定",15,CinemaTheme.ON_GOLD);ok.setGravity(Gravity.CENTER);ok.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);ok.setBackground(round(a,CinemaTheme.GOLD,100));ok.setPadding(dp(a,16),0,dp(a,16),0);CinemaControls.action(ok,"确定");
-  LinearLayout.LayoutParams op=new LinearLayout.LayoutParams(-2,dp(a,40));op.leftMargin=dp(a,8);actions.addView(ok,op);
+  LinearLayout.LayoutParams op=new LinearLayout.LayoutParams(-2,dp(a,Ui.TOUCH));op.leftMargin=dp(a,8);actions.addView(ok,op);
   LinearLayout.LayoutParams rp=new LinearLayout.LayoutParams(-1,-2);rp.topMargin=dp(a,12);card.addView(actions,rp);
   Runnable submit=()->{String raw=input.getText()==null?"":input.getText().toString().trim();int n;try{n=Integer.parseInt(raw);}catch(Exception bad){n=-1;}if(n<=0||n>100000){Toast.makeText(a,"请输入集数",Toast.LENGTH_SHORT).show();return;}if(pick!=null&&pick.pick(n))d.dismiss();};
   ok.setOnClickListener(v->submit.run());input.setOnEditorActionListener((v,action,ev)->{submit.run();return true;});

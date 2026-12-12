@@ -30,7 +30,7 @@
 |---|---|
 | versionName / versionCode | `0.1.304` / `303` |
 | 包名 | `com.guocheng.mediapocket.next` |
-| 最新 APK | `C:\mp\deliverables\MediaPocket-0.1.304-arm64.apk` |
+| 最新 APK | `D:\mp\deliverables\MediaPocket-0.1.306-arm64.apk` |
 | 已安装设备 | `cf1de64e` / `11a279bc` → 0.1.304 |
 | Rust crate 数 | **193**（`rust/*-rs`） |
 | portables 数 | 183（`portables/*`） |
@@ -368,13 +368,14 @@ suiying/
    - 把 Facade 里的原逻辑换成对壳的一行调用。
    - 把 crate 拷进工作树 `rust/<crate>`（排除 `target`、`.rust-anything`）。
 9. **升版本**：`AndroidManifest.xml`（versionCode+1、versionName）、`build/build_win.py` 和 `build_ui.py`（APK 文件名 + `'ui_version'`，**两个脚本必须一起改**）。
-10. **同步到打包根并打包**（打包根是 **`C:\mp\cinema-ui`**，不是工作树，两边靠拷贝同步）：
+10. **同步到打包根并打包**（默认 **GitHub CI / Gate**；本机只在要真机包时用 **`D:\mp\cinema-ui`**，不要再写回 C 盘）：
     拷：新增的 `src/.../<pkg>/`、`src/rustanything/*RsNative.java`、被改的 Facade、三个 ABI 的 `.so`、`AndroidManifest.xml`、`build/build_win.py`、`build_ui.py`。
     ```
     $env:REA_JADX_JAR='D:\AI-Data\tools\re\jadx-1.5.6\lib\jadx-1.5.6-all.jar'
-    cd C:\mp\cinema-ui ; uv run --no-project --python 3.12 build\build_win.py
+    # 或直接：D:\mp\pack.ps1
+    cd D:\mp\cinema-ui ; uv run --no-project --python 3.12 build\build_win.py
     ```
-    不要跑 `build_ui.py`（它是 Linux 的 `:` classpath 版本，在 Windows 上会失败）。完整一轮约 4–12 分钟，**务必放后台跑**，前台会被 Shell 超时打断。
+    不要跑 `build_ui.py`（它是 Linux 的 `:` classpath 版本，在 Windows 上会失败）。完整一轮约 4–12 分钟，**务必放后台跑**，前台会被 Shell 超时打断。产物在 `D:\mp\deliverables\`。
 11. **装机**：`adb` 不在 PATH，用 `%LOCALAPPDATA%\Android\Sdk\platform-tools\adb.exe`，`-s 11a279bc` / `-s cf1de64e` 各装一次 `install -r`，再 `dumpsys package com.guocheng.mediapocket.next` 看 versionName。
 12. **更新文档**：本文件、`rust/MAP.md` 加表格行。
 
@@ -382,17 +383,15 @@ suiying/
 
 | 项 | 位置 / 值 |
 |---|---|
-| rust-anything CLI | `C:\Users\李俊飞\.workbuddy\binaries\rust-anything\rust-anything.exe`（MCP 版连不上，一律用 CLI） |
-| 主机构建 | `C:\ra\build-host.cmd <crate目录>`（清掉 `RUSTFLAGS`，用 `rust-lld`） |
-| cargo 缓存 | `CARGO_HOME=C:\ra\cargo-home`（别删） |
-| cargo target | `D:/ra-target/<crate>`（不在 C 盘，C 盘空间紧） |
-| NDK | `C:\Users\李俊飞\AppData\Local\Android\Sdk\ndk\27.2.12479018` |
-| jadx（打包补丁用） | `D:\AI-Data\tools\re\jadx-1.5.6\lib\jadx-1.5.6-all.jar` |
-| 签名 | `C:\mp\cinema-ui\signing.jks`（工作树里也有一份，`*.jks` 被 gitignore，**不要提交**） |
+| 默认构建 | **GitHub**（Gate / Actions）。本机不常驻 cargo/ra 缓存。 |
+| rust-anything CLI | 本机有则用；日常以 GitHub / MCP `user-rust-anything` 为准 |
+| jadx（本机打包补丁） | `D:\AI-Data\tools\re\jadx-1.5.6\lib\jadx-1.5.6-all.jar` |
+| NDK（仅本机交叉编译时） | `%LOCALAPPDATA%\Android\Sdk\ndk\…` |
+| 签名 | `D:\mp\cinema-ui\signing.jks`（工作树里也可能有一份，`*.jks` 被 gitignore，**不要提交**） |
 | 设备 | `11a279bc`、`cf1de64e` |
-| 打包根 | `C:\mp\cinema-ui`（`base.apk` 也在这里；`deliverables/` 在 `C:\mp\deliverables`） |
+| 本机打包根（必要最小集） | `D:\mp\cinema-ui`；产物 `D:\mp\deliverables\`；启动器 `D:\mp\pack.ps1` |
 
-C 盘空间：今天清理后约 14–15GB 空闲。已清理：`C:\ra\*\rust\*\target`（40 个）、`C:\mp\cinema-ui\build` 的中间产物、`C:\mp\deliverables` 里 0.1.277 及更早的 APK、`C:\mp` 根目录的截图/UI dump。**保留**：`C:\ra\cargo-home`、`C:\ra\build-host.cmd`、各 `C:\ra\<xx>` 里的源码（它们是 bridge 的暂存根，真正的源在工作树 `rust/` 和 `portables/`，可以清）、`C:\mp\cinema-ui\build\patch-tools`。`C:\ra\la`（275MB）没查过里面是什么，没动。
+本机策略：C 盘不放打包根 / ra 暂存 / cargo-home；D 盘只留 `D:\mp` 必要打包材料（`base.apk`、签名、runtime-native、脚本）和最新一份 APK。旧 `C:\mp`、`C:\ra*`、`C:\tmp` 应删除。
 
 ## 6. 提交进度与后续
 
