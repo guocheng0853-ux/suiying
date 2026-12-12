@@ -5,7 +5,9 @@ final class PlayerChrome implements Application.ActivityLifecycleCallbacks {
  static final String ACTION="com.guocheng.mediapocket.PIP_CONTROL";
  static final Map<Activity,PlayerChrome> ALL=new WeakHashMap<>();
  final Activity a;View.OnLayoutChangeListener viewport;Button aspect,pip;LinearLayout speed,zoomBar;TextView zoomLabel;BroadcastReceiver receiver;boolean inPip, pipWasPlaying,speedShown,chromeShown;int pipWait;float dragFrom=Float.NaN;long hideAt;final Handler monitor=new Handler(Looper.getMainLooper());final Handler repeat=new Handler(Looper.getMainLooper());Runnable repeater;
- final Runnable pulse=new Runnable(){public void run(){if(a.isDestroyed()){dispose();return;}poll();monitor.postDelayed(this,250);}};
+ final Runnable pulse=new Runnable(){public void run(){if(a.isDestroyed()){dispose();return;}poll();
+  // 控件藏起且无手势时放慢到 500ms，减主线程反射；开控 / 拖进度 / 侧栏仍 250ms。
+  boolean busy=chromeShown||PlayerGestures.busy(a)||PlayerSidePanel.open(a);monitor.postDelayed(this,busy?250:500);}};
  PlayerChrome(Activity a){this.a=a;}
  int dp(int v){return Math.round(v*a.getResources().getDisplayMetrics().density);}
  static SharedPreferences prefs(Activity a){return a.getSharedPreferences("data",0);}

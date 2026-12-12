@@ -1,0 +1,33 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\eh",
+  "unit": "portables/emby-host/com/guocheng/mediapocket/embyhost/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "embyhost-rs",
+  "exports": [
+    {
+      "name": "host",
+      "file": "portables/emby-host/com/guocheng/mediapocket/embyhost/EmbyHostRules.java",
+      "line": 11,
+      "params": [
+        {
+          "name": "base",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.embyhost.EmbyHostRules.host(String base)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

@@ -111,6 +111,6 @@ final class EmbyClient {
   }
   throw new IOException("服务器跳转次数过多");
  }
- static String host(String base){try{String h=new URI(base).getHost();return h==null||h.isEmpty()?base:h;}catch(Exception e){return base;}}
+ static String host(String base){return com.guocheng.mediapocket.embyhost.EmbyHostRules.host(base);}
  static final class HttpResult {final int code;final String body;HttpResult(int code,String body){this.code=code;this.body=body==null?"":body;}}
 }

@@ -1,0 +1,108 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\ra\\ms",
+  "unit": "portables/magnet-select/com/guocheng/mediapocket/magnetselect/",
+  "language": "java",
+  "kind": "ffi",
+  "crate_name": "magnetselect-rs",
+  "exports": [
+    {
+      "name": "magnetUri",
+      "file": "portables/magnet-select/com/guocheng/mediapocket/magnetselect/MagnetSelectRules.java",
+      "line": 10,
+      "params": [
+        {
+          "name": "infoHash",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "encodedTrackers",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "String[]"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.magnetselect.MagnetSelectRules.magnetUri(String infoHash, String[] encodedTrackers)"
+    },
+    {
+      "name": "encodeTracker",
+      "file": "portables/magnet-select/com/guocheng/mediapocket/magnetselect/MagnetSelectRules.java",
+      "line": 23,
+      "params": [
+        {
+          "name": "source",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.magnetselect.MagnetSelectRules.encodeTracker(String source)"
+    },
+    {
+      "name": "metaMiss",
+      "file": "portables/magnet-select/com/guocheng/mediapocket/magnetselect/MagnetSelectRules.java",
+      "line": 32,
+      "params": [],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.magnetselect.MagnetSelectRules.metaMiss()"
+    },
+    {
+      "name": "noMatch",
+      "file": "portables/magnet-select/com/guocheng/mediapocket/magnetselect/MagnetSelectRules.java",
+      "line": 36,
+      "params": [],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.magnetselect.MagnetSelectRules.noMatch()"
+    },
+    {
+      "name": "selected",
+      "file": "portables/magnet-select/com/guocheng/mediapocket/magnetselect/MagnetSelectRules.java",
+      "line": 41,
+      "params": [
+        {
+          "name": "path",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.guocheng.mediapocket.magnetselect.MagnetSelectRules.selected(String path)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

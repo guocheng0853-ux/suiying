@@ -209,6 +209,8 @@ See `DECISIONS.md` (ADR-001 … ADR-007).
 | FusionPlaybackRules.routeList / alternatives (via `portables/fusion-routes`) | diff 436/436 + JNI in APK (0.1.301) | `FusionroutesRsNative` + `libfusionroutes_rs.so`; rows as `String[][]` |
 | FusionPlaybackRules.episodeChoices (via `portables/fusion-choices`) | diff 321/321 + JNI in APK (0.1.302) | `FusionchoicesRsNative` + `libfusionchoices_rs.so`; rows as `String[][]`; Facade builds `JSONArray` |
 | FusionReconnectRules Route helpers (via `portables/fusion-rerooutes`) | diff 544/544 + JNI in APK (0.1.303) | `FusionrerooutesRsNative` + `libfusionrerooutes_rs.so`; sameDetailRoutes/refreshSameRoute/alternatives as `String[][]` |
+| EmbyClient.host (via `portables/emby-host`) | diff 218/218 + JNI in APK (0.1.304) | `EmbyhostRsNative` + `libembyhost_rs.so`; URI host, empty/exception → base |
+| MagnetFiles.select pure slices (via `portables/magnet-select`) | diff 413/413 + JNI in APK (0.1.304) | `MagnetselectRsNative` + `libmagnetselect_rs.so`; magnetUri/encodeTracker/messages; jlibtorrent fetch stays Java |
 | BackupRules.seal / unseal cipher core (via `portables/backup-seal`) | diff 150/150 + JNI in APK (0.1.289) | `BackupsealRsNative` + `libbackupseal_rs.so`; PBKDF2-HMAC-SHA256 + AES-GCM, ciphertext‖tag; JSON, password checks and the "密码不对" wrapper stay Java; odd IV / short input on decrypt map to one `IllegalStateException` (user sees the same message); on-device check 14/14 on both devices |
 | BackupWrapRules wrap/seal JSON + password checks + Base64 + fileName (via `portables/backup-wrap`) | diff 3626/3626 + JNI in APK (0.1.292) | `BackupwrapRsNative` + `libbackupwrap_rs.so`; `encode`/`wrap`/`sealJson`/`parseSealedJson`/`b64Encode`/`b64EncodeBytes`/`b64Decode`/`sealPasswordFault`/`unsealPasswordFault`/`sealIterFault`/`scrubText`/`scrubUrl`/`fileName`; `b64Decode` lenient padding/trailing bits matches Java `Base64.getDecoder()`; `scrubUrl` = userinfo strip + path segment `REDACTED` + query param filter; Facade `BackupRules` fully delegates to new shell |
 | Source ingest: backupjson / catvodb64 / playbackpick / sidecarheaders / trickplaypick | sources into `rust/` (0.1.295, no APK bump) | Already shipped as `lib*_rs.so` × 3; crates were only under `C:\ra\…`; copied without `target`/`.rust-anything`/`jniLibs`; gate matrix +5 → 187 |
@@ -228,8 +230,8 @@ See `DECISIONS.md` (ADR-001 … ADR-007).
 - Whether QuickJS spider host ever moves, or only config/verify stays Rust
 
 ## Next
-1. **Done through 0.1.303**: `fusionrerooutes-rs` host 544/544; PR #70 merged. See `HANDOFF.md` §2 / §8.
-2. Leftovers (thin / skip-biased): `EmbyClient.host`; MagnetFiles `select` (jlibtorrent); TVBox Prefers/Shell/net.
+1. **Done through 0.1.304**: `embyhost-rs` 218/218 + `magnetselect-rs` 413/413 (select pure slices); Prefers/Shell stay Android/IO. See `HANDOFF.md` §2 / §8.
+2. Leftovers (confirmed unportable): TVBox Prefers/Shell/net; MagnetFiles.select jlibtorrent fetch/File/JSON shell.
 3. Android NDK linker under SDK `ndk/27.2.12479018/...` (`magnetpack-rs` config fixed). Host needs `LIB` = MSVC + ucrt + um.
 4. Optional null `long[]` JNI: invoke with `Object.class` then convert (TypeRef<long[]> mismatches on null).
 5. Java `(?i)\b` without UNICODE_CHARACTER_CLASS: use `(?i)(^|[^A-Za-z0-9_])` (avoid `(?-u)` + `\s` UTF-8 errors).
