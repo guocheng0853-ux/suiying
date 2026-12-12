@@ -27,15 +27,22 @@ final class MagnetFiles {
   try{
    if(stream==null||!stream.has("infoHash")||stream.has("fileIdx"))return "";
    String hash=stream.optString("infoHash");if(!packLikely(hash,stream.optString("mp.magnetName"),detail))return "";
-   StringBuilder uri=new StringBuilder("magnet:?xt=urn:btih:").append(hash);
-   JSONArray src=stream.optJSONArray("sources");for(int i=0;src!=null&&i<src.length();i++){String t=src.optString(i);if(t.startsWith("tracker:"))uri.append("&tr=").append(java.net.URLEncoder.encode(t.substring(8),"UTF-8"));}
+   JSONArray src=stream.optJSONArray("sources");
+   java.util.ArrayList<String> trackers=new java.util.ArrayList<>();
+   for(int i=0;src!=null&&i<src.length();i++){
+    String enc=com.guocheng.mediapocket.magnetselect.MagnetSelectRules.encodeTracker(src.optString(i));
+    if(!enc.isEmpty())trackers.add(enc);
+   }
+   String uri=com.guocheng.mediapocket.magnetselect.MagnetSelectRules.magnetUri(hash,trackers.toArray(new String[0]));
    com.frostwire.jlibtorrent.SessionManager session=TorrentEngine.acquireSession();if(session==null)return "";
    File temp=new File(cacheDir,"torrent-meta");temp.mkdirs();
-   byte[] data=session.fetchMagnet(TorrentBoost.magnet(uri.toString()),timeoutSec,temp);if(data==null||data.length==0)return "合集元数据未取到，按最大文件播放";
+   byte[] data=session.fetchMagnet(TorrentBoost.magnet(uri),timeoutSec,temp);
+   if(data==null||data.length==0)return com.guocheng.mediapocket.magnetselect.MagnetSelectRules.metaMiss();
    com.frostwire.jlibtorrent.FileStorage files=com.frostwire.jlibtorrent.TorrentInfo.bdecode(data).files();int n=files.numFiles();
    String[] paths=new String[n];long[] sizes=new long[n];for(int i=0;i<n;i++){paths[i]=files.filePath(i);sizes[i]=files.fileSize(i);}
-   int idx=choose(paths,sizes,episode,context);if(idx<0)return "合集里没找到对应集数的文件，按最大文件播放";
-   stream.put("fileIdx",idx);return "合集已选中："+paths[idx].substring(Math.max(paths[idx].lastIndexOf('/'),0)+(paths[idx].contains("/")?1:0));
+   int idx=choose(paths,sizes,episode,context);
+   if(idx<0)return com.guocheng.mediapocket.magnetselect.MagnetSelectRules.noMatch();
+   stream.put("fileIdx",idx);return com.guocheng.mediapocket.magnetselect.MagnetSelectRules.selected(paths[idx]);
   }catch(Throwable t){return "";}
  }
 }

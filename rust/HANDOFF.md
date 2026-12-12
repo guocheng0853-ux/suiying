@@ -1,6 +1,6 @@
 # Handoff — 随影（MediaPocket）整体项目：Rust 迁移 · 交接给 WorkBuddy
 
-更新：2026-12-11 · 当前停在 **`0.1.303` / versionCode `302`**（`FusionReconnect` Route 列表 → `fusionrerooutes-rs`；PR #70 已合入 main）
+更新：2026-12-12 · 当前停在 **`0.1.304` / versionCode `303`**（skip 收尾：`embyhost-rs` + `magnetselect-rs`；Prefers/Shell 确认不可迁；本机 `C:\ra` 短根与旧 APK 已清）
 接手后先读本文，再读 `rust/DECISIONS.md`（ADR-001…010）、`rust/MAP.md`（每个单元的状态表）、`rust/GLOSSARY.md`。技能：`C:\Users\李俊飞\.codex\skills\rust-anything\SKILL.md`；MCP 命名空间 `user-rust-anything`（本机实践里 MCP 的 Android build 不稳，交叉编译一律直接 `cargo`）。
 
 ---
@@ -28,20 +28,27 @@
 
 | 项 | 值 |
 |---|---|
-| versionName / versionCode | `0.1.303` / `302` |
+| versionName / versionCode | `0.1.304` / `303` |
 | 包名 | `com.guocheng.mediapocket.next` |
-| 最新 APK | `C:\mp\deliverables\MediaPocket-0.1.303-arm64.apk` |
-| 已安装设备 | `cf1de64e` / `11a279bc` → 0.1.303 |
-| Rust crate 数 | **191**（`rust/*-rs`） |
-| portables 数 | 181（`portables/*`） |
-| JNI 桥 `*RsNative.java` | **191** |
-| `.so` 数 | arm64-v8a / armeabi-v7a / x86_64 各 **191** |
+| 最新 APK | `C:\mp\deliverables\MediaPocket-0.1.304-arm64.apk` |
+| 已安装设备 | `cf1de64e` / `11a279bc` → 0.1.304 |
+| Rust crate 数 | **193**（`rust/*-rs`） |
+| portables 数 | 183（`portables/*`） |
+| JNI 桥 `*RsNative.java` | **193** |
+| `.so` 数 | arm64-v8a / armeabi-v7a / x86_64 各 **193** |
 | 分支 | `cursor/rust-anything-whole-app-26d5`（工作树：`C:\Users\李俊飞\Documents\ChatGPT\suiying\.worktrees\rust-anything-whole-app-26d5`） |
+
+### 0.1.304 这一轮（skip 收尾）
+
+- `embyhost-rs`：`EmbyClient.host`；host diff **218/218**。
+- `magnetselect-rs`：`magnetUri` / `encodeTracker` / `metaMiss` / `noMatch` / `selected`；**413/413**；jlibtorrent fetch 仍留 Java。
+- Prefers/Shell：确认整块不可迁（SharedPreferences / `Runtime.exec`）。
+- 本机清理：删掉已入库的 `C:\ra\<xx>` 短根约 180 个、旧 APK（留 0.1.304）、`D:\ra-target` 旧产物；保留 `cargo-home` / `build-host.cmd`。
 
 ### 0.1.303 这一轮（Fusion reconnect routes）
 
 - 新增 `fusionrerooutes-rs`：`sameDetailRoutes` / `refreshSameRoute` / `alternatives`；host diff **544/544**；`String[][]` 行。
-- Facade `FusionReconnectRules` 委托；Gate 矩阵 +1 → 191。
+- Facade `FusionReconnectRules` 委托；Gate 矩阵 +1 → 191；PR #71 已合入。
 
 ### 0.1.302 这一轮（Fusion episodeChoices）
 
