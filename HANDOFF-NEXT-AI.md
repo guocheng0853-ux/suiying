@@ -34,7 +34,7 @@
 ## Windows 构建 + 测试链（全部本机可用）
 
 - 测试：`javac` 四层编译（stubs→runtime-src→src→tests，classpath 分号）+ 逐个跑 tests/*Test 的 main；android.jar 用本地 SDK 的 platforms/android-35（已拷到 build-tools/android-35）
-- 出包：`uv.exe run --no-project python cinema-ui/build/build_win.py`（build_win.py=build_ui.py 的 Windows 适配：SDK aapt2/zipalign/d8/apksigner + 本地 jadx-1.5.6 的 dexlib2；产物在 deliverables/）
+- 出包：**只在 `D:\mp\cinema-ui`**（禁止 C:）。`D:\mp\pack.ps1` 或 `uv run --no-project --python 3.12 build\build_win.py`；产物 `D:\mp\deliverables\`。脚本遇 C: 路径直接退出。
 - 60/60 测试基线；跑套件必须先有 build/classes（重编 src 即可）
 
 ## 大坑清单（都真实踩过）

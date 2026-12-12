@@ -67,7 +67,7 @@ final class CinemaMenu {
    if(it.hint!=null&&!it.hint.isEmpty()){LinearLayout texts=new LinearLayout(a);texts.setOrientation(LinearLayout.VERTICAL);texts.setPadding(0,dp(a,4),0,dp(a,4));texts.addView(label);TextView sub=new TextView(a);sub.setText(it.hint);sub.setTextColor(PlayerTheme.secondary(a));sub.setTextSize(PlayerMotionRules.MENU_VALUE_SP);sub.setMaxLines(2);sub.setEllipsize(android.text.TextUtils.TruncateAt.END);sub.setPadding(0,dp(a,2),0,0);texts.addView(sub);row.addView(texts,new LinearLayout.LayoutParams(0,-2,1f));}
    else row.addView(label,new LinearLayout.LayoutParams(0,-2,1f));
    if(it.value!=null&&!it.value.isEmpty()){TextView value=new TextView(a);value.setText(it.value);value.setTextColor(PlayerTheme.secondary(a));value.setTextSize(PlayerMotionRules.MENU_VALUE_SP);value.setPadding(dp(a,8),0,0,0);value.setMaxWidth(Math.round(width*.38f));value.setMaxLines(2);value.setEllipsize(android.text.TextUtils.TruncateAt.END);row.addView(value);}
-   CinemaControls.group(row,it.label+(it.value==null?"":"，"+it.value)+(it.hint==null?"":"，"+it.hint));row.setSelected(it.selected);
+   CinemaControls.group(row,it.label+(it.value==null?"":"，"+it.value)+(it.hint==null?"":"，"+it.hint)+(it.selected?"，已选":""));row.setSelected(it.selected);row.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
    if(!it.enabled)row.setAlpha(.72f);
    row.setOnClickListener(v->{
     if(!it.enabled){if(it.hint!=null&&!it.hint.isEmpty())Toast.makeText(a,it.hint,Toast.LENGTH_LONG).show();return;}
