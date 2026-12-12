@@ -16,10 +16,10 @@ final class HomeChrome {
   String label=HomeRules.labelFor(options,id);
   TextView t=a.text(label+"  ▾",16,0xffffffff);t.setTypeface(null,1);t.setSingleLine(true);t.setEllipsize(android.text.TextUtils.TruncateAt.END);t.setMaxWidth(dp(260));
   t.setCompoundDrawablesWithIntrinsicBounds(new NavIcon(9,dp(18),a.gold?CinemaTheme.GOLD:a.clay?CinemaTheme.CLAY:0xffa2d0ed),null,null,null);t.setCompoundDrawablePadding(dp(6));
-  t.setGravity(Gravity.CENTER_VERTICAL);t.setPadding(dp(10),dp(6),dp(12),dp(6));t.setContentDescription("首页内容来源："+label);
+  t.setGravity(Gravity.CENTER_VERTICAL);t.setMinHeight(dp(Ui.TOUCH));t.setMinimumHeight(dp(Ui.TOUCH));t.setPadding(dp(10),dp(6),dp(12),dp(6));t.setContentDescription("首页内容来源："+label+"，已选");
   // 0.1.97：压在海报上时看不清，加半透明深色胶囊底
   t.setBackground(round(a.clay?CinemaTheme.SHEET:0x66000000,a.clay?10:18));
-  CinemaControls.action(t,"首页内容来源："+label);final JSONArray opts=options;t.setOnClickListener(v->pickSource(opts,id,t));return t;
+  CinemaControls.action(t,"首页内容来源："+label+"，已选");final JSONArray opts=options;t.setOnClickListener(v->pickSource(opts,id,t));return t;
  }
  void pickSource(JSONArray options,String current,View anchor){
   if(options==null||options.length()==0)return;
@@ -42,7 +42,7 @@ final class HomeChrome {
   dim.animate().alpha(HomeMotionRules.dimAlpha(1)/255f).setDuration(HomeMotionRules.MENU_MS).start();
   scroll.animate().alpha(1).scaleX(1).scaleY(1).setDuration(HomeMotionRules.MENU_MS).setInterpolator(new android.view.animation.DecelerateInterpolator()).start();
  }
- /** 继续观看横滑行，带底部蓝色进度条与集数文案。 */
+ /** 继续观看横滑行，带底部主题色进度条与集数文案。 */
  /** dismiss() 改为先播放收起动画；finish() 才真正关闭。 */
  static final class AnimatedPopup extends PopupWindow {
   Runnable closing;boolean finished;
@@ -86,15 +86,17 @@ final class HomeChrome {
   float frac=HomeRules.progress(pos,dur,HomeRules.runtimeMinutes(meta));
   if(frac>0){
    FrameLayout barHost=new FrameLayout(a);barHost.setBackgroundColor(0x66000000);
-   View fill=new View(a);fill.setBackgroundColor(a.gold?CinemaTheme.GOLD:a.clay?CinemaTheme.CLAY:0xff6eb6e0);
+   View fill=new View(a);fill.setBackgroundColor(a.gold?CinemaTheme.GOLD:a.clay?CinemaTheme.CLAY:a.accent());
    FrameLayout.LayoutParams fp=new FrameLayout.LayoutParams((int)(width*frac),-1,Gravity.LEFT|Gravity.FILL_VERTICAL);
    barHost.addView(fill,fp);
    FrameLayout.LayoutParams bp=new FrameLayout.LayoutParams(-1,dp(a.editorial()?3:4),Gravity.BOTTOM);frame.addView(barHost,bp);
   }
   c.addView(frame,new LinearLayout.LayoutParams(width,(int)(width/1.72f)));
-  int nameSize=a.editorial()?(a.tablet()?PaperLayoutRules.posterSp(true):14):12;TextView title=a.text(HomeRules.cardTitle(meta),nameSize,a.ink());if(a.editorial())title.setTypeface(android.graphics.Typeface.create("sans-serif-medium",android.graphics.Typeface.NORMAL));title.setMaxLines(1);title.setEllipsize(android.text.TextUtils.TruncateAt.END);title.setPadding(dp(1),dp(6),dp(1),0);c.addView(title);
-  String line=meta.optString("emby.line");TextView sub=a.text(HomeRules.resumeLine(line.isEmpty()?HomeRules.episodeLabel(epId):line,pos,dur),a.editorial()?12:10,a.editorial()?a.muted():a.accent());sub.setPadding(0,dp(2),0,0);c.addView(sub);
-  c.setOnClickListener(v->{if(meta.optBoolean("emby.directPlay"))EmbyPlayback.play(a,meta);else a.openItem(meta);});
+  String cardName=HomeRules.cardTitle(meta);
+  int nameSize=a.editorial()?(a.tablet()?PaperLayoutRules.posterSp(true):14):12;TextView title=a.text(cardName,nameSize,a.ink());if(a.editorial())title.setTypeface(android.graphics.Typeface.create("sans-serif-medium",android.graphics.Typeface.NORMAL));title.setMaxLines(1);title.setEllipsize(android.text.TextUtils.TruncateAt.END);title.setPadding(dp(1),dp(6),dp(1),0);c.addView(title);
+  String line=meta.optString("emby.line");String resume=HomeRules.resumeLine(line.isEmpty()?HomeRules.episodeLabel(epId):line,pos,dur);TextView sub=a.text(resume,a.editorial()?12:10,a.editorial()?a.muted():a.accent());sub.setPadding(0,dp(2),0,0);c.addView(sub);
+  String talk=cardName+(resume.isEmpty()?"":"，"+resume)+(frac>0?"，已看约 "+Math.round(frac*100)+"%":"")+"，长按可移除";
+  CinemaControls.action(c,talk);c.setOnClickListener(v->{if(meta.optBoolean("emby.directPlay"))EmbyPlayback.play(a,meta);else a.openItem(meta);});
   c.setOnLongClickListener(v->{String id=meta.optString("id");if(id.isEmpty())id=meta.optString("Id");String store=HomeRules.hideResume(a.prefs.getString("home.hiddenResume","[]"),id);a.prefs.edit().putString("home.hiddenResume",store).apply();if(EmbyApi.isEmbyId(id)){final String watch=id;EmbyPlayback.IO.execute(()->{try{JSONObject server=EmbyStore.get(a,EmbyApi.serverOf(watch));if(server!=null)EmbyClient.hideFromResume(a,server,EmbyApi.itemOf(watch));}catch(Exception ignored){}});}android.widget.Toast.makeText(a,"已从继续观看移除",0).show();a.home();return true;});
   return c;
  }
