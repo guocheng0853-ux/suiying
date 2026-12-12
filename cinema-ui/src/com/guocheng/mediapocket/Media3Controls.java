@@ -4,7 +4,7 @@ import android.app.*;import android.content.*;import android.media.AudioManager;
 final class Media3Controls {
  SeekPreview preview;
  final NativeNext next;final SystemPlayerActivity a;final android.content.SharedPreferences prefs;final FrameLayout root;final LinearLayout top,bottom;final SeekBar seek;final TextView time,sub,remain,left;final View dim;final Button play,rate,seekBack,seekFwd;final LinearLayout side;final View center;int paintedPlay=-1;final GestureDetector gestures;final ScaleGestureDetector scale;boolean dragging,holding,sliding,locked,remoteActive;float heldRate,downX,downY,downBrightness;int downVolume;long hideAt;final AudioManager audio;final Handler handler=new Handler(Looper.getMainLooper());
- final Runnable pulse=new Runnable(){public void run(){if(a.isDestroyed()||a.isFinishing())return;update();handler.postDelayed(this,300);}};
+ final Runnable pulse=new Runnable(){public void run(){if(a.isDestroyed()||a.isFinishing())return;update();boolean busy=dragging||holding||sliding||(top!=null&&top.getVisibility()==View.VISIBLE);handler.postDelayed(this,busy?300:1000);}};
  Media3Controls(SystemPlayerActivity owner,FrameLayout ownerRoot){
   a=owner;root=ownerRoot;next=new NativeNext(a);prefs=a.getSharedPreferences("data",0);audio=(AudioManager)a.getSystemService(Context.AUDIO_SERVICE);
   // 0.1.141 参考 Apple TV：整块压暗；顶部不带底的白色图标；正中后退 / 播放 / 前进；底部剧名、集名和右侧小图标，通栏进度，进度下左已播右剩余
