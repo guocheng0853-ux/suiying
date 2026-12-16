@@ -20,9 +20,11 @@ final class FadeFrame extends FrameLayout {
   float titleStop=(caption-fadeStart)/(h-fadeStart);
   float actionStop=(h*.89f-fadeStart)/(h-fadeStart);
   if(light){
-   // 浅色主题也用深色托住片名。只在轮播点下方过渡到页面底色。
+   // 浅色主题：画面从透明自然过渡到页面底色，避免黑灰"发白"。
+   // 标题区加一层很浅的深色（18% 黑）托住片名对比度，
+   // 轮播点下方再融入浅色底。
    mask.setShader(new LinearGradient(0,fadeStart,0,h,
-       new int[]{0x00000000,0x65000000,0x88000000,0x99000000,rgb|0xff000000},
+       new int[]{0x00000000,0x2e000000,rgb|0x4d000000,rgb|0x99000000,rgb|0xff000000},
        new float[]{0f,titleStop,actionStop,(h*.94f-fadeStart)/(h-fadeStart),1f},Shader.TileMode.CLAMP));
   }else{
    mask.setShader(new LinearGradient(0,fadeStart,0,h,
