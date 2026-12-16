@@ -183,7 +183,10 @@ with zipfile.ZipFile(root/'base.apk') as base,zipfile.ZipFile(work/'manifest.apk
     next_index=max(indices)+1
     for folder in [work/'dex',work/'host-dex']:
         for p in sorted(folder.glob('classes*.dex')):out.write(p,'classes'+str(next_index)+'.dex');next_index+=1
-    for folder,prefix in [(root/'runtime-assets','assets/'),(root/'assets','assets/'),(root/'runtime-native','lib/')]:
+    # 0.1.319：交付名是 -arm64.apk，Android 也只加载自身 ABI 的 lib；原来把 armeabi-v7a 和
+    # x86_64 两套 Rust JNI 库一起打进来，白占约 174MB 压缩体积和一半组包时间。arm64-v8a
+    # 目录已包含另外两套的全部库名，去掉后 verify_apk.py 的 arm64 断言不受影响。
+    for folder,prefix in [(root/'runtime-assets','assets/'),(root/'assets','assets/'),(root/'runtime-native'/'arm64-v8a','lib/arm64-v8a/')]:
         for p in folder.rglob('*'):
             if p.is_file():
                 if p.name.endswith('.example.json'):continue
@@ -194,7 +197,7 @@ with zipfile.ZipFile(root/'base.apk') as base,zipfile.ZipFile(work/'manifest.apk
 run(ZIPALIGN,'-P','16','-f','4',work/'unsigned.apk',work/'aligned.apk')
 
 # 8. 签名 + 校验 + 稳定资产核对
-dest=_pack/'deliverables';dest.mkdir(exist_ok=True);apk=dest/'MediaPocket-0.1.316-arm64.apk'
+dest=_pack/'deliverables';dest.mkdir(exist_ok=True);apk=dest/'MediaPocket-0.1.319-arm64.apk'
 ks=Path(os.environ.get('MEDIAPOCKET_KEYSTORE',str(root/'signing.jks')))
 unsigned='--unsigned' in sys.argv
 if ks.is_file() and not unsigned:
@@ -212,7 +215,7 @@ with zipfile.ZipFile(root/'base.apk') as base,zipfile.ZipFile(apk) as updated:
         if n.startswith('lib/') or (n.startswith('classes') and n.endswith('.dex')) or n.startswith('assets/') or n=='resources.arsc':
             if n in final_dex:continue
             assert base.read(n)==updated.read(n),n;preserved.append(n)
-    evidence={'base':'0.1.20','ui_version':'0.1.316','android_device_tested':False,'on_device_validation':False,'original_code_assets_native_preserved':preserved,'base_sha256':hashlib.sha256((root/'base.apk').read_bytes()).hexdigest(),'note':'Build script evidence only. android_device_tested is false because this script did not run on a device.'}
+    evidence={'base':'0.1.20','ui_version':'0.1.319','android_device_tested':False,'on_device_validation':False,'original_code_assets_native_preserved':preserved,'base_sha256':hashlib.sha256((root/'base.apk').read_bytes()).hexdigest(),'note':'Build script evidence only. android_device_tested is false because this script did not run on a device.'}
     if unsigned:
         evidence['note']='Unsigned build only. Not a device validation. This file must not replace VALIDATION.json.'
         (root/'VALIDATION-unsigned.json').write_text(json.dumps(evidence,indent=2),encoding='utf-8')
