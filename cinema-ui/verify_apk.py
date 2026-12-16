@@ -1,7 +1,12 @@
 from pathlib import Path
 import zipfile,struct,json,subprocess,re,sys
 root=Path(__file__).resolve().parent
-apk=Path(sys.argv[1]) if len(sys.argv)>1 else root.parent/'deliverables/MediaPocket-0.1.192-config-text-arm64.apk'
+from xml.etree import ElementTree
+manifest=ElementTree.parse(root/'AndroidManifest.xml').getroot()
+android='{http://schemas.android.com/apk/res/android}'
+version=manifest.attrib[android+'versionName']
+code=manifest.attrib[android+'versionCode']
+apk=Path(sys.argv[1]) if len(sys.argv)>1 else root.parent/f'deliverables/MediaPocket-{version}-arm64.apk'
 def dex(d):
  def u(at):return struct.unpack_from('<I',d,at)[0]
  strings=[]
@@ -23,7 +28,7 @@ def dex(d):
  return classes,methods
 badging=subprocess.check_output([str(root.parent/'build-tools/android-15/aapt2'),'dump','badging',str(apk)],text=True).splitlines()[0]
 match=re.search(r"name='([^']+)' versionCode='([^']+)' versionName='([^']+)'",badging)
-assert match and match.group(1) in ('com.guocheng.mediapocket.next','com.guocheng.mediapocket.review') and match.group(2)=='193' and match.group(3)=='0.1.192',badging
+assert match and match.group(1) in ('com.guocheng.mediapocket.next','com.guocheng.mediapocket.review') and match.group(2)==code and match.group(3)==version,badging
 xml=subprocess.check_output([str(root.parent/'build-tools/android-15/aapt2'),'dump','xmltree',str(apk),'--file','AndroidManifest.xml'],text=True)
 assert 'ExternalPlayActivity' in xml and '随影 (VLC)' in xml and 'suiying' in xml, 'external player or import link missing'
 seen=set();refs=[];count=0;dex_classes={};dex_methods={}
@@ -32,6 +37,12 @@ with zipfile.ZipFile(apk) as z:
   if n.startswith('classes') and n.endswith('.dex'):
    classes,methods=dex(z.read(n));assert not seen.intersection(classes),'Duplicate Android class definitions';seen.update(classes);refs.extend(methods);count+=1;dex_classes[n]=classes;dex_methods[n]=methods
  assert 'lib/arm64-v8a/libquickjs-android-wrapper.so' in z.namelist()
+ # Check the package itself: a stale JNI library can load and still crash on first use.
+ subtitle_lib=z.read('lib/arm64-v8a/libsubtitleauto_rs.so')
+ subtitle_calls={name for cls,name,_ in refs if cls=='Lrustanything/SubtitleautoRsNative;' and name.startswith('w_')}
+ for name in sorted(subtitle_calls):
+  symbol='Java_rustanything_SubtitleautoRsNative_'+name.replace('_','_1')
+  assert symbol.encode()+b'\0' in subtitle_lib, 'Missing subtitle JNI export: '+symbol
  for n in ['assets/Media3-Apache-2.0.txt','assets/public-home-sources.json','assets/fusion-default.json','assets/js/lib/host-compat.js','assets/js/lib/cheerio.min.js','assets/Fusion-runtime-license.txt']:assert n in z.namelist(),n
  for c in ['EpisodeHandoff','EmbyResumeRules','NativeNext','PlayerMedia','Media3Controls','Media3ControlRules','Media3Sound','Media3ErrorRules','Media3VideoView','SystemPlayerActivity','DolbyChoice','DolbyRules','SourcePickerDialog','HomeSources','CmsApi','ScrapedMainActivity','FusionCatalog','FusionLibraryActivity','TvSpiderRuntime','ClawConnectionProbe','SourceSubtitleLoader','FusionPlaybackSources','SubtitleTextRules','SubtitleHttp','PlaybackSitePicker','SourceSearchClient','SourceSearchRules','FullscreenMode','FullscreenRules','VideoFullscreen','VideoFullscreenRules','HeaderRoute','LinkProbe','PlaybackCheck','StremioSourceDialog','StremioStreams','DebugLog','DebugText','PlayerRedesign','PlayerIcons','TvBoxPlay','WebSniffer','SniffRules','RangeAccelerator','TorrentBoost','PlayerChrome','PlayerChromeRules','PlayerOverlay','PlayerOverlayRules','PlaybackPrefs','StreamInfo','DetailChrome','HomeChrome','HomeRules','BottomNavRules','HomeNavBar','PieceDeadlines','DetailMetadata','SourceTracks','TrackSelection','HeroSwipe','CarouselRules','EpisodeActions','DlnaClient','DlnaCastDialog','CastRules','HomeAtmosphere','HomeHeroRules','SceneRules','PlaybackOrientation','EmbyApi','EmbyClient','EmbyStore','EmbyPlayback','EmbyHome','EmbySearch','EmbyLibraryActivity','EmbyCue','EmbyPlayerUi','BifIndex','SpeedHold','PlayerSidePanel','PlayerStatus','PlayerIconPaths','PlayerLayoutMetrics','DanDanPlayRules','DanDanPlayClient','DanmuRules','DanmuView','DanmuController','OnlineSubtitleRules','OnlineSubtitleClient','OnlineSubtitleController','ExternalSubtitleStore','ExternalPlayRules','ExternalPlayActivity','ConfigImport','PlayerSwitchRules','PlayerSwitches','PlayerFeatureSettings','LevelHud','LevelIcons','LevelIconGeometry','LevelHudMetrics','RequestHeaders','HttpRange','ScopedHttpDataSource','OfflineProgress','OfflineQueueRules','PlaybackDownload','OfflineBatchMenu']:assert 'Lcom/guocheng/mediapocket/'+c+';' in seen
  assert 'Lcom/guocheng/mediapocket/config/ConfigTextRules;' in seen and 'Lcom/guocheng/mediapocket/config/ConfigTextFailed;' in seen

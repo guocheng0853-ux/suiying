@@ -40,7 +40,8 @@ public final class SystemPlayerActivity extends Activity {
   if(!rendered&&wait.getVisibility()==View.VISIBLE&&!started)wait.setText("内置播放器正在准备… "+s+" 秒\n大文件第一次打开可能要十几秒");
   if(!asked&&!rendered&&(s>=20||(started&&video!=null&&video.isPlaying()&&video.getCurrentPosition()>8000))){asked=true;DebugLog.event("系统解码","无画面 · "+s+" 秒 · 已准备="+started+" · 位置="+(video==null?-1:video.getCurrentPosition()));
    prepareNotice=new android.app.AlertDialog.Builder(SystemPlayerActivity.this,android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("内置播放尚未显示画面").setMessage(started?"声音在走但没有画面，手机自带解码器可能不支持这个片源的画面格式。":"等了 "+s+" 秒还没准备好，可能是片源太大或格式不受支持。").setPositiveButton("改用 VLC",(d,w)->toVlc()).setNeutralButton("用外部播放器打开",(d,w)->external()).setNegativeButton("再等等",null).show();}
-  if(!rendered)tick.postDelayed(this,1000);}};
+  // 0.1.319：弹过「尚未显示画面」对话框后用户已有出路，停掉 1Hz 轮询；真出画面时 info 回调会收掉提示
+  if(!rendered&&!asked)tick.postDelayed(this,1000);}};
  /** Refresh expiring Emby addresses without pretending an HTTP failure is a codec failure. */
  void dismissPrepareNotice(){if(prepareNotice!=null){prepareNotice.dismiss();prepareNotice=null;}}
  void retrySource(){
@@ -63,11 +64,16 @@ public final class SystemPlayerActivity extends Activity {
  @Override public void onWindowFocusChanged(boolean focus){super.onWindowFocusChanged(focus);if(!focus)EmbyAutoRecovery.suspend(this);if(focus&&video!=null)video.restoreViewport();if(focus)tick.post(this::recoverOrShowError);if(focus){getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN|View.SYSTEM_UI_FLAG_HIDE_NAVIGATION|View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY|View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN|View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);VideoFullscreen.apply(this);}}
  @Override protected void onSaveInstanceState(Bundle out){super.onSaveInstanceState(out);if(video!=null){out.putLong("pos",video.getCurrentPosition());out.putString("aspect",video.aspect);out.putFloat("zoom",video.zoom);}}
  @Override protected void onPause(){EmbyAutoRecovery.suspend(this);resumed=false;if(chrome!=null)chrome.next.suspend();super.onPause();tick.removeCallbacks(save);if(video!=null&&started){persist(false);resumeAfterPause=video.wantsPlayback();video.pause();report("pause");}}
- @Override protected void onResume(){super.onResume();PlaybackOrientation.windowChanged(this);resumed=true;if(hasWindowFocus())tick.post(this::recoverOrShowError);TvSupport.focus(this);if(video!=null)video.restoreViewport();if(started){if(resumeAfterPause){video.start();resumeAfterPause=false;}tick.postDelayed(save,10000);}}
+ @Override protected void onResume(){super.onResume();PlaybackOrientation.windowChanged(this);resumed=true;if(hasWindowFocus())tick.post(this::recoverOrShowError);TvSupport.focus(this);if(video!=null)video.restoreViewport();if(started){if(resumeAfterPause){video.start();resumeAfterPause=false;}tick.removeCallbacks(save);tick.postDelayed(save,10000);}}
  @Override protected void onDestroy(){SubtitleSettings.clearLift();PlaybackOrientation.onDestroy(this);dismissPrepareNotice();EmbyAutoRecovery.dispose(this);tick.removeCallbacksAndMessages(null);if(started)report("stop");PlayerMedia.dispose(this);if(chrome!=null)chrome.dispose();if(video!=null)video.stopPlayback();PreviewFetch.evict();CinemaMenu.dismissNow(this);super.onDestroy();}
 
- /** 续播位置写回和 VLC 播放共用的 pos:/dur: 记录。看到最后 3% 记为看完（位置清零）。 */
- void persist(boolean finished){try{if(watch==null||watch.isEmpty()||video==null)return;int pos=video.getCurrentPosition(),dur=video.getDuration();if(dur<=0)return;SharedPreferences.Editor e=getSharedPreferences("data",0).edit();if(finished||pos>dur*0.97)e.putInt("pos:"+watch,0);else if(pos>10000)e.putInt("pos:"+watch,pos);e.putInt("dur:"+watch,dur).apply();}catch(Exception ignored){}}
+ /** 续播位置写回和 VLC 播放共用的 pos:/dur: 记录。看到最后 3% 记为看完（位置清零）。
+  *  0.1.319：save 每 10 秒调一次，暂停 / 播放结束前位置不变时不再重复写同一份 prefs。 */
+ String lastPersistStamp="";
+ void persist(boolean finished){try{if(watch==null||watch.isEmpty()||video==null)return;int pos=video.getCurrentPosition(),dur=video.getDuration();if(dur<=0)return;
+  String stamp=(finished||pos>dur*0.97?"0":pos>10000?String.valueOf(pos):"-")+"|"+dur;
+  if(!finished&&stamp.equals(lastPersistStamp))return;lastPersistStamp=stamp;
+  SharedPreferences.Editor e=getSharedPreferences("data",0).edit();if(finished||pos>dur*0.97)e.putInt("pos:"+watch,0);else if(pos>10000)e.putInt("pos:"+watch,pos);e.putInt("dur:"+watch,dur).apply();}catch(Exception ignored){}}
  /** Emby 进度回报（直接播放）。 */
  void report(String kind){if(serverId.isEmpty()||item.isEmpty()||video==null)return;final long ticks=EmbyApi.msToTicks(Math.max(0,video.getCurrentPosition()));final boolean paused=!video.isPlaying();Context app=getApplicationContext();
   EmbyPlayback.IO.execute(()->{try{JSONObject server=EmbyStore.get(app,serverId);if(server==null)return;JSONObject body=EmbyApi.sessionBody(item,media,session,ticks,paused,true);

@@ -22,6 +22,7 @@ final class HomeHeroRules {
 
   static String backdropOf(JSONObject m) {
     if (m == null) return "";
+    if (!m.optString("fusion.landscape").isEmpty()) return m.optString("fusion.landscape");
     return com.guocheng.mediapocket.homehero.HomeHeroRules.backdropOf(
         m.optString("background", ""), m.optString("poster", ""));
   }

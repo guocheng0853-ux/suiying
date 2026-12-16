@@ -18,8 +18,17 @@ final class HomeAtmosphere extends FrameLayout {
  void blend(ImageView outgoing,ImageView incoming,float progress){if(!a.homeCanvas)return;if(a.editorial()){paint(a.surface());return;}ensure(outgoing);ensure(incoming);Visual old=peek(outgoing),next=peek(incoming);if(old==null)old=shownBefore;if(next==null)next=old;if(old==null){paint(a.surface());return;}float t=SceneRules.fade(progress);before.setAlpha(0f);after.setAlpha(0f);paint(SceneRules.blend(old.tone,next==null?old.tone:next.tone,t));}
  void paint(int color){if(color!=currentTone){currentTone=color;setBackgroundColor(color);if(a.hero!=null)for(int i=0;i<a.hero.getChildCount();i++){View child=a.hero.getChildAt(i);if(child instanceof FadeFrame)((FadeFrame)child).setOverlay(a.editorial()?a.surface():color);}}}
  static final class Flat31 {static void apply(View view){view.setRenderEffect(null);}}
- void sync(ImageView image){if(a.editorial()){generation++;paint(a.surface());return;}final int ticket=++generation;poll(image,ticket,0);}
- void poll(ImageView image,int ticket,int attempts){if(ticket!=generation||!a.homeCanvas||a.isFinishing())return;if(a.heroSwipe!=null&&a.heroSwipe.busy()){if(attempts<100)postDelayed(()->poll(image,ticket,attempts+1),200);return;}if(peek(image)!=null){blend(image,null,0);return;}ensure(image);if(attempts<80)postDelayed(()->poll(image,ticket,attempts+1),200);}
+ void sync(ImageView image){if(a.editorial()){generation++;paint(a.surface());return;}final int ticket=++generation;settle(image,ticket,0);}
+ /** 0.1.319：取色结果改由 ensure() 的完成回调直接 blend，原先每 200ms 空转最多 80 次（16 秒）的
+  *  轮询只在滑动手势进行中保留；正常路径一次回调即出底色，不再常驻 Handler 消息。 */
+ void settle(ImageView image,int ticket,int attempts){
+  if(ticket!=generation||!a.homeCanvas||a.isFinishing())return;
+  if(a.heroSwipe!=null&&a.heroSwipe.busy()){if(attempts<100)postDelayed(()->settle(image,ticket,attempts+1),200);return;}
+  if(peek(image)!=null){blend(image,null,0);return;}
+  ensure(image);
+  // 稀疏兜底：同图已在取色队列中时 ensure 不会重复发任务，留低频重试恢复；正常路径由回调立刻 blend。
+  if(attempts<10)postDelayed(()->settle(image,ticket,attempts+1),800);
+ }
  void stop(){generation++;}
  @Override protected void onDetachedFromWindow(){stop();colorWorker.shutdownNow();super.onDetachedFromWindow();}
 }

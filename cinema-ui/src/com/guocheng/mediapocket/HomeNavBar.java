@@ -158,7 +158,7 @@ final class HomeNavBar extends FrameLayout {
   super.onLayout(changed,left,top,right,bottom);
   if(rail&&bar!=null&&getVisibility()==VISIBLE){
    int x=safeLeft+dp(BottomNavRules.RAIL_LEFT_DP);
-   int y=BottomNavRules.railTop(getHeight(),bar.getMeasuredHeight(),safeTop,safeBottom);
+   int y=getHeight()-bar.getMeasuredHeight()-safeBottom-dp(BottomNavRules.NAV_PAD_BOTTOM_DP);
    bar.layout(x,y,x+bar.getMeasuredWidth(),y+bar.getMeasuredHeight());
   }
   if(slide==null&&!slideQueued){BottomNavRules.Box fitted=slot(selected);if(BottomNavRules.markVisible(fitted))motion=BottomNavRules.Slide.resting(fitted);placeShown(fitted);}

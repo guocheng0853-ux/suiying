@@ -28,7 +28,7 @@ public class PosterDetailRulesTest {
   check(card.info.contains("容器 MKV")&&card.info.contains("H.265 Main 10")&&card.info.contains("3840×2160")&&card.info.contains("23.976 fps")&&card.info.contains("来源 Emby")&&card.info.contains("字幕 内封 ASS"),"info\n"+card.info);
   check(card.sources==1&&card.audios==1,"counts");
   check(PosterDetailRules.emby(new JSONObject(),0).visible()==false&&PosterDetailRules.line("量子","第 165 集").videoTitle.equals("量子"),"empty and fusion line");
-  check(PosterDetailRules.names("叶秋，苏运韵、昊天").length==3,"cast split");
+  check(com.guocheng.mediapocket.posterdetail.PosterDetailRules.names("叶秋，苏运韵、昊天").length==3,"cast split");
   check(PosterDetailRules.episodeMeta(1,65,"谛藏算计层出不穷","2024/11/28","20分54秒").equals("S1:E65｜谛藏算计层出不穷｜2024/11/28｜20分54秒"),"named episode meta");
   check(PosterDetailRules.episodeMeta(1,65,"第65集","2024/11/28","20分54秒").equals("S1:E65｜第 65 集｜2024/11/28｜20分54秒"),"generic episode name stays as 第 N 集");
   JSONArray eps=new JSONArray().put(new JSONObject().put("IndexNumber",165)).put(new JSONObject().put("IndexNumber",65)).put(new JSONObject().put("Name","无集号"));
