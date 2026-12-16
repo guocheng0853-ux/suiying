@@ -337,8 +337,10 @@ pub extern "system" fn Java_rustanything_PlayerGlassRsNative_n_1remaining<'local
     zone_id: jni::objects::JString<'local>,
     slot: jni::objects::JObjectArray<'local>,
 ) -> jni::sys::jstring {
-    let Some(zone_id) = string_arg(&mut env, &zone_id) else {
-        return std::ptr::null_mut();
+    let zone_id = if zone_id.is_null() {
+        String::new()
+    } else {
+        string_arg(&mut env, &zone_id).unwrap_or_default()
     };
     match run(|| port::remaining(pos_ms, dur_ms, f64::from(speed), now_ms, zone_id)) {
         Ok(out) => java_string(&mut env, &out),
