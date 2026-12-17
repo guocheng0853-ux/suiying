@@ -22,8 +22,10 @@ final class FadeFrame extends FrameLayout {
   if(light){
    // 浅色主题：标题处 18% 黑托住片名对比度，轮播点下方淡到 15% 表面色做收尾，
    // 不再用 60% 表面色盖死海报（"发白"根因）。
+   // 0.1.319i：中段透明点取消（原 0x00000000 会让深色海报直接透进白雾区，
+   // 形成"泥面人"式发白断层），改用表面色 35% 平滑过渡到 15% 收尾。
    mask.setShader(new LinearGradient(0,fadeStart,0,h,
-       new int[]{0x00000000,0x2e000000,rgb|0x40000000,0x00000000,rgb|0x26000000},
+       new int[]{0x00000000,0x2e000000,rgb|0x59000000,rgb|0x4d000000,rgb|0x26000000},
        new float[]{0f,titleStop,actionStop,(h*.94f-fadeStart)/(h-fadeStart),1f},Shader.TileMode.CLAMP));
   }else{
    mask.setShader(new LinearGradient(0,fadeStart,0,h,
