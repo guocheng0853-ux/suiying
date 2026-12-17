@@ -78,7 +78,7 @@ final class HomeChrome {
   // Emby 续看：历史 poster / series id 都可能指错剧，一律现查条目再取系列/影片 Primary
   boolean embyItem=EmbyApi.isEmbyId(meta.optString("id"))||!meta.optString("emby.server").isEmpty()||!meta.optString("emby.item").isEmpty()||PosterAuthRules.embyImage(meta.optString("poster"));
   boolean episode=HomeContinueRules.isEpisode(meta)||embyItem;
-  TextView placeholder=a.text(HomeRules.cardTitle(meta),13,a.muted());placeholder.setGravity(Gravity.CENTER);placeholder.setPadding(dp(8),0,dp(8),0);frame.addView(placeholder,0,new FrameLayout.LayoutParams(-1,-1));
+  TextView placeholder=a.text(HomeRules.cardTitle(meta),13,a.light?0xff3d3530:a.muted());placeholder.setGravity(Gravity.CENTER);placeholder.setPadding(dp(8),0,dp(8),0);frame.addView(placeholder,0,new FrameLayout.LayoutParams(-1,-1));
   if(embyItem)enrichSeriesPoster(img,meta,width);
   else{
    String[] arts=HomeContinueRules.artChain(episode,meta.optString("poster"),meta.optString("background"),meta.optString("emby.seriesPoster"));
