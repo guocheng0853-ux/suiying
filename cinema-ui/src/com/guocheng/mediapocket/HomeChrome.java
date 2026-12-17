@@ -136,10 +136,14 @@ final class HomeChrome {
    catch(Exception e){DebugLog.event("继续观看封面","线路搜索失败，继续匹配 · "+e.getClass().getSimpleName());continue;}
    JSONArray items=page==null?null:page.optJSONArray("Items");
    JSONObject hit=null;
-   // 只接受片名全等，避免「一斩苍穹」搜到「沧元图」之类模糊命中
-   for(int i=0;items!=null&&i<items.length();i++){JSONObject it=items.optJSONObject(i);if(it==null)continue;String n=it.optString("Name");
-    if(want.equalsIgnoreCase(n)){hit=it;break;}}
-   if(hit==null)continue;
+   // 分层匹配，与 posterByItem 对齐：全等 > 双向包含 > 前缀（兜住「一斩苍穹」→「一斩苍穹 第一季」）。
+   // 全等/包含直接命中即返回；只有前缀命中时记在 best 上继续扫，避免「沧元图」误中「沧元图番外」类的短前缀。
+   JSONObject prefix=null;
+   for(int i=0;items!=null&&i<items.length();i++){JSONObject it=items.optJSONObject(i);if(it==null)continue;String n=it.optString("Name");if(n.isEmpty())continue;
+    if(want.equalsIgnoreCase(n)){hit=it;break;}
+    if(n.contains(want)||want.contains(n)){hit=it;break;}
+    if(n.toLowerCase(java.util.Locale.ROOT).startsWith(want.toLowerCase(java.util.Locale.ROOT))&&prefix==null)prefix=it;}
+   if(hit==null)hit=prefix;if(hit==null)continue;
    String artId=hit.optString("Id");if(artId.isEmpty())continue;
    DebugLog.event("继续观看封面",want+" · 搜索命中 "+hit.optString("Type")+" "+artId);
    return EmbyApi.imageUrl(server.optString("url"),artId,"Primary",server.optString("token"),w,"");

@@ -24,7 +24,10 @@ static boolean validEmby(byte[] b, String url){
   BitmapFactory.Options p=new BitmapFactory.Options();p.inJustDecodeBounds=true;BitmapFactory.decodeByteArray(b,0,b.length,p);
   // Emby 占位图通常很小（如 100x100、200x300），真实海报至少 300px 宽。
   // 0.1.319：原来末尾又调 valid(b) 把整段字节重新解析一遍，这里已经拿到尺寸，直接判即可。
-  return p.outWidth>=300 && p.outHeight>=300;
+  // 0.1.319h：门槛从 300 降到 200——继续观看 / 媒体库小卡片场景下，服务器端裁剪
+  // 后 <300px 的合法海报会被误判为占位图丢弃，整卡回灰；降到 200 仍能有效拦截
+  // 100x100 默认占位，同时放过 200x300 级别的真实小海报。
+  return p.outWidth>=200 && p.outHeight>=200;
 }
  static final java.util.Map<ImageView,String[][]> FALLBACK=new java.util.WeakHashMap<>();
  /** 海报：按目标宽抽样，RGB_565。大图和带透明通道的标志仍走 {@link #load}。 */
