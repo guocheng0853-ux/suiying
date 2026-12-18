@@ -2,7 +2,11 @@ package com.guocheng.mediapocket;
 import android.app.Application;
 /** Starts the title font on a background thread before the first activity draws. */
 public final class CinemaApp extends Application {
- @Override public void onCreate(){super.onCreate();SubtitleVlc.app=getApplicationContext();CinemaTheme.warm(this);
+ @Override public void onCreate(){super.onCreate();
+  // 0.1.319k：首页/详情页 Emby 同域请求 319b 起改 keep-alive 复用连接，但 JVM 默认每个 host 连接池
+  // 上限是 5，并发超过 5 个的请求会新建 TCP/TLS 连接。调到 8 让同域 Emby 请求尽量复用池内连接，省握手。
+  System.setProperty("http.maxConnections","8");
+  SubtitleVlc.app=getApplicationContext();CinemaTheme.warm(this);
   // 0.1.319：解码会话的一次性清理挪到后台。原先在主线程首次 getSharedPreferences("data") 会同步
   // 解析整份 XML（含 pos:/dur: 续播记录），挡在首个 Activity 首帧之前；这里只是升级后的兜底回退，
   // 写回用 apply() 本身也是异步的，改到后台不影响播放链路读取 decodeMode。
