@@ -88,7 +88,9 @@ static boolean validEmby(byte[] b, String url){
  static byte[] fetch(Context app,String raw)throws Exception{
   TvPosterRules.Picture p=TvPosterRules.parse(raw);
   if(p.url.startsWith("data:image/")){int comma=p.url.indexOf(',');if(comma<0||p.url.length()>3*1024*1024)throw new IOException("内嵌图片格式不支持");return android.util.Base64.decode(p.url.substring(comma+1),android.util.Base64.DEFAULT);}
-  long until=System.nanoTime()+16000000000L;Exception failure=null;boolean reauthed=false;
+  // 0.1.319j：整体预算从 16s 降到 10s。首页弱网下 16s 内不出图，用户早该看到占位；
+  // TvPosterHttp.download 内部单次 connect/read 已被压到 min(8000,budget)，10s 预算仍给单请求留足 8s。
+  long until=System.nanoTime()+10000000000L;Exception failure=null;boolean reauthed=false;
   for(TvPosterRules.Picture candidate:TvPosterRules.candidates(p)){
    int remaining=(int)((until-System.nanoTime())/1000000L);if(remaining<=0)break;
    // 无 api_key 的 Emby 图会 200 错剧；先补已存 token，绝不匿名下载
