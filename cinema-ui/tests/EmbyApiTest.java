@@ -12,8 +12,8 @@ public class EmbyApiTest {
   check(EmbyApi.server("https://media.example:8920/emby/").equals("https://media.example:8920/emby"),"https path prefix kept");
   check(EmbyApi.server("https://media.example/emby/").equals("https://media.example/emby"),"https host without port");
   check(EmbyApi.server("http://192.168.1.10/").equals("http://192.168.1.10"),"http host without port");
-  check(EmbyApi.port(new URI(EmbyApi.server("https://media.example")))==443,"omitted https port is 443");
-  check(EmbyApi.port(new URI(EmbyApi.server("http://192.168.1.10")))==80,"omitted http port is 80");
+  check(EmbyApi.sameServer(EmbyApi.server("https://media.example"),"https://media.example:443/Items") && !EmbyApi.sameServer("https://media.example","https://media.example:444/Items"),"omitted https port is 443");
+  check(EmbyApi.sameServer(EmbyApi.server("http://192.168.1.10"),"http://192.168.1.10:80/Items") && !EmbyApi.sameServer("http://192.168.1.10","http://192.168.1.10:81/Items"),"omitted http port is 80");
   check(EmbyApi.sameServer("https://media.example","https://media.example:443")&&EmbyApi.sameServer("http://192.168.1.10","http://192.168.1.10:80"),"default ports match an omitted port");
   check(!EmbyApi.sameServer("https://media.example","https://media.example:8920"),"explicit non-default port stays different");
   check(EmbyApi.serverHint().contains("端口可省略"),"url hint says the port may be omitted");

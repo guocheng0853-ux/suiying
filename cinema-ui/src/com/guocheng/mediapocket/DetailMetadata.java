@@ -22,7 +22,7 @@ final class DetailMetadata {
  }
  static JSONObject lookup(Collection<String> urls,int budgetMs)throws Exception{
   if(urls.isEmpty())throw new Exception("没有适用的影片资料插件");
-  ExecutorService pool=Executors.newFixedThreadPool(Math.min(4,urls.size()));CompletionService<JSONObject> done=new ExecutorCompletionService<>(pool);ArrayList<Future<JSONObject>> pending=new ArrayList<>();
+  ExecutorService pool=Executors.newFixedThreadPool(Math.min(6,urls.size()));CompletionService<JSONObject> done=new ExecutorCompletionService<>(pool);ArrayList<Future<JSONObject>> pending=new ArrayList<>();
   for(String url:urls)pending.add(done.submit(()->{JSONObject m=CinemaCatalogClient.json(url).optJSONObject("meta");if(!useful(m))throw new Exception("资料源尚未返回完整影片信息");return m;}));
   Exception failure=new Exception("影片资料请求超时");long end=System.nanoTime()+TimeUnit.MILLISECONDS.toNanos(budgetMs);
   try{for(int i=0;i<pending.size();i++){long remaining=end-System.nanoTime();if(remaining<=0)break;Future<JSONObject> f=done.poll(remaining,TimeUnit.NANOSECONDS);if(f==null)break;try{return f.get();}catch(ExecutionException e){Throwable cause=e.getCause();failure=new Exception(cause==null?"资料请求失败":cause.getMessage());}}throw failure;}finally{for(Future<?> f:pending)f.cancel(true);pool.shutdownNow();}

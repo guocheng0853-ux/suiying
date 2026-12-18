@@ -25,8 +25,8 @@ final class Skeleton {
   HorizontalScrollView hs=new HorizontalScrollView(c);hs.setHorizontalScrollBarEnabled(false);hs.addView(row);box.addView(hs);return pulse(box);}
 
  /** 只有一行卡片、不带标题（标题已经由分区自己画了）。 */
- /** 和首页海报卡片同一套宽度：一屏大约三张，上限 150dp，高度 1.5 倍。横版续播卡另算。 */
- static int cardWidth(Context c,boolean landscape){android.util.DisplayMetrics m=c.getResources().getDisplayMetrics();int available=m.widthPixels-dp(c,32);int width=landscape?(available-dp(c,10))/2:(available-dp(c,20))/3;return Math.max(dp(c,48),Math.min(width,dp(c,landscape?220:150)));}
+ /** 和首页海报同一套宽度上限（0.1.317 平板加大）。 */
+ static int cardWidth(Context c,boolean landscape){android.util.DisplayMetrics m=c.getResources().getDisplayMetrics();boolean tab=c.getResources().getConfiguration().smallestScreenWidthDp>=PaperLayoutRules.TABLET_SW;int available=m.widthPixels-dp(c,32);int width=landscape?HomePosterRules.continueWidthPx(available,true,tab,m.density):HomePosterRules.shelfWidthPx(available,dp(c,12),tab,false,m.density);return Math.max(dp(c,48),width);}
  static View row(Context c,int color,boolean landscape,int count){LinearLayout row=new LinearLayout(c);row.setPadding(0,0,0,dp(c,6));int w=cardWidth(c,landscape),h=landscape?Math.round(w/1.72f):Math.round(w*1.5f);
   for(int i=0;i<count;i++){LinearLayout cell=new LinearLayout(c);cell.setOrientation(LinearLayout.VERTICAL);cell.addView(block(c,color,w,h,10));View t=block(c,color,Math.round(w*.7f),dp(c,10),4);((LinearLayout.LayoutParams)t.getLayoutParams()).topMargin=dp(c,8);cell.addView(t);LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(w,-2);lp.rightMargin=dp(c,10);row.addView(cell,lp);}
   HorizontalScrollView hs=new HorizontalScrollView(c);hs.setHorizontalScrollBarEnabled(false);hs.addView(row);return pulse(hs);}

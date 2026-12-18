@@ -16,10 +16,10 @@ final class HomeChrome {
   String label=HomeRules.labelFor(options,id);
   TextView t=a.text(label+"  ▾",16,0xffffffff);t.setTypeface(null,1);t.setSingleLine(true);t.setEllipsize(android.text.TextUtils.TruncateAt.END);t.setMaxWidth(dp(260));
   t.setCompoundDrawablesWithIntrinsicBounds(new NavIcon(9,dp(18),a.gold?CinemaTheme.GOLD:a.clay?CinemaTheme.CLAY:0xffa2d0ed),null,null,null);t.setCompoundDrawablePadding(dp(6));
-  t.setGravity(Gravity.CENTER_VERTICAL);t.setPadding(dp(10),dp(6),dp(12),dp(6));t.setContentDescription("首页内容来源："+label);
+  t.setGravity(Gravity.CENTER_VERTICAL);t.setMinHeight(dp(Ui.TOUCH));t.setMinimumHeight(dp(Ui.TOUCH));t.setPadding(dp(10),dp(6),dp(12),dp(6));t.setContentDescription("首页内容来源："+label+"，已选");
   // 0.1.97：压在海报上时看不清，加半透明深色胶囊底
   t.setBackground(round(a.clay?CinemaTheme.SHEET:0x66000000,a.clay?10:18));
-  CinemaControls.action(t,"首页内容来源："+label);final JSONArray opts=options;t.setOnClickListener(v->pickSource(opts,id,t));return t;
+  CinemaControls.action(t,"首页内容来源："+label+"，已选");final JSONArray opts=options;t.setOnClickListener(v->pickSource(opts,id,t));return t;
  }
  void pickSource(JSONArray options,String current,View anchor){
   if(options==null||options.length()==0)return;
@@ -42,7 +42,7 @@ final class HomeChrome {
   dim.animate().alpha(HomeMotionRules.dimAlpha(1)/255f).setDuration(HomeMotionRules.MENU_MS).start();
   scroll.animate().alpha(1).scaleX(1).scaleY(1).setDuration(HomeMotionRules.MENU_MS).setInterpolator(new android.view.animation.DecelerateInterpolator()).start();
  }
- /** 继续观看横滑行，带底部蓝色进度条与集数文案。 */
+ /** 继续观看横滑行，带底部主题色进度条与集数文案。 */
  /** dismiss() 改为先播放收起动画；finish() 才真正关闭。 */
  static final class AnimatedPopup extends PopupWindow {
   Runnable closing;boolean finished;
@@ -54,49 +54,114 @@ final class HomeChrome {
  void continueWatching(LinearLayout parent,JSONArray history,String heading){
   if(history==null||parent==null)return;
   if(!HomeRules.sectionShown(a.prefs.getString("home.hiddenSections",""),"resume"))return;
-  history=HomeRules.withoutHidden(history,a.prefs.getString("home.hiddenResume","[]"));
+  history=HomeContinueRules.collapseContinue(HomeRules.withoutHidden(history,a.prefs.getString("home.hiddenResume","[]")));
   if(history.length()==0)return;
   TextView head=a.heading(heading);head.setOnLongClickListener(v->{java.util.List<CinemaMenu.Item> rows=new java.util.ArrayList<>();rows.add(CinemaMenu.item("隐藏「"+heading+"」",()->{String next=HomeRules.toggleSection(a.prefs.getString("home.hiddenSections",""),"resume");a.prefs.edit().putString("home.hiddenSections",next).apply();android.widget.Toast.makeText(a,"已隐藏，可在「我的 › 首页与外观」恢复",0).show();a.home();}));CinemaMenu.show(a,heading,rows);return true;});parent.addView(head);
   HorizontalScrollView scroller=new HorizontalScrollView(a);scroller.setHorizontalScrollBarEnabled(false);scroller.setClipToPadding(false);
   LinearLayout row=new LinearLayout(a);row.setGravity(Gravity.TOP);
-  int available=a.getResources().getDisplayMetrics().widthPixels-dp(32),width=a.editorial()?Math.min((int)(available*.62f),dp(240)):Math.min((available-dp(10))/2,dp(220));
+  int available=a.getResources().getDisplayMetrics().widthPixels-dp(32);int width=HomePosterRules.continueWidthPx(available,a.editorial(),a.tablet(),a.getResources().getDisplayMetrics().density);
   for(int i=0;i<Math.min(history.length(),20);i++){
    JSONObject m=history.optJSONObject(i);if(m==null)continue;
    LinearLayout card=continueCard(m,width);
    LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(width,-2);lp.rightMargin=dp(10);row.addView(card,lp);
   }
   scroller.addView(row);parent.addView(scroller);a.insetPosterRow(scroller);
+  // 聚合货架抢带宽时，2.5s 后给仍空白的继续观看再补一次
+  row.postDelayed(()->refreshBlankContinue(row),2500);
  }
+ void refreshBlankContinue(LinearLayout row){if(row==null)return;for(int i=0;i<row.getChildCount();i++){View card=row.getChildAt(i);if(!(card instanceof LinearLayout)||((LinearLayout)card).getChildCount()==0)continue;View first=((LinearLayout)card).getChildAt(0);if(!(first instanceof FrameLayout))continue;FrameLayout frame=(FrameLayout)first;for(int j=0;j<frame.getChildCount();j++)if(frame.getChildAt(j) instanceof ImageView){TvPosterImages.reloadContinueIfBlank((ImageView)frame.getChildAt(j));break;}}}
  LinearLayout continueCard(JSONObject meta,int width){
   LinearLayout c=new LinearLayout(a);c.setOrientation(1);c.setPadding(0,0,0,dp(6));
   FrameLayout frame=new FrameLayout(a);frame.setBackground(round(a.card(),10));frame.setClipToOutline(true);
   ImageView img=new ImageView(a);img.setScaleType(ImageView.ScaleType.CENTER_CROP);
   frame.addView(img,new FrameLayout.LayoutParams(-1,-1));
-  // 0.1.123：剧集优先用这一集的剧照（16:9，和卡片同比例），失败再换背景图 / 海报；0.1.138 再兜一层系列海报——单集图和背景都要服务器抽帧，共享服务器抽帧挂掉时双双 500，系列图是静态文件不受影响
-  boolean episode="Episode".equals(meta.optString("emby.type"));String bg=meta.optString("background"),poster=meta.optString("poster");
-  String art=episode&&!poster.isEmpty()?poster:(bg.isEmpty()?poster:bg),fallback=art.equals(bg)?poster:bg;
-  String series=meta.optString("emby.seriesPoster");
-  TextView placeholder=a.text(HomeRules.cardTitle(meta),13,a.muted());placeholder.setGravity(Gravity.CENTER);placeholder.setPadding(dp(8),0,dp(8),0);frame.addView(placeholder,0,new FrameLayout.LayoutParams(-1,-1));
-  java.util.ArrayList<String> chain=new java.util.ArrayList<>();
-  for(String f:new String[]{fallback,series}){if(f!=null&&!f.trim().isEmpty()&&!f.trim().equals(art.trim())&&!chain.contains(f.trim()))chain.add(f.trim());}
-  if(!chain.isEmpty())TvPosterImages.loadPoster(a,img,art,chain.toArray(new String[0]),width);else TvPosterImages.loadPoster(a,img,art,width);
+  // Emby 续看：历史 poster / series id 都可能指错剧，一律现查条目再取系列/影片 Primary
+  boolean embyItem=EmbyApi.isEmbyId(meta.optString("id"))||!meta.optString("emby.server").isEmpty()||!meta.optString("emby.item").isEmpty()||PosterAuthRules.embyImage(meta.optString("poster"));
+  boolean episode=HomeContinueRules.isEpisode(meta)||embyItem;
+  TextView placeholder=a.text(HomeRules.cardTitle(meta),13,a.light?0xff3d3530:a.muted());placeholder.setGravity(Gravity.CENTER);placeholder.setPadding(dp(8),0,dp(8),0);frame.addView(placeholder,0,new FrameLayout.LayoutParams(-1,-1));
+  if(embyItem)enrichSeriesPoster(img,meta,width);
+  else{
+   String[] arts=HomeContinueRules.artChain(episode,meta.optString("poster"),meta.optString("background"),meta.optString("emby.seriesPoster"));
+   if(arts.length>1){String[] rest=new String[arts.length-1];System.arraycopy(arts,1,rest,0,rest.length);TvPosterImages.loadContinuePoster(a,img,arts[0],rest,width);}
+   else if(arts.length==1)TvPosterImages.loadContinuePoster(a,img,arts[0],null,width);
+  }
   String epId=meta.optString("lastEpisode",meta.optString("id"));
   int pos=a.prefs.getInt("pos:"+epId,0),dur=a.prefs.getInt("dur:"+epId,0);
   if(pos<=0&&meta.optLong("emby.resumeMs")>0)pos=(int)Math.min(Integer.MAX_VALUE,meta.optLong("emby.resumeMs"));
   float frac=HomeRules.progress(pos,dur,HomeRules.runtimeMinutes(meta));
   if(frac>0){
    FrameLayout barHost=new FrameLayout(a);barHost.setBackgroundColor(0x66000000);
-   View fill=new View(a);fill.setBackgroundColor(a.gold?CinemaTheme.GOLD:a.clay?CinemaTheme.CLAY:0xff6eb6e0);
+   View fill=new View(a);fill.setBackgroundColor(a.gold?CinemaTheme.GOLD:a.clay?CinemaTheme.CLAY:a.accent());
    FrameLayout.LayoutParams fp=new FrameLayout.LayoutParams((int)(width*frac),-1,Gravity.LEFT|Gravity.FILL_VERTICAL);
    barHost.addView(fill,fp);
    FrameLayout.LayoutParams bp=new FrameLayout.LayoutParams(-1,dp(a.editorial()?3:4),Gravity.BOTTOM);frame.addView(barHost,bp);
   }
   c.addView(frame,new LinearLayout.LayoutParams(width,(int)(width/1.72f)));
-  int nameSize=a.editorial()?(a.tablet()?PaperLayoutRules.posterSp(true):14):12;TextView title=a.text(HomeRules.cardTitle(meta),nameSize,a.ink());if(a.editorial())title.setTypeface(android.graphics.Typeface.create("sans-serif-medium",android.graphics.Typeface.NORMAL));title.setMaxLines(1);title.setEllipsize(android.text.TextUtils.TruncateAt.END);title.setPadding(dp(1),dp(6),dp(1),0);c.addView(title);
-  String line=meta.optString("emby.line");TextView sub=a.text(HomeRules.resumeLine(line.isEmpty()?HomeRules.episodeLabel(epId):line,pos,dur),a.editorial()?12:10,a.editorial()?a.muted():a.accent());sub.setPadding(0,dp(2),0,0);c.addView(sub);
-  c.setOnClickListener(v->{if(meta.optBoolean("emby.directPlay"))EmbyPlayback.play(a,meta);else a.openItem(meta);});
+  String cardName=HomeRules.cardTitle(meta);
+  int nameSize=a.editorial()?(a.tablet()?PaperLayoutRules.posterSp(true):14):12;TextView title=a.text(cardName,nameSize,a.ink());if(a.editorial())title.setTypeface(android.graphics.Typeface.create("sans-serif-medium",android.graphics.Typeface.NORMAL));title.setMaxLines(1);title.setEllipsize(android.text.TextUtils.TruncateAt.END);title.setPadding(dp(1),dp(6),dp(1),0);c.addView(title);
+  String line=meta.optString("emby.line");String resume=HomeRules.resumeLine(line.isEmpty()?HomeRules.episodeLabel(epId):line,pos,dur);TextView sub=a.text(resume,a.editorial()?12:10,a.editorial()?a.muted():a.accent());sub.setPadding(0,dp(2),0,0);c.addView(sub);
+  String talk=cardName+(resume.isEmpty()?"":"，"+resume)+(frac>0?"，已看约 "+Math.round(frac*100)+"%":"")+"，长按可移除";
+  CinemaControls.action(c,talk);c.setOnClickListener(v->{if(meta.optBoolean("emby.directPlay"))EmbyPlayback.play(a,meta);else a.openItem(meta);});
   c.setOnLongClickListener(v->{String id=meta.optString("id");if(id.isEmpty())id=meta.optString("Id");String store=HomeRules.hideResume(a.prefs.getString("home.hiddenResume","[]"),id);a.prefs.edit().putString("home.hiddenResume",store).apply();if(EmbyApi.isEmbyId(id)){final String watch=id;EmbyPlayback.IO.execute(()->{try{JSONObject server=EmbyStore.get(a,EmbyApi.serverOf(watch));if(server!=null)EmbyClient.hideFromResume(a,server,EmbyApi.itemOf(watch));}catch(Exception ignored){}});}android.widget.Toast.makeText(a,"已从继续观看移除",0).show();a.home();return true;});
   return c;
+ }
+ /** 0.1.319：按片名搜索海报的结果在一次 Activity 生命周期内复用。原先每次回首页都要把全部
+  *  继续观看卡片重搜一遍（每张一次 EmbyClient.search），和聚合货架抢带宽、拖慢出图。 */
+ final java.util.Map<String,String> posterByTitleCache=new java.util.concurrent.ConcurrentHashMap<>();
+ void enrichSeriesPoster(ImageView img,JSONObject meta,int width){
+  if(img==null||meta==null)return;final String title=HomeRules.cardTitle(meta);final int w=Math.max(width,480);
+  String cached=posterByTitleCache.get(title);
+  if(cached!=null&&!cached.isEmpty()){applySeriesPoster(img,cached,width);return;}
+  EmbyHome.IO.execute(()->{try{
+   // 历史里 emby.item / poster 常指到别的剧；按显示片名搜索 Movie/Series 再取 Primary
+   String url=posterByTitle(title,w);
+   if(url.isEmpty())url=posterByItem(meta,w);
+   if(url.isEmpty()){DebugLog.event("继续观看封面","未找到海报 · "+title);return;}
+   // 0.1.319：兜底 item 请求拿到的 URL 也进缓存，否则这类卡片每次回首页都要重发一次 search + item
+   posterByTitleCache.put(title,url);
+   final String ready=url;
+   a.runOnUiThread(()->applySeriesPoster(img,ready,width));
+  }catch(Exception e){DebugLog.event("继续观看封面","补海报失败 · "+EmbyApi.explain(e));}});
+ }
+ void applySeriesPoster(ImageView img,String url,int width){
+  if(a.isFinishing())return;
+  TvPosterImages.loadContinuePoster(a,img,url,HomeContinueRules.sameItemFallbacks(url),width);
+ }
+ String posterByTitle(String title,int w)throws Exception{
+  if(title==null||title.trim().isEmpty())return "";
+  String want=title.trim();org.json.JSONArray servers=EmbyStore.list(a);
+  for(int s=0;s<servers.length();s++){JSONObject server=servers.optJSONObject(s);if(server==null||server.optString("token").isEmpty())continue;
+   JSONObject page;
+   try{page=EmbyClient.search(a,server,want);}
+   catch(Exception e){DebugLog.event("继续观看封面","线路搜索失败，继续匹配 · "+e.getClass().getSimpleName());continue;}
+   JSONArray items=page==null?null:page.optJSONArray("Items");
+   JSONObject hit=null;
+   // 分层匹配，与 posterByItem 对齐：全等 > 双向包含 > 前缀（兜住「一斩苍穹」→「一斩苍穹 第一季」）。
+   // 全等/包含直接命中即返回；只有前缀命中时记在 best 上继续扫，避免「沧元图」误中「沧元图番外」类的短前缀。
+   JSONObject prefix=null;
+   for(int i=0;items!=null&&i<items.length();i++){JSONObject it=items.optJSONObject(i);if(it==null)continue;String n=it.optString("Name");if(n.isEmpty())continue;
+    if(want.equalsIgnoreCase(n)){hit=it;break;}
+    if(n.contains(want)||want.contains(n)){hit=it;break;}
+    if(n.toLowerCase(java.util.Locale.ROOT).startsWith(want.toLowerCase(java.util.Locale.ROOT))&&prefix==null)prefix=it;}
+   if(hit==null)hit=prefix;if(hit==null)continue;
+   String artId=hit.optString("Id");if(artId.isEmpty())continue;
+   DebugLog.event("继续观看封面",want+" · 搜索命中 "+hit.optString("Type")+" "+artId);
+   return EmbyApi.imageUrl(server.optString("url"),artId,"Primary",server.optString("token"),w,"");
+  }
+  return "";
+ }
+ String posterByItem(JSONObject meta,int w)throws Exception{
+  String watch=meta.optString("id"),want=HomeRules.cardTitle(meta).trim();
+  JSONObject server=EmbyStore.get(a,meta.optString("emby.server"));if(server==null&&EmbyApi.isEmbyId(watch))server=EmbyStore.get(a,EmbyApi.serverOf(watch));if(server==null)return "";
+  String itemId=meta.optString("emby.item");if(itemId.isEmpty()&&EmbyApi.isEmbyId(watch))itemId=EmbyApi.itemOf(watch);if(itemId.isEmpty())return "";
+  JSONObject item=EmbyClient.item(a,server,itemId);
+  String got=item.optString("SeriesName");if(got.isEmpty())got=item.optString("Name");
+  // 历史 emby.item 指错剧时，条目名会对不上显示名——宁可不显示，也不贴错图
+  if(!want.isEmpty()&&!got.isEmpty()&&!want.equalsIgnoreCase(got)&&!got.contains(want)&&!want.contains(got)){DebugLog.event("继续观看封面",want+" · 条目名不匹配 · "+got);return "";}
+  String type=item.optString("Type");String artId=item.optString("SeriesId");
+  if(artId.isEmpty()&&("Series".equals(type)||"Movie".equals(type)||"Video".equals(type)))artId=item.optString("Id");
+  if(artId.isEmpty())artId=item.optString("Id");if(artId.isEmpty())return "";
+  return EmbyApi.imageUrl(server.optString("url"),artId,"Primary",server.optString("token"),w,"");
  }
  /** 媒体库分类瓦片（电影/剧集/动画…），可附带缓存海报拼贴。 */
  void librarySection(){
@@ -165,12 +230,13 @@ final class HomeChrome {
   if(slide==null||backdrop==null)return;
   for(int i=slide.getChildCount()-1;i>=0;i--){View child=slide.getChildAt(i);if("mp-hero-extra".equals(child.getTag()))slide.removeViewAt(i);}
   if(Build.VERSION.SDK_INT>=31)HomeAtmosphere.Flat31.apply(backdrop);
-  backdrop.setScaleType(ImageView.ScaleType.CENTER_CROP);
+  backdrop.setTag(null);
   backdrop.setImageDrawable(null);
-  String bg=HomeHeroRules.backdropOf(m);
-  // 0.1.138：大图也走兜底链（背景 → 海报 → 系列海报），单集背景 500 时不再整幅空白
-  if(!bg.isEmpty()){String hp=m.optString("poster"),hs=m.optString("emby.seriesPoster");java.util.ArrayList<String> hChain=new java.util.ArrayList<>();for(String f:new String[]{hp,hs}){if(!f.isEmpty()&&!f.equals(bg)&&!hChain.contains(f))hChain.add(f);}if(!hChain.isEmpty())TvPosterImages.load(a,backdrop,bg,hChain.toArray(new String[0]),PosterSample.backdropWidth(a.getResources().getDisplayMetrics().widthPixels));else TvPosterImages.load(a,backdrop,bg,PosterSample.backdropWidth(a.getResources().getDisplayMetrics().widthPixels));}
-  // 横屏：片名和简介靠左，叠一道从左往右的压暗；每张海报（包括滑动中的前后页）都带，换页时不会闪
+  JSONObject matched=m.has("fusion.site")?FusionArtwork.cached(a,m):null;
+  String[] art=HeroArt.sources(m,matched);
+  if(art.length>0)TvPosterImages.load(a,backdrop,art[0],
+      java.util.Arrays.copyOfRange(art,1,art.length),
+      PosterSample.backdropWidth(a.getResources().getDisplayMetrics().widthPixels));
   if(a.wide()){View side=new View(a);side.setTag("mp-hero-extra");side.setBackground(new android.graphics.drawable.GradientDrawable(android.graphics.drawable.GradientDrawable.Orientation.LEFT_RIGHT,new int[]{0x99000000,0x55000000,0x14000000,0}));slide.addView(side,1,new FrameLayout.LayoutParams(-1,-1));}
  }
 }

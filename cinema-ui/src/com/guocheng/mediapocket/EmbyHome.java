@@ -73,7 +73,7 @@ final class EmbyHome {
   if(a.homeChrome==null)a.homeChrome=new HomeChrome(a);
   boolean any=false;
   for(int s=0;orderJson!=null&&s<orderJson.length();s++){String section=orderJson.optString(s);
-   if("resume".equals(section)){if(!a.sectionOn("resume"))continue;JSONArray cont=mergeNext(a)?withNextUp(resumeItems,nextItems):resumeItems;if(cont.length()>0){a.homeChrome.continueWatching(target,cont,"继续观看");any=true;}}
+   if("resume".equals(section)){if(!a.sectionOn("resume"))continue;JSONArray cont=mergeNext(a)?withNextUp(resumeItems,nextItems):HomeContinueRules.onePerSeries(resumeItems);if(cont.length()>0){a.homeChrome.continueWatching(target,cont,"继续观看");any=true;}}
    else if("nextup".equals(section)){if(!a.sectionOn("nextup")||mergeNext(a))continue;if(nextItems.length()>0){TextView heading=a.sectionHead("nextup","下一集");target.addView(heading);LinearLayout shelf=new LinearLayout(a);shelf.setOrientation(1);target.addView(shelf);a.shelf(shelf,nextItems,"series",false);any=true;}}
    else if("latest".equals(section)){if(!a.sectionOn("latest"))continue;for(int i=0;i<libs.length()&&i<latest.length();i++){JSONArray metas=latest.optJSONArray(i);if(metas==null||metas.length()==0)continue;JSONObject lib=libs.optJSONObject(i);TextView heading=a.sectionHead("latest","最新入库："+lib.optString("Name","媒体库")+" ›");String id=lib.optString("Id");heading.setOnClickListener(v->EmbyLibraryActivity.openLibrary(a,server.optString("id"),id));target.addView(heading);LinearLayout shelf=new LinearLayout(a);shelf.setOrientation(1);target.addView(shelf);a.shelf(shelf,metas,"movie",false);any=true;}}}
   if(!any)target.addView(a.text("这个服务器还没有可以展示的内容",13,a.muted()));
@@ -82,15 +82,39 @@ final class EmbyHome {
  static java.io.File cacheFile(ScrapedMainActivity a,JSONObject server){String key=(server.optString("id")+"_"+server.optString("userId")).replaceAll("[^A-Za-z0-9_-]","");return new java.io.File(a.getCacheDir(),"emby-home-"+key+".json");}
  static JSONObject readCache(ScrapedMainActivity a,JSONObject server){try{java.io.File f=cacheFile(a,server);if(!f.isFile()||f.length()>4_000_000)return null;return new JSONObject(new String(java.nio.file.Files.readAllBytes(f.toPath()),"UTF-8"));}catch(Exception e){return null;}}
  static void writeCache(ScrapedMainActivity a,JSONObject server,JSONObject data){try{java.io.File f=cacheFile(a,server),tmp=new java.io.File(f.getPath()+".tmp");java.nio.file.Files.write(tmp.toPath(),data.toString().getBytes("UTF-8"));if(!tmp.renameTo(f))tmp.delete();}catch(Exception ignored){}}
+ /** 0.1.319：原来多服务器、多库是「一个请求等完再发下一个」，几十个请求串行。
+  *  现在整轮请求一次提交到 FETCH，编排线程只按顺序收 Future 组 blocks，展示顺序与之前完全一致。 */
  static void supplement(ScrapedMainActivity a){if("emby".equals(a.homeProvider))return;JSONArray servers=EmbyStore.list(a);if(servers.length()==0)return;final int ticket=a.epoch;LinearLayout target=section(a);IO.execute(()->{try{JSONArray blocks=new JSONArray();
-   for(int s=0;s<servers.length();s++){JSONObject server=servers.optJSONObject(s);if(server==null)continue;JSONArray resume=rows(safe(()->EmbyClient.resume(a,server)));JSONArray cont=metas(a,server,resume,true);if(cont.length()>0)blocks.put(new JSONObject().put("title","继续观看（"+server.optString("name","Emby")+"）").put("items",cont).put("continue",true));
-    JSONArray next;try{next=metas(a,server,EmbyCue.withoutResume(rows(EmbyClient.nextUp(a,server)),resume),false);}catch(Exception e){next=new JSONArray();}if(next.length()>0)blocks.put(new JSONObject().put("title","下一集（"+server.optString("name","Emby")+"）").put("items",next));
-    JSONArray views=rows(safe(()->EmbyClient.views(a,server)));int shown=0;for(JSONObject lib:libraries(views)){if(shown>=6||EmbyCue.hidden(server,lib.optString("Id")))continue;JSONArray metas=metas(a,server,rows(safe(()->EmbyClient.latest(a,server,lib.optString("Id")))),false);if(metas.length()>0){blocks.put(new JSONObject().put("title","最新入库："+lib.optString("Name","媒体库")).put("items",metas));shown++;}}}
+   // 非 Emby 首页已有本地「继续观看」；这里只补下一集 / 最新入库，避免再画一行 Emby 续看把同剧打成两张错图
+   boolean skipContinue=!"emby".equals(a.homeProvider);
+   ArrayList<SupplementJob> jobs=new ArrayList<>();
+   for(int s=0;s<servers.length();s++){JSONObject server=servers.optJSONObject(s);if(server!=null)jobs.add(new SupplementJob(a,server));}
+   for(SupplementJob job:jobs)job.submitLatest(a,6);
+   for(SupplementJob job:jobs)job.collect(a,blocks,skipContinue);
    a.runOnUiThread(()->{if(ticket!=a.epoch||a.isFinishing()||!a.homeCanvas)return;target.removeAllViews();if(a.homeChrome==null)a.homeChrome=new HomeChrome(a);for(int i=0;i<blocks.length();i++){JSONObject b=blocks.optJSONObject(i);if(b==null)continue;if(b.optBoolean("continue"))a.homeChrome.continueWatching(target,b.optJSONArray("items"),b.optString("title"));else{target.addView(a.heading(b.optString("title")+" ›"));LinearLayout shelf=new LinearLayout(a);shelf.setOrientation(1);target.addView(shelf);a.shelf(shelf,b.optJSONArray("items"),"movie",false);}}});
   }catch(Exception ignored){}});}
+ static JSONArray awaitRows(Future<JSONArray> f){try{return f.get(30000,TimeUnit.MILLISECONDS);}catch(Exception e){f.cancel(true);return new JSONArray();}}
+ static final class SupplementJob{
+  final JSONObject server;final Future<JSONArray> resume,next,views;
+  final ArrayList<JSONObject> libs=new ArrayList<>();final ArrayList<Future<JSONArray>> latest=new ArrayList<>();
+  SupplementJob(ScrapedMainActivity a,JSONObject server){this.server=server;
+   resume=FETCH.submit(()->rows(safe(()->EmbyClient.resume(a,server))));
+   next=FETCH.submit(()->rows(safe(()->EmbyClient.nextUp(a,server))));
+   views=FETCH.submit(()->rows(safe(()->EmbyClient.views(a,server))));}
+  void submitLatest(ScrapedMainActivity a,int cap){
+   for(JSONObject lib:libraries(awaitRows(views))){if(libs.size()>=cap||EmbyCue.hidden(server,lib.optString("Id")))continue;libs.add(lib);}
+   for(JSONObject lib:libs){final String id=lib.optString("Id");latest.add(FETCH.submit(()->rows(safe(()->EmbyClient.latest(a,server,id)))));}}
+  void collect(ScrapedMainActivity a,JSONArray blocks,boolean skipContinue)throws Exception{
+   JSONArray resumeItems=awaitRows(resume),nextRaw=awaitRows(next);
+   JSONArray cont=metas(a,server,resumeItems,true);
+   JSONArray next=metas(a,server,EmbyCue.withoutResume(nextRaw,resumeItems),false);
+   if(!skipContinue){cont=mergeNext(a)?withNextUp(cont,next):(HomeContinueRules.onePerSeries(cont));if(cont.length()>0)blocks.put(new JSONObject().put("title","继续观看（"+server.optString("name","Emby")+"）").put("items",cont).put("continue",true));if(!mergeNext(a)&&next.length()>0)blocks.put(new JSONObject().put("title","下一集（"+server.optString("name","Emby")+"）").put("items",next));}
+   else if(next.length()>0)blocks.put(new JSONObject().put("title","下一集（"+server.optString("name","Emby")+"）").put("items",next));
+   for(int i=0;i<libs.size();i++){JSONArray metas=metas(a,server,awaitRows(latest.get(i)),false);if(metas.length()>0)blocks.put(new JSONObject().put("title","最新入库："+libs.get(i).optString("Name","媒体库")).put("items",metas));}}
+ }
  /** 0.1.123（参考 Wholphin）：「下一集」并进「继续观看」同一行，排在看了一半的后面；同一部剧已在继续观看里就不重复。「我的」里可关。 */
  static boolean mergeNext(ScrapedMainActivity a){return a.prefs.getBoolean("home.mergeNextUp",true);}
- static JSONArray withNextUp(JSONArray resume,JSONArray next){JSONArray out=new JSONArray();HashSet<String> series=new HashSet<>();for(int i=0;i<resume.length();i++){JSONObject m=resume.optJSONObject(i);if(m==null)continue;out.put(m);String sid=m.optString("emby.series");if(!sid.isEmpty())series.add(sid);}
+ static JSONArray withNextUp(JSONArray resume,JSONArray next){JSONArray out=new JSONArray();HashSet<String> series=new HashSet<>();resume=HomeContinueRules.onePerSeries(resume);for(int i=0;i<resume.length();i++){JSONObject m=resume.optJSONObject(i);if(m==null)continue;out.put(m);String sid=m.optString("emby.series");if(!sid.isEmpty())series.add(sid);}
   for(int i=0;next!=null&&i<next.length();i++){JSONObject m=next.optJSONObject(i);if(m==null)continue;String sid=m.optString("emby.series");if(!sid.isEmpty()&&!series.add(sid))continue;try{JSONObject c=new JSONObject(m.toString());String line=c.optString("emby.line");c.put("emby.line","下一集"+(line.isEmpty()?"":" · "+line));c.put("emby.directPlay",true);out.put(c);}catch(Exception ignored){}}
   return out;}
  static JSONObject selected(ScrapedMainActivity a){return HomeRules.selectedEmbyServer(EmbyStore.list(a),a.prefs.getString("home.source.v1",""));}

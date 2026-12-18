@@ -65,11 +65,22 @@ final class AggregateHome {
  /** 继续观看按服务器列表顺序合并，本机快看完的不进这一行。内容没变不重画。 */
  void scheduleResume(){final int gen=++resumeGen;final List<JSONArray> servers=new ArrayList<>();for(String s:order)if(s.startsWith(AggregateRules.EMBY))servers.add(embyResume.get(s));final JSONArray hist=local;
   MERGE.execute(()->{JSONArray src=hist;if(src==null){try{src=HomeRules.dedupeHistory(new JSONArray(a.prefs.getString("history","[]")));}catch(Exception e){src=new JSONArray();}}JSONArray kept=HomeRules.withoutEmby(src==null?new JSONArray():src);JSONArray filtered=new JSONArray();for(int i=0;i<kept.length();i++){JSONObject m=kept.optJSONObject(i);if(m==null||historyAlmostDone(m))continue;filtered.put(m);}
-   JSONArray merged=AggregateRules.orderedResume(servers,filtered);StringBuilder sig=new StringBuilder();for(int i=0;i<merged.length();i++){JSONObject m=merged.optJSONObject(i);if(m!=null)sig.append(m.optString("id")).append(';');}String next=sig.toString();
+   JSONArray merged=AggregateRules.orderedResume(servers,filtered);StringBuilder sig=new StringBuilder();for(int i=0;i<merged.length();i++){JSONObject m=merged.optJSONObject(i);if(m==null)continue;sig.append(m.optString("id")).append('|').append(m.optString("poster").isEmpty()&&m.optString("emby.seriesPoster").isEmpty()&&m.optString("background").isEmpty()?"0":"1").append(';');}String next=sig.toString();
    ui(()->{if(gen!=resumeGen)return;heroResume=merged;if(!next.equals(resumePainted)){resumePainted=next;resumeHost.removeAllViews();if(merged.length()>0){if(a.homeChrome==null)a.homeChrome=new HomeChrome(a);a.homeChrome.continueWatching(resumeHost,merged,"继续观看");}}scheduleHero();});});}
  boolean historyAlmostDone(JSONObject m){String id=m.optString("id"),ep=m.optString("lastEpisode",id);int pos=a.prefs.getInt("pos:"+ep,0),dur=a.prefs.getInt("dur:"+ep,0);if(pos<=0&&!id.isEmpty()){pos=a.prefs.getInt("pos:"+id,0);dur=a.prefs.getInt("dur:"+id,dur);}return AggregateRules.almostFinished(pos,dur);}
- AggregateRules.Mix taste(boolean fresh){Set<String> fav=new HashSet<>(),fin=new HashSet<>();try{JSONArray favorites=new JSONArray(a.prefs.getString("favorites","[]"));for(int i=0;i<favorites.length();i++)AggregateRules.markKey(fav,favorites.optJSONObject(i));}catch(Exception ignored){}
-  JSONArray hist=local;if(hist==null){try{hist=HomeRules.dedupeHistory(new JSONArray(a.prefs.getString("history","[]")));}catch(Exception e){hist=new JSONArray();}}for(int i=0;hist!=null&&i<hist.length();i++){JSONObject m=hist.optJSONObject(i);if(m!=null&&historyAlmostDone(m))AggregateRules.markKey(fin,m);}return new AggregateRules.Mix(fresh,fav,fin);}
+ /** 0.1.319：一次首页生命周期内收藏/本机历史不变，taste() 由 MERGE 单线程上的每一行反复调用，
+  *  原先每行都重新解析 favorites JSON 并遍历历史查续播进度。这里按 local 就绪后缓存两个集合，
+  *  fresh 参数仍按行传入；merge() 只读集合不修改，共享安全。 */
+ volatile Set<String> cachedFavorites,cachedFinished;
+ AggregateRules.Mix taste(boolean fresh){
+  Set<String> fav=cachedFavorites,fin=cachedFinished;
+  if(fav!=null&&fin!=null)return new AggregateRules.Mix(fresh,fav,fin);
+  Set<String> f=new HashSet<>(),d=new HashSet<>();
+  try{JSONArray favorites=new JSONArray(a.prefs.getString("favorites","[]"));for(int i=0;i<favorites.length();i++)AggregateRules.markKey(f,favorites.optJSONObject(i));}catch(Exception ignored){}
+  JSONArray hist=local;if(hist==null){try{hist=HomeRules.dedupeHistory(new JSONArray(a.prefs.getString("history","[]")));}catch(Exception e){hist=new JSONArray();}}for(int i=0;hist!=null&&i<hist.length();i++){JSONObject m=hist.optJSONObject(i);if(m!=null&&historyAlmostDone(m))AggregateRules.markKey(d,m);}
+  if(local!=null){cachedFavorites=f;cachedFinished=d;}
+  return new AggregateRules.Mix(fresh,f,d);
+ }
  Set<String> finishedKeys(){return taste(false).finished;}
 
  void scheduleHero(){final int gen=++heroGen;final JSONArray resume=heroResume,emby=heroEmby,tv=heroTv,st=heroSt;final boolean ready=embyReady()&&tvFinished;
@@ -87,7 +98,7 @@ final class AggregateHome {
   JSONArray forRow(String key){if("fresh".equals(key))return fresh;if("movie".equals(key))return movies;if("series".equals(key))return series;if("anime".equals(key))return anime;if("doc".equals(key))return doc;return new JSONArray();}}
  /** 各库按类型归行，同时都作为「最近更新」的候选。不再把 30 条混合结果切成电影和剧集。 */
  EmbySlice slice(JSONObject server,JSONObject data){if(data==null)data=new JSONObject();android.content.SharedPreferences.Editor ed=a.prefs.edit();boolean[] wrote={false};
-  JSONArray resume=EmbyHome.metas(a,server,data.optJSONArray("resume"),true,ed,wrote);if(EmbyHome.mergeNext(a))resume=EmbyHome.withNextUp(resume,EmbyHome.metas(a,server,data.optJSONArray("next"),false,ed,wrote));
+  JSONArray resume=EmbyHome.metas(a,server,data.optJSONArray("resume"),true,ed,wrote);if(EmbyHome.mergeNext(a))resume=EmbyHome.withNextUp(resume,EmbyHome.metas(a,server,data.optJSONArray("next"),false,ed,wrote));else resume=HomeContinueRules.onePerSeries(resume);
   JSONArray latest=data.optJSONArray("latest"),libs=data.optJSONArray("libs"),fresh=new JSONArray(),movies=new JSONArray(),series=new JSONArray(),anime=new JSONArray(),doc=new JSONArray();
   for(int i=0;latest!=null&&i<latest.length();i++){JSONObject lib=libs!=null&&i<libs.length()?libs.optJSONObject(i):null;String name=lib==null?"":lib.optString("Name"),ctype=lib==null?"":lib.optString("CollectionType");if(AggregateRules.blockedLibrary(ctype,name))continue;
    String libraryRow=AggregateRules.rowForEmby(null,name,ctype);if(!"anime".equals(libraryRow)&&!"doc".equals(libraryRow))libraryRow="";JSONArray cards=EmbyHome.metas(a,server,latest.optJSONArray(i),false,ed,wrote);
@@ -126,7 +137,7 @@ final class AggregateHome {
   ui(()->{Row row=rows.get(keyFinal);if(row!=null)row.put(AggregateRules.TVBOX,rowSnap,lastFinal);heroTv=heroSnap;scheduleHero();});}
  void footer(FusionCatalog.Session session,JSONArray categories){footer.removeAllViews();LinearLayout head=new LinearLayout(a);head.setGravity(Gravity.CENTER_VERTICAL);TextView h=a.heading("影视仓分类（"+session.site.optString("name","影视仓")+"）");head.addView(h,new LinearLayout.LayoutParams(0,-2,1f));TextView more=a.text("切换站点",13,a.muted());more.setPadding(a.dp(12),a.dp(6),a.dp(4),a.dp(6));more.setOnClickListener(v->a.chooseFusionSite());head.addView(more);footer.addView(head);
   HorizontalScrollView hs=new HorizontalScrollView(a);hs.setHorizontalScrollBarEnabled(false);LinearLayout line=new LinearLayout(a);hs.addView(line);footer.addView(hs);
-  for(int j=0;j<categories.length();j++){JSONObject c=categories.optJSONObject(j);if(c==null)continue;TextView tile=a.text(c.optString("type_name"),14,a.ink());tile.setGravity(Gravity.CENTER);tile.setPadding(a.dp(18),0,a.dp(18),0);tile.setSingleLine(true);tile.setBackground(a.rounded(a.light?0x14000000:0x24ffffff,20));tile.setOnClickListener(v->a.openFusion(c.optString("type_id")));LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-2,a.dp(Ui.TOUCH));lp.rightMargin=a.dp(8);line.addView(tile,lp);}}
+  for(int j=0;j<categories.length();j++){JSONObject c=categories.optJSONObject(j);if(c==null)continue;TextView tile=a.text(c.optString("type_name"),14,a.ink());tile.setGravity(Gravity.CENTER);tile.setPadding(a.dp(18),0,a.dp(18),0);tile.setSingleLine(true);tile.setBackground(a.rounded(a.light?0x14000000:0x24ffffff,20));CinemaControls.action(tile,c.optString("type_name"));tile.setOnClickListener(v->a.openFusion(c.optString("type_id")));LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-2,a.dp(Ui.TOUCH));lp.rightMargin=a.dp(8);line.addView(tile,lp);}}
  void footerError(String why){footer.removeAllViews();footer.addView(a.heading("影视仓"));footer.addView(a.text("读取失败："+why,12,a.muted()));footer.addView(a.button("切换站点",()->a.chooseFusionSite()));footer.addView(a.button("管理接口",()->a.startActivity(new android.content.Intent(a,TvBoxActivity.class))));}
 
  // ---------- Stremio ----------

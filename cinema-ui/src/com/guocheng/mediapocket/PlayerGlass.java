@@ -18,10 +18,10 @@ final class PlayerGlass {
  static Drawable plain(Activity a){return new RippleDrawable(ColorStateList.valueOf(0x33ffffff),null,new ColorDrawable(0xffffffff));}
  /** 0.1.141 起所有控件都不带圆底 / 胶囊底（kind 只为兼容旧调用）。 */
  static void dress(Activity a,View v,String kind){if(v==null||"plain".equals(STYLED.get(v)))return;STYLED.put(v,"plain");if(v instanceof Button)v.setBackground(plain(a));else{v.setBackground(null);if(v instanceof TextView)v.setPadding(dp(a,4),0,dp(a,4),0);}}
- /** 底部渐暗：从透明到 85% 黑，托住集名、进度和时间。 */
- static GradientDrawable panelDrawable(Activity a){return new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,new int[]{0x00000000,0x8C000000,0xD9000000});}
+ /** 底部渐暗：从透明到约 91% 黑（0.1.308 加厚亮场对比），托住集名、进度和时间。 */
+ static GradientDrawable panelDrawable(Activity a){return new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,new int[]{0x00000000,0x99000000,0xE8000000});}
  static void panel(Activity a,View bottom,int side,int bottomPad){if(bottom==null||"fade".equals(STYLED.get(bottom)))return;STYLED.put(bottom,"fade");bottom.setBackground(panelDrawable(a));}
- static GradientDrawable topFade(){return new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,new int[]{0xB3000000,0x00000000});}
+ static GradientDrawable topFade(){return new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,new int[]{0xCC000000,0x00000000});}
  static String remaining(long posMs,long durMs,float speed,long nowMs,TimeZone zone){return PlayerGlassRules.remaining(posMs,durMs,speed,nowMs,zone);}
  // 旧的「±N 短暂露面」不再需要：Apple TV 三个键始终一起出现
  static void flashSeek(View row){}

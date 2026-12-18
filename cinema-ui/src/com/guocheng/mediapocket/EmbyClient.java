@@ -23,7 +23,8 @@ final class EmbyClient {
  static JSONObject publicInfo(String base)throws Exception{return publicInfo(base,EmbyApi.CLIENT);}
  static JSONObject publicInfo(String base,String client)throws Exception{HttpResult r=exchange("GET",EmbyApi.join(EmbyApi.server(base),"/System/Info/Public"),EmbyApi.authorization(client,"Android","mediapocket",EmbyApi.VERSION,""),null,null,false);if(r.code!=200)throw new IOException("HTTP "+r.code);return new JSONObject(r.body);}
  static JSONObject views(Context c,JSONObject server)throws Exception{return json(c,server,"GET","/Users/"+EmbyApi.enc(server.optString("userId"))+"/Views",null);}
- static final String FIELDS="Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData,ImageTags,BackdropImageTags";
+ /** 0.1.317：补 SeriesPrimary / ParentBackdrop / PrimaryImageItemId，继续观看才能落到系列静态海报，而不是空抽帧 Primary。 */
+ static final String FIELDS="Overview,ProductionYear,CommunityRating,RunTimeTicks,Genres,UserData,ImageTags,BackdropImageTags,SeriesPrimaryImageTag,ParentBackdropItemId,ParentBackdropImageTag,ParentBackdropImageTags,ParentThumbItemId,ParentThumbImageTag,PrimaryImageItemId,PrimaryImageTag,SeriesId,SeriesName";
  static JSONObject resume(Context c,JSONObject server)throws Exception{return json(c,server,"GET","/Users/"+EmbyApi.enc(server.optString("userId"))+"/Items/Resume?Limit=16&MediaTypes=Video&Fields="+FIELDS+"&EnableImages=true",null);}
  static JSONObject nextUp(Context c,JSONObject server)throws Exception{return json(c,server,"GET","/Shows/NextUp?UserId="+EmbyApi.enc(server.optString("userId"))+"&Limit=16&Fields="+FIELDS+"&EnableImages=true",null);}
  static JSONObject homeSections(Context c,JSONObject server)throws Exception{return json(c,server,"GET","/Users/"+EmbyApi.enc(server.optString("userId"))+"/HomeSections",null);}
@@ -87,7 +88,8 @@ final class EmbyClient {
    int code;try{code=conn.getResponseCode();}catch(Exception e){conn.disconnect();EmbyCall.check();throw e;}
    if(code>=300&&code<400){String loc=conn.getHeaderField("Location");URL next=loc==null?null:new URL(conn.getURL(),loc);conn.disconnect();if(next==null||!next.getHost().equalsIgnoreCase(new URL(current).getHost()))throw new IOException("HTTP "+code);current=next.toString();continue;}
    if(code<200||code>=300){conn.disconnect();throw new IOException("HTTP "+code);}
-   EmbyCall.reading(conn);try(InputStream in=conn.getInputStream();ByteArrayOutputStream out=new ByteArrayOutputStream()){byte[] buf=new byte[8192];int n,cap=24*1024*1024;while((n=in.read(buf))!=-1){EmbyCall.check();if(out.size()+n>cap)throw new IOException("预览文件过大");out.write(buf,0,n);}return out.toByteArray();}finally{conn.disconnect();}
+   // 0.1.319：正文读完后保留 keep-alive 连接（EmbyCall.detach 会清掉取消引用）；只在读取异常时断开。
+   EmbyCall.reading(conn);try(InputStream in=conn.getInputStream();ByteArrayOutputStream out=new ByteArrayOutputStream()){byte[] buf=new byte[16384];int n,cap=24*1024*1024;while((n=in.read(buf))!=-1){EmbyCall.check();if(out.size()+n>cap)throw new IOException("预览文件过大");out.write(buf,0,n);}return out.toByteArray();}catch(IOException e){conn.disconnect();throw e;}
    }finally{EmbyCall.detach(conn);}
   }
   throw new IOException("服务器跳转次数过多");
@@ -104,7 +106,8 @@ final class EmbyClient {
    int code;try{code=conn.getResponseCode();}catch(IOException e){conn.disconnect();EmbyCall.check();throw e;}
    if(code>=300&&code<400){String loc=conn.getHeaderField("Location");conn.disconnect();if(loc==null||loc.isEmpty())throw new IOException("HTTP "+code);URL next=new URL(u,loc);if(!next.getHost().equalsIgnoreCase(u.getHost()))throw new IOException("服务器跳转到了其他主机");current=next.toString();continue;}
    EmbyCall.reading(conn);InputStream in=code>=400?conn.getErrorStream():conn.getInputStream();String text="";
-   if(in!=null)try(InputStream s=in;ByteArrayOutputStream out=new ByteArrayOutputStream()){byte[] buf=new byte[8192];int n;while((n=s.read(buf))!=-1){EmbyCall.check();if(out.size()+n>LIMIT)throw new IOException("服务器响应过大");out.write(buf,0,n);}text=out.toString("UTF-8");}catch(IOException e){EmbyCall.check();throw e;}finally{conn.disconnect();}
+   // 0.1.319：同域的 resume / nextUp / views / latest 等请求复用连接，异常或重定向才断开。
+   if(in!=null)try(InputStream s=in;ByteArrayOutputStream out=new ByteArrayOutputStream()){byte[] buf=new byte[16384];int n;while((n=s.read(buf))!=-1){EmbyCall.check();if(out.size()+n>LIMIT)throw new IOException("服务器响应过大");out.write(buf,0,n);}text=out.toString("UTF-8");}catch(IOException e){conn.disconnect();EmbyCall.check();throw e;}
    else conn.disconnect();
    return new HttpResult(code,text);
    }finally{EmbyCall.detach(conn);}

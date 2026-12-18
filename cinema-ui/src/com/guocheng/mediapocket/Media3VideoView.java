@@ -29,7 +29,15 @@ final class Media3VideoView extends FrameLayout implements MediaController.Media
    if(strictP5&&MimeTypes.VIDEO_H265.equals(mime))return Collections.emptyList();
    return MediaCodecUtil.getDecoderInfos(mime,secure,tunnel);
   });
-  player=new ExoPlayer.Builder(getContext(),renderers).setMediaSourceFactory(new DefaultMediaSourceFactory(data)).build();
+  // 0.1.319：默认 LoadControl 按 50s × 码率算缓冲目标，4K 高码率片源会奔着几百 MB 去；
+  // 起播门槛 2.5s、卡顿后 5s 也让首帧偏慢。改成 1s 起播、2s 恢复、96MB 上限并保留 5s 回退缓冲，
+  // 短距离倒退不用重新发 Range 请求；256KB 分片减少分配次数。
+  DefaultLoadControl load=new DefaultLoadControl.Builder()
+   .setAllocator(new androidx.media3.exoplayer.upstream.DefaultAllocator(true,256*1024))
+   .setBufferDurationsMs(15000,30000,1000,2000)
+   .setTargetBufferBytes(96*1024*1024)
+   .setBackBuffer(5000,true).build();
+  player=new ExoPlayer.Builder(getContext(),renderers).setMediaSourceFactory(new DefaultMediaSourceFactory(data)).setLoadControl(load).build();
   player.setPlaybackSpeed(PlaybackPrefs.speed(getContext().getSharedPreferences("data",0)));
   String language=PlaybackPrefs.subtitle(getContext().getSharedPreferences("data",0));String audio=PlaybackPrefs.audio(getContext().getSharedPreferences("data",0));
   String watch=getContext() instanceof android.app.Activity?((android.app.Activity)getContext()).getIntent().getStringExtra("watch"):"";if(watch==null)watch="";
